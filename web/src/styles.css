@@ -860,3 +860,5 @@ footer {
   .lich-route button { padding: 9px; font-size: .86rem; }
   .lich-grid { grid-template-columns: minmax(0, 1fr); }
 }
+.lich-progression table { table-layout: fixed; }
+.lich-progression th, .lich-progression td { min-width: 0; white-space: normal; padding: 10px 6px; }
