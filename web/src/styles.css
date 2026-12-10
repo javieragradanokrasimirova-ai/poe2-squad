@@ -841,3 +841,22 @@ footer {
     animation: none !important;
   }
 }
+
+.lich-progression { min-width: 0; overflow-wrap: anywhere; }
+.lich-route { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 18px 0; }
+.lich-route button { display: grid; gap: 4px; text-align: left; min-height: 70px; }
+.lich-route button.active small { color: #34280f; }
+.lich-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 16px 0; }
+.lich-grid > * { min-width: 0; }
+.lich-goal { margin: 12px 0; }
+.lich-checkpoint { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 18px; }
+.lich-checkpoint h3 { color: var(--gold); }
+.lich-ascendancy { padding-left: 22px; margin: 16px 0; }
+.lich-ascendancy li::marker { color: var(--gold); }
+.lich-chart { height: 300px; width: 100%; min-width: 0; }
+.lich-progression caption { text-align: left; padding: 10px 0; white-space: normal; }
+@media (max-width: 700px) {
+  .lich-route { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lich-route button { padding: 9px; font-size: .86rem; }
+  .lich-grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,3 +1,4 @@
+import LichProgressionSection from "./LichProgressionSection";
 import {
   Bar,
   BarChart,
@@ -79,6 +80,7 @@ export default function StarterTab({ d }: Props) {
           <Bullets items={b.risks} />
         </Details>
       </Card>
+      <LichProgressionSection progression={r.lichProgression} />
       <Section
         title="Top 5 · Comparativa de starters"
         note="Escala visual 1–5, derivada del informe cualitativo"

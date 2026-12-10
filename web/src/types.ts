@@ -1,3 +1,35 @@
+export interface LichPhase {
+  id: string;
+  label: string;
+  goal: string;
+  weapon: string;
+  gear: string;
+  gems: string;
+  tree: string;
+  checkpoint: string;
+}
+
+export interface LichProgression {
+  patch: string;
+  reviewedOn: string;
+  title: string;
+  build: string;
+  summary: string;
+  releaseNotes: string;
+  phases: LichPhase[];
+  gearBySlot: { slot: string; priority: string }[];
+  ascendancy: { points: string; name: string; reason: string }[];
+  curseAscendancyAlternative: string;
+  passiveSearches: string[];
+  uniques: { name: string; timing: string; decision: string }[];
+  patchFacts: {
+    essenceDrainDamagePerSecond: { gemLevel: number; previous: number; patch1: number }[];
+    casterLevelCaps: { slot: string; allSpells: number; specificTag: number | null }[];
+    keyChanges: string[];
+  };
+  sources: { label: string; url: string }[];
+}
+
 export type Dashboard = {
   generatedAt: string;
   market: {
@@ -253,6 +285,7 @@ export type Dashboard = {
   };
   reports: {
     starterVerdict: {
+      lichProgression?: LichProgression | null;
       generatedAt: string;
       summaryHeadline: string;
       recommendedBuild: {
