@@ -1,6 +1,12 @@
 # Radar comunitario de lanzamiento · Squad 1
 
-Corte: 10 de diciembre de 2026. Liga Conquistadores de Wraeclast (Conquerors of Wraeclast), viernes 11. Prioridad: **vender mejoras útiles de campaña y consumibles; comprar únicamente con prueba 1.0 y rotación confirmada**.
+Corte: 10 de diciembre de 2026 (actualizado 12:20Z). Liga Conquistadores de Wraeclast (Conquerors of Wraeclast), viernes 11. Prioridad: **vender mejoras útiles de campaña y consumibles; comprar únicamente con prueba 1.0 y rotación confirmada; no extrapolar picos ni arbitrajes ilíquidos de Standard pre-lanzamiento**.
+
+## Pulso de mercado y comunidad (12:17Z)
+
+- **Liga detectada en API:** `Standard` (`isPreLaunchFallback: true`, previo a la apertura de `Conquerors of Wraeclast`). Tasa actual en `Standard`: `1 Orbe divino (Divine Orb) = 1.145,48 Orbes exaltados (Exalted Orb)` (`4,45 Orbes del caos (Chaos Orb)`; `1 Chaos = 257,36 Exalted`) [S26](data/opportunities.json).
+- **Señales cuantitativas de Standard (no ejecutables en 1.0):** `opportunities.json` registra 95 diferenciales directos (`89` con eficiencia de Oro orientativa `Alta`), 6 rutas triangulares (`Divine Orb -> Perfect Jeweller's Orb -> Chaos Orb -> Divine Orb` al `492,57%`, `Divine -> Fracturing Orb -> Chaos -> Divine` al `89,62%`) y picos extremos de `poe.ninja`/`poe2scout` (`Lesser Essence of Grounding` `+333.300%` por baja liquidez, `Llave del relicario de Xesht (Xesht's Reliquary Key)` `+3.414,49%` a `699,43 Div`, `Llave del relicario del Maestro de las pruebas (The Trialmaster's Reliquary Key)` `+1.484,57%` a `740,44 Div`). Los feeds no incluyen comisiones reales en Oro (Gold), por lo que no puede verificarse `ROI >= 0,10 Div/10k Oro` ni trasladarse estos márgenes de cierre de `Standard` al Día 1 de 1.0.
+- **Comunidad (131 publicaciones; `r/PathOfExile2Builds` responde con histórico de oct-2026 y `r/PathOfExile2` da `TimeoutError`):** Tras el corte de las 08:40Z se añaden la revelación de **El Maestro de Armas (The Master at Arms)** en Maxroll [S19], el resumen de Duelista y la guía **Ulf's GIGA DUELIST** en Mobalytics [S20], [S21], la guía 1.0 de **Ritualista de espinas (Thorns Ritualist)** en Maxroll [S22], el avance de monedas de **El Asesino (The Assassin)** [S23] y los vídeos de **Infernalista de esbirros (Infernalist Minions)** de GhazzyTV (todavía con enlaces 0.5 pendientes de actualizar) [S24], [S25].
 
 ## Alcance de la evidencia
 
@@ -56,7 +62,7 @@ Candidatos a sobreprecio: Trampas (Traps); Gemas de asistencia sin tallar (Uncut
 
 Creadores: SiahZ. Clase/ascendencia: Sombra / Asesino (Shadow / Assassin). Riesgo de compra: **Alto**.
 
-Guía directa del 10 de diciembre necesita dos dagas buenas [S11](https://mobalytics.gg/poe-2/builds/siahz-s-perma-eclipse-shadow-league-starter). Demanda doble por personaje en esta variante, no en toda la clase. Vender piezas con daño añadido y requisitos accesibles.
+Guía directa del 10 de diciembre necesita dos dagas buenas [S11](https://mobalytics.gg/poe-2/builds/siahz-s-perma-eclipse-shadow-league-starter) y se suma el avance de jugabilidad y mecánica de monedas de El Asesino (The Assassin) en Maxroll [S23](https://news.google.com/rss/articles/CBMiiwFBVV95cUxPR1UxX2wza0JxcEM1U3NOY0kwck5PU0tELThjZlRlT183QksxaXVZeWhiZmZNZk9EUGtQTmZLdFpqdjVzeFRDZzVTb29pZ0k1cGZ1OVNWMGFrMzJTdURkLVc3bTUxRkZFZkRDZG8wbFpFdnd5Wi1EV1BXZy04Zm9tY1YzYmUyc0k4UHhz?oc=5). Demanda doble por personaje en esta variante, no en toda la clase. Vender piezas con daño añadido y requisitos accesibles.
 
 Candidatos a sobreprecio: Dagas (Daggers) raras con daño útil.
 
@@ -99,6 +105,30 @@ Creadores: Path of Evening. Clase/ascendencia: Exploradora (Ranger / Pathfinder)
 Guía actualizada el 9 de diciembre y 839 favoritos visibles en el directorio [S13](https://mobalytics.gg/poe-2/pathfinder-builds). Presión plausible sobre arcos físicos e ídolo de venenos; comprobar aplicación y duración efectiva, sin asumir la propagación antigua de Contagio.
 
 Candidatos a sobreprecio: Arco pesado (Heavy Bow) raro; Ídolo de Thruldana (Idol of Thruldana).
+
+### Duelista · El Maestro de Armas y GIGA DUELIST (Duelist / Master at Arms)
+
+Creadores: Ulf, Maxroll, Mobalytics. Clase/ascendencia: Duelista / El Maestro de Armas (Duelist / The Master at Arms). Riesgo de compra: **Alto**.
+
+Revelación oficial de El Maestro de Armas (The Master at Arms) en Maxroll [S19](https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSzlLUGx2Rmo0LUZ2ZkNTUzYtSm1VRVJQclhvM2lSVEs1QmZISXJ3UGxnbjV2bWdnaENQLTVZbTlmVFYyV3dGOTExcjBoY3JCdlJ6MVo2UHJiVWxIQ2ZmNkp0c25oamtkc1JuNHJiQlNJZXNFYTIxcnNKdTVDOE8ycEpQUEZHRHNG?oc=5), resumen de clase en Mobalytics [S20](https://news.google.com/rss/articles/CBMiVEFVX3lxTE9JTHhTb3ZOWjBmY3UwczFnbEg4ZFBfem1BNWRKc1cxd2hKQ2tSdDRJZEd3RmgwRUZOYXEzaVJDQnFacWlFMHE4YTd1a1Y4b1cwY0dyRQ?oc=5) y guía de inicio de Ulf [S21](https://news.google.com/rss/articles/CBMijgFBVV95cUxPR3VpTWlaRGlDM0JBY2pfME5vNnpORjlteUpOVWtCYVQ2TFN5dWxlX3o2VUY0SVR5RGk0LW0wQlFqeHVlZWxjWmRzVUtjRnIyVk5xWm5XYXFoMVdKTFpzaTZYSnhYZXpSWXJaczE3QTZkeVJza1VrVm11Z3JmdzFZelZ2NklJSWYzSzd4a2NR?oc=5). Aumenta la visibilidad de Espadas de una y dos manos (One Hand Swords / Two Hand Swords) antes del Día 1, sin cuota medida de jugadores todavía.
+
+Candidatos a sobreprecio: Espadas de una mano (One Hand Swords) raras; Espadas de dos manos (Two Hand Swords) raras.
+
+### Ritualista de espinas (Thorns Ritualist)
+
+Creadores: Maxroll. Clase/ascendencia: Cazadora / Ritualista (Huntress / Ritualist). Riesgo de compra: **Alto**.
+
+Guía 1.0 publicada el 10 de diciembre en Maxroll [S22](https://news.google.com/rss/articles/CBMiY0FVX3lxTFBMOWQxbmhtUXMyelBOS1NxVVZUUkNhRUhLZWk3c0RucDcwTGdQM3dYd21zZF95bDZ5MFlDalNFRVZiTWVmVXJjcEhFdXQtMTJxQldFV3lDbFdRQ0xCWWJaWTQtZw?oc=5). Riesgo alto de pagar prima por únicos antiguos que perdieron sus modificadores de Espinas (Thorns) en 1.0 (Beetlebite y Tumba de hielo / Icetomb) [S04](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/03-objetos-unicos.md); priorizar las runas de Espinas rediseñadas [S02](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/09-cambios-de-objetos.md).
+
+Candidatos a sobreprecio: Beetlebite (sin Espinas en 1.0); Tumba de hielo (Icetomb, sin Espinas en 1.0); Equipo raro con Espinas (Thorns).
+
+### Infernalista de esbirros (Infernalist Minions)
+
+Creadores: GhazzyTV. Clase/ascendencia: Bruja / Infernalista (Witch / Infernalist). Riesgo de compra: **Medio**.
+
+Vídeos del 9 de diciembre sobre nivelación y builds 1.0, aclarando el propio creador que sus enlaces aún corresponden a la 0.5 [S24](https://www.youtube.com/watch?v=eC0ovzdqrcY). En notas 1.0, Beidat's Gaze/Hand/Will suben su reserva de vida al 33% y entra Vasallo de K'Tash (Demon Magus) [S25](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/05-cambios-de-ascendencia.md); esperar a guías 1.0 cerradas antes de pagar prima.
+
+Candidatos a sobreprecio: Cetros (Sceptres) con +nivel de esbirros; Equipo con Espíritu (Spirit) temprano.
 
 ## Nichos potenciales
 
@@ -161,6 +191,16 @@ Objetivos: Espadas (Swords); Dagas (Daggers); Trampas (Traps).
 Dagas captan variantes de Sombra y potencialmente Chayula. La oferta nueva de balizas puede desinflar la prima: novedad no garantiza escasez.
 
 Vender hallazgos día 1. Fabricar una pieza tras dos ventas comparables en 60 minutos, coste <=70% de salida; frenar si crece oferta durante dos ventanas.
+
+### Runas de Espinas rediseñadas (Reworked Thorns Runes)
+
+En 1.0, Beetlebite y Tumba de hielo (Icetomb) pierden sus modificadores de Espinas (Thorns) [S04](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/03-objetos-unicos.md), mientras que Runa Legado de Colmillos de Edyrn (Legacy of Edyrn's Tusks) pasa a +120-160 de daño físico de Espinas y Runa Legado de La espina de sangre (Legacy of The Blood Thorn) suma +5% a la probabilidad crítica de Espinas [S02](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/09-cambios-de-objetos.md).
+
+Objetivos: Runa Legado de Colmillos de Edyrn (Legacy of Edyrn's Tusks); Runa Legado de La espina de sangre (Legacy of The Blood Thorn).
+
+La guía de Ritualista de Espinas (Thorns Ritualist) de Maxroll [S22](https://news.google.com/rss/articles/CBMiY0FVX3lxTFBMOWQxbmhtUXMyelBOS1NxVVZUUkNhRUhLZWk3c0RucDcwTGdQM3dYd21zZF95bDZ5MFlDalNFRVZiTWVmVXJjcEhFdXQtMTJxQldFV3lDbFdRQ0xCWWJaWTQtZw?oc=5) puede desviar búsquedas hacia únicos antiguos ya nerfados en Espinas, dejando margen en las runas rediseñadas si hay rotación real.
+
+Verificar ficha 1.0 en vivo de ambas runas; comprar lote piloto (máx. 3 unidades) solo tras 2 ventas comparables y margen neto >=20%, descontando Oro. No comprar Beetlebite ni Icetomb esperando Espinas.
 
 ## Lista operativa de vigilancia
 
@@ -314,6 +354,24 @@ Categoría: fabricación. Señal: D2–3: ficha confirma +20% de calidad máxima
 
 Acción: Fabricar una prueba con coste total <=70% de salida; no asumir calidad actual gratis.
 
+### Espadas de dos manos (Two Hand Swords) · Alta
+
+Categoría: base. Señal: D1: guías de El Maestro de Armas (The Master at Arms) / Ulf confirman demanda y 2 ventas comparables en 60 min.
+
+Acción: Vender hallazgos físicos útiles; fabricar prueba solo con coste <=70% de salida conservadora.
+
+### Runa Legado de Colmillos de Edyrn (Legacy of Edyrn's Tusks) · Media
+
+Categoría: consumible. Señal: D1–3: adopción confirmada en Ritualista de Espinas (Thorns Ritualist) y 2 ventas con margen neto >=20%.
+
+Acción: Vender hallazgos; comprar máx. 3 unidades tras probar rotación y validar coste en Oro.
+
+### Cetros de esbirros (Sceptres) · Media
+
+Categoría: base. Señal: D1: actualización de guías 1.0 de esbirros (Demon Magus) y 2 ventas comparables.
+
+Acción: Vender cetros con Espíritu (Spirit) y niveles; evitar especular sobre enlaces 0.5.
+
 ## Fuentes y trazabilidad
 
 - [S01 · Actualizaciones del 8 de diciembre, leído](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/13-actualizaciones-8-dic.md) — local
@@ -334,6 +392,14 @@ Acción: Fabricar una prueba con coste total <=70% de salida; no asumir calidad 
 - [S16 · Хикка: iniciadores por clase, 9 de diciembre](https://www.youtube.com/watch?v=iOpTOjQNux0) — youtube-search-metadata
 - [S17 · Resumen y liga, leído](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/01-resumen-y-liga.md) — local
 - [S18 · Reglas operativas, leído](/C:/Users/Javi/.t3/projects/poe2-squad/knowledge/poe2-rules.md) — local
+- [S19 · Maxroll: The Master At Arms Ascendancy Reveal (10 dic)](https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSzlLUGx2Rmo0LUZ2ZkNTUzYtSm1VRVJQclhvM2lSVEs1QmZISXJ3UGxnbjV2bWdnaENQLTVZbTlmVFYyV3dGOTExcjBoY3JCdlJ6MVo2UHJiVWxIQ2ZmNkp0c25oamtkc1JuNHJiQlNJZXNFYTIxcnNKdTVDOE8ycEpQUEZHRHNG?oc=5) — news
+- [S20 · Mobalytics: PoE 2 Duelist - Overview, Skills, and Ascendancies (10 dic)](https://news.google.com/rss/articles/CBMiVEFVX3lxTE9JTHhTb3ZOWjBmY3UwczFnbEg4ZFBfem1BNWRKc1cxd2hKQ2tSdDRJZEd3RmgwRUZOYXEzaVJDQnFacWlFMHE4YTd1a1Y4b1cwY0dyRQ?oc=5) — news
+- [S21 · Mobalytics: [1.0] Ulf's GIGA DUELIST League Starter (9 dic)](https://news.google.com/rss/articles/CBMijgFBVV95cUxPR3VpTWlaRGlDM0JBY2pfME5vNnpORjlteUpOVWtCYVQ2TFN5dWxlX3o2VUY0SVR5RGk0LW0wQlFqeHVlZWxjWmRzVUtjRnIyVk5xWm5XYXFoMVdKTFpzaTZYSnhYZXpSWXJaczE3QTZkeVJza1VrVm11Z3JmdzFZelZ2NklJSWYzSzd4a2NR?oc=5) — creator-guide
+- [S22 · Maxroll: Thorns Ritualist Build Guide 1.0 (10 dic)](https://news.google.com/rss/articles/CBMiY0FVX3lxTFBMOWQxbmhtUXMyelBOS1NxVVZUUkNhRUhLZWk3c0RucDcwTGdQM3dYd21zZF95bDZ5MFlDalNFRVZiTWVmVXJjcEhFdXQtMTJxQldFV3lDbFdRQ0xCWWJaWTQtZw?oc=5) — creator-guide
+- [S23 · Maxroll: PoE 2’s Assassin Gameplay & Coin Mechanic Reveal (10 dic)](https://news.google.com/rss/articles/CBMiiwFBVV95cUxPR1UxX2wza0JxcEM1U3NOY0kwck5PU0tELThjZlRlT183QksxaXVZeWhiZmZNZk9EUGtQTmZLdFpqdjVzeFRDZzVTb29pZ0k1cGZ1OVNWMGFrMzJTdURkLVc3bTUxRkZFZkRDZG8wbFpFdnd5Wi1EV1BXZy04Zm9tY1YzYmUyc0k4UHhz?oc=5) — news
+- [S24 · GhazzyTV: How to Level Infernalist Witch Minions & Builds 1.0 (9 dic)](https://www.youtube.com/watch?v=eC0ovzdqrcY) — youtube
+- [S25 · Cambios de ascendencia 1.0, leído](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/05-cambios-de-ascendencia.md) — local
+- [S26 · Snapshot local de mercado y arbitraje Standard pre-1.0 (12:17Z)](data/opportunities.json) — local
 
 ## Validación
 

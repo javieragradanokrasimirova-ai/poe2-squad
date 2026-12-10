@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T08:40:19.171295+00:00",
-  "headline": "Radar de lanzamiento: vender mejoras útiles y comprar solo con pruebas y rotación",
-  "metaPulseSummary": "Corte del 10 de diciembre para el viernes 11. Hay guías y planes de creadores, pero no cuota medida de jugadores ni precios ejecutables de la liga nueva. inflatedItems identifica candidatos a sobreprecio, no inflación observada. Los umbrales de compra son reglas propuestas. Chayula ya tiene cobertura: oportunidad potencial, no secreto. Fuentes S01–S18.",
+  "generatedAt": "2026-12-10T12:20:00+00:00",
+  "headline": "Radar de lanzamiento 1.0: vender mejoras útiles, vigilar Duelista/Espinas y evitar trampas de Standard",
+  "metaPulseSummary": "Barrido 12:17Z del 10 de diciembre (lanzamiento viernes 11). La API sigue en Standard (isPreLaunchFallback: true) con 1 Divine Orb = 1.145,48 Exalted Orb (4,45 Chaos Orb; 1 Chaos = 257,36 Exalted). Los 95 diferenciales directos (89 marcados Gold Alta), 6 rutas triangulares (Divine -> Perfect Jeweller's Orb -> Chaos -> Divine al 492,57%) y picos extremos de poe.ninja/poe2scout (Lesser Essence of Grounding +333.300% ilíquido, Xesht's Reliquary Key +3.414,49% a 699,43 Div) reflejan cierre ilíquido de Standard y carecen de comisiones reales de Oro para validar ROI >= 0,10 Div/10k Oro. En comunidad (131 entradas; r/PathOfExile2Builds solo devuelve histórico oct-2026) destacan revelaciones de El Maestro de Armas (The Master at Arms), Ulf's GIGA DUELIST, Thorns Ritualist, avance de monedas de El Asesino (Assassin) y vídeos preliminares 0.5 de GhazzyTV. Fuentes S01–S26.",
   "hypeBuilds": [
     {
       "name": "Duelista de Ciclón (Duelist Cyclone)",
@@ -35,7 +35,7 @@
         "SiahZ"
       ],
       "classAscendancy": "Sombra / Asesino (Shadow / Assassin)",
-      "marketImpact": "Guía directa del 10 de diciembre necesita dos dagas buenas [S11]. Demanda doble por personaje en esta variante, no en toda la clase. Vender piezas con daño añadido y requisitos accesibles.",
+      "marketImpact": "Guía directa del 10 de diciembre necesita dos dagas buenas [S11] y se suma el avance de jugabilidad y mecánica de monedas de El Asesino (The Assassin) en Maxroll [S23]. Demanda doble por personaje en esta variante, no en toda la clase. Vender piezas con daño añadido y requisitos accesibles.",
       "inflatedItems": [
         "Dagas (Daggers) raras con daño útil"
       ],
@@ -103,6 +103,48 @@
       "inflatedItems": [
         "Arco pesado (Heavy Bow) raro",
         "Ídolo de Thruldana (Idol of Thruldana)"
+      ],
+      "trapRisk": "Medio"
+    },
+    {
+      "name": "Duelista · El Maestro de Armas y GIGA DUELIST (Duelist / Master at Arms)",
+      "creators": [
+        "Ulf",
+        "Maxroll",
+        "Mobalytics"
+      ],
+      "classAscendancy": "Duelista / El Maestro de Armas (Duelist / The Master at Arms)",
+      "marketImpact": "Revelación oficial de El Maestro de Armas (The Master at Arms) en Maxroll [S19], resumen de clase en Mobalytics [S20] y guía de inicio de Ulf [S21]. Aumenta la visibilidad de Espadas de una y dos manos (One Hand Swords / Two Hand Swords) antes del Día 1, sin cuota medida de jugadores todavía.",
+      "inflatedItems": [
+        "Espadas de una mano (One Hand Swords) raras",
+        "Espadas de dos manos (Two Hand Swords) raras"
+      ],
+      "trapRisk": "Alto"
+    },
+    {
+      "name": "Ritualista de espinas (Thorns Ritualist)",
+      "creators": [
+        "Maxroll"
+      ],
+      "classAscendancy": "Cazadora / Ritualista (Huntress / Ritualist)",
+      "marketImpact": "Guía 1.0 publicada el 10 de diciembre en Maxroll [S22]. Riesgo alto de pagar prima por únicos antiguos que perdieron sus modificadores de Espinas (Thorns) en 1.0 (Beetlebite y Tumba de hielo / Icetomb) [S04]; priorizar las runas de Espinas rediseñadas [S02].",
+      "inflatedItems": [
+        "Beetlebite (sin Espinas en 1.0)",
+        "Tumba de hielo (Icetomb, sin Espinas en 1.0)",
+        "Equipo raro con Espinas (Thorns)"
+      ],
+      "trapRisk": "Alto"
+    },
+    {
+      "name": "Infernalista de esbirros (Infernalist Minions)",
+      "creators": [
+        "GhazzyTV"
+      ],
+      "classAscendancy": "Bruja / Infernalista (Witch / Infernalist)",
+      "marketImpact": "Vídeos del 9 de diciembre sobre nivelación y builds 1.0, aclarando el propio creador que sus enlaces aún corresponden a la 0.5 [S24]. En notas 1.0, Beidat's Gaze/Hand/Will suben su reserva de vida al 33% y entra Vasallo de K'Tash (Demon Magus) [S25]; esperar a guías 1.0 cerradas antes de pagar prima.",
+      "inflatedItems": [
+        "Cetros (Sceptres) con +nivel de esbirros",
+        "Equipo con Espíritu (Spirit) temprano"
       ],
       "trapRisk": "Medio"
     }
@@ -209,6 +251,20 @@
       ],
       "whyUndervalued": "Dagas captan variantes de Sombra y potencialmente Chayula. La oferta nueva de balizas puede desinflar la prima: novedad no garantiza escasez.",
       "actionPlan": "Vender hallazgos día 1. Fabricar una pieza tras dos ventas comparables en 60 minutos, coste <=70% de salida; frenar si crece oferta durante dos ventanas."
+    },
+    {
+      "title": "Runas de Espinas rediseñadas (Reworked Thorns Runes)",
+      "patchTrigger": "En 1.0, Beetlebite y Tumba de hielo (Icetomb) pierden sus modificadores de Espinas (Thorns) [S04], mientras que Runa Legado de Colmillos de Edyrn (Legacy of Edyrn's Tusks) pasa a +120-160 de daño físico de Espinas y Runa Legado de La espina de sangre (Legacy of The Blood Thorn) suma +5% a la probabilidad crítica de Espinas [S02].",
+      "targetItems": [
+        "Runa Legado de Colmillos de Edyrn",
+        "Runa Legado de La espina de sangre"
+      ],
+      "englishNames": [
+        "Legacy of Edyrn's Tusks",
+        "Legacy of The Blood Thorn"
+      ],
+      "whyUndervalued": "La guía de Ritualista de Espinas (Thorns Ritualist) de Maxroll [S22] puede desviar búsquedas hacia únicos antiguos ya nerfados en Espinas, dejando margen en las runas rediseñadas si hay rotación real.",
+      "actionPlan": "Verificar ficha 1.0 en vivo de ambas runas; comprar lote piloto (máx. 3 unidades) solo tras 2 ventas comparables y margen neto >=20%, descontando Oro. No comprar Beetlebite ni Icetomb esperando Espinas."
     }
   ],
   "watchlist": [
@@ -411,6 +467,30 @@
       "triggerSignal": "D2–3: ficha confirma +20% de calidad máxima fracturada y comprador paga mejora útil.",
       "action": "Fabricar una prueba con coste total <=70% de salida; no asumir calidad actual gratis.",
       "urgency": "Media"
+    },
+    {
+      "itemName": "Espadas de dos manos",
+      "englishName": "Two Hand Swords",
+      "category": "base",
+      "triggerSignal": "D1: guías de El Maestro de Armas (The Master at Arms) / Ulf confirman demanda y 2 ventas comparables en 60 min.",
+      "action": "Vender hallazgos físicos útiles; fabricar prueba solo con coste <=70% de salida conservadora.",
+      "urgency": "Alta"
+    },
+    {
+      "itemName": "Runa Legado de Colmillos de Edyrn",
+      "englishName": "Legacy of Edyrn's Tusks",
+      "category": "consumible",
+      "triggerSignal": "D1–3: adopción confirmada en Ritualista de Espinas (Thorns Ritualist) y 2 ventas con margen neto >=20%.",
+      "action": "Vender hallazgos; comprar máx. 3 unidades tras probar rotación y validar coste en Oro.",
+      "urgency": "Media"
+    },
+    {
+      "itemName": "Cetros de esbirros",
+      "englishName": "Sceptres",
+      "category": "base",
+      "triggerSignal": "D1: actualización de guías 1.0 de esbirros (Demon Magus) y 2 ventas comparables.",
+      "action": "Vender cetros con Espíritu (Spirit) y niveles; evitar especular sobre enlaces 0.5.",
+      "urgency": "Media"
     }
   ],
   "sources": [
@@ -502,6 +582,46 @@
     {
       "title": "S18 · Reglas operativas, leído",
       "url": "C:/Users/Javi/.t3/projects/poe2-squad/knowledge/poe2-rules.md",
+      "kind": "local"
+    },
+    {
+      "title": "S19 · Maxroll: The Master At Arms Ascendancy Reveal (10 dic)",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSzlLUGx2Rmo0LUZ2ZkNTUzYtSm1VRVJQclhvM2lSVEs1QmZISXJ3UGxnbjV2bWdnaENQLTVZbTlmVFYyV3dGOTExcjBoY3JCdlJ6MVo2UHJiVWxIQ2ZmNkp0c25oamtkc1JuNHJiQlNJZXNFYTIxcnNKdTVDOE8ycEpQUEZHRHNG?oc=5",
+      "kind": "news"
+    },
+    {
+      "title": "S20 · Mobalytics: PoE 2 Duelist - Overview, Skills, and Ascendancies (10 dic)",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9JTHhTb3ZOWjBmY3UwczFnbEg4ZFBfem1BNWRKc1cxd2hKQ2tSdDRJZEd3RmgwRUZOYXEzaVJDQnFacWlFMHE4YTd1a1Y4b1cwY0dyRQ?oc=5",
+      "kind": "news"
+    },
+    {
+      "title": "S21 · Mobalytics: [1.0] Ulf's GIGA DUELIST League Starter (9 dic)",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPR3VpTWlaRGlDM0JBY2pfME5vNnpORjlteUpOVWtCYVQ2TFN5dWxlX3o2VUY0SVR5RGk0LW0wQlFqeHVlZWxjWmRzVUtjRnIyVk5xWm5XYXFoMVdKTFpzaTZYSnhYZXpSWXJaczE3QTZkeVJza1VrVm11Z3JmdzFZelZ2NklJSWYzSzd4a2NR?oc=5",
+      "kind": "creator-guide"
+    },
+    {
+      "title": "S22 · Maxroll: Thorns Ritualist Build Guide 1.0 (10 dic)",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBMOWQxbmhtUXMyelBOS1NxVVZUUkNhRUhLZWk3c0RucDcwTGdQM3dYd21zZF95bDZ5MFlDalNFRVZiTWVmVXJjcEhFdXQtMTJxQldFV3lDbFdRQ0xCWWJaWTQtZw?oc=5",
+      "kind": "creator-guide"
+    },
+    {
+      "title": "S23 · Maxroll: PoE 2’s Assassin Gameplay & Coin Mechanic Reveal (10 dic)",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPR1UxX2wza0JxcEM1U3NOY0kwck5PU0tELThjZlRlT183QksxaXVZeWhiZmZNZk9EUGtQTmZLdFpqdjVzeFRDZzVTb29pZ0k1cGZ1OVNWMGFrMzJTdURkLVc3bTUxRkZFZkRDZG8wbFpFdnd5Wi1EV1BXZy04Zm9tY1YzYmUyc0k4UHhz?oc=5",
+      "kind": "news"
+    },
+    {
+      "title": "S24 · GhazzyTV: How to Level Infernalist Witch Minions & Builds 1.0 (9 dic)",
+      "url": "https://www.youtube.com/watch?v=eC0ovzdqrcY",
+      "kind": "youtube"
+    },
+    {
+      "title": "S25 · Cambios de ascendencia 1.0, leído",
+      "url": "C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/05-cambios-de-ascendencia.md",
+      "kind": "local"
+    },
+    {
+      "title": "S26 · Snapshot local de mercado y arbitraje Standard pre-1.0 (12:17Z)",
+      "url": "data/opportunities.json",
       "kind": "local"
     }
   ]
