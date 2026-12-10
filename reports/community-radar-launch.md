@@ -1,12 +1,12 @@
 # Radar comunitario de lanzamiento · Squad 1
 
-Corte: 10 de diciembre de 2026 (actualizado 12:20Z). Liga Conquistadores de Wraeclast (Conquerors of Wraeclast), viernes 11. Prioridad: **vender mejoras útiles de campaña y consumibles; comprar únicamente con prueba 1.0 y rotación confirmada; no extrapolar picos ni arbitrajes ilíquidos de Standard pre-lanzamiento**.
+Corte: 10 de diciembre de 2026 (actualizado 16:50Z). Liga Conquistadores de Wraeclast (Conquerors of Wraeclast), viernes 11. Prioridad: **vender mejoras útiles de campaña y consumibles; comprar únicamente con prueba 1.0 y rotación confirmada; evitar trampas de augurios eliminados y picos ilíquidos de Standard pre-lanzamiento**.
 
-## Pulso de mercado y comunidad (12:17Z)
+## Pulso de mercado y comunidad (16:50Z)
 
-- **Liga detectada en API:** `Standard` (`isPreLaunchFallback: true`, previo a la apertura de `Conquerors of Wraeclast`). Tasa actual en `Standard`: `1 Orbe divino (Divine Orb) = 1.145,48 Orbes exaltados (Exalted Orb)` (`4,45 Orbes del caos (Chaos Orb)`; `1 Chaos = 257,36 Exalted`) [S26](data/opportunities.json).
-- **Señales cuantitativas de Standard (no ejecutables en 1.0):** `opportunities.json` registra 95 diferenciales directos (`89` con eficiencia de Oro orientativa `Alta`), 6 rutas triangulares (`Divine Orb -> Perfect Jeweller's Orb -> Chaos Orb -> Divine Orb` al `492,57%`, `Divine -> Fracturing Orb -> Chaos -> Divine` al `89,62%`) y picos extremos de `poe.ninja`/`poe2scout` (`Lesser Essence of Grounding` `+333.300%` por baja liquidez, `Llave del relicario de Xesht (Xesht's Reliquary Key)` `+3.414,49%` a `699,43 Div`, `Llave del relicario del Maestro de las pruebas (The Trialmaster's Reliquary Key)` `+1.484,57%` a `740,44 Div`). Los feeds no incluyen comisiones reales en Oro (Gold), por lo que no puede verificarse `ROI >= 0,10 Div/10k Oro` ni trasladarse estos márgenes de cierre de `Standard` al Día 1 de 1.0.
-- **Comunidad (131 publicaciones; `r/PathOfExile2Builds` responde con histórico de oct-2026 y `r/PathOfExile2` da `TimeoutError`):** Tras el corte de las 08:40Z se añaden la revelación de **El Maestro de Armas (The Master at Arms)** en Maxroll [S19], el resumen de Duelista y la guía **Ulf's GIGA DUELIST** en Mobalytics [S20], [S21], la guía 1.0 de **Ritualista de espinas (Thorns Ritualist)** en Maxroll [S22], el avance de monedas de **El Asesino (The Assassin)** [S23] y los vídeos de **Infernalista de esbirros (Infernalist Minions)** de GhazzyTV (todavía con enlaces 0.5 pendientes de actualizar) [S24], [S25].
+- **Liga detectada en API:** `Standard` (`isPreLaunchFallback: true`; `exchangeSnapshotEpoch: 1796914800`, previo a la apertura de `Conquerors of Wraeclast`). Tasa actual en `Standard`: `1 Orbe divino (Divine Orb) = 994,21 Orbes exaltados (Exalted Orb)` (`-13,2%` frente a `1.145,48` de las 12:17Z), `5,43 Orbes del caos (Chaos Orb)` (`+22,0%`) y `1 Orbe del caos (Chaos Orb) = 183,16 Orbes exaltados (Exalted Orb)` (`-28,8%`) [S26](data/opportunities.json).
+- **Señales cuantitativas y trampas de Standard (no ejecutables en 1.0):** `opportunities.json` registra `97` diferenciales directos (`89` con eficiencia de Oro orientativa `Alta`), liderados por `Orbe divino (Divine Orb) / Augurio de cantidad caótica (Omen of Chaotic Quantity)` (`+81,39%`, puntuación `100`) y `Augurio de rareza caótica (Omen of Chaotic Rarity) / Orbe divino (Divine Orb)` (`-45,60%`, puntuación `100`) —**trampa clave: ambos augurios fueron eliminados en el parche 1.0** según `knowledge/poe2-rules.md`—, seguidos por `Breachlord's Rift / Divine Orb` (`-43,48%`), `Orbe divino (Divine Orb) / Orbe exaltado (Exalted Orb)` (`+39,24%`) y `Orbe del caos (Chaos Orb) / Augurio de luz (Omen of Light)` (`+39,40%`). En rutas triangulares (`5`) destacan `Orbe divino (Divine Orb) -> Gema de asistencia sin tallar nivel 5 (Uncut Support Gem (Level 5)) -> Orbe del caos (Chaos Orb) -> Orbe divino (Divine Orb)` (`420,14%`, liquidez mínima `8.425,3 Ex`), `Exalted -> Chaos -> Divine -> Exalted` (`40,65%`) y `Divine -> Chaos -> Omen of Light -> Divine` (`38,0%`). En `poe.ninja`/`poe2scout` sobresalen `Runa glacial (Glacial Rune)` (`+1.591%` a `3,10 Div`, volumen `5.140,1 Ex`), `Catalizador de saqueador (Reaver Catalyst)` (`+850,8%` a `2,19 Div`, volumen `1.612.611,8 Ex`), `Ídolo de Eramir (Idol of Eramir)` (`+1.983%` a `62,50 Div`), `Núcleo de alma de Zantipi (Soul Core of Zantipi)` (`+1.470%` a `15,70 Div`) y `Esencia menor de toma de tierra (Lesser Essence of Grounding)` (`+333.300%` ilíquido). Los feeds no incluyen comisiones reales en Oro (`Gold`), por lo que no puede verificarse `ROI >= 0,10 Div/10k Oro` ni trasladarse estos márgenes de cierre de `Standard` al Día 1 de 1.0.
+- **Comunidad (110 publicaciones; `r/PathOfExile2` y `r/PathOfExile2Builds` devuelven `TimeoutError`):** Tras el corte de las 12:17Z destacan el directo de GhazzyTV `[LIVE] Tierlists and Starters - 1.0 Prep` [S27] y su vídeo `THE FACTION WAR HAS BEGUN` [S28], sumados al vídeo de consejos iniciales y hoja de campaña de Zizaran [S29] junto a las revelaciones previas de **El Maestro de Armas (The Master at Arms)** [S19], **Ulf's GIGA DUELIST** [S21], **Ritualista de espinas (Thorns Ritualist)** [S22] y **El Asesino (The Assassin)** [S23].
 
 ## Alcance de la evidencia
 
@@ -126,7 +126,7 @@ Candidatos a sobreprecio: Beetlebite (sin Espinas en 1.0); Tumba de hielo (Iceto
 
 Creadores: GhazzyTV. Clase/ascendencia: Bruja / Infernalista (Witch / Infernalist). Riesgo de compra: **Medio**.
 
-Vídeos del 9 de diciembre sobre nivelación y builds 1.0, aclarando el propio creador que sus enlaces aún corresponden a la 0.5 [S24](https://www.youtube.com/watch?v=eC0ovzdqrcY). En notas 1.0, Beidat's Gaze/Hand/Will suben su reserva de vida al 33% y entra Vasallo de K'Tash (Demon Magus) [S25](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/05-cambios-de-ascendencia.md); esperar a guías 1.0 cerradas antes de pagar prima.
+Vídeos del 9 de diciembre sobre nivelación y builds 1.0 [S24](https://www.youtube.com/watch?v=eC0ovzdqrcY) más directo de preparación de Tierlists y Starters 1.0 [S27](https://www.youtube.com/watch?v=W-1QOvVkENQ) y evento Faction War [S28](https://www.youtube.com/watch?v=nOLfsuMktu0) del 10 de diciembre, manteniendo aún enlaces de 0.5 hasta cierre definitivo. En notas 1.0, Beidat's Gaze/Hand/Will suben su reserva de vida al 33% y entra Vasallo de K'Tash (Demon Magus) [S25](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/05-cambios-de-ascendencia.md); esperar a guías 1.0 cerradas antes de pagar prima.
 
 Candidatos a sobreprecio: Cetros (Sceptres) con +nivel de esbirros; Equipo con Espíritu (Spirit) temprano.
 
@@ -148,7 +148,7 @@ En varitas y báculos: hierro 25/40/50/60% de daño de hechizos aumentado; desie
 
 Objetivos: Runa de hierro (Iron Rune); Runa del desierto (Desert Rune); Runa glacial (Glacial Rune); Runa de tormenta (Storm Rune).
 
-El debate sobre niveles de gemas puede ocultar mejoras baratas; no hay infravaloración medida. No dar por válido daño elemental extra para todo daño degenerativo.
+El debate sobre niveles de gemas puede ocultar mejoras baratas; en Standard (16:50Z), Runa glacial (Glacial Rune) ya repuntó +1.591% hasta 3,10 Orbes divinos (Divine Orb) con bajo volumen (5.140 Ex) en poe.ninja. No extrapolar picos ilíquidos de Standard ni dar por válido daño elemental extra para todo daño degenerativo.
 
 Separar grado y efecto normal del chamánico. Comprar 3 unidades solo tras 2 ventas de prueba y margen monetario neto >=20%; registrar oro.
 
@@ -254,7 +254,7 @@ Acción: Comprar hasta 3 unidades con margen neto >=20%; no extrapolar a daño d
 
 ### Runa glacial (Glacial Rune) · Alta
 
-Categoría: consumible. Señal: D1–2: prueba confirma daño extra de hielo y dos ventas del mismo grado.
+Categoría: consumible. Señal: D1–2: prueba confirma daño extra de hielo, dos ventas del mismo grado y rotación en 1.0 (pico +1.591% en Standard no extrapolarlo).
 
 Acción: Comprar hasta 3 unidades con margen neto >=20%; vender antes de duplicar inventario.
 
@@ -372,6 +372,12 @@ Categoría: base. Señal: D1: actualización de guías 1.0 de esbirros (Demon Ma
 
 Acción: Vender cetros con Espíritu (Spirit) y niveles; evitar especular sobre enlaces 0.5.
 
+### Catalizador de saqueador (Reaver Catalyst) · Media
+
+Categoría: consumible. Señal: D2–3: verificar si el repunte pre-1.0 (+850,8% a 2,19 Div en Standard) se traduce en demanda real de ataques físicos en 1.0 y 2 ventas con margen >=20%.
+
+Acción: Vender hallazgos de Fisura (Breach); comprar piloto máximo de 3 unidades solo tras validar coste en Oro en 1.0.
+
 ## Fuentes y trazabilidad
 
 - [S01 · Actualizaciones del 8 de diciembre, leído](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/13-actualizaciones-8-dic.md) — local
@@ -399,7 +405,10 @@ Acción: Vender cetros con Espíritu (Spirit) y niveles; evitar especular sobre 
 - [S23 · Maxroll: PoE 2’s Assassin Gameplay & Coin Mechanic Reveal (10 dic)](https://news.google.com/rss/articles/CBMiiwFBVV95cUxPR1UxX2wza0JxcEM1U3NOY0kwck5PU0tELThjZlRlT183QksxaXVZeWhiZmZNZk9EUGtQTmZLdFpqdjVzeFRDZzVTb29pZ0k1cGZ1OVNWMGFrMzJTdURkLVc3bTUxRkZFZkRDZG8wbFpFdnd5Wi1EV1BXZy04Zm9tY1YzYmUyc0k4UHhz?oc=5) — news
 - [S24 · GhazzyTV: How to Level Infernalist Witch Minions & Builds 1.0 (9 dic)](https://www.youtube.com/watch?v=eC0ovzdqrcY) — youtube
 - [S25 · Cambios de ascendencia 1.0, leído](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/05-cambios-de-ascendencia.md) — local
-- [S26 · Snapshot local de mercado y arbitraje Standard pre-1.0 (12:17Z)](data/opportunities.json) — local
+- [S26 · Snapshot local de mercado y arbitraje Standard pre-1.0 (16:50Z)](data/opportunities.json) — local
+- [S27 · GhazzyTV: [LIVE] Tierlists and Starters - 1.0 Prep (10 dic 14:57Z)](https://www.youtube.com/watch?v=W-1QOvVkENQ) — youtube
+- [S28 · GhazzyTV: THE FACTION WAR HAS BEGUN (10 dic 12:08Z)](https://www.youtube.com/watch?v=nOLfsuMktu0) — youtube
+- [S29 · Zizaran: 12 Things I Wish I Knew Before Playing Path of Exile 2 (9 dic)](https://www.youtube.com/watch?v=niZY_dUq3tg) — youtube
 
 ## Validación
 

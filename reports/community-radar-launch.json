@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T12:20:00+00:00",
-  "headline": "Radar de lanzamiento 1.0: vender mejoras útiles, vigilar Duelista/Espinas y evitar trampas de Standard",
-  "metaPulseSummary": "Barrido 12:17Z del 10 de diciembre (lanzamiento viernes 11). La API sigue en Standard (isPreLaunchFallback: true) con 1 Divine Orb = 1.145,48 Exalted Orb (4,45 Chaos Orb; 1 Chaos = 257,36 Exalted). Los 95 diferenciales directos (89 marcados Gold Alta), 6 rutas triangulares (Divine -> Perfect Jeweller's Orb -> Chaos -> Divine al 492,57%) y picos extremos de poe.ninja/poe2scout (Lesser Essence of Grounding +333.300% ilíquido, Xesht's Reliquary Key +3.414,49% a 699,43 Div) reflejan cierre ilíquido de Standard y carecen de comisiones reales de Oro para validar ROI >= 0,10 Div/10k Oro. En comunidad (131 entradas; r/PathOfExile2Builds solo devuelve histórico oct-2026) destacan revelaciones de El Maestro de Armas (The Master at Arms), Ulf's GIGA DUELIST, Thorns Ritualist, avance de monedas de El Asesino (Assassin) y vídeos preliminares 0.5 de GhazzyTV. Fuentes S01–S26.",
+  "generatedAt": "2026-12-10T16:50:00+00:00",
+  "headline": "Radar de lanzamiento 1.0: caída del Divine a 994 Ex, pico de Runa glacial y trampas de Standard",
+  "metaPulseSummary": "Barrido 16:50Z del 10 de diciembre (lanzamiento viernes 11). La API sigue en Standard (isPreLaunchFallback: true; epoch 1796914800) con 1 Orbe divino (Divine Orb) = 994,21 Orbes exaltados (Exalted Orb) (-13,2% frente a 12:17Z), 5,43 Orbes del caos (Chaos Orb) (+22,0%) y 1 Orbe del caos (Chaos Orb) = 183,16 Orbes exaltados (Exalted Orb) (-28,8%). Los 97 diferenciales directos (89 Gold Alta; liderados por Divine Orb / Omen of Chaotic Quantity +81,39% y Omen of Chaotic Rarity / Divine Orb -45,60%, ambos eliminados en 1.0, junto a Divine / Exalted +39,24%), 5 rutas triangulares (Divine Orb -> Uncut Support Gem (Level 5) -> Chaos Orb -> Divine Orb al 420,14% con liquidez mínima de 8.425 Ex; Exalted -> Chaos -> Divine -> Exalted al 40,65%; Divine -> Chaos -> Omen of Light -> Divine al 38,0%) y picos en poe.ninja/poe2scout (Glacial Rune +1.591% a 3,10 Div, Reaver Catalyst +850,8% a 2,19 Div, Idol of Eramir +1.983% a 62,50 Div, Lesser Essence of Grounding +333.300% ilíquido) reflejan cierre pre-1.0 de Standard sin comisiones reales de Oro para validar ROI >= 0,10 Div/10k Oro. En comunidad (110 entradas; r/PathOfExile2 y r/PathOfExile2Builds con TimeoutError) se suman el directo de Tierlists y Starters 1.0 y The Faction War de GhazzyTV y el repaso de inicio de Zizaran. Fuentes S01–S29.",
   "hypeBuilds": [
     {
       "name": "Duelista de Ciclón (Duelist Cyclone)",
@@ -141,7 +141,7 @@
         "GhazzyTV"
       ],
       "classAscendancy": "Bruja / Infernalista (Witch / Infernalist)",
-      "marketImpact": "Vídeos del 9 de diciembre sobre nivelación y builds 1.0, aclarando el propio creador que sus enlaces aún corresponden a la 0.5 [S24]. En notas 1.0, Beidat's Gaze/Hand/Will suben su reserva de vida al 33% y entra Vasallo de K'Tash (Demon Magus) [S25]; esperar a guías 1.0 cerradas antes de pagar prima.",
+      "marketImpact": "Vídeos del 9 de diciembre sobre nivelación y builds 1.0 [S24] más directo de preparación de Tierlists y Starters 1.0 [S27] y evento Faction War [S28] del 10 de diciembre, manteniendo aún enlaces de 0.5 hasta cierre definitivo. En notas 1.0, Beidat's Gaze/Hand/Will suben su reserva de vida al 33% y entra Vasallo de K'Tash (Demon Magus) [S25]; esperar a guías 1.0 cerradas antes de pagar prima.",
       "inflatedItems": [
         "Cetros (Sceptres) con +nivel de esbirros",
         "Equipo con Espíritu (Spirit) temprano"
@@ -179,7 +179,7 @@
         "Glacial Rune",
         "Storm Rune"
       ],
-      "whyUndervalued": "El debate sobre niveles de gemas puede ocultar mejoras baratas; no hay infravaloración medida. No dar por válido daño elemental extra para todo daño degenerativo.",
+      "whyUndervalued": "El debate sobre niveles de gemas puede ocultar mejoras baratas; en Standard (16:50Z), Runa glacial (Glacial Rune) ya repuntó +1.591% hasta 3,10 Orbes divinos (Divine Orb) con bajo volumen (5.140 Ex) en poe.ninja. No extrapolar picos ilíquidos de Standard ni dar por válido daño elemental extra para todo daño degenerativo.",
       "actionPlan": "Separar grado y efecto normal del chamánico. Comprar 3 unidades solo tras 2 ventas de prueba y margen monetario neto >=20%; registrar oro."
     },
     {
@@ -336,7 +336,7 @@
       "itemName": "Runa glacial",
       "englishName": "Glacial Rune",
       "category": "consumible",
-      "triggerSignal": "D1–2: prueba confirma daño extra de hielo y dos ventas del mismo grado.",
+      "triggerSignal": "D1–2: prueba confirma daño extra de hielo, dos ventas del mismo grado y rotación en 1.0 (pico +1.591% en Standard no extrapolarlo).",
       "action": "Comprar hasta 3 unidades con margen neto >=20%; vender antes de duplicar inventario.",
       "urgency": "Alta"
     },
@@ -491,6 +491,14 @@
       "triggerSignal": "D1: actualización de guías 1.0 de esbirros (Demon Magus) y 2 ventas comparables.",
       "action": "Vender cetros con Espíritu (Spirit) y niveles; evitar especular sobre enlaces 0.5.",
       "urgency": "Media"
+    },
+    {
+      "itemName": "Catalizador de saqueador",
+      "englishName": "Reaver Catalyst",
+      "category": "consumible",
+      "triggerSignal": "D2–3: verificar si el repunte pre-1.0 (+850,8% a 2,19 Div en Standard) se traduce en demanda real de ataques físicos en 1.0 y 2 ventas con margen >=20%.",
+      "action": "Vender hallazgos de Fisura (Breach); comprar piloto máximo de 3 unidades solo tras validar coste en Oro en 1.0.",
+      "urgency": "Media"
     }
   ],
   "sources": [
@@ -620,9 +628,24 @@
       "kind": "local"
     },
     {
-      "title": "S26 · Snapshot local de mercado y arbitraje Standard pre-1.0 (12:17Z)",
+      "title": "S26 · Snapshot local de mercado y arbitraje Standard pre-1.0 (16:50Z)",
       "url": "data/opportunities.json",
       "kind": "local"
+    },
+    {
+      "title": "S27 · GhazzyTV: [LIVE] Tierlists and Starters - 1.0 Prep (10 dic 14:57Z)",
+      "url": "https://www.youtube.com/watch?v=W-1QOvVkENQ",
+      "kind": "youtube"
+    },
+    {
+      "title": "S28 · GhazzyTV: THE FACTION WAR HAS BEGUN (10 dic 12:08Z)",
+      "url": "https://www.youtube.com/watch?v=nOLfsuMktu0",
+      "kind": "youtube"
+    },
+    {
+      "title": "S29 · Zizaran: 12 Things I Wish I Knew Before Playing Path of Exile 2 (9 dic)",
+      "url": "https://www.youtube.com/watch?v=niZY_dUq3tg",
+      "kind": "youtube"
     }
   ]
 }
