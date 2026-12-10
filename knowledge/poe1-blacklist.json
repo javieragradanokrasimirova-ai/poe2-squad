@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "description": "Strict PoE1-only terminology blacklist for automated Zero-PoE1 auditing. Carefully excludes valid PoE2 terms (Jeweller's Orb, Chaos Orb, Vaal Orb, Breach, Delirium, Expedition, Ritual, Abyss, Essence, Incursion).",
+  "validPoe2Notes": [
+    "jeweller's orb (Lesser/Greater/Perfect exist in PoE2 for skill sockets)",
+    "chaos orb (exists in PoE2 with reroll single mod behavior)",
+    "vaal orb (exists in PoE2)",
+    "breach, delirium, expedition, ritual, abyss, essence, incursion (valid PoE2 mechanics)"
+  ],
+  "excludedPathsFromScan": [
+    "knowledge/poe1-blacklist.json",
+    "knowledge/poe2-rules.md",
+    "data/poe2_audit.json",
+    "scripts/validate_poe2_only.py"
+  ],
+  "forbiddenTerms": [
+    { "id": "chaos_recipe", "pattern": "\\bchaos\\s+recipe\\b", "reason": "PoE1 vendor recipe does not exist in PoE2" },
+    { "id": "orb_of_alteration", "pattern": "\\b(orb\\s+of\\s+alterations?|alteration\\s+orbs?|alt\\s+spam)\\b", "reason": "Orb of Alteration does not exist in PoE2" },
+    { "id": "orb_of_scouring", "pattern": "\\b(orb\\s+of\\s+scouring|scouring\\s+orbs?)\\b", "reason": "Orb of Scouring does not exist in PoE2" },
+    { "id": "orb_of_fusing", "pattern": "\\b(orb\\s+of\\s+fusing|fusing\\s+orbs?|tainted\\s+fusing)\\b", "reason": "Sockets live on skill gems in PoE2, no Fusing Orbs" },
+    { "id": "chromatic_orb", "pattern": "\\b(chromatic\\s+orbs?|tainted\\s+chromatic)\\b", "reason": "No colored gear sockets or Chromatic Orbs in PoE2" },
+    { "id": "six_link_gear", "pattern": "\\b(6[-\\s]?link|six[-\\s]?link)\\s+(body|chest|armour|armor|staff|bow|weapon)\\b", "reason": "PoE2 links are on Skill Gems, not body armour or weapons" },
+    { "id": "sextant", "pattern": "\\b(awakened\\s+)?sextants?\\b", "reason": "PoE2 uses Waystones and Tablets, not Sextants" },
+    { "id": "harvest_lifeforce", "pattern": "\\b(harvest\\s+lifeforce|horticrafting|sacred\\s+crystallised\\s+lifeforce)\\b", "reason": "Harvest Lifeforce is PoE1-only" },
+    { "id": "eldritch_currency", "pattern": "\\b(eldritch\\s+(ichor|ember|currency|exalted|annulment|chaos)|orb\\s+of\\s+conflict|maven'?s\\s+orb)\\b", "reason": "Eldritch implicit currency is PoE1-only" },
+    { "id": "eldritch_bosses", "pattern": "\\b(eater\\s+of\\s+worlds|searing\\s+exarch)\\b", "reason": "PoE1 pinnacle bosses" },
+    { "id": "awakened_gems", "pattern": "\\bawakened\\s+(support|gem|\\w+\\s+support)\\b", "reason": "PoE2 has Lineage Support Gems, not Awakened Supports" },
+    { "id": "divination_cards", "pattern": "\\b(divination\\s+cards?|stacked\\s+decks?)\\b", "reason": "Divination cards / Stacked Decks are PoE1-only" },
+    { "id": "heist_blight", "pattern": "\\b(heist\\s+blueprints?|blight\\s+oils?|golden\\s+oil|silver\\s+oil)\\b", "reason": "Heist & Blight Oils are PoE1-only (PoE2 uses Distilled Emotions)" },
+    { "id": "veiled_aisling", "pattern": "\\b(veiled\\s+chaos|aisling\\s+slam)\\b", "reason": "PoE1 Syndicate crafting (PoE2 uses Abyssal Bones / Desecrated mods)" },
+    { "id": "poe1_quality_currency", "pattern": "\\b(cartographer'?s\\s+chisel|glassblower'?s\\s+bauble)\\b", "reason": "PoE1 quality currencies not in PoE2" },
+    { "id": "regret_blessed", "pattern": "\\b(orb\\s+of\\s+regret|regret\\s+orbs?|blessed\\s+orbs?)\\b", "reason": "Passive respec uses Gold in PoE2; Blessed Orbs are PoE1-only" },
+    { "id": "poe1_jewels_scarabs", "pattern": "\\b(timeless\\s+emblems?|cluster\\s+jewels?|synthesised\\s+implicits?|atlas\\s+scarabs?|scarabs?)\\b", "reason": "PoE1-only endgame/jewel items (PoE2 uses Tablets)" }
+  ]
+}

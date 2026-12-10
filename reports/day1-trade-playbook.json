@@ -1,0 +1,418 @@
+{
+  "generatedAt": "2026-12-10T08:42:55Z",
+  "headline": "Conquistadores de Wraeclast 1.0 · Comercio y fabricación desde el primer fin de semana",
+  "goldManagementRules": [
+    {
+      "rule": "Mide las dos órdenes y el tiempo activo",
+      "rationale": "Div netos = beneficio realizado en Ex dividido por la tasa ejecutable Ex/Div. Div/h = Div netos × 60 ÷ minutos activos. Div por 10.000 Oro = Div netos × 10.000 ÷ Oro de compra, venta y reposiciones, neto de devoluciones.",
+      "threshold": "Margen bruto ≥8%, ≥0,50 Div/h activa o tu alternativa si es mayor, y ≥0,10 Div/10.000 Oro."
+    },
+    {
+      "rule": "Pon precio al tiempo de recuperar Oro",
+      "rationale": "Coste de oportunidad por 10.000 Oro = 10.000 × Div/h de tu alternativa ÷ Oro/h de tu ruta. Ejemplo simulado: 6 Ex a 60 Ex/Div con 6.000 Oro y 10 minutos activos dan 0,60 Div/h y 0,167 Div/10.000 Oro.",
+      "threshold": "El beneficio debe cubrir el coste de oportunidad. Con 50.000 Oro/h y 0,60 Div/h, el corte es 0,12 Div/10.000 Oro."
+    },
+    {
+      "rule": "Protege el saldo disponible",
+      "rationale": "La compra de equipo como comprador, las órdenes de vuelta y la progresión compiten por el mismo Oro.",
+      "threshold": "Reserva ≥60% del Oro total y el coste de la próxima mejora o despliegue. Hasta 10% del Oro libre por ciclo."
+    },
+    {
+      "rule": "Dimensiona por salida",
+      "rationale": "Un diferencial visible puede desaparecer al ejecutar el lote. Cancelar manualmente deja gastado el Oro de la orden.",
+      "threshold": "Empieza con 5–10 apilables comunes o 1–3 escasos, hasta 10% de la profundidad ejecutable de salida y 10% del capital de trabajo. Revisa a 30–60 min o en la siguiente sesión."
+    },
+    {
+      "rule": "Compra rápida con coste completo",
+      "rationale": "Pagas el precio y el Oro de compra de base y materiales. La tasa del comprador futuro afecta a su disposición a pagar.",
+      "threshold": "Usa venta conservadora y pide ≥25% de rendimiento esperado sobre coste total convertido para fabricar por lotes."
+    }
+  ],
+  "pillars": {
+    "A": {
+      "title": "Intercambio de divisas (Currency Exchange)",
+      "summary": "Compra y vende con límites medidos en Ex por unidad del mismo producto. Opera con profundidad, Oro y tiempo comparados para la vuelta completa.",
+      "tactics": [
+        "Con Ange, abre el detalle de la relación de mercado. Anota ambos lados en Ex/unidad para tu tamaño, stock y coste mostrado. Publica una compra entre el precio comprador y vendedor si sigue habiendo margen de salida.",
+        "Deja 1–2 pares en ejecución mientras estás fuera. Vende las unidades ya recibidas. Si ejecuta a medias, recoge el tramo completado y calcula la salida del resto al precio comprador que absorba tu tamaño.",
+        "Días 1–3, prueba Ex frente a cada grado de Runa de hierro (Iron Rune), desierto (Desert Rune), glacial (Glacial Rune) o tormenta (Storm Rune), Esencia de abrasión mayor (Greater Essence of Abrasion), Orbe de joyero mayor (Greater Jeweller's Orb) y gemas sin tallar (Uncut Gems) por nivel. Cotiza Ex/Div como reserva.",
+        "Semanas 1–2, compara Div frente a cada Fragmento de crisis (Crisis Fragment), Cuna del origen (Origin Cradle) o Chispa del origen (Origin Spark), y Ex o Div frente a Esencia de la fisura (Essence of the Breach), Mandíbula conservada (Preserved Jawbone), Ecos abisales (Omen of Abyssal Echoes), Vizoma (Soul Core of Vizoma) y Orbe de joyero perfecto (Perfect Jeweller's Orb).",
+        "Sesión de 10 min. 0–2 recoge y registra, 2–4 comprueba un par y comparables, 4–7 cotiza y coloca una compra y salida de inventario, 7–9 publica o repricia hasta tres piezas, 9–10 anota y deja órdenes. Prepara comandantes del Atlas antes de ausencias largas si puedes pagar el despliegue."
+      ],
+      "avoid": [
+        "Microrreventas de 1–5% que incumplen Div/h, Div por 10.000 Oro o coste de reponer Oro.",
+        "Cancelar y volver a publicar por cada cambio pequeño. Cada orden nueva consume Oro.",
+        "Cruzar ambas puntas pagando el diferencial, valorar órdenes pendientes como ganancia o deducir liquidez de una sola oferta."
+      ]
+    },
+    "B": {
+      "title": "Pestañas de mercader (Merchant's Tabs) y búsquedas rápidas",
+      "summary": "Vende con Ange aunque estés desconectado. El comprador paga el precio visible en divisa y la tasa de Oro. Prueba la rotación con una pieza.",
+      "tactics": [
+        "Compara 5–8 ofertas asegurables por clase, nivel, requisito, corrupción y atributos. Usa la mediana de las tres ofertas bajas plausibles y coteja Oro. Con menos de tres ofertas, prueba una pieza.",
+        "Duelista (Duelist): separa espadas (Swords) de una y dos manos y compara pDPS o golpe para sangrado. Sombra (Shadow): dagas (Daggers) físico/caos o crítico y trampas (Traps) por habilidad, nivel y daño compatible.",
+        "Herrero de Kitava (Smith of Kitava): arma tu inventario con casco, guantes, botas o joyería de fuego y vida, y petos normales con buena armadura y engarces para Obra maestra del herrero (Smith's Masterwork). Separa escudos de torre (Tower Shields), con blasón (Crest Shields), tarjas (Targes) y broqueles (Bucklers). Las tarjas otorgan Parada (Parry).",
+        "Varitas, báculos y focos (Wands, Staves, Foci): nivel relevante + daño o velocidad. Joyas (Jewels): dos atributos coherentes. Gemas sin tallar (Uncut Gems): tipo y nivel exactos, con el Intercambio como primer canal para las apilables habilitadas.",
+        "1.0 enfoca el cuadro de búsqueda al abrir el mercado, acepta Intro y permite desactivar filtros. Ajusta cada búsqueda y activa Live Search en la web para compras manuales."
+      ],
+      "merchantTabPricingRules": [
+        "Liquidación 1–2 Ex orientativos, 75–85% de la referencia. Revisa a 2–4 h y rebaja 10–15% si la oferta y el Oro del comprador lo justifican.",
+        "Mejoras de campaña 3–8 Ex orientativos, 90–100% de la referencia. Revisa en 4–8 h y baja 10–15% si crece el inventario comparable.",
+        "Fabricaciones de margen alto con precio individual por base, afijo, calidad y engarces. Revisa en 8–12 h y reevalúa salida a 24 h. Cotiza Ex por debajo de un Div entero y Div si la pieza y el mercado lo admiten.",
+        "Agrupa por pestaña o posición si te ayuda a operar. Fija el precio de cada objeto y compra bases con el coste de Oro calculado."
+      ]
+    },
+    "C": {
+      "title": "Fabricación rentable de 1.0",
+      "summary": "Compra bases que ya tengan un comprador probable. Valora consumibles al coste de oportunidad, registra la salida de un fallo y escala tras vender el piloto.",
+      "tactics": [
+        "Valor esperado en Ex = p × venta de acierto + (1 − p) × precio de liquidación − coste en Ex − valor de oportunidad del Oro. Exige ≥25% sobre el coste total y compara contra vender la base ahora.",
+        "La Reforja Fracturada de Castillos cambia los afijos marcados por otros fracturados aleatorios. Hierro carmesí (Crimson Iron) en armas raras de nivel de objeto ≤64. Vial de sangre de Komaki (Bloodvial of Komaki) solo para sufijos y nivel mínimo del modificador 65. Orbe de fractura (Fracturing Orb) pide cuatro afijos fracturables. Los profanados quedan fuera.",
+        "Nivel de hechizo pasa a prefijo. Báculo +4 general/+5 por etiqueta, varita +3/+4 y foco +1 general. Combina con más daño del tipo útil y deja sufijos para velocidad o crítico. Los nuevos sufijos siguen pendientes de detalle en la nota local.",
+        "Los valores de runas citados se aplican a varitas y báculos. La Runa de hierro (Iron Rune) da 25/40/50/60% aumentado y las de desierto, hielo y tormenta 12/14/16/18% de daño extra de su elemento. Las runas de Aldur quedan ligadas al engarce y fuera del único de origen.",
+        "La Esencia de la fisura (Essence of the Breach) va en joyería elegible y aplica +20% a la calidad máxima fracturado. Haz el arma con físico añadido, físico porcentual y calidad marcial.",
+        "Ritual retira Omen of Chaotic Rarity, Omen of Chaotic Quantity, Omen of Chaotic Monsters y Omen of Chaotic Effectiveness. Los augurios del vacío de Amanamu pierden la garantía. Los abisales escalan con cantidad desde una probabilidad base menor.",
+        "La baliza precursora corrupta (Corrupt Precursor Beacon) añade espadas, dagas y trampas, y todos los tipos de arma acceden al modificador garantizado de la anulación. Cotiza esos objetos con la corrupción correspondiente."
+      ],
+      "top10BasesToWatch": [
+        "Espada de comandante (Commander Sword) · una mano, confirma requisito, físico y crítico.",
+        "Espada corta rúnica (Runic Shortsword) · una mano, implícito y demanda como pareja.",
+        "Espada larga ornamentada (Flourished Longsword) · dos manos, implícito y golpe frente a velocidad.",
+        "Daga de sangría (Bloodletting Dagger) · físico/caos para veneno o crítico para impacto.",
+        "Trampa de púas (Spike Trap) · empalamiento de la vista previa y nivel de habilidades de trampa.",
+        "Trampa de cuchillas (Bladed Trap) · habilidad inherente y daño apropiado.",
+        "Varita de duelo (Dueling Wand) · nivel relevante con prefijo libre para más daño.",
+        "Báculo santificado (Sanctified Staff) · requisito de nivel 58, etiqueta y daño afines.",
+        "Foco de cristal (Crystal Focus) · +1 general en pieza elegible o buenas defensas.",
+        "Mazo de yunque (Anvil Maul) · 1,10 ataques/s en 1.0, compara pDPS y golpe."
+      ]
+    },
+    "D": {
+      "title": "Especulación temprana · días 1–3 y semanas 1–2",
+      "summary": "Reserva liquidez para progresión y convierte Ex en Div por tramos. Prueba fragmentos o un nicho solo cuando observes demanda ejecutable y puedas financiar la salida.",
+      "timeline": [
+        "Viernes 11, 20:00 CET, abre la liga. Tras reservar progresión, conserva al menos 60% en Ex líquidos. Del saldo disponible para esa asignación, hasta 25% en Div, 10% en fragmentos y 5% en un nicho. Los cupos sin ejecución se quedan en Ex.",
+        "Sábado 12, días 1–2 desde apertura. Dos lecturas del mismo tamaño antes de comprar Div. Prueba 1–3 fragmentos con profundidad. En 1.0 esos cinco fragmentos dejan de escalar con el aumento de Piedras guía encontradas de la Tablilla (Tablet) y conservan el escalado de la propia Piedra guía (Waystone). Atlas de 75 puntos. Jefes finales de liga otorgan 3 puntos, salvo Expedición (Expedition).",
+        "Domingo 13, día 3. Cotiza Linajes, Vizoma y un único por arquetipo. Usa los nombres Benevolence, Graveturn Bell, Sable Edge, Vile Communion y Promesa de absolución (Pledge of Absolution). La revisión del 8 de diciembre ajusta Arco eléctrico (Arc), Ruptura (Snap), Contagio (Contagion) y Embate sobrecargado (Supercharged Slam), e incorpora Heraldo del soñador al Acólito de Chayula (Acolyte of Chayula).",
+        "Semanas 1–2. Toma beneficio parcial con +20–30% neto en Div. Reduce al menos la mitad ante una caída ejecutable del 15% o dos revisiones con más oferta y menos demanda. Liquida si llega la fecha de salida sin recuperación."
+      ]
+    }
+  },
+  "craftingRecipes": [
+    {
+      "id": "C1",
+      "title": "Reforja Fracturada de Castillos (Castle Fractured Reforging)",
+      "targetBuild": "Duelista físico, Sombra de dagas o lanzadores de hechizos",
+      "baseItem": "Espada de comandante, espada larga ornamentada, daga de sangría o varita, báculo o foco afín de Actos 5–6",
+      "englishBaseItem": "Commander Sword, Flourished Longsword, Bloodletting Dagger or a suitable Wand, Staff or Focus",
+      "steps": [
+        "Compra un objeto raro elegible con un afijo vendible que puedas conservar y uno prescindible. Para la vía de campaña, comprueba nivel de objeto ≤64 y el grado que puede salir.",
+        "El hierro carmesí (Crimson Iron) marca un afijo de un arma rara de nivel de objeto ≤64. Comprueba en la interfaz si un foco acepta Cuero escarlata (Scarlet Hide), que corresponde a armaduras y cinturones. La demostración completa el proceso en el banco, renombrado banco del maestro de la forja (Forgemaster's Bench) en 1.0.",
+        "En equipo superior, el Vial de sangre de Komaki (Bloodvial of Komaki) de armas marca únicamente un sufijo y su ficha indica nivel mínimo del modificador 65. Compra ya fracturado un prefijo de nivel alto si el material de campaña no cubre la base. Confirma la compatibilidad de focos en el cliente.",
+        "Busca físico/velocidad en espada, físico/caos/crítico en daga, o nivel de hechizo en prefijo y velocidad en sufijo para hechizos. Prueba una única marca y vende el fallo a su salida prevista.",
+        "Si sale bien y queda un hueco, cotiza una sola exaltación. Para un Orbe de fractura (Fracturing Orb) aparte, hacen falta cuatro afijos fracturables en un objeto raro."
+      ],
+      "estimatedCost": "4–10 Ex más Oro del equipo y materiales, como presupuesto piloto previo al estreno.",
+      "expectedSale": "7–16 Ex si acierta y los comparables justifican la venta. Reprecio al valor de salida del fallo.",
+      "goldCostLevel": "Medio",
+      "roiNotes": "Una reforja por objeto según la demostración. Compra una base ya fracturada si cuesta menos que el valor esperado de la tentativa."
+    },
+    {
+      "id": "C2",
+      "title": "Varita, báculo y foco para hechizos (Caster Wand, Staff and Focus)",
+      "targetBuild": "Hechizos elementales o críticos",
+      "baseItem": "Varita de duelo, báculo santificado o paralizante, foco de cristal",
+      "englishBaseItem": "Dueling Wand, Sanctified Staff or Paralysing Staff, Crystal Focus",
+      "steps": [
+        "Fija la etiqueta objetivo. Compra nivel de hechizo como prefijo con hueco libre. Báculo +4 general/+5 por etiqueta, varita +3/+4, foco +1 general.",
+        "Busca más daño del mismo tipo como segundo prefijo. Compra ambos hechos o prueba una vez Augurio de exaltación izquierda (Omen of Sinistral Exaltation) con Orbe exaltado en una base rara con hueco. El resultado concreto es aleatorio.",
+        "Valora velocidad o crítico en sufijo libre. El grado 1 de velocidad queda en 28–30% para varita/foco y 43–48% para báculo. Confirma los sufijos nuevos en el cliente.",
+        "En varita o báculo usa hierro (Iron Rune) para 25/40/50/60% aumentado o desierto, glacial o tormenta (Desert, Glacial or Storm Rune) para 12/14/16/18% de daño elemental extra. Para el foco cotiza afijos y defensa de su ficha.",
+        "Compara la prima del engarce con vender la runa aparte. Las runas del Legado de Aldur (Aldur's Legacy) quedan ligadas y no vuelven al único de origen."
+      ],
+      "estimatedCost": "3–9 Ex de entrada más Oro, con una sola tentativa y una runa opcional.",
+      "expectedSale": "5–14 Ex con nivel y otro atributo de la misma configuración.",
+      "goldCostLevel": "Medio",
+      "roiNotes": "Paga por nivel relevante y daño alineado. El sufijo y la runa deben justificar su propia prima."
+    },
+    {
+      "id": "C3",
+      "title": "Arma física y joya de calidad fracturada (Essence of the Breach)",
+      "targetBuild": "Duelista físico y Guerrero (Warrior)",
+      "baseItem": "Espada de comandante o mazo de yunque; anillo de rubí o amuleto de oro",
+      "englishBaseItem": "Commander Sword or Anvil Maul; Ruby Ring or Gold Amulet",
+      "steps": [
+        "Arma: compra base mágica con físico porcentual y añade físico plano con una Esencia de abrasión (Essence of Abrasion) cuyo texto confirme la clase y el efecto.",
+        "Calcula pDPS y daño por golpe con valores 1.0. Mejora calidad con Piedra de afilar de herrero (Blacksmith's Whetstone) si se paga, y valora una terminación de velocidad si cabe en el precio.",
+        "Joya: aplica la Esencia de la fisura (Essence of the Breach) a una joya rara elegible con un afijo sacrificable. En joyería el resultado de 1.0 es +20% a la calidad máxima como afijo fracturado. Si el resto de afijos valen demasiado, compra la base ya fracturada.",
+        "Aplica un catalizador que afecte al atributo buscado, por ejemplo Uul-Netol's Catalyst para un modificador físico afectado. Valora calidad aplicada y tasa. Vende arma y joya por separado."
+      ],
+      "estimatedCost": "Arma 3–8 Ex más Oro. joya 6–15 Ex más Oro, incluyendo el presupuesto de catalizadores.",
+      "expectedSale": "Arma 5–12 Ex. joya 9–23 Ex si los atributos y la calidad tienen demanda.",
+      "goldCostLevel": "Alto",
+      "roiNotes": "Oro medio para el arma y alto si compras catalizadores en cantidad. La calidad máxima y la calidad aplicada intervienen por separado en el precio."
+    },
+    {
+      "id": "C4",
+      "title": "Huesos abisales y augurios (Abyssal Bones and Omens)",
+      "targetBuild": "Hechizos con varita y armadura del Herrero de Kitava (Smith of Kitava)",
+      "baseItem": "Varita rara con dos buenos prefijos o guantes con armadura y vida",
+      "englishBaseItem": "Rare Wand with two useful prefixes or Armour Gloves with Life",
+      "steps": [
+        "Compra una base rara con hueco. Usa Mandíbula (Jawbone) para arma, Costilla (Rib) para armadura o Clavícula (Collarbone) para joyería. Roído (Gnawed) admite nivel de objeto hasta 64, Conservado (Preserved) admite niveles superiores.",
+        "Activa si compensa un Augurio de nigromancia izquierda o derecha (Omen of Sinistral or Dextral Necromancy) antes del hueso. Revela en el Pozo de las Almas (Well of Souls) y elige una de las tres opciones por valor de mercado.",
+        "Usa Ecos abisales (Omen of Abyssal Echoes) antes de revelar si el coste encaja. Luz (Omen of Light) y Orbe de anulación (Orb of Annulment) permiten retirar el profanado cuando la pieza justifica volver a intentar. Un profanado no se puede fracturar.",
+        "Para un hueco ordinario cotiza exaltación de Ritual por lado. Los cuatro augurios caóticos retirados son Omen of Chaotic Rarity, Omen of Chaotic Quantity, Omen of Chaotic Monsters y Omen of Chaotic Effectiveness."
+      ],
+      "estimatedCost": "4–12 Ex más Oro para base, hueso y terminación básica. Recalcula si añades augurios caros.",
+      "expectedSale": "7–18 Ex si el afijo revelado aporta la prima observada.",
+      "goldCostLevel": "Medio",
+      "roiNotes": "La probabilidad de Amanamu deja de ser 100%. Prueba con un solo hueso y limita a una repetición rentable."
+    }
+  ],
+  "earlyInvestments": [
+    {
+      "item": "Orbe divino",
+      "englishName": "Divine Orb",
+      "window": "Viernes 11 y sábado 12, días 1–2",
+      "whyBuyEarly": "Reserva para equipo caro si la tasa Ex/Div aumenta con demanda y profundidad. Compra por tramos.",
+      "targetHold": "Semanas 1–2 o hasta financiar las mejoras objetivo."
+    },
+    {
+      "item": "Fragmentos de crisis antiguo, descolorido y desgastado",
+      "englishName": "Ancient Crisis Fragment, Faded Crisis Fragment, Weathered Crisis Fragment",
+      "window": "Sábado 12 y domingo 13, días 2–3",
+      "whyBuyEarly": "Pierden el escalado de Tablilla y conservan el de la propia Piedra guía. Selecciona por profundidad de cada fragmento.",
+      "targetHold": "Días 5–10. Salida parcial con +20–30% neto en Div."
+    },
+    {
+      "item": "Cuna y Chispa del origen",
+      "englishName": "Origin Cradle and Origin Spark",
+      "window": "Días 2–3 con salida observada",
+      "whyBuyEarly": "Mismo ajuste de Tablillas. Compara los dos componentes y su demanda para acceso.",
+      "targetHold": "Días 5–10. Recorta si el precio comprador se debilita con mayor oferta."
+    },
+    {
+      "item": "Flujo de Rakiata y Fuego de Ngamahu",
+      "englishName": "Rakiata's Flow and Ngamahu's Fire",
+      "window": "Días 2–3, vigilancia y hasta una unidad",
+      "whyBuyEarly": "Linajes dependientes de configuración. The Jade Isles es la fuente conocida de Rakiata y pasa a intento único por muerte. Verifica fuente y uso para Ngamahu.",
+      "targetHold": "Días 5–12 con demanda de la configuración."
+    },
+    {
+      "item": "Núcleo de alma de Vizoma",
+      "englishName": "Soul Core of Vizoma",
+      "window": "Días 2–3 al ver ficha y demanda",
+      "whyBuyEarly": "Nuevo engarzable de 1.0, condicionado a que su efecto tenga compradores recurrentes. Quipolatl está limitado a uno.",
+      "targetHold": "Días 4–10. Reevalúa si la demanda migra a runas o crece el stock."
+    },
+    {
+      "item": "Benevolence y El vigilante en la oscuridad",
+      "englishName": "Benevolence and The Watcher in the Dark",
+      "window": "Días 2–3, observar primero",
+      "whyBuyEarly": "Espada nueva de caos/crítico y báculo con espíritu y explosiones de esbirros en vista previa. Confirma los valores de la pieza.",
+      "targetHold": "Días 5–12, hasta que el mercado pague la prima de la configuración."
+    },
+    {
+      "item": "Nacimiento de la furia y Fabricante de velas",
+      "englishName": "Birth of Fury and Candlemaker",
+      "window": "Días 2–3 si se registra rotación",
+      "whyBuyEarly": "Los rediseños introducen nuevas habilidades de fuego y pueden atraer demanda específica.",
+      "targetHold": "Semana 1. Salida anticipada si aumenta el stock y flojea la demanda."
+    }
+  ],
+  "recommendedLiveSearches": [
+    {
+      "id": "B1",
+      "title": "Espada de una mano del Duelista",
+      "pillar": "B",
+      "category": "Espadas (Swords)",
+      "baseOrItem": "Espada de comandante (Commander Sword)",
+      "filtersSummary": [
+        "Rara",
+        "100 pDPS mínimo",
+        "Hasta 8 Ex equivalentes"
+      ],
+      "whyProfitable": "Detecta mejoras que compiten con otras espadas de una mano del mismo requisito.",
+      "searchQuery": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOOwrDMAxAr1I0Z0i34rVH6FhCcWMVDPGnskwbjO8exaWQDNGiz9NDKpBYc06gCoTINnhQkHDMpJ8TQu0aF3wvwHNEodob6OBlJ0ZawVCH7s-uwTnhSKfbJ9Bu7-c_Nv2mJE2W590TMpL7VT7Ad7bRoecDOZrYsrPinfu-SUzaHF2LZEdshv6CutQ1FpdqH7EJAQAA"
+    },
+    {
+      "id": "B2",
+      "title": "Espada de dos manos del Duelista",
+      "pillar": "B",
+      "category": "Espadas (Swords)",
+      "baseOrItem": "Espada larga ornamentada (Flourished Longsword)",
+      "filtersSummary": [
+        "Rara",
+        "140 pDPS mínimo",
+        "Hasta 10 Ex equivalentes",
+        "Para sangrado, verifica el golpe"
+      ],
+      "whyProfitable": "Busca armas con daño visible y oportunidad de venta a Duelistas de dos manos.",
+      "searchQuery": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOwQrCMAyGX0Vy3kHB0x7Ak28gQ-oaNbC1NU3RUfruZhVhO-zUNF--5M8QxUiK0GbwQcg7aCFin9jcBoTSVK74kkGmgEqNs9DAnQZBnkFXuubPToNPTPGJdnf27hHfnlfDvyXXxX9RsmGSaZVEWxqiaAx8JQojOtmQgw31HUm9w3FfJWFjt64Fph6rYT5qzEIpX62CT1kPAQAA"
+    },
+    {
+      "id": "B3",
+      "title": "Daga de la Sombra",
+      "pillar": "B",
+      "category": "Dagas (Daggers)",
+      "baseOrItem": "Daga de sangría (Bloodletting Dagger)",
+      "filtersSummary": [
+        "Rara",
+        "45 DPS total mínimo",
+        "Hasta 4 Ex equivalentes",
+        "Comprueba el componente físico/caos para veneno"
+      ],
+      "whyProfitable": "Filtra mejoras de campaña. Separa el precio de las dagas de veneno y de las de impacto.",
+      "searchQuery": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOwQrCMAyGX0Vy3lEvO4pvIUPiGkega2uWgaP03ZdVhHlYLk3y9Wv_DJOizhO0GWJSjgFamKifBZ-eoDSVG75n0CWRUQwOGnixV5INdKVrfuzqY3SeVDkMpxsOA8n-7veNx27etYLCuvwFsZVlKJaC3jOnkYIeyC7VY2TTzpeqqKA7-isJ91QF_JhQtloBuKHdVAsBAAA"
+    },
+    {
+      "id": "B4",
+      "title": "Trampa de empalamiento de la Sombra",
+      "pillar": "B",
+      "category": "Trampas (Traps)",
+      "baseOrItem": "Trampa de púas (Spike Trap)",
+      "filtersSummary": [
+        "Rara sin corromper",
+        "Hasta 8 Ex equivalentes",
+        "Añade manualmente +1 al nivel de habilidades de trampa si aparece en el catálogo"
+      ],
+      "whyProfitable": "Compara dentro del mismo implícito. Paga prima cuando el arquetipo compra niveles y daño compatibles.",
+      "searchQuery": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWNTQoDIQxGr1Ky9gDFa7S7MpRUMyB1RokROoh3r_YHnMVk9SUvj69AEpScQBcIUVxYQUMikxkfnqCqD2_4VkC2SI3iakHB7LwQdzDVSf3ZJbonna6McXz5qvdhHyIjO9l2_e3UqmsrX1wyB54JzDkK2Z06o08_VxjtUWlkZ6iHBV-gz7XPG1V01KELAQAA"
+    },
+    {
+      "id": "B5",
+      "title": "Guantes de fuego para Herrero de Kitava",
+      "pillar": "B",
+      "category": "Guantes (Gloves)",
+      "baseOrItem": "Guantes raros de armadura",
+      "filtersSummary": [
+        "Raro",
+        "Armadura ≥45",
+        "Vida ≥30",
+        "Resistencia al fuego explícita ≥20%",
+        "Hasta 5 Ex equivalentes"
+      ],
+      "whyProfitable": "Una mejora defensiva clara sirve también a compradores de otras configuraciones.",
+      "searchQuery": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnVP0YrCQAz8lzwXkd2VYn_lEIltlMC2u5dmi1L2391akMqdb0lmJjMzw6ioaYRmhhCVwwANjNQmwYsnyNULL_DPDPqIVFAcOqjgyl5JVoC7cqZ79Nyy7hbB2Zrj0bp672zhTugTLQ49l_d2n3P1v8jW5mCccfUfkSmiUz5tfNc8582-GVtUugV5fNRC6UOS3c2HicalmqCwfnLKqbQuAYF-E8eeBv1igfIO5w4vhQp23wJF4XZtg3doFn7OT5m-skp8AQAA"
+    },
+    {
+      "id": "B6",
+      "title": "Joya de veneno",
+      "pillar": "B",
+      "category": "Joyas (Jewels)",
+      "baseOrItem": "Joya (Jewel)",
+      "filtersSummary": [
+        "Rara",
+        "Magnitud de veneno explícita ≥8%",
+        "Hasta 5 Ex equivalentes",
+        "Comprueba una segunda propiedad compatible"
+      ],
+      "whyProfitable": "Permite identificar joyas que tienen un comprador definido si la segunda propiedad acompaña.",
+      "searchQuery": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOQQ6CQAxF79I1MQZECVcxhNShmpoRJkNHIWTubkc2sLCr9r_29y8wCkoYoV5gcMJDDzWMZILHmyWI2Y8rvi4gsyOl2HeQwZ2tkF8BdyrT5CwblkM6aPNTdSmOZXHOdfeNNlD68GK1r2JsYrNxWJ3bzbxpDQo9Bj_vAj7pQzaF8-hZ9kwlzR0Visfun63zbNZIOEFdxlRff-5hlwwBAAA"
+    },
+    {
+      "id": "C1",
+      "title": "Base rara para marca de castillo",
+      "pillar": "C",
+      "category": "Espadas (Swords)",
+      "baseOrItem": "Espada de comandante (Commander Sword)",
+      "filtersSummary": [
+        "Rara",
+        "Nivel de objeto 54–64",
+        "Sin fractura ni corrupción",
+        "Hasta 5 Ex equivalentes",
+        "Confirma un afijo vendible y uno sacrificable"
+      ],
+      "whyProfitable": "Encuentra candidatas en el tramo del hierro carmesí (Crimson Iron) y deja margen para recuperar parte del fallo.",
+      "searchQuery": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOwQrDIAyGX2Xk7LHdodc9wo6jFKcpCFolxm2l-O5Tx6CFLafk_5I__waRJacIwwY-sPELDBBRJZJ3i5BF4wXfNuA1YKFy0SBgNpaRKhjzKL7s4p0rHOl0fXo67H3up928a0mS4fUQokjtv7EPW4EzRe07AU6-YDh3ORfoTFR_LJUnSoFRH1xnaWOznUkqToR6Mozu1071Z5L6X-ZARmFLVgP1udYb_XoxXE8BAAA"
+    },
+    {
+      "id": "C2",
+      "title": "Varita de nivel para terminar",
+      "pillar": "C",
+      "category": "Varitas (Wands)",
+      "baseOrItem": "Varita rara con nivel para hechizos",
+      "filtersSummary": [
+        "Rara sin corromper",
+        "≥+2 general o ≥+2 a hechizos de rayo, explícito o fracturado",
+        "Hasta 8 Ex equivalentes",
+        "Comprueba prefijo libre y más daño compatible"
+      ],
+      "whyProfitable": "El afijo de nivel ya está pagado y puedes comparar cuánto añade el segundo prefijo.",
+      "searchQuery": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCpVR7WrDMAx8F_0OpUkayPIqIxTNVobBi40s94Pgd5_djpFsa2H-Zet0d9J5gSAoMcCwgPNi3AwDBFKR8c0SpOqGZ_h1Abl6yijOGiqYjBXiAoyp-saUi7Nk9IQ2UtH8MFmwTuv-BYzOrXTx1igju2JwrJtD3dZ9u_9FblLR_4vSHbq-69vm5RlnYlQSmfQ_fH5ynhqNaVxtd0_iuHqvrgqF3h1fN2GfCb2bd-cSa86JkY1sO3Ip_0QeL3sG9UjbMUcvpDfUCW344gqjfjSYZ6PuS-EFhj6V8wnEI8K5GgIAAA"
+    },
+    {
+      "id": "C3",
+      "title": "Báculo de niveles para hechizos",
+      "pillar": "C",
+      "category": "Báculos (Staves)",
+      "baseOrItem": "Báculo raro con nivel para hechizos",
+      "filtersSummary": [
+        "Raro sin corromper",
+        "≥+3 general o ≥+3 a hechizos de rayo, explícito o fracturado",
+        "Hasta 10 Ex equivalentes",
+        "Revisa velocidad y hueco de runa"
+      ],
+      "whyProfitable": "Señala báculos donde puedes comparar nivel, velocidad y precio contra varita más foco.",
+      "searchQuery": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCpVR0WrDMAz8Fz2H0TQNZP2VEYpmy8PgxUaRt5bgf5-8jpFsa2F-sn26O-m0wCwoeYbjAjGJjxMcYSaTGZ8DQWk-cYWfFpBLIkVxstCA80GIKzCW5hszMU-i6BuGTFXz1atgW9b1C3irpXROwRsvD9Xg1O4PbdcO3e4XuStV_y9Kf-iHfuj2j_c4jtFIZrL_8PnJuWs0lnE13TWJ0-q9uhoUeol82YT9TpjiVJ2cq3kzspdtiX7pKrQ_NZ3NLfHInJOQ3VAdhvmLK4z2VmeJvblOhWfd167U8wGaFhMLHAIAAA"
+    },
+    {
+      "id": "C4",
+      "title": "Foco de +1 para hechizos",
+      "pillar": "C",
+      "category": "Focos (Foci)",
+      "baseOrItem": "Foco raro (Rare Focus)",
+      "filtersSummary": [
+        "Raro sin corromper",
+        "≥+1 general de hechizos, explícito o fracturado",
+        "Hasta 8 Ex equivalentes",
+        "Comprueba escudo de energía y prefijos"
+      ],
+      "whyProfitable": "La vuelta de +1 general puede venderse con una defensa útil a compradores de varita.",
+      "searchQuery": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCo1QzQrCMAx-l5yHOPUgexUZEttMCnUtaSrK6LubqsgGCvbU5vttJkiCkhN0E4QoLozQQSKTGU-eoDRPXOHDBHKPpCiOFhoYnBfiCvSl-WAm5FEUvaLPVD0vTg3bMudP4KxS6Ra9M05WNeDYbnbttt1v11_E1f8pGRiNZCb7h6Yv_Sz0VfA4e8-uBoXOge-LHSBfQubVEIwuR_szspMlRUe6Ia2nocn8Mg_MOQrZhXRAn95aYbS_mkV25vUrvEG3L_U8AK3ZlyOyAQAA"
+    },
+    {
+      "id": "C5",
+      "title": "Anillo para calidad fracturada",
+      "pillar": "C",
+      "category": "Joyería (Jewellery)",
+      "baseOrItem": "Anillo de rubí (Ruby Ring)",
+      "filtersSummary": [
+        "Raro sin corromper y sin fractura",
+        "Hasta 5 Ex equivalentes",
+        "Inspecciona afijo sacrificable y dos propiedades que se paguen"
+      ],
+      "whyProfitable": "Compara base más esencia y catalizadores con la joya terminada antes de comprar.",
+      "searchQuery": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOwQqDMAyGX2Xk7HWXPobXIRLbKAG1JU1hIn33tY6BwszpT778-bNDVNQUwezgg7JfwUAkmwSHmSA3By_4tYNugQrF1UEDI89KUkGXu-bH2jRsj5bX6bzxdfan_iQFhXW7xJdRSc4le-Fob3zWi6Sg5C7WEed4fD0KWk1Crmel5d9Ova-C7u6xIGypigXfYJ651gd397j7LgEAAA"
+    },
+    {
+      "id": "D1",
+      "title": "Benevolence a precio inicial",
+      "pillar": "D",
+      "category": "Únicos (Uniques)",
+      "baseOrItem": "Benevolence",
+      "filtersSummary": [
+        "Nombre exacto",
+        "Único sin corromper",
+        "Fija el máximo tras evaluar dos muestras"
+      ],
+      "whyProfitable": "La espada nueva tiene demanda potencial de caos/crítico. La ficha y la profundidad determinan el techo.",
+      "searchQuery": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOQQrDMAwE_6KzX5Bjv1FCUR0FDI7synIhGP29TnJxDr2tGA27DYqi1gJTg5Q1JIYJCvkq-I4E5k7e8bOB7pk6RV7AwRqikhxgttkB43awBzF9UyT2NP5c7mu4hygoQffbgMrhU3u79f4tFP_H9EmkZqXlJq8Yy-ma_QBe48JS3gAAAA"
+    },
+    {
+      "id": "D2",
+      "title": "Báculo de esbirros en observación",
+      "pillar": "D",
+      "category": "Únicos (Uniques)",
+      "baseOrItem": "El vigilante en la oscuridad (The Watcher in the Dark)",
+      "filtersSummary": [
+        "Nombre exacto",
+        "Único sin corromper",
+        "Compara espíritu y atributos del ejemplar"
+      ],
+      "whyProfitable": "Separa la demanda del báculo de su novedad y busca compras de una configuración que use sus efectos.",
+      "searchQuery": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOMQ7DIAxFr4I8c4LMPUKlDlVUucRRUAlQY4YIcfeQdCFDN3-9_6xfIAlKTjAUCFFs8DBAIpMZ346g6pM3_CwgW6RG0U-gYbZOiA8w1lGDx_Vg94XUA8UsxMp6JS3ekD99__fn1eXuZGQr22VM9vab25Latqw2mT-mCcw5Ck0XeUaXTrfWHU-8rxDqAAAA"
+    }
+  ]
+}

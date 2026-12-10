@@ -1,0 +1,27 @@
+# Dependencies & build outputs
+node_modules/
+web/node_modules/
+web/dist/
+dist/
+
+# Runtime & local databases
+data/*.db
+data/*.db-*
+*.sqlite
+*.sqlite3
+
+# Python cache
+scripts/__pycache__/
+__pycache__/
+*.pyc
+*.pyo
+*.tsbuildinfo
+
+# Secrets & environment
+.env
+.env.local
+.env.*.local
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
