@@ -45,8 +45,8 @@ STAGES = (
 ASCENDANCY_ROUTE = (
     ("a1", "Prueba 1 · Acto 2", ("33141", "33570")),          # Life → Soulless Form
     ("a2", "Prueba 2 · Acto 3", ("36696", "28431")),          # Life → Eternal Life
-    ("a3", "Prueba 3 · Acto 5–6", ("39241", "58932")),        # ES → Eldritch Empowerment
-    ("a4", "Prueba 4 · Mapas", ("58751", "17788")),           # ES → Crystalline Phylactery
+    ("a3", "Prueba 3 · Inicio de mapas", ("58751", "17788")), # ES → Crystalline Phylactery
+    ("a4", "Prueba 4 · Mapas", ("39241", "58932")),           # ES → Eldritch Empowerment
 )
 
 KIND = {"small": 0, "notable": 1, "keystone": 2, "jewel": 3, "mastery": 4, "start": 5, "attribute": 6, "ascStart": 7}

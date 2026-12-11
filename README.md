@@ -8,7 +8,7 @@ Guía del Liche de Drenar esencia y Contagio y panel de comercio para **Path of 
 
 ## Piezas
 - `scripts/` (Python, sin modelos): mercado (`poe2scout`, `poe.ninja`), comunidad, enlaces `trade2`, auditoría Cero-PoE1 y datos de la web.
-- `reports/`: la guía (`starter-1.0-verdict.*`), el radar y el plan de comercio.
+- `reports/`: la guía (`starter-1.0-verdict.json`), el radar y el plan de comercio.
 - `knowledge/`: lo verificado sobre la build, reglas 1.0 y lista negra de PoE1.
 - `web/`: React + Vite.
 - `infra/price-cron/`: Worker de Cloudflare que lanza la actualización cada 20 min.

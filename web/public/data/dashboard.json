@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T10:01:13Z",
+  "generatedAt": "2026-12-11T10:06:52Z",
   "market": {
     "generatedAt": "2026-12-11T10:00:54Z",
     "league": "Standard",
@@ -1397,23 +1397,6 @@
   },
   "alerts": [
     {
-      "id": "original-sin-rework",
-      "urgency": "alta",
-      "category": "build",
-      "title": "Pecado original (Original Sin): reservar en cuanto aparezca",
-      "why": "El 11 de diciembre pasó a fijar en 0 la resistencia al caos de los enemigos en tu presencia. Solo los ejemplares nuevos lo tienen, así que la oferta del día 1 será mínima y su precio subirá con las builds de caos.",
-      "action": "Filtra el anillo en trade2 desde el primer día de mapas. Compra solo si la ficha muestra la línea nueva.",
-      "items": [
-        {
-          "es": "Pecado original",
-          "en": "Original Sin"
-        }
-      ],
-      "tradeUrl": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22name%22%3A%22Original%20Sin%22%2C%22type%22%3A%22Amethyst%20Ring%22%7D%7D",
-      "createdAt": "2026-12-11T09:30:00+01:00",
-      "expiresAt": "2026-12-20T23:59:00+01:00"
-    },
-    {
       "id": "spell-weapon-more-damage",
       "urgency": "alta",
       "category": "crafting",
@@ -1479,10 +1462,27 @@
       "tradeUrl": null,
       "createdAt": "2026-12-11T09:30:00+01:00",
       "expiresAt": "2026-12-13T23:59:00+01:00"
+    },
+    {
+      "id": "original-sin-rework",
+      "urgency": "baja",
+      "category": "mercado",
+      "title": "Pecado original (Original Sin): no lo compres todavía para tu Liche",
+      "why": "Fija en 0 la resistencia al caos de los enemigos en tu presencia. Eso puede anular lo que le restan Desesperación (Despair) y Vacío (Void); la comunidad está dividida.",
+      "action": "No gastes en él para tu build. Si te cae uno con la línea nueva, mira precios antes de venderlo.",
+      "items": [
+        {
+          "es": "Pecado original",
+          "en": "Original Sin"
+        }
+      ],
+      "tradeUrl": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22name%22%3A%22Original%20Sin%22%2C%22type%22%3A%22Amethyst%20Ring%22%7D%7D",
+      "createdAt": "2026-12-11T09:30:00+01:00",
+      "expiresAt": "2026-12-20T23:59:00+01:00"
     }
   ],
   "guide": {
-    "generatedAt": "2026-12-11T09:30:00+01:00",
+    "generatedAt": "2026-12-11T11:06:05+01:00",
     "patch": "1.0.0",
     "reviewedOn": "2026-12-11",
     "league": "Conquistadores de Wraeclast (Conquerors of Wraeclast) · Estándar con comercio",
@@ -1496,16 +1496,16 @@
       "difficulty": "Fácil de jugar · exige cuidar el escudo y la resistencia al caos",
       "budget": "Arranque sin únicos · escala con varita, foco y niveles de gema"
     },
-    "summary": "Lanzas Contagio (Contagion) sobre un grupo y Drenar esencia (Essence Drain) sobre un enemigo de dentro: al morir, Contagio reparte Drenar esencia por todo el grupo y la limpieza se encadena sola. Contra raros y jefes, la Efigie oscura (Dark Effigy) dispara a todo lo que lleve daño degenerativo de caos y el Marchitamiento (Withered) multiplica el daño recibido. La defensa es una reserva grande de escudo de energía (Energy Shield): con Vida eterna (Eternal Life), la vida no cambia mientras quede escudo, así que el daño que atraviesa el escudo deja de importar.",
+    "summary": "Lanzas Contagio (Contagion) sobre un grupo y Drenar esencia (Essence Drain) sobre un enemigo de dentro: al morir, Contagio reparte Drenar esencia por el grupo y la limpieza se encadena sola. Contra raros y jefes, la Efigie oscura (Dark Effigy) añade golpes de caos contra lo que ya sufre tu daño degenerativo. La defensa es una reserva grande de escudo de energía (Energy Shield): con Vida eterna (Eternal Life), la vida no cambia mientras quede escudo.",
     "strengths": [
       "Limpia en cadena desde el acto 1 con dos botones y sigue al día en mapas gracias a la propagación de Contagio (Contagion).",
       "En 1.0 Drenar esencia (Essence Drain) escala mejor a niveles altos de gema: 454,8 de daño por segundo a nivel 20 y 2.368,1 a nivel 30.",
-      "Todo el daño es degenerativo: no depende de críticos, que 1.0 casi ha eliminado del árbol.",
-      "Marchitamiento (Withered) ahora aumenta un 5 % por acumulación el daño degenerativo recibido, hasta 10 acumulaciones: es un multiplicador directo para este personaje.",
+      "El daño principal es degenerativo: no depende de críticos, y 1.0 retira casi toda la probabilidad de crítico aumentada del árbol.",
+      "Marchitamiento (Withered) aumenta en 1.0 un 5 % el daño degenerativo recibido por acumulación, hasta 10. No amplifica los golpes de la Efigie.",
       "La Efigie oscura (Dark Effigy) cuesta un 70 % menos de maná en 1.0 y ya no pierde objetivos lejanos."
     ],
     "weaknesses": [
-      "Los jefes de un solo objetivo tardan más que con armas marciales: el daño llega con unos segundos de retraso.",
+      "El daño a jefes en 1.0 está por demostrar: la comunidad discute cuánto aportará la Efigie oscura (Dark Effigy) y nadie la ha jugado todavía.",
       "El daño de caos recibido elimina el doble de escudo: sin resistencia al caos el escudo se rompe rápido.",
       "Con Vida eterna (Eternal Life), la vida tampoco se cura mientras quede escudo: si te bajan la vida, sigue baja hasta que el escudo vuelva a romperse.",
       "Los mapas que fallan al morir castigan más que a otras configuraciones mientras el escudo sea pequeño."
@@ -1547,7 +1547,7 @@
         "key": "1",
         "skillEs": "Frasco de vida",
         "skillEn": "Life Flask",
-        "role": "Solo con el escudo a 0",
+        "role": "La vida solo sube con el escudo a 0",
         "icon": null,
         "active": true
       },
@@ -1565,13 +1565,13 @@
         "skillEs": "Blasfemia + Desesperación",
         "skillEn": "Blasphemy + Despair",
         "icon": "despair",
-        "note": "Maldición en aura: Desesperación (Despair) queda aplicada sin pulsar nada. Reserva Espíritu (Spirit)."
+        "note": "Maldición en aura: Desesperación (Despair) queda aplicada sin pulsar nada. Reserva 60 de Espíritu (Spirit), 84 con Maldición mejorada (Heightened Curse)."
       },
       {
         "skillEs": "Presencia marchitante",
         "skillEn": "Withering Presence",
         "icon": "withering-presence",
-        "note": "Solo si te sobra Espíritu tras la Blasfemia. Con la notable Marchitamiento (Wither Away) del árbol es secundaria."
+        "note": "Reserva 30 más: 90 en total con la Blasfemia, o 114 si esta lleva Maldición mejorada. Aplica Marchitamiento (Withered) cada cierto tiempo."
       }
     ],
     "rotation": {
@@ -1581,19 +1581,19 @@
         "Sigue avanzando: no esperes a que mueran, el daño continúa mientras esquivas."
       ],
       "bossing": [
-        "Entra con el escudo lleno. La Blasfemia (Blasphemy) aplica Desesperación (Despair) y Marchitamiento (Wither Away) aplica Marchitamiento (Withered) al entrar en tu presencia.",
-        "Coloca la Efigie oscura (Dark Effigy) donde el jefe vaya a pasar unos segundos.",
+        "Entra con el escudo lleno. La Blasfemia (Blasphemy) aplica Desesperación (Despair), y la notable Marchitamiento (Wither Away) marchita 8 s a quien entra en tu presencia sin estarlo ya.",
+        "Coloca la Efigie oscura (Dark Effigy) junto al jefe. En mapas, con Sobreabundancia II (Overabundance II), pon dos con el mismo botón y repónlas: duran menos de 5 s.",
         "Mantén Drenar esencia (Essence Drain) y Contagio (Contagion) siempre activos sobre el jefe y reaplica antes de que expiren.",
         "Esquiva los golpes grandes: el daño sigue corriendo mientras te mueves."
       ]
     },
     "defense": {
       "choice": "Escudo de energía (Energy Shield) como reserva principal con Vida eterna (Eternal Life)",
-      "why": "El árbol 1.0 alrededor de la Bruja está lleno de notables de escudo (Fusión, Defensor pesado, Energía pura, Barrera mejorada), y la Liche convierte el escudo en defensa casi total: con Vida eterna (Eternal Life) la vida no puede cambiar mientras quede escudo, de modo que el 10 % que atraviesa el escudo por Forma sin alma (Soulless Form) y el 5 % de Defensor pesado (Heavy Buffer) no hacen daño real. La vida no se abandona: Forma sin alma regenera maná igual al 6 % de tu vida máxima por segundo, así que la vida es tu motor de maná.",
+      "why": "El árbol 1.0 alrededor de la Bruja está lleno de notables de escudo (Fusión, Defensor pesado, Energía pura, Barrera mejorada). Con Vida eterna (Eternal Life) la vida no cambia mientras quede escudo, así que el daño que lo atraviesa no te baja la vida hasta que el escudo se rompe. La vida no se abandona: Forma sin alma (Soulless Form) regenera como maná un 6 % de tu vida máxima por segundo. En la liga 0.5.5, el 88 % de 689 Liches con estas gemas llevaba Vida eterna.",
       "rules": [
         "Mantén el escudo de energía por encima de la vida antes de tomar Vida eterna (Eternal Life).",
         "Resistencia al caos lo más alta posible: el daño de caos quita el doble de escudo.",
-        "Si el escudo llega a 0 y pierdes vida, usa el frasco de vida en ese momento: con el escudo activo la vida no se cura.",
+        "El frasco de vida solo sube tu vida cuando el escudo está a 0: guárdalo para ese momento.",
         "Resistencias elementales al 75 % antes de entrar en mapas."
       ],
       "rejected": [
@@ -1612,7 +1612,7 @@
       ]
     },
     "ascendancy": {
-      "why": "Forma sin alma (Soulless Form) arregla el maná de toda la campaña; Vida eterna (Eternal Life) convierte el escudo en la defensa principal; Potenciación sobrenatural (Eldritch Empowerment) es el multiplicador de daño más alto disponible (30 % más en cada hechizo); Filacteria cristalina (Crystalline Phylactery) duplica una joya buena en mapas.",
+      "why": "Forma sin alma (Soulless Form) da el maná; Vida eterna (Eternal Life) convierte el escudo en la defensa; Filacteria cristalina (Crystalline Phylactery) duplica una joya buena; Potenciación sobrenatural (Eldritch Empowerment) es el gran salto de daño, pero cada lanzamiento sacrifica escudo y por eso va la última. Uso en 0.5.5: 93 %, 88 %, 72 % y 36 %.",
       "steps": [
         {
           "nodeId": "33570",
@@ -1621,51 +1621,51 @@
           "nameEn": "Soulless Form",
           "when": "1.ª ascensión (actos 2–3)",
           "effect": "El 10 % del daño recibido atraviesa el escudo. Sin regeneración de maná propia: regeneras maná igual al 6 % de tu vida máxima por segundo.",
-          "why": "Más maná del que necesitas durante toda la campaña, sin frasco de maná."
+          "why": "Maná sin frasco en buena parte de la campaña: con 1.000 de vida son 60 de maná por segundo."
         },
         {
           "nodeId": "28431",
           "points": "3–4",
           "nameEs": "Vida eterna",
           "nameEn": "Eternal Life",
-          "when": "2.ª ascensión (actos 4–6)",
+          "when": "2.ª ascensión (cuando tu escudo supere a la vida)",
           "effect": "La vida no puede cambiar mientras tengas escudo de energía.",
-          "why": "Hace inofensivo el daño que atraviesa el escudo. Tómala cuando tu escudo supere a tu vida."
-        },
-        {
-          "nodeId": "58932",
-          "points": "5–6",
-          "nameEs": "Potenciación sobrenatural",
-          "nameEn": "Eldritch Empowerment",
-          "when": "3.ª ascensión (inicio de mapas)",
-          "effect": "Sacrificas el 5 % del escudo máximo al lanzar un hechizo; los hechizos que lo pagan infligen un 30 % más de daño. El sacrificio no interrumpe la recarga.",
-          "why": "El mayor salto de daño de la ascendencia. Cada lanzamiento cuesta un 5 % del escudo máximo, sea cual sea su tamaño: necesitas que la recarga del escudo vaya por delante de tu ritmo de lanzamientos."
+          "why": "Mientras quede escudo, el daño que lo atraviesa no te baja la vida."
         },
         {
           "nodeId": "17788",
-          "points": "7–8",
+          "points": "5–6",
           "nameEs": "Filacteria cristalina",
           "nameEn": "Crystalline Phylactery",
-          "when": "4.ª ascensión (mapas)",
+          "when": "3.ª ascensión (inicio de mapas)",
           "effect": "Engarza una joya básica no única con el doble de efecto. Los costes de maná suben un 50 % si te quedas sin escudo.",
-          "why": "Una joya rara con escudo % y daño de caos vale el doble. Compra la joya antes de la prueba."
+          "why": "Duplica una joya rara con escudo y daño de caos, sin coste mientras tengas escudo. Compra la joya antes de la prueba."
+        },
+        {
+          "nodeId": "58932",
+          "points": "7–8",
+          "nameEs": "Potenciación sobrenatural",
+          "nameEn": "Eldritch Empowerment",
+          "when": "4.ª ascensión (cuando tu recarga lo aguante)",
+          "effect": "Sacrificas el 5 % del escudo máximo al lanzar un hechizo; si pagas el sacrificio entero, ese hechizo inflige un 30 % más de daño. El sacrificio no interrumpe la recarga.",
+          "why": "El mayor salto de daño de la ascendencia. Cada lanzamiento cuesta un 5 % del escudo máximo sea cual sea su tamaño: la recarga tiene que ir por delante de tu ritmo."
         }
       ],
       "alternative": {
         "nameEs": "Variante de maldiciones",
         "nodes": "Rotura del alma (Rupture the Soul) → Cacofonía incesante (Incessant Cacophony)",
-        "why": "Maldiciones con duración infinita y una maldición adicional. Sustituye a Potenciación sobrenatural y Filacteria cristalina. Pierde el 30 % más de daño: solo compensa si juegas con dos auras de maldición y te sobra Espíritu."
+        "why": "Cuatro puntos que sustituyen a Filacteria cristalina y Potenciación sobrenatural. Rotura del alma hace explotar enemigos malditos al morir y Cacofonía incesante permite una maldición más. Pierdes la joya doble y el 30 % más de daño."
       }
     },
     "tree": {
-      "summary": "Ruta calculada sobre la exportación oficial 1.0.0 de GGG: 118 puntos hasta nivel 95+, sin pasar por nodos inútiles. Prioridad: daño de caos y hechizos en la campaña, escudo de energía y resistencia al caos al llegar a mapas.",
-      "attributes": "En los nodos de atributo elige Inteligencia (Intelligence) salvo que te falte Destreza para una asistencia (Swift Affliction pide Destreza). Ningún equipo de la build exige Fuerza.",
+      "summary": "Ruta calculada sobre la exportación oficial 1.0.0 de GGG. Las etapas suman 28, 52, 74, 100 y 118 puntos; parte llegan por misiones, así que los niveles son orientativos. Prioridad: daño de caos y hechizos en la campaña, escudo de energía y resistencia al caos al llegar a mapas.",
+      "attributes": "En los nodos de atributo elige Inteligencia (Intelligence) salvo que te falte Destreza para una asistencia (Swift Affliction pide Destreza). Al empezar usa Exhumar (Unearth): Volcán (Volcano) pide Fuerza.",
       "anoint": {
         "nameEs": "Peligro creciente",
         "nameEn": "Growing Peril",
         "effect": "1 % de daño de caos degenerativo aumentado por cada punto de resistencia al caos, hasta su límite. Es daño aumentado (aditivo), no un multiplicador «más».",
         "recipe": "Melancolía líquida potente (Potent Liquid Melancholy) + Sufrimiento líquido concentrado (Concentrated Liquid Suffering) + Desesperación líquida (Liquid Despair)",
-        "when": "En el amuleto final, cuando tu resistencia al caos supere el 40 %."
+        "when": "En el amuleto final. Cuanto más cerca estés del máximo de resistencia al caos, más daño da."
       },
       "avoid": [
         {
@@ -1717,7 +1717,7 @@
           "id": "9642",
           "nameEs": "Escudo amortiguador",
           "nameEn": "Dampening Shield",
-          "stage": "s2",
+          "stage": "s3",
           "why": "28 % de escudo y umbrales de aturdimiento y estados alterados según escudo."
         },
         {
@@ -1739,7 +1739,7 @@
           "nameEs": "Defensor pesado",
           "nameEn": "Heavy Buffer",
           "stage": "s2",
-          "why": "40 % de escudo. Su 5 % de daño que atraviesa el escudo no afecta con Vida eterna."
+          "why": "40 % de escudo. Su 5 % de daño que atraviesa el escudo no te baja la vida con Vida eterna mientras quede escudo."
         },
         {
           "id": "3492",
@@ -1774,7 +1774,7 @@
           "nameEs": "Marchitamiento",
           "nameEn": "Wither Away",
           "stage": "s3",
-          "why": "Aplica Marchitamiento (Withered) 8 s a todo lo que entra en tu presencia y le da un 20 % más de magnitud. En 1.0 el Marchitamiento amplifica el daño degenerativo."
+          "why": "Marchita 8 s a cada enemigo que entra en tu presencia si aún no lo está, con un 20 % de magnitud aumentada. Sube tu daño degenerativo."
         },
         {
           "id": "44299",
@@ -1816,14 +1816,14 @@
           "nameEs": "Acólito de la cripta",
           "nameEn": "Crypt Acolyte",
           "stage": "s5",
-          "why": "+12 % de resistencia al caos. El camino pasa por tres nodos de Decaimiento (Decay)."
+          "why": "+12 % de resistencia al caos tras tres nodos de Decaimiento (Decay). Su otro bonus pide consumir cadáveres. Opcional si ya estás al máximo de caos."
         },
         {
           "id": "19044",
           "nameEs": "Intensidad arcana",
           "nameEn": "Arcane Intensity",
           "stage": "s5",
-          "why": "3 % de daño de hechizos por cada 100 de maná máximo."
+          "why": "3 % de daño de hechizos por cada 100 de maná máximo. Tres puntos con el camino; opcional."
         },
         {
           "id": "47055",
@@ -1837,12 +1837,12 @@
           "nameEs": "Horizonte final",
           "nameEn": "Event Horizon",
           "stage": "s5",
-          "why": "53 % de daño de caos, pero cada habilidad de caos quita un 3 % de vida y escudo. Último punto: tómalo solo si el escudo aguanta el ritmo."
+          "why": "53 % de daño de caos, pero cada habilidad de caos quita un 3 % de vida y escudo. Son 7 puntos desde el tramo anterior: opcional, solo si el escudo aguanta."
         }
       ]
     },
     "gems": {
-      "rules": "Cada habilidad admite hasta 5 asistencias. Puedes repetir la misma asistencia en habilidades distintas; dentro de una habilidad no se combinan dos de la misma categoría. Los huecos se abren con Orbes de joyero (Jeweller's Orbs): todos primero en Drenar esencia (Essence Drain), luego en la Efigie oscura (Dark Effigy). La asistencia nueva de 1.0 Decaimiento (Decay) multiplica el Decaimiento pero no hace daño por sí sola: solo tiene sentido si cambias la Efigie por Soul Extraction.",
+      "rules": "Cada habilidad admite hasta 5 asistencias. Puedes repetir la misma asistencia en habilidades distintas; dentro de una habilidad no se combinan dos de la misma categoría. Los huecos se abren con Orbes de joyero (Jeweller's Orbs): primero en Drenar esencia (Essence Drain), luego en la Efigie oscura (Dark Effigy). La asistencia nueva Decaimiento (Decay) duplica el Decaimiento infligido a cambio de un 25 % menos de daño: solo sirve si además usas una habilidad que lo consuma, como Extracción de alma (Soul Extraction), que añade un botón.",
       "stages": [
         {
           "id": "g1",
@@ -1926,7 +1926,7 @@
               "skillEn": "Blasphemy + Despair",
               "icon": "despair",
               "supports": [],
-              "note": "En cuanto tengas Espíritu (Spirit) suficiente."
+              "note": "En cuanto tengas Espíritu (Spirit): reserva 60, o 90 si añades Presencia marchitante (Withering Presence)."
             }
           ]
         },
@@ -1979,9 +1979,9 @@
                   "icon": "controlled-destruction"
                 },
                 {
-                  "es": "Lanzamiento calculado",
-                  "en": "Considered Casting",
-                  "icon": "considered-casting"
+                  "es": "Adaptación al caos",
+                  "en": "Chaos Attunement",
+                  "icon": "chaos-attunement"
                 }
               ],
               "note": "Grado 9: nivel 31 y 57 de Inteligencia. Sustituye a Tormenta de huesos (Bonestorm). Toque marchitante (Withering Touch) ya no le quita daño en 1.0, y cuanto más fuerte golpea la Efigie más Marchitamiento (Withered) aplica."
@@ -2007,7 +2007,7 @@
                   "icon": "arcane-surge"
                 }
               ],
-              "note": "Sobrecarga arcana (Arcane Surge) en 1.0 se activa tras gastar el 40 % del maná máximo: con Contagio la mantienes casi siempre en mapas."
+              "note": "Sobrecarga arcana (Arcane Surge) se activa tras gastar el 40 % del maná máximo y dura 8 s: cuánto la mantengas depende de tu ritmo."
             }
           ]
         },
@@ -2047,7 +2047,7 @@
                   "icon": "derange"
                 }
               ],
-              "note": "Cinco huecos de daño: Aflicción veloz II (30 % más, 10 % menos de duración), Acritud (20 % más en 1.0 y anula la regeneración de vida enemiga), Lanzamiento calculado (35 % más), Maestría de caos (+1 nivel; cada nivel de Drenar esencia vale entre un 15 y un 18 % más de daño en niveles altos) y Enloquecer (30 % más). Coste: Acritud ×1,2 y Lanzamiento calculado ×1,15 suben el maná, y Enloquecer cobra lo mismo otra vez en escudo. Si el escudo no aguanta junto a Potenciación sobrenatural (Eldritch Empowerment), cambia Enloquecer por Agonía intensa (Intense Agony): 50 % más contra enemigos con la vida llena, ideal para limpiar mapas, pero solo cuenta en el primer lanzamiento contra jefes."
+              "note": "Aflicción veloz II (30 % más, 10 % menos de duración), Acritud (20 % más y anula la velocidad de regeneración de vida enemiga), Lanzamiento calculado (35 % más), Maestría de caos (+1 nivel, un 18 % más de daño en niveles altos; pide asistencia de grado 5) y Enloquecer (30 % más). Acritud y Lanzamiento calculado suben el maná, y Enloquecer cobra ese coste otra vez en escudo. Si el escudo no aguanta, cambia Enloquecer por Agonía intensa (Intense Agony): 50 % más sobre enemigos con la vida llena y 25 % menos de duración."
             },
             {
               "skillEs": "Efigie oscura",
@@ -2065,9 +2065,9 @@
                   "icon": "controlled-destruction"
                 },
                 {
-                  "es": "Lanzamiento calculado",
-                  "en": "Considered Casting",
-                  "icon": "considered-casting"
+                  "es": "Sobreabundancia II",
+                  "en": "Overabundance II",
+                  "icon": "overabundance-ii"
                 },
                 {
                   "es": "Adaptación al caos",
@@ -2080,7 +2080,7 @@
                   "icon": "chaos-mastery"
                 }
               ],
-              "note": "Todo lo que sube el golpe de la Efigie sube también la probabilidad de Marchitamiento (Withered), que es hasta un 50 % más de daño recibido para el jefe. Destrucción controlada (30 % más de daño de golpes en 1.0) es segura porque esta build no usa críticos."
+              "note": "Sobreabundancia II (Overabundance II) permite dos Efigies, que duran un 40 % menos (4,8 s); la usaba el 89 % en 0.5.5. Si no quieres reponerlas tanto, cámbiala por Lanzamiento rápido III (Rapid Casting III). Los golpes más fuertes aplican más Marchitamiento (Withered) con Toque marchitante (Withering Touch)."
             },
             {
               "skillEs": "Contagio",
@@ -2103,17 +2103,17 @@
                   "icon": "arcane-surge"
                 },
                 {
-                  "es": "Maestría de caos",
-                  "en": "Chaos Mastery",
-                  "icon": "chaos-mastery"
+                  "es": "Descarga",
+                  "en": "Unleash",
+                  "icon": "unleash"
                 },
                 {
-                  "es": "Aflicción veloz II",
-                  "en": "Swift Affliction II",
-                  "icon": "swift-affliction-ii"
+                  "es": "Congelamiento caótico",
+                  "en": "Chaotic Freeze",
+                  "icon": "chaotic-freeze"
                 }
               ],
-              "note": "Área magnificada II amplía el radio de propagación (1,7 m de base), Lanzamiento rápido II acelera la limpieza y Sobrecarga arcana sostiene el maná. Maestría de caos y Aflicción veloz II solo suben el daño propio de Contagio, que crece un 100 % por cada propagación."
+              "note": "Área magnificada II amplía la propagación. Descarga (Unleash) repite el hechizo con sellos, con 50 % menos de daño en las repeticiones y coste 150 %. Congelamiento caótico (Chaotic Freeze) hace que tu daño de caos congele a quien sufre tu daño degenerativo. Eran habituales en 0.5.5 (82 % y 76 %). Si te falta maná, quita primero Descarga."
             },
             {
               "skillEs": "Blasfemia + Desesperación",
@@ -2131,7 +2131,7 @@
                   "icon": "magnified-area-ii"
                 }
               ],
-              "note": "Solo dos asistencias: Maldición mejorada (Heightened Curse, grado 5 en 1.0) sube la penalización de resistencia al caos y Área magnificada II el radio del aura. Las demás de maldición no sirven en un aura y suben la reserva de Espíritu (Spirit). Si llevas Pecado original (Original Sin), el anillo ya fija la resistencia al caos en 0; comprueba si Desesperación (Despair) sigue aportando antes de pagar su Espíritu."
+              "note": "Maldición mejorada (Heightened Curse) sube la reserva de 60 a 84; Área magnificada II no la sube. Con Presencia marchitante son 114. Con Pecado original (Original Sin), lo probable es que la maldición no reduzca nada en tu presencia (sin comprobar): la alternativa es Cadenas temporales (Temporal Chains) en el aura."
             }
           ]
         }
@@ -2151,7 +2151,7 @@
           "icon": "wand",
           "base": "Cualquier varita; la Varita marchita (Withered Wand) da Descarga de caos (Chaos Bolt)",
           "prefixes": [
-            "+3/+4 a habilidades de hechizo de caos (Chaos Spell Skills)",
+            "+niveles a hechizos de caos (hasta +4) o a todos los hechizos (hasta +3)",
             "«rúnico» (Runic): 52–57 % más daño de hechizos",
             "«del liche» (Lich's): 25–28 % más daño de hechizos y maná"
           ],
@@ -2176,7 +2176,7 @@
             "resistencias",
             "velocidad de lanzamiento"
           ],
-          "priority": "+1 > escudo > más daño"
+          "priority": "+1 > escudo > más daño (solo caben tres prefijos)"
         },
         {
           "slot": "Casco",
@@ -2245,11 +2245,11 @@
           "base": "Amuleto de lapislázuli (Lapis Amulet) o el que tenga mejores modificadores",
           "prefixes": [
             "escudo de energía",
-            "vida o maná"
+            "vida o maná",
+            "Espíritu (Spirit)"
           ],
           "suffixes": [
             "+niveles a habilidades si aparecen",
-            "Espíritu (Spirit)",
             "resistencias"
           ],
           "priority": "Ungido con Peligro creciente (Growing Peril)"
@@ -2275,8 +2275,7 @@
           "icon": "belt",
           "base": "Cinturón de lino (Linen Belt) o Trenza de medianoche (Midnight Braid)",
           "prefixes": [
-            "vida",
-            "escudo"
+            "vida"
           ],
           "suffixes": [
             "resistencias"
@@ -2298,11 +2297,11 @@
             "velocidad de lanzamiento (Cast Speed) aumentada 2–4 %",
             "duración de efecto de habilidad (Skill Effect Duration) 6–9 %"
           ],
-          "priority": "Solo hay 2 huecos: el engarce de la ruta y la Filacteria cristalina (Crystalline Phylactery), que duplica una joya rara. En 1.0 las joyas no tienen modificadores de daño degenerativo ni de probabilidad de crítico."
+          "priority": "Dos huecos: el engarce de la ruta y la Filacteria cristalina (Crystalline Phylactery), que duplica una joya rara. En 1.0 las joyas ya no sacan probabilidad de crítico."
         }
       ],
-      "runes": "Arma: Runa de hierro (Iron Rune), 25/40/50/60 % de daño de hechizos aumentado según el grado (en 1.0 sube desde 20/25/30/35 %). Armaduras: Núcleo de alma de Tacati (Soul Core of Tacati), +13 % de resistencia al caos por engarce; con Peligro creciente (Growing Peril) cada punto de resistencia al caos es también daño. Con la resistencia al caos al máximo, cambia a Núcleo de alma de Citaqualotl (Soul Core of Citaqualotl) (+6 % a todas las resistencias elementales) o a Runa de hierro (Iron Rune) (16–20 % de defensas de la pieza). El Núcleo de alma de Vizoma (Soul Core of Vizoma), nuevo en 1.0, solo da probabilidad de crítico a hechizos: no sirve a esta build.",
-      "flasks": "Frasco de vida para emergencias: con escudo activo la vida no se cura, así que úsalo solo con el escudo a 0. El frasco de maná sobra desde Forma sin alma (Soulless Form). Viales (Charms): Vial de piedra (Stone Charm) contra el aturdimiento y Vial de descongelación (Thawing Charm) contra la congelación; añade Vial de amatista (Amethyst Charm) (resistencia al caos) en mapas con daño de caos. Amuleto: busca Espíritu (Spirit) y escudo; el ungimiento final es Peligro creciente (Growing Peril)."
+      "runes": "Varita o báculo: Runa de hierro (Iron Rune), 25/40/50/60 % de daño de hechizos aumentado según el grado (en 1.0 sube desde 20/25/30/35 %). Armaduras: Núcleo de alma de Tacati (Soul Core of Tacati), +13 % de resistencia al caos por engarce; con Peligro creciente (Growing Peril) cada punto de resistencia al caos es también daño. Con la resistencia al caos al máximo, cambia a Núcleo de alma de Citaqualotl (Soul Core of Citaqualotl) (+6 % a todas las resistencias elementales) o a Runa de hierro (Iron Rune) (16–20 % de defensas de la pieza). El Núcleo de alma de Vizoma (Soul Core of Vizoma), nuevo en 1.0, solo da probabilidad de crítico a hechizos: no sirve a esta build.",
+      "flasks": "Frasco de vida para emergencias: tu vida solo sube con el escudo a 0. El frasco de maná suele sobrar desde Forma sin alma (Soulless Form), según tu vida y tu ritmo. Viales (Charms): Vial de piedra (Stone Charm) contra el aturdimiento y Vial de descongelación (Thawing Charm) contra la congelación; añade Vial de amatista (Amethyst Charm) (resistencia al caos) en mapas con daño de caos. Amuleto: busca Espíritu (Spirit) y escudo; el ungimiento final es Peligro creciente (Growing Peril)."
     },
     "uniques": [
       {
@@ -2310,9 +2309,9 @@
         "nameEn": "Original Sin",
         "slot": "Anillo",
         "icon": "original-sin",
-        "when": "Mapas",
-        "verdict": "Objetivo",
-        "why": "Cambio del 11 de diciembre: fija en 0 la resistencia al caos de los enemigos en tu presencia (antes no). Además da hasta un 36 % de resistencia al caos. Los ejemplares antiguos no cambian: compra solo los de la liga nueva."
+        "when": "Solo tras probarlo",
+        "verdict": "Situacional",
+        "why": "Desde el 11 de diciembre fija en 0 la resistencia al caos de los enemigos en tu presencia. Para esta build puede no ser una mejora: Desesperación (Despair) y Vacío (Void) bajan esa resistencia, y con el 0 fijo se perdería (orden sin comprobar). Ayuda contra enemigos con resistencia positiva. No lo compres todavía."
       },
       {
         "nameEs": "Prism of Belief",
@@ -2321,7 +2320,7 @@
         "icon": "prism-of-belief",
         "when": "Mapas",
         "verdict": "Objetivo",
-        "why": "Diamante corrupto con +1 a +3 niveles a una gema concreta, que sale al azar. Con Drenar esencia (Essence Drain) o Contagio (Contagion) vale más que cualquier joya rara en el engarce del árbol. Es única: no entra en la Filacteria cristalina (Crystalline Phylactery)."
+        "why": "Diamante corrupto con +1 a +3 niveles a una gema al azar. Para Drenar esencia (Essence Drain) puede superar a una joya rara, según la tirada y el escudo que pierdas. No entra en la Filacteria cristalina (Crystalline Phylactery)."
       },
       {
         "nameEs": "Ramito de vida",
@@ -2356,8 +2355,8 @@
         "slot": "Casco",
         "icon": "atziris-disdain",
         "when": "Con Vida eterna activa",
-        "verdict": "Sinergia",
-        "why": "Escudo extra según la vida a cambio de más daño que atraviesa el escudo, que con Vida eterna (Eternal Life) no importa. Compara con un casco raro con mucho escudo y resistencias."
+        "verdict": "Objetivo",
+        "why": "Escudo extra según la vida a cambio de más daño que atraviesa el escudo, que con Vida eterna (Eternal Life) no te baja la vida mientras quede escudo. En 0.5.5 lo llevaba el 68 % de los Liches con las tres gemas. Compáralo con un casco raro."
       },
       {
         "nameEs": "Angustia fantasmal",
@@ -2375,7 +2374,7 @@
         "icon": "against-the-darkness",
         "when": "Si te falta Espíritu",
         "verdict": "Situacional",
-        "why": "Cada notable asignada en su radio da +6–8 de Espíritu (Spirit) (antes +8–12) y el radio bajó un 30 % en 1.0. Solo compensa si te falta Espíritu para Presencia marchitante (Withering Presence): cuenta las notables del radio antes de comprarla."
+        "why": "Solo si la joya trae el modificador de Espíritu: cada notable asignada en su radio da +6–8 de Espíritu (Spirit) (antes +8–12) y el radio bajó un 30 % en 1.0. Solo compensa si te falta Espíritu para Presencia marchitante (Withering Presence): cuenta las notables del radio antes de comprarla."
       }
     ],
     "campaign": [
@@ -2436,8 +2435,8 @@
         "Compra por carencia: arma o foco si el daño falta, pechera o botas si mueres o vas lento."
       ],
       "bossing": [
-        "Efigie oscura (Dark Effigy) + Marchitamiento (Withered) al máximo es tu daño de jefe.",
-        "Prueba Extracción de alma (Soul Extraction) en el hueco de la Efigie solo como experimento: consume Decaimiento (Decay), y esta build acumula poco."
+        "Drenar esencia con Marchitamiento (Withered) más las Efigies es tu daño de jefe; cuánto aporta cada parte en 1.0 está por medir.",
+        "Extracción de alma (Soul Extraction) consume el Decaimiento (Decay) que ya aplican Contagio y Drenar esencia, pero añade un botón: pruébalo como experimento."
       ],
       "upgrades": [
         {
@@ -2447,18 +2446,18 @@
         },
         {
           "order": 2,
-          "item": "Varita +4 a hechizos de caos con prefijo rúnico",
+          "item": "Varita con niveles de caos y prefijo rúnico",
           "why": "El mayor salto de daño."
         },
         {
           "order": 3,
-          "item": "Pecado original (Original Sin)",
-          "why": "Resistencia al caos y enemigos a 0 de resistencia al caos."
+          "item": "Pechera con mucho escudo",
+          "why": "La base de la defensa con Vida eterna."
         },
         {
           "order": 4,
-          "item": "Pechera con más de 400 de escudo",
-          "why": "La base de la defensa con Vida eterna."
+          "item": "Desdén de Atziri (Atziri's Disdain)",
+          "why": "Con Vida eterna activa; era el casco más usado en 0.5.5."
         },
         {
           "order": 5,
@@ -2541,7 +2540,7 @@
     "faq": [
       {
         "q": "¿Por qué no se cura mi vida con el frasco?",
-        "a": "Por Vida eterna (Eternal Life): mientras tengas escudo, la vida no puede cambiar. El frasco de vida solo funciona con el escudo a 0."
+        "a": "Por Vida eterna (Eternal Life): mientras tengas escudo, la vida no cambia. El frasco solo sube tu vida con el escudo a 0."
       },
       {
         "q": "Me quedo sin maná contra jefes.",
@@ -2553,7 +2552,7 @@
       },
       {
         "q": "¿Desesperación (Despair) sigue sirviendo con Pecado original (Original Sin)?",
-        "a": "Es la duda abierta del lanzamiento: el anillo fija en 0 la resistencia al caos enemiga y podría anular la reducción de la maldición. Mide el tiempo de un jefe con y sin la maldición."
+        "a": "Lo probable es que dentro de tu presencia no reduzca nada, porque el anillo fija el 0, pero el orden no está confirmado. Por eso el anillo no es compra prioritaria. Mide un jefe con y sin la maldición."
       }
     ],
     "sources": [
@@ -2584,6 +2583,10 @@
       {
         "label": "Ascendencia de Liche en PoE2DB",
         "url": "https://poe2db.tw/sp/Lich"
+      },
+      {
+        "label": "Ladder 0.5.5 en poe.ninja: Liche con las tres gemas",
+        "url": "https://poe.ninja/poe2/builds/forbiddenrites?class=Lich&skills=Essence+Drain%2CContagion%2CDark+Effigy"
       }
     ]
   }

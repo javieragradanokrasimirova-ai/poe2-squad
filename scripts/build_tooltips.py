@@ -38,6 +38,13 @@ EXTRA = ["Withered Wand", "Magus Tiara", "Havoc Raiment", "Sapphire", "Lapis Amu
          "Soul Core of Citaqualotl", "Soul Core of Vizoma", "Iron Rune", "Diamond"]
 
 
+# PoE2DB en español dice "Asiste embates"; la ficha inglesa admite cualquier habilidad de área.
+DESCRIPTION_FIXES = {
+    name: "Asiste cualquier habilidad con área de efecto para hacerla más grande."
+    for name in ("magnified area i", "magnified area ii")
+}
+
+
 def guide_names(guide):
     names = []
     add = names.append
@@ -192,6 +199,9 @@ def main():
                 cards[name.lower()] = card
             else:
                 missing.append(name)
+    for key, text in DESCRIPTION_FIXES.items():
+        if key in cards:
+            cards[key]["description"] = text
     for key, lines in patch_changes(cards).items():
         cards[key]["changes"] = lines
     OUTPUT.write_text(json.dumps(cards, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
