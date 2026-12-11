@@ -82,7 +82,7 @@ Los «pseudo» suman las fuentes del objeto, **runas engarzadas incluidas**: son
 | Niveles de una gema concreta | `explicit.stat_448592698|139` (Drenar esencia) |
 | Espíritu por notable en el radio (Contra la oscuridad) | `explicit.stat_3991877392` |
 
-La lista completa sale de `/api/trade2/data/stats` (también `filters`, `items`, `leagues`, `static`). El prefijo 1.0 de «más daño de hechizos» **aún no estaba** en la lista: volver a mirarlo con la liga abierta y añadirlo a varita y foco. Mientras tanto no filtramos «daño aumentado» en armas: en 1.0 ya no es ese modificador (en joyas sí).
+La lista completa sale de `/api/trade2/data/stats` (también `filters`, `items`, `leagues`, `static`). El prefijo 1.0 de «más daño de hechizos» **aún no está** en la lista (comprobado a las 20:45 CET del 11-dic, con la liga abierta; tampoco el Decaimiento de varita): volver a mirarlo en unos días y añadirlo a varita y foco. Mientras tanto no filtramos «daño aumentado» en armas: en 1.0 ya no es ese modificador (en joyas sí).
 
 ## Búsquedas ponderadas del proyecto
 En piezas defensivas la búsqueda principal pide «puntos de defensa»: resistencia elemental 1, caos 1,5, vida 0,3, Inteligencia 0,2 (en joyería, además, escudo y Espíritu 0,5). El enlace «si no sale nada» no pondera y funciona sin sesión.
@@ -122,6 +122,7 @@ Nivel requerido aproximado (80 % del nivel de objeto del modificador; fórmula *
 - Búsquedas de la vista Comercio: `scripts/trade2_links.py`.
 
 ## Sin verificar
+- Todo lo de ofertas y precios: 45 minutos después del estreno no había ni un anuncio de compra instantánea de varita, bota o casco, ni oferta de gema sin tallar en el Mercado de Divisas (la API la acepta, devuelve 0). Repetir cuando haya mercado.
 - Que las búsquedas ponderadas devuelvan ofertas sensatas: antes de abrir la liga el mercado está vacío (también Standard). Ajustar los mínimos con ofertas reales.
 - Que `pseudo_total_energy_shield` no sume el escudo local de las armaduras.
 - Que la velocidad de lanzamiento no suba el daño sostenido de Drenar esencia (por eso ya no se exige, pero tampoco se descarta).
