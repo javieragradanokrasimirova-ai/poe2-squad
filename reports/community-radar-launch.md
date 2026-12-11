@@ -1,10 +1,10 @@
 # Radar comunitario de lanzamiento · Squad 1
 
-Corte: 10 de diciembre de 2026 (actualizado 20:00Z). Liga Conquistadores de Wraeclast (Conquerors of Wraeclast), viernes 11. Prioridad: **vender mejoras útiles de campaña y consumibles; comprar únicamente con prueba 1.0 y rotación confirmada; evitar trampas de augurios eliminados y picos ilíquidos de Standard pre-lanzamiento**.
+Corte: 11 de diciembre de 2026 (actualizado 07:23Z). Liga Conquistadores de Wraeclast (Conquerors of Wraeclast), viernes 11. Prioridad: **vender mejoras útiles de campaña y consumibles; comprar únicamente con prueba 1.0 y rotación confirmada; evitar trampas de augurios eliminados y picos ilíquidos de Standard pre-lanzamiento**.
 
-## Pulso de mercado y comunidad (20:00Z)
+## Pulso de mercado y comunidad (11 dic 07:23Z)
 
-Barrido 20:00Z del 10 de diciembre. La API sigue en Standard como respaldo de prelanzamiento (epoch 1796925600), no en Conquistadores de Wraeclast (Conquerors of Wraeclast). 1 Orbe divino (Divine Orb) = 579,37 Orbes exaltados (Exalted Orb), frente a 994,21 del corte 16:50Z (-41,7%); equivale a 4,86 Orbes del caos (Chaos Orb). Hay 102 diferenciales y 5 rutas triangulares históricas; ninguna permite confirmar ROI >= 0,10 Div/10k Oro (Gold) porque faltan comisiones reales y cotizaciones ejecutables. Esencia menor de toma de tierra (Lesser Essence of Grounding) aparece a 6.591,69 Div en poe2scout: anomalía extrema sin corroboración, no oportunidad validada. Runa glacial (Glacial Rune) figura a 3,00 Div y +1.400% en la serie del proveedor, pero con volumen de solo 1.158,75 Ex. Comunidad: 112 entradas, ambas fuentes de Reddit con TimeoutError. Nuevo vídeo de Zizaran sobre Asesino (Assassin), publicado 18:54Z [S30], acredita visibilidad, no adopción ni demanda comercial. Fuentes S26 y S30.
+Barrido del 11 de diciembre a las 07:23Z. Liga detectada: Standard como respaldo de prelanzamiento; Conquistadores de Wraeclast (Conquerors of Wraeclast) todavía no está disponible en las fuentes consultadas. 1 Orbe divino (Divine Orb) = 1.439,26 Orbes exaltados (Exalted Orb), equivalente a 4,65 Orbes del caos (Chaos Orb); epoch del intercambio 1796968800. Hay 96 diferenciales y 6 rutas triangulares históricas, pero cero rutas con ROI >= 0,10 Div/10k Oro (Gold) verificable: faltan comisiones reales y cotizaciones ejecutables. Esencia de hechicería (Essence of Sorcery; traducción descriptiva) figura a 17,46 Div y +27.638.629% en la serie del proveedor poe2scout: anomalía no corroborada, no oportunidad validada. Runa glacial (Glacial Rune) cotiza a 0,0005544 Div con volumen de solo 0,80 Ex; el pico anterior no persiste. Comunidad: 115 entradas; r/PathOfExile2 falla por tiempo de espera, Raxxanterax y GhazzyTV devuelven HTTP 503. Los metadatos de Mobalytics incorporan una guía 1.0 de Ritualista (Ritualist), publicada a las 04:25Z [S31]; no se ha leído la guía ni medido adopción o demanda. Fuentes S26, S31 y S32.
 
 ## Alcance de la evidencia
 
@@ -146,7 +146,7 @@ En varitas y báculos: hierro 25/40/50/60% de daño de hechizos aumentado; desie
 
 Objetivos: Runa de hierro (Iron Rune); Runa del desierto (Desert Rune); Runa glacial (Glacial Rune); Runa de tormenta (Storm Rune).
 
-El debate sobre niveles de gemas puede ocultar mejoras baratas; en Standard (16:50Z), Runa glacial (Glacial Rune) ya repuntó +1.591% hasta 3,10 Orbes divinos (Divine Orb) con bajo volumen (5.140 Ex) en poe.ninja. No extrapolar picos ilíquidos de Standard ni dar por válido daño elemental extra para todo daño degenerativo.
+El debate sobre niveles de gemas puede ocultar mejoras baratas. En Standard (11 dic 07:23Z), Runa glacial (Glacial Rune) figura a 0,0005544 Div y -89,47% en la serie del proveedor, con volumen de solo 0,80 Ex. El pico anterior no persiste; no extrapolar a 1.0 ni atribuir daño elemental extra a todo daño degenerativo.
 
 Separar grado y efecto normal del chamánico. Comprar 3 unidades solo tras 2 ventas de prueba y margen monetario neto >=20%; registrar oro.
 
@@ -252,7 +252,7 @@ Acción: Comprar hasta 3 unidades con margen neto >=20%; no extrapolar a daño d
 
 ### Runa glacial (Glacial Rune) · Alta
 
-Categoría: consumible. Señal: D1–2: prueba confirma daño extra de hielo, dos ventas del mismo grado y rotación en 1.0 (pico +1.591% en Standard no extrapolarlo).
+Categoría: consumible. Señal: D1–2: prueba confirma daño extra de hielo, dos ventas del mismo grado y rotación en 1.0 (precio Standard de 0,0005544 Div y volumen 0,80 Ex al 11 dic 07:23Z; no extrapolar).
 
 Acción: Comprar hasta 3 unidades con margen neto >=20%; vender antes de duplicar inventario.
 
@@ -372,7 +372,7 @@ Acción: Vender cetros con Espíritu (Spirit) y niveles; evitar especular sobre 
 
 ### Catalizador de saqueador (Reaver Catalyst) · Media
 
-Categoría: consumible. Señal: D2–3: verificar si el repunte pre-1.0 (+850,8% a 2,19 Div en Standard) se traduce en demanda real de ataques físicos en 1.0 y 2 ventas con margen >=20%.
+Categoría: consumible. Señal: D2–3: verificar si el repunte pre-1.0 (1,20 Div y +70,12% en la serie de Standard al 11 dic 07:23Z) se traduce en demanda real de ataques físicos en 1.0 y 2 ventas con margen >=20%.
 
 Acción: Vender hallazgos de Fisura (Breach); comprar piloto máximo de 3 unidades solo tras validar coste en Oro en 1.0.
 
@@ -403,7 +403,7 @@ Acción: Vender hallazgos de Fisura (Breach); comprar piloto máximo de 3 unidad
 - [S23 · Maxroll: PoE 2’s Assassin Gameplay & Coin Mechanic Reveal (10 dic)](https://news.google.com/rss/articles/CBMiiwFBVV95cUxPR1UxX2wza0JxcEM1U3NOY0kwck5PU0tELThjZlRlT183QksxaXVZeWhiZmZNZk9EUGtQTmZLdFpqdjVzeFRDZzVTb29pZ0k1cGZ1OVNWMGFrMzJTdURkLVc3bTUxRkZFZkRDZG8wbFpFdnd5Wi1EV1BXZy04Zm9tY1YzYmUyc0k4UHhz?oc=5) — news
 - [S24 · GhazzyTV: How to Level Infernalist Witch Minions & Builds 1.0 (9 dic)](https://www.youtube.com/watch?v=eC0ovzdqrcY) — youtube
 - [S25 · Cambios de ascendencia 1.0, leído](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/05-cambios-de-ascendencia.md) — local
-- [S26 · Snapshot local de mercado y arbitraje Standard pre-1.0 (16:50Z)](data/opportunities.json) — local
+- [S26 · Snapshot de mercado y arbitraje Standard (11 dic 07:23Z)](data/opportunities.json) — local
 - [S27 · GhazzyTV: [LIVE] Tierlists and Starters - 1.0 Prep (10 dic 14:57Z)](https://www.youtube.com/watch?v=W-1QOvVkENQ) — youtube
 - [S28 · GhazzyTV: THE FACTION WAR HAS BEGUN (10 dic 12:08Z)](https://www.youtube.com/watch?v=nOLfsuMktu0) — youtube
 - [S29 · Zizaran: 12 Things I Wish I Knew Before Playing Path of Exile 2 (9 dic)](https://www.youtube.com/watch?v=niZY_dUq3tg) — youtube
@@ -414,3 +414,7 @@ JSON con las claves requeridas, nombres bilingües de consulta y niveles válido
 
 
 S30: [Zizaran — revelación de Asesino (Assassin), metadatos RSS](https://www.youtube.com/watch?v=Q1gI5xatM-Y). No se ha revisado el vídeo completo.
+
+S31: [Mobalytics — guía 1.0 de Ritualista (Ritualist), solo metadatos RSS](https://news.google.com/rss/articles/CBMifkFVX3lxTE56UXpyTHpCRGtuS0U0MG1IaGZPb1hpX0FaNmZjcTRfQWtXUUNBMGJleDFlYU1lclNYVXVoRWNSZTBvbkhIb1JZSFVyMU9zUWYwYjAzZWJPQVJIV096UzFQYU40aGxQc3ROV1ZFOWtSS0U3VU1NUElkTUtyN2lrUQ?oc=5). No se ha revisado la guía completa ni demostrado viralidad.
+
+S32: [Snapshot comunitario y estado de fuentes, 11 dic 07:23Z](../data/community_latest.json).
