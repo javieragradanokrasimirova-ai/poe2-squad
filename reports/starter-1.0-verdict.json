@@ -840,7 +840,8 @@
       "icon": "prism-of-belief",
       "when": "Mapas",
       "verdict": "Objetivo",
-      "why": "Diamante corrupto con +1 a +3 niveles a una gema al azar. Para Drenar esencia (Essence Drain) puede superar a una joya rara, según la tirada y el escudo que pierdas. No entra en la Filacteria cristalina (Crystalline Phylactery).",
+      "why": "Diamante corrupto con +1 a +3 niveles a una gema al azar. Para Drenar esencia (Essence Drain) puede superar a una joya rara, según la tirada y el escudo que pierdas. No entra en la Filacteria cristalina (Crystalline Phylactery). La búsqueda ya filtra los que suben Drenar esencia.",
+      "stats": [{ "id": "explicit.stat_448592698|139", "min": 1 }],
       "level": null,
       "from": "m1"
     },
@@ -907,6 +908,7 @@
       "when": "Si te falta Espíritu",
       "verdict": "Situacional",
       "why": "Solo si la joya trae el modificador de Espíritu: cada notable asignada en su radio da +6–8 de Espíritu (Spirit) (antes +8–12) y el radio bajó un 30 % en 1.0. Solo compensa si te falta Espíritu para Presencia marchitante (Withering Presence): cuenta las notables del radio antes de comprarla.",
+      "stats": [{ "id": "explicit.stat_3991877392", "min": 6 }],
       "level": null,
       "from": "m2"
     }

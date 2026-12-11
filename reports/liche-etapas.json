@@ -1,5 +1,9 @@
 {
   "reviewedOn": "2026-12-11",
+  "gem": {
+    "source": "https://poe2db.tw/us/Essence_Drain",
+    "levels": [[3,6,14],[4,10,21],[5,14,28],[6,18,35],[7,22,41],[8,26,48],[9,31,57],[10,36,65],[11,41,74],[12,46,82],[13,52,92],[14,58,103],[15,64,113],[16,66,116],[17,72,126],[18,78,137],[19,84,147],[20,90,157]]
+  },
   "stages": [
     {
       "id": "a1",
@@ -52,10 +56,10 @@
       ],
       "market": "Primeras compras. Si el mercado aún no te deja comprar, hazlas al llegar al acto 4.",
       "buy": [
-        { "slot": "wand", "title": "Varita de +2", "why": "El arma es lo que más daño da. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.", "must": { "levels": 2 }, "any": { "castSpeed": 13 } },
-        { "slot": "focus", "title": "Foco con escudo", "why": "Escudo y daño en la otra mano.", "es": 40, "any": { "allSpells": 1, "castSpeed": 13, "eleRes": 15 } },
-        { "slot": "chest", "title": "Pechera con escudo", "why": "La pieza que más escudo da.", "es": 90, "any": { "eleRes": 15, "life": 25 } },
-        { "slot": "boots", "title": "Botas rápidas", "why": "Velocidad antes que nada.", "must": { "ms": 20 }, "any": { "eleRes": 10, "life": 20, "esFlat": 15 } }
+        { "slot": "wand", "title": "Varita de +2", "why": "El arma es lo que más daño da. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.", "must": {"levels": 2} },
+        { "slot": "focus", "title": "Foco con escudo", "why": "Escudo y daño en la otra mano.", "es": 40, "any": {"allSpells": 1, "eleRes": 15, "chaosRes": 8} },
+        { "slot": "chest", "title": "Pechera con escudo", "why": "La pieza que más escudo da.", "es": 90, "any": {"eleRes": 15, "life": 25}, "defence": 15 },
+        { "slot": "boots", "title": "Botas rápidas", "why": "Velocidad antes que nada.", "must": {"ms": 20}, "any": {"eleRes": 10, "life": 20}, "es": 30, "defence": 10 }
       ]
     },
     {
@@ -73,10 +77,10 @@
       ],
       "market": "Buen momento para gastar: varita, foco y botas te duran hasta mapas.",
       "buy": [
-        { "slot": "wand", "title": "Varita de +2 más rápida", "why": "El mayor salto de daño. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.", "must": { "levels": 2 }, "any": { "castSpeed": 16 } },
-        { "slot": "focus", "title": "Foco con escudo", "why": "Daño y defensa en una pieza.", "es": 55, "any": { "allSpells": 1, "castSpeed": 16, "eleRes": 20 } },
-        { "slot": "boots", "title": "Botas rápidas con escudo", "why": "Velocidad y supervivencia.", "must": { "ms": 20 }, "es": 45, "any": { "eleRes": 15, "chaosRes": 8, "life": 25 } },
-        { "slot": "ring", "title": "Anillo de resistencias", "why": "La forma más barata de cerrar huecos.", "any": { "eleRes": 30, "chaosRes": 10, "life": 30 }, "count": 2 }
+        { "slot": "wand", "title": "Varita de +2 (si no la tienes)", "why": "El mayor salto de daño. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.", "must": {"levels": 2} },
+        { "slot": "focus", "title": "Foco con escudo", "why": "Daño y defensa en una pieza.", "es": 55, "any": {"allSpells": 1, "eleRes": 20, "chaosRes": 8} },
+        { "slot": "boots", "title": "Botas rápidas con escudo", "why": "Velocidad y supervivencia.", "must": {"ms": 20}, "es": 45, "any": {"eleRes": 15, "chaosRes": 8, "life": 25}, "defence": 15 },
+        { "slot": "ring", "title": "Anillo de resistencias", "why": "La forma más barata de cerrar huecos.", "any": {"eleRes": 30, "chaosRes": 10, "life": 30}, "count": 2, "defence": 45, "blend": {"esFlat": 0.5} }
       ]
     },
     {
@@ -93,10 +97,10 @@
       ],
       "market": "Compra solo lo que te falte.",
       "buy": [
-        { "slot": "chest", "title": "Pechera con mucho escudo", "why": "La base de la defensa.", "es": 180, "any": { "eleRes": 25, "chaosRes": 8, "life": 40 } },
-        { "slot": "ring", "title": "Anillo de resistencias", "why": "Acércate al 75 %.", "any": { "eleRes": 40, "chaosRes": 12, "life": 40 }, "count": 2 },
-        { "slot": "wand", "title": "Varita de +3", "why": "Si matas lento.", "optional": true, "must": { "levels": 3 }, "any": { "castSpeed": 16 } },
-        { "slot": "belt", "title": "Cinturón de vida y resistencias", "why": "Barato y tapa huecos.", "any": { "eleRes": 30, "life": 40, "chaosRes": 10 }, "count": 2 }
+        { "slot": "chest", "title": "Pechera con mucho escudo", "why": "La base de la defensa.", "es": 180, "any": {"eleRes": 25, "chaosRes": 8, "life": 40}, "defence": 30 },
+        { "slot": "ring", "title": "Anillo de resistencias", "why": "Acércate al 75 %.", "any": {"eleRes": 40, "chaosRes": 12, "life": 40}, "count": 2, "defence": 60, "blend": {"esFlat": 0.5} },
+        { "slot": "wand", "title": "Varita de +3", "why": "Si matas lento.", "optional": true, "must": {"levels": 3} },
+        { "slot": "belt", "title": "Cinturón de vida y resistencias", "why": "Barato y tapa huecos.", "any": {"eleRes": 30, "life": 40, "chaosRes": 10}, "count": 2, "defence": 45 }
       ]
     },
     {
@@ -114,10 +118,10 @@
       ],
       "market": "Prepara los mapas: resistencias y escudo antes que daño.",
       "buy": [
-        { "slot": "helmet", "title": "Casco con escudo", "why": "Escudo y resistencias.", "es": 100, "any": { "eleRes": 25, "chaosRes": 10, "life": 40 } },
-        { "slot": "gloves", "title": "Guantes con escudo", "why": "Tapan las resistencias que falten.", "es": 60, "any": { "eleRes": 25, "chaosRes": 10, "life": 40 } },
-        { "slot": "amulet", "title": "Amuleto de escudo y resistencias", "why": "Defensa barata.", "any": { "eleRes": 30, "esFlat": 40, "spirit": 30 } },
-        { "slot": "ring", "title": "Anillo con caos", "why": "Saca el caos del negativo.", "must": { "chaosRes": 12 }, "any": { "eleRes": 30, "life": 40 } }
+        { "slot": "helmet", "title": "Casco con escudo", "why": "Escudo y resistencias.", "es": 100, "any": {"eleRes": 25, "chaosRes": 10, "life": 40}, "defence": 35 },
+        { "slot": "gloves", "title": "Guantes con escudo", "why": "Tapan las resistencias que falten.", "es": 60, "any": {"eleRes": 25, "chaosRes": 10, "life": 40}, "defence": 35 },
+        { "slot": "amulet", "title": "Amuleto de escudo y resistencias", "why": "Defensa barata.", "any": {"eleRes": 30, "esFlat": 40, "spirit": 30}, "defence": 35, "blend": {"esFlat": 0.5, "spirit": 0.5} },
+        { "slot": "ring", "title": "Anillo con caos", "why": "Saca el caos del negativo.", "must": {"chaosRes": 12}, "any": {"eleRes": 30, "life": 40}, "defence": 40 }
       ]
     },
     {
@@ -136,9 +140,9 @@
       ],
       "market": "Orden de compra: foco, varita, pechera y, con Vida eterna, Desdén de Atziri (Atziri's Disdain).",
       "buy": [
-        { "slot": "focus", "title": "Foco +1 con escudo alto", "why": "Mejora número 1: daño y defensa.", "must": { "allSpells": 1 }, "es": 90, "any": { "castSpeed": 16, "eleRes": 20 } },
-        { "slot": "wand", "title": "Varita de +3", "why": "Mejora número 2: el mayor salto de daño. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.", "must": { "levels": 3 }, "any": { "castSpeed": 19, "withered": 19 } },
-        { "slot": "chest", "title": "Pechera de escudo alto", "why": "Mejora número 3: la base de la defensa.", "es": 300, "any": { "eleRes": 25, "chaosRes": 10, "life": 50 } },
+        { "slot": "focus", "title": "Foco +1 con escudo alto", "why": "Mejora número 1: daño y defensa.", "must": {"allSpells": 1}, "es": 90, "any": {"eleRes": 20, "chaosRes": 10} },
+        { "slot": "wand", "title": "Varita de +3", "why": "Mejora número 2: el mayor salto de daño. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.", "must": {"levels": 3}, "any": {"castSpeed": 19, "withered": 19, "curse": 19, "dot": 60} },
+        { "slot": "chest", "title": "Pechera de escudo alto", "why": "Mejora número 3: la base de la defensa.", "es": 300, "any": {"eleRes": 25, "chaosRes": 10, "life": 50}, "defence": 40 },
         { "slot": "jewel", "title": "Joya para la ruta", "why": "La Filacteria cristalina duplica su efecto.", "any": { "chaosDmg": 8, "esPct": 12, "withered": 6, "spellDmg": 8, "castSpeed": 2 }, "count": 2 }
       ]
     },
@@ -157,10 +161,10 @@
       ],
       "market": "Mejoras una a una. Compara siempre el escudo que pierdes con el daño que ganas.",
       "buy": [
-        { "slot": "wand", "title": "Varita de +4", "why": "El tope barato de daño. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.", "must": { "levels": 4 }, "any": { "castSpeed": 19, "withered": 25 } },
-        { "slot": "amulet", "title": "Amuleto con Espíritu", "why": "Para Presencia marchitante (Withering Presence).", "must": { "spirit": 30 }, "any": { "allSpells": 1, "eleRes": 30, "esFlat": 40, "chaosRes": 12 } },
-        { "slot": "boots", "title": "Botas de 30 %", "why": "Más mapas por hora.", "must": { "ms": 30 }, "es": 100, "any": { "eleRes": 25, "chaosRes": 12, "life": 50 } },
-        { "slot": "helmet", "title": "Casco de escudo alto", "why": "Compáralo con Desdén de Atziri (Atziri's Disdain).", "es": 170, "any": { "eleRes": 30, "chaosRes": 15, "life": 60 } }
+        { "slot": "wand", "title": "Varita de +4", "why": "El tope barato de daño. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.", "must": {"levels": 4}, "any": {"castSpeed": 19, "withered": 25, "curse": 19, "dot": 70} },
+        { "slot": "amulet", "title": "Amuleto con Espíritu", "why": "Para Presencia marchitante (Withering Presence).", "must": {"spirit": 30}, "any": {"allSpells": 1, "eleRes": 30, "esFlat": 40, "chaosRes": 12}, "total": "spirit" },
+        { "slot": "boots", "title": "Botas de 30 %", "why": "Más mapas por hora.", "must": {"ms": 30}, "es": 100, "any": {"eleRes": 25, "chaosRes": 12, "life": 50}, "defence": 30 },
+        { "slot": "helmet", "title": "Casco de escudo alto", "why": "Compáralo con Desdén de Atziri (Atziri's Disdain).", "es": 170, "any": {"eleRes": 30, "chaosRes": 15, "life": 60}, "defence": 45 }
       ]
     }
   ]

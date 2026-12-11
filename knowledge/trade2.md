@@ -43,7 +43,8 @@ Un único se busca con `"name": "Wanderlust"` (en la web en español, con su nom
 ## Grupos de modificadores
 - `and`: todos. `not`: ninguno. `count`: al menos N de la lista. `if`: si lo tiene, que cumpla el mínimo.
 - `weight2` (suma ponderada): sin sesión da `Query is too complex`; **con sesión funciona**. Se ordena con `"sort": {"statgroup.N": "desc"}`, donde N es la posición del grupo en `stats` (empieza en 0). Como la web del mercado exige sesión, sirve en enlaces, pero la API anónima no puede validarlos.
-- La web ofrece búsqueda en vivo («Activate Live Search»).
+- Aceptadas con sesión (11-dic, antes de abrir): pseudo dentro de `weight2`, pesos decimales, 8 filtros en un grupo y un grupo `weight2` junto a otro `count`.
+- La web ofrece búsqueda en vivo («Activate Live Search»). No la usamos: pide la pestaña abierta y reaccionar rápido.
 - La complejidad sube con cada filtro; las consultas anónimas tienen un límite menor.
 
 ## Filtros útiles
@@ -60,12 +61,12 @@ Precio: sin `option`, `price.max` se lee en equivalente de Orbes exaltados; con 
 Categorías habituales: `weapon.wand`, `weapon.staff`, `armour.focus|helmet|chest|gloves|boots`, `accessory.amulet|belt|ring`, `jewel`.
 
 ## Modificadores que usa el Liche
-Los «pseudo» suman todas las fuentes del objeto: son mejores que pedir un modificador concreto.
+Los «pseudo» suman las fuentes del objeto, **runas engarzadas incluidas**: son mejores que pedir un modificador concreto, pero una runa puede ser la que hace cumplir el filtro.
 
 | Qué | Id |
 | --- | --- |
 | Vida total | `pseudo.pseudo_total_life` |
-| Escudo plano total (joyería) | `pseudo.pseudo_total_energy_shield` |
+| Escudo plano global (joyería) | `pseudo.pseudo_total_energy_shield`. El de una armadura es local (`explicit.stat_4052037485`): en armaduras pide `es.min` |
 | Resistencias elementales sumadas | `pseudo.pseudo_total_elemental_resistance` |
 | Resistencia al caos | `pseudo.pseudo_total_chaos_resistance` |
 | Inteligencia | `pseudo.pseudo_total_intelligence` |
@@ -76,9 +77,23 @@ Los «pseudo» suman todas las fuentes del objeto: son mejores que pedir un modi
 | Velocidad de lanzamiento % | `explicit.stat_2891184298` |
 | Escudo máximo aumentado % | `explicit.stat_2482852589` |
 | Magnitud de Marchitamiento | `explicit.stat_3973629633` |
-| Espíritu (dos variantes) | `explicit.stat_3981240776` / `explicit.stat_2704225257` |
+| Espíritu (dos variantes) | `explicit.stat_3981240776` / `explicit.stat_2704225257`; el implícito del amuleto es `implicit.stat_3981240776` y solo una suma ponderada los junta |
+| Daño degenerativo % / magnitud de maldiciones | `explicit.stat_967627487` (también `desecrated.`) / `explicit.stat_2353576063` |
+| Niveles de una gema concreta | `explicit.stat_448592698|139` (Drenar esencia) |
+| Espíritu por notable en el radio (Contra la oscuridad) | `explicit.stat_3991877392` |
 
 La lista completa sale de `/api/trade2/data/stats` (también `filters`, `items`, `leagues`, `static`). El prefijo 1.0 de «más daño de hechizos» **aún no estaba** en la lista: volver a mirarlo con la liga abierta y añadirlo a varita y foco. Mientras tanto no filtramos «daño aumentado» en armas: en 1.0 ya no es ese modificador (en joyas sí).
+
+## Búsquedas ponderadas del proyecto
+En piezas defensivas la búsqueda principal pide «puntos de defensa»: resistencia elemental 1, caos 1,5, vida 0,3, Inteligencia 0,2 (en joyería, además, escudo y Espíritu 0,5). El enlace «si no sale nada» no pondera y funciona sin sesión.
+- Defecto conocido: puntúa igual una resistencia que ya tienes al máximo. Si te falta una concreta, pídela a mano.
+- En armas no ponderamos daño: los pesos dependerían de cosas que no hemos medido.
+
+## Gema de Drenar esencia
+Cada nivel de gema es la mejora de daño más barata (≈ +18 % por nivel). La tabla nivel de gema → nivel de personaje e Inteligencia está en `reports/liche-etapas.json` (`gem`, de PoE2DB) y la web la aplica a tu nivel. Su precio en el Mercado de Divisas está **sin verificar**.
+
+## Vender
+Precio al nivel del tercero al quinto anuncio comparable; si no se vende, bajar un 10–15 %. Dejarlo puesto en la pestaña de mercader antes de desconectar.
 
 ## Cómo comprar barato y suficiente
 1. Ordena por precio ascendente y pon **mínimos**, no un tope de precio (el primer día nadie sabe qué vale cada cosa).
@@ -103,10 +118,13 @@ Nivel requerido aproximado (80 % del nivel de objeto del modificador; fórmula *
 | Espíritu en amuleto | +30 (12) hasta +50 (43) |
 
 ## En el proyecto
-- Etapas y mínimos: `reports/liche-etapas.json`. Consultas: `scripts/stage_searches.py` (`--validar` las prueba todas; tarda ~10 min).
+- Etapas y mínimos: `reports/liche-etapas.json`. Consultas: `scripts/stage_searches.py` (`--validar` prueba las no ponderadas; tarda ~10 min). Las ponderadas se prueban en el navegador con sesión.
 - Búsquedas de la vista Comercio: `scripts/trade2_links.py`.
 
 ## Sin verificar
+- Que las búsquedas ponderadas devuelvan ofertas sensatas: antes de abrir la liga el mercado está vacío (también Standard). Ajustar los mínimos con ofertas reales.
+- Que `pseudo_total_energy_shield` no sume el escudo local de las armaduras.
+- Que la velocidad de lanzamiento no suba el daño sostenido de Drenar esencia (por eso ya no se exige, pero tampoco se descarta).
 - Desde qué punto de la campaña deja el juego comprar con compra instantánea.
 - Si `es.min` cuenta la pieza con la calidad al máximo.
 - Si `lvl.max` deja fuera objetos sin requisito de nivel.

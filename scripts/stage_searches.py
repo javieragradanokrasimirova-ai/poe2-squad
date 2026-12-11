@@ -1,5 +1,8 @@
 """Turn the stage plan (reports/liche-etapas.json) into trade2 queries.
 
+Main searches may use a weighted sum ("defence", "total"). The market only accepts it
+with a signed-in session, so the wider fallback never does.
+
 build_dashboard_data.py calls build_stages(); the web adds the character level and
 builds the final link. Check every query against the live market with:
 
@@ -34,7 +37,19 @@ STATS = {
     "int": ("Inteligencia", "", ("pseudo.pseudo_total_intelligence",)),
     "ms": ("velocidad de movimiento", " %", ("pseudo.pseudo_increased_movement_speed",)),
     "spirit": ("Espíritu", "", ("explicit.stat_3981240776", "explicit.stat_2704225257")),
+    "curse": ("magnitud de maldiciones", " %", ("explicit.stat_2353576063",)),
+    "dot": ("daño degenerativo", " %", ("explicit.stat_967627487", "desecrated.stat_967627487")),
 }
+
+# Only a weighted sum can add these up: no single modifier reaches the target alone.
+IMPLICIT = {"spirit": ("implicit.stat_3981240776",)}
+
+# Points per unit in a "defence" search; a stage can add more with "blend".
+DEFENCE = {"eleRes": 1, "chaosRes": 1.5, "life": 0.3, "int": 0.2}
+DEFENCE_NOTE = (
+    "Puntos de defensa: 1 % de resistencia elemental vale 1, 1 % al caos 1,5, 10 de vida 3 y "
+    "10 de Inteligencia 2. Algunas búsquedas de joyería cuentan también el escudo y el Espíritu (10 valen 5)."
+)
 
 # slot -> (trade2 category, icon)
 SLOTS = {
@@ -68,17 +83,35 @@ def stat_filters(alias, value):
     return [{"id": stat, "value": {"min": value}} for stat in STATS[alias][2]]
 
 
+def weighted(weights, minimum):
+    filters = [
+        {"id": stat, "value": {"weight": weight}}
+        for alias, weight in weights.items()
+        for stat in STATS[alias][2] + IMPLICIT.get(alias, ())
+    ]
+    return {"type": "weight2", "value": {"min": minimum}, "filters": filters}
+
+
 def build_query(spec, factor=1):
     """trade2 query for one purchase. factor < 1 gives the wider fallback search."""
     groups, singles = [], []
+    main = factor == 1
     for alias, value in spec.get("must", {}).items():
+        if main and alias == spec.get("total"):
+            groups.append(weighted({alias: 1}, value))
+            continue
         value = scaled(alias, value, factor)
         if len(STATS[alias][2]) > 1:
             groups.append({"type": "count", "value": {"min": 1}, "filters": stat_filters(alias, value)})
         else:
             singles.extend(stat_filters(alias, value))
-    count = spec.get("count", 1) if factor == 1 else spec.get("count", 1) - 1
-    if spec.get("any") and count > 0:
+    count = spec.get("count", 1)
+    if not main:
+        # Dropping every option must not leave a search that asks for nothing.
+        count = max(count - 1, 0 if spec.get("must") or spec.get("es") else 1)
+    if main and spec.get("defence"):
+        groups.append(weighted({**DEFENCE, **spec.get("blend", {})}, spec["defence"]))
+    elif spec.get("any") and count > 0:
         filters = [f for alias, value in spec["any"].items() for f in stat_filters(alias, scaled(alias, value, factor))]
         groups.append({"type": "count", "value": {"min": count}, "filters": filters})
     filters = {"type_filters": {"filters": {
@@ -100,18 +133,24 @@ def describe(spec):
         label, unit, _ = STATS[alias]
         return f"{label} {value}{unit} o más"
 
-    parts = [part(a, v) for a, v in spec.get("must", {}).items()]
+    parts = [
+        part(a, v) + (" sumando el implícito" if a == spec.get("total") else "")
+        for a, v in spec.get("must", {}).items()
+    ]
     if spec.get("es"):
         parts.append(f"{spec['es']} de escudo en la pieza o más")
-    if spec.get("any"):
+    if spec.get("defence"):
+        parts.append(f"{spec['defence']} puntos de defensa o más")
+    elif spec.get("any"):
         count = spec.get("count", 1)
         options = "; ".join(part(a, v) for a, v in spec["any"].items())
         parts.append(f"al menos {count} de estas: {options}" if len(spec["any"]) > 1 else options)
     return parts
 
 
-def unique_query(name):
-    return {"status": {"option": "securable"}, "name": name, "stats": [{"type": "and", "filters": []}]}
+def unique_query(name, stats=()):
+    filters = [{"id": s["id"], "value": {"min": s["min"]}} for s in stats]
+    return {"status": {"option": "securable"}, "name": name, "stats": [{"type": "and", "filters": filters}]}
 
 
 def build_stages(guide):
@@ -129,6 +168,7 @@ def build_stages(guide):
                 "why": spec["why"],
                 "optional": spec.get("optional", False),
                 "asks": describe(spec),
+                "weighted": any(g["type"] == "weight2" for g in build_query(spec)["stats"]),
                 "query": build_query(spec),
                 "wide": build_query(spec, LOOSE),
             })
@@ -141,19 +181,29 @@ def build_stages(guide):
             **{key: unique[key] for key in ("nameEs", "nameEn", "icon", "slot", "verdict", "why", "when", "from")},
             "level": unique.get("level"),
             "buy": unique.get("buy", True),
-            "query": unique_query(unique["nameEn"]),
-            "queryEs": unique_query(unique["nameEs"]),
+            "query": unique_query(unique["nameEn"], unique.get("stats", ())),
+            "queryEs": unique_query(unique["nameEs"], unique.get("stats", ())),
         })
-    return {"reviewedOn": plan["reviewedOn"], "stages": stages, "uniques": uniques}
+    return {
+        "reviewedOn": plan["reviewedOn"],
+        "gem": plan.get("gem"),
+        "defenceNote": DEFENCE_NOTE,
+        "stages": stages,
+        "uniques": uniques,
+    }
 
 
 def validate(stages_data, league):
     """POST every query to the official search API; it rejects unknown stats and filters."""
     url = f"https://www.pathofexile.com/api/trade2/search/poe2/{quote(league, safe='')}"
     queries = []
+    skipped = 0
     for stage in stages_data["stages"]:
         for buy in stage["buy"]:
-            queries.append((f"{stage['id']} {buy['title']}", buy["query"]))
+            if buy["weighted"]:  # anonymous requests are always "too complex"
+                skipped += 1
+            else:
+                queries.append((f"{stage['id']} {buy['title']}", buy["query"]))
             queries.append((f"{stage['id']} {buy['title']} (amplia)", buy["wide"]))
     queries += [(f"único {u['nameEn']}", u["query"]) for u in stages_data["uniques"]]
     unique_queries = {json.dumps(q, sort_keys=True): (label, q) for label, q in queries}
@@ -180,6 +230,8 @@ def validate(stages_data, league):
         else:
             failures.append(label)
         time.sleep(11)  # 30 requests per 5 minutes is the tightest window
+    if skipped:
+        print(f"{skipped} búsquedas ponderadas sin probar: pruébalas en el navegador con sesión.")
     return failures
 
 

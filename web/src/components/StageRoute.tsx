@@ -26,6 +26,9 @@ export default function StageRoute({ route, state, league }: { route: Route; sta
   // Only show items the character can wear now; for a later stage, what it will be able to wear then.
   const cap = viewed.id === current.id || level >= viewed.levels[0] ? level : viewed.levels[1];
 
+  // Highest Essence Drain gem the character can use; worth a line from act 3 on.
+  const gem = viewedIndex >= 2 ? route.gem?.levels.filter(([, needs]) => needs <= cap).pop() : undefined;
+
   const unlocked = route.uniques.filter((u) => u.buy && u.level !== null && u.level >= 10 && level >= u.level && !dismissed.includes(u.nameEn));
   const dismiss = () => {
     const next = [...dismissed, ...unlocked.map((u) => u.nameEn)];
@@ -104,6 +107,11 @@ export default function StageRoute({ route, state, league }: { route: Route; sta
           <p className="kicker" style={{ marginBottom: 8 }}>{viewed.label} · objetivo</p>
           <h3 className="route-goal"><Bilingual text={viewed.goal} /></h3>
           <ul className="list">{viewed.steps.map((s) => <li key={s}><Bilingual text={s} /></li>)}</ul>
+          {gem && (
+            <p className="gem-tip">
+              <Bilingual text={`A nivel ${cap}, Drenar esencia (Essence Drain) admite la gema de nivel ${gem[0]} (pide ${gem[2]} de Inteligencia). Si la tuya va por detrás, súbela con una Gema de habilidad sin tallar (Uncut Skill Gem) de nivel ${gem[0]}: se compra en el Mercado de Divisas (Currency Exchange).`} />
+            </p>
+          )}
           <div className="route-links">
             <a href="#gemas" className="btn ghost">Gemas de esta etapa <ChevronRight size={14} /></a>
             <a href="#arbol" className="btn ghost">Árbol de esta etapa <ChevronRight size={14} /></a>
@@ -114,7 +122,8 @@ export default function StageRoute({ route, state, league }: { route: Route; sta
           <div className="panel-body" style={{ paddingBottom: 12 }}>
             <p className="kicker" style={{ marginBottom: 8 }}>Qué comprar</p>
             <p><Bilingual text={viewed.market} /></p>
-            {viewed.buy.length > 0 && <p className="faint small">Las búsquedas solo muestran objetos que se pueden equipar a nivel {cap}. Si el mercado te pide iniciar sesión, entra y vuelve a pulsar «Buscar».</p>}
+            {viewed.buy.length > 0 && <p className="faint small">Las búsquedas solo muestran objetos que se pueden equipar a nivel {cap}. Inicia sesión en el mercado antes de pulsar «Buscar»; si lo haces después, vuelve a pulsarlo.</p>}
+            {viewed.buy.some((b) => b.asks.some((a) => a.includes("puntos de defensa"))) && <p className="faint small">{route.defenceNote}</p>}
           </div>
           {viewed.buy.map((b) => (
             <div className="buy-row" key={b.title}>
@@ -130,6 +139,9 @@ export default function StageRoute({ route, state, league }: { route: Route; sta
               </div>
             </div>
           ))}
+          {viewed.buy.length > 0 && (
+            <p className="faint small buy-check">Antes de pagar mira el Oro que cuesta ese anuncio, en qué moneda está, los requisitos de Fuerza y Destreza y si una runa engarzada es la que hace cumplir el filtro.</p>
+          )}
         </div>
       </div>
 

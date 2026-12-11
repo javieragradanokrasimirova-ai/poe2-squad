@@ -6,6 +6,7 @@ import { Bilingual, SectionHead, ago, fmt, fmtDate } from "./ui";
 export const TRADE_SECTIONS = [
   ["avisos", "Avisos"],
   ["tasas", "Tasas"],
+  ["partido", "Comprar y vender"],
   ["piezas", "Piezas del Liche"],
   ["precios", "Precios"],
   ["movimientos", "Movimientos"],
@@ -24,6 +25,7 @@ export default function TradeView({ data }: { data: Dashboard }) {
       </div>
       <Alerts alerts={data.alerts} />
       <Rates data={data} />
+      <Tactics />
       <Searches items={data.searches.items} league={data.searches.league} />
       <Watch items={data.watch} divine={market.rates.divineToExalted} />
       <Movers items={data.movers} />
@@ -119,6 +121,34 @@ function Change({ value }: { value: number | null | undefined }) {
     <span className={`delta num ${value > 0.5 ? "up" : value < -0.5 ? "down" : ""}`} style={{ display: "inline-flex", alignItems: "center", gap: 2 }}>
       <Icon size={14} />{value > 0 ? "+" : ""}{fmt(value)} % en 7 días
     </span>
+  );
+}
+
+const BUYING = [
+  "Paga las mejoras de campaña con Orbes exaltados (Exalted Orb) y guarda los divinos: en ligas anteriores subieron los primeros días.",
+  "En compra instantánea el precio es fijo, pero cada anuncio cobra además su Oro (Gold). Míralo antes de pagar.",
+  "Gemas sin tallar, runas y esencias se compran en el Mercado de Divisas (Currency Exchange), no en trade2.",
+];
+
+const SELLING = [
+  "Busca objetos como el tuyo y ponlo al precio del tercero al quinto, no por debajo del primero. Si en la siguiente sesión sigue ahí, bájalo un 10–15 %.",
+  "Deja las ventas puestas antes de salir: con una pestaña de mercader se vende aunque estés desconectado.",
+  "Suele interesar a otros: niveles a hechizos de otros elementos, botas de 25 % o más con resistencias y joyería con resistencias, vida o Espíritu (Spirit).",
+];
+
+function Tactics() {
+  return (
+    <section className="section" id="partido">
+      <SectionHead kicker="Sacarle partido" title="Comprar y vender">Criterios de partida; ajústalos con lo que veas en la liga.</SectionHead>
+      <div className="grid g2" style={{ alignItems: "start" }}>
+        {([["Al comprar", BUYING], ["Para financiarte", SELLING]] as const).map(([title, items]) => (
+          <div className="panel panel-body" key={title}>
+            <p className="kicker" style={{ marginBottom: 8 }}>{title}</p>
+            <ul className="list">{items.map((t) => <li key={t}><Bilingual text={t} /></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 

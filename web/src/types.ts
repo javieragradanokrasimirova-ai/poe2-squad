@@ -93,7 +93,7 @@ export type TradeQuery = { filters?: Record<string, unknown>; [key: string]: unk
 
 export type StageBuy = {
   slot: string; icon: string; title: string; why: string; optional: boolean;
-  asks: string[]; query: TradeQuery; wide: TradeQuery;
+  asks: string[]; weighted: boolean; query: TradeQuery; wide: TradeQuery;
 };
 
 export type Stage = {
@@ -106,7 +106,13 @@ export type RouteUnique = {
   from: string; level: number | null; buy: boolean; query: TradeQuery; queryEs: TradeQuery;
 };
 
-export type Route = { reviewedOn: string; stages: Stage[]; uniques: RouteUnique[] };
+export type Route = {
+  reviewedOn: string;
+  /** [gem level, character level, Intelligence] for Essence Drain */
+  gem: { source: string; levels: [number, number, number][] } | null;
+  defenceNote: string;
+  stages: Stage[]; uniques: RouteUnique[];
+};
 
 export type Dashboard = {
   generatedAt: string;

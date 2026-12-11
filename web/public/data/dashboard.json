@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T16:41:32Z",
+  "generatedAt": "2026-12-11T17:01:23Z",
   "market": {
     "generatedAt": "2026-12-11T16:41:13Z",
     "league": "Standard",
@@ -2288,7 +2288,13 @@
         "icon": "prism-of-belief",
         "when": "Mapas",
         "verdict": "Objetivo",
-        "why": "Diamante corrupto con +1 a +3 niveles a una gema al azar. Para Drenar esencia (Essence Drain) puede superar a una joya rara, según la tirada y el escudo que pierdas. No entra en la Filacteria cristalina (Crystalline Phylactery).",
+        "why": "Diamante corrupto con +1 a +3 niveles a una gema al azar. Para Drenar esencia (Essence Drain) puede superar a una joya rara, según la tirada y el escudo que pierdas. No entra en la Filacteria cristalina (Crystalline Phylactery). La búsqueda ya filtra los que suben Drenar esencia.",
+        "stats": [
+          {
+            "id": "explicit.stat_448592698|139",
+            "min": 1
+          }
+        ],
         "level": null,
         "from": "m1"
       },
@@ -2355,6 +2361,12 @@
         "when": "Si te falta Espíritu",
         "verdict": "Situacional",
         "why": "Solo si la joya trae el modificador de Espíritu: cada notable asignada en su radio da +6–8 de Espíritu (Spirit) (antes +8–12) y el radio bajó un 30 % en 1.0. Solo compensa si te falta Espíritu para Presencia marchitante (Withering Presence): cuenta las notables del radio antes de comprarla.",
+        "stats": [
+          {
+            "id": "explicit.stat_3991877392",
+            "min": 6
+          }
+        ],
         "level": null,
         "from": "m2"
       }
@@ -2523,6 +2535,102 @@
   },
   "route": {
     "reviewedOn": "2026-12-11",
+    "gem": {
+      "source": "https://poe2db.tw/us/Essence_Drain",
+      "levels": [
+        [
+          3,
+          6,
+          14
+        ],
+        [
+          4,
+          10,
+          21
+        ],
+        [
+          5,
+          14,
+          28
+        ],
+        [
+          6,
+          18,
+          35
+        ],
+        [
+          7,
+          22,
+          41
+        ],
+        [
+          8,
+          26,
+          48
+        ],
+        [
+          9,
+          31,
+          57
+        ],
+        [
+          10,
+          36,
+          65
+        ],
+        [
+          11,
+          41,
+          74
+        ],
+        [
+          12,
+          46,
+          82
+        ],
+        [
+          13,
+          52,
+          92
+        ],
+        [
+          14,
+          58,
+          103
+        ],
+        [
+          15,
+          64,
+          113
+        ],
+        [
+          16,
+          66,
+          116
+        ],
+        [
+          17,
+          72,
+          126
+        ],
+        [
+          18,
+          78,
+          137
+        ],
+        [
+          19,
+          84,
+          147
+        ],
+        [
+          20,
+          90,
+          157
+        ]
+      ]
+    },
+    "defenceNote": "Puntos de defensa: 1 % de resistencia elemental vale 1, 1 % al caos 1,5, 10 de vida 3 y 10 de Inteligencia 2. Algunas búsquedas de joyería cuentan también el escudo y el Espíritu (10 valen 5).",
     "stages": [
       {
         "id": "a1",
@@ -2570,6 +2678,7 @@
             "asks": [
               "niveles a hechizos o a hechizos de caos 1 o más"
             ],
+            "weighted": false,
             "query": {
               "status": {
                 "option": "securable"
@@ -2666,6 +2775,7 @@
             "asks": [
               "niveles a hechizos o a hechizos de caos 2 o más"
             ],
+            "weighted": false,
             "query": {
               "status": {
                 "option": "securable"
@@ -2762,6 +2872,7 @@
             "asks": [
               "velocidad de movimiento 15 % o más"
             ],
+            "weighted": false,
             "query": {
               "status": {
                 "option": "securable"
@@ -2850,9 +2961,9 @@
             "why": "El arma es lo que más daño da. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.",
             "optional": false,
             "asks": [
-              "niveles a hechizos o a hechizos de caos 2 o más",
-              "velocidad de lanzamiento 13 % o más"
+              "niveles a hechizos o a hechizos de caos 2 o más"
             ],
+            "weighted": false,
             "query": {
               "status": {
                 "option": "securable"
@@ -2878,20 +2989,6 @@
                       "id": "explicit.stat_4226189338",
                       "value": {
                         "min": 2
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "count",
-                  "value": {
-                    "min": 1
-                  },
-                  "filters": [
-                    {
-                      "id": "explicit.stat_2891184298",
-                      "value": {
-                        "min": 13
                       }
                     }
                   ]
@@ -2962,8 +3059,9 @@
             "optional": false,
             "asks": [
               "40 de escudo en la pieza o más",
-              "al menos 1 de estas: niveles a todos los hechizos 1 o más; velocidad de lanzamiento 13 % o más; resistencias elementales sumadas 15 % o más"
+              "al menos 1 de estas: niveles a todos los hechizos 1 o más; resistencias elementales sumadas 15 % o más; resistencia al caos 8 % o más"
             ],
+            "weighted": false,
             "query": {
               "status": {
                 "option": "securable"
@@ -2986,15 +3084,15 @@
                       }
                     },
                     {
-                      "id": "explicit.stat_2891184298",
-                      "value": {
-                        "min": 13
-                      }
-                    },
-                    {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
                         "min": 15
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 8
                       }
                     }
                   ]
@@ -3059,8 +3157,9 @@
             "optional": false,
             "asks": [
               "90 de escudo en la pieza o más",
-              "al menos 1 de estas: resistencias elementales sumadas 15 % o más; vida 25 o más"
+              "15 puntos de defensa o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -3071,21 +3170,33 @@
                   "filters": []
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 1
+                    "min": 15
                   },
                   "filters": [
                     {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
-                        "min": 15
+                        "weight": 1
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "weight": 1.5
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_life",
                       "value": {
-                        "min": 25
+                        "weight": 0.3
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_intelligence",
+                      "value": {
+                        "weight": 0.2
                       }
                     }
                   ]
@@ -3150,8 +3261,10 @@
             "optional": false,
             "asks": [
               "velocidad de movimiento 20 % o más",
-              "al menos 1 de estas: resistencias elementales sumadas 10 % o más; vida 20 o más; escudo de energía 15 o más"
+              "30 de escudo en la pieza o más",
+              "10 puntos de defensa o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -3169,27 +3282,33 @@
                   ]
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 1
+                    "min": 10
                   },
                   "filters": [
                     {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
-                        "min": 10
+                        "weight": 1
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "weight": 1.5
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_life",
                       "value": {
-                        "min": 20
+                        "weight": 0.3
                       }
                     },
                     {
-                      "id": "pseudo.pseudo_total_energy_shield",
+                      "id": "pseudo.pseudo_total_intelligence",
                       "value": {
-                        "min": 15
+                        "weight": 0.2
                       }
                     }
                   ]
@@ -3203,6 +3322,13 @@
                     },
                     "rarity": {
                       "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 30
                     }
                   }
                 }
@@ -3235,6 +3361,13 @@
                       "option": "nonunique"
                     }
                   }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 15
+                    }
+                  }
                 }
               }
             }
@@ -3262,13 +3395,13 @@
           {
             "slot": "wand",
             "icon": "wand",
-            "title": "Varita de +2 más rápida",
+            "title": "Varita de +2 (si no la tienes)",
             "why": "El mayor salto de daño. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.",
             "optional": false,
             "asks": [
-              "niveles a hechizos o a hechizos de caos 2 o más",
-              "velocidad de lanzamiento 16 % o más"
+              "niveles a hechizos o a hechizos de caos 2 o más"
             ],
+            "weighted": false,
             "query": {
               "status": {
                 "option": "securable"
@@ -3294,20 +3427,6 @@
                       "id": "explicit.stat_4226189338",
                       "value": {
                         "min": 2
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "count",
-                  "value": {
-                    "min": 1
-                  },
-                  "filters": [
-                    {
-                      "id": "explicit.stat_2891184298",
-                      "value": {
-                        "min": 16
                       }
                     }
                   ]
@@ -3378,8 +3497,9 @@
             "optional": false,
             "asks": [
               "55 de escudo en la pieza o más",
-              "al menos 1 de estas: niveles a todos los hechizos 1 o más; velocidad de lanzamiento 16 % o más; resistencias elementales sumadas 20 % o más"
+              "al menos 1 de estas: niveles a todos los hechizos 1 o más; resistencias elementales sumadas 20 % o más; resistencia al caos 8 % o más"
             ],
+            "weighted": false,
             "query": {
               "status": {
                 "option": "securable"
@@ -3402,15 +3522,15 @@
                       }
                     },
                     {
-                      "id": "explicit.stat_2891184298",
-                      "value": {
-                        "min": 16
-                      }
-                    },
-                    {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
                         "min": 20
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 8
                       }
                     }
                   ]
@@ -3476,8 +3596,9 @@
             "asks": [
               "velocidad de movimiento 20 % o más",
               "45 de escudo en la pieza o más",
-              "al menos 1 de estas: resistencias elementales sumadas 15 % o más; resistencia al caos 8 % o más; vida 25 o más"
+              "15 puntos de defensa o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -3495,27 +3616,33 @@
                   ]
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 1
+                    "min": 15
                   },
                   "filters": [
                     {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
-                        "min": 15
+                        "weight": 1
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_chaos_resistance",
                       "value": {
-                        "min": 8
+                        "weight": 1.5
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_life",
                       "value": {
-                        "min": 25
+                        "weight": 0.3
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_intelligence",
+                      "value": {
+                        "weight": 0.2
                       }
                     }
                   ]
@@ -3586,8 +3713,9 @@
             "why": "La forma más barata de cerrar huecos.",
             "optional": false,
             "asks": [
-              "al menos 2 de estas: resistencias elementales sumadas 30 % o más; resistencia al caos 10 % o más; vida 30 o más"
+              "45 puntos de defensa o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -3598,27 +3726,39 @@
                   "filters": []
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 2
+                    "min": 45
                   },
                   "filters": [
                     {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
-                        "min": 30
+                        "weight": 1
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_chaos_resistance",
                       "value": {
-                        "min": 10
+                        "weight": 1.5
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_life",
                       "value": {
-                        "min": 30
+                        "weight": 0.3
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_intelligence",
+                      "value": {
+                        "weight": 0.2
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_energy_shield",
+                      "value": {
+                        "weight": 0.5
                       }
                     }
                   ]
@@ -3714,8 +3854,9 @@
             "optional": false,
             "asks": [
               "180 de escudo en la pieza o más",
-              "al menos 1 de estas: resistencias elementales sumadas 25 % o más; resistencia al caos 8 % o más; vida 40 o más"
+              "30 puntos de defensa o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -3726,27 +3867,33 @@
                   "filters": []
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 1
+                    "min": 30
                   },
                   "filters": [
                     {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
-                        "min": 25
+                        "weight": 1
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_chaos_resistance",
                       "value": {
-                        "min": 8
+                        "weight": 1.5
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_life",
                       "value": {
-                        "min": 40
+                        "weight": 0.3
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_intelligence",
+                      "value": {
+                        "weight": 0.2
                       }
                     }
                   ]
@@ -3810,8 +3957,9 @@
             "why": "Acércate al 75 %.",
             "optional": false,
             "asks": [
-              "al menos 2 de estas: resistencias elementales sumadas 40 % o más; resistencia al caos 12 % o más; vida 40 o más"
+              "60 puntos de defensa o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -3822,27 +3970,39 @@
                   "filters": []
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 2
+                    "min": 60
                   },
                   "filters": [
                     {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
-                        "min": 40
+                        "weight": 1
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_chaos_resistance",
                       "value": {
-                        "min": 12
+                        "weight": 1.5
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_life",
                       "value": {
-                        "min": 40
+                        "weight": 0.3
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_intelligence",
+                      "value": {
+                        "weight": 0.2
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_energy_shield",
+                      "value": {
+                        "weight": 0.5
                       }
                     }
                   ]
@@ -3918,9 +4078,9 @@
             "why": "Si matas lento.",
             "optional": true,
             "asks": [
-              "niveles a hechizos o a hechizos de caos 3 o más",
-              "velocidad de lanzamiento 16 % o más"
+              "niveles a hechizos o a hechizos de caos 3 o más"
             ],
+            "weighted": false,
             "query": {
               "status": {
                 "option": "securable"
@@ -3946,20 +4106,6 @@
                       "id": "explicit.stat_4226189338",
                       "value": {
                         "min": 3
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "count",
-                  "value": {
-                    "min": 1
-                  },
-                  "filters": [
-                    {
-                      "id": "explicit.stat_2891184298",
-                      "value": {
-                        "min": 16
                       }
                     }
                   ]
@@ -4029,8 +4175,9 @@
             "why": "Barato y tapa huecos.",
             "optional": false,
             "asks": [
-              "al menos 2 de estas: resistencias elementales sumadas 30 % o más; vida 40 o más; resistencia al caos 10 % o más"
+              "45 puntos de defensa o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -4041,27 +4188,33 @@
                   "filters": []
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 2
+                    "min": 45
                   },
                   "filters": [
                     {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
-                        "min": 30
-                      }
-                    },
-                    {
-                      "id": "pseudo.pseudo_total_life",
-                      "value": {
-                        "min": 40
+                        "weight": 1
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_chaos_resistance",
                       "value": {
-                        "min": 10
+                        "weight": 1.5
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "weight": 0.3
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_intelligence",
+                      "value": {
+                        "weight": 0.2
                       }
                     }
                   ]
@@ -4158,8 +4311,9 @@
             "optional": false,
             "asks": [
               "100 de escudo en la pieza o más",
-              "al menos 1 de estas: resistencias elementales sumadas 25 % o más; resistencia al caos 10 % o más; vida 40 o más"
+              "35 puntos de defensa o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -4170,27 +4324,33 @@
                   "filters": []
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 1
+                    "min": 35
                   },
                   "filters": [
                     {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
-                        "min": 25
+                        "weight": 1
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_chaos_resistance",
                       "value": {
-                        "min": 10
+                        "weight": 1.5
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_life",
                       "value": {
-                        "min": 40
+                        "weight": 0.3
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_intelligence",
+                      "value": {
+                        "weight": 0.2
                       }
                     }
                   ]
@@ -4255,8 +4415,9 @@
             "optional": false,
             "asks": [
               "60 de escudo en la pieza o más",
-              "al menos 1 de estas: resistencias elementales sumadas 25 % o más; resistencia al caos 10 % o más; vida 40 o más"
+              "35 puntos de defensa o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -4267,27 +4428,33 @@
                   "filters": []
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 1
+                    "min": 35
                   },
                   "filters": [
                     {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
-                        "min": 25
+                        "weight": 1
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_chaos_resistance",
                       "value": {
-                        "min": 10
+                        "weight": 1.5
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_life",
                       "value": {
-                        "min": 40
+                        "weight": 0.3
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_intelligence",
+                      "value": {
+                        "weight": 0.2
                       }
                     }
                   ]
@@ -4351,8 +4518,9 @@
             "why": "Defensa barata.",
             "optional": false,
             "asks": [
-              "al menos 1 de estas: resistencias elementales sumadas 30 % o más; escudo de energía 40 o más; Espíritu 30 o más"
+              "35 puntos de defensa o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -4363,33 +4531,57 @@
                   "filters": []
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 1
+                    "min": 35
                   },
                   "filters": [
                     {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
-                        "min": 30
+                        "weight": 1
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "weight": 1.5
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "weight": 0.3
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_intelligence",
+                      "value": {
+                        "weight": 0.2
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_energy_shield",
                       "value": {
-                        "min": 40
+                        "weight": 0.5
                       }
                     },
                     {
                       "id": "explicit.stat_3981240776",
                       "value": {
-                        "min": 30
+                        "weight": 0.5
                       }
                     },
                     {
                       "id": "explicit.stat_2704225257",
                       "value": {
-                        "min": 30
+                        "weight": 0.5
+                      }
+                    },
+                    {
+                      "id": "implicit.stat_3981240776",
+                      "value": {
+                        "weight": 0.5
                       }
                     }
                   ]
@@ -4416,6 +4608,38 @@
                 {
                   "type": "and",
                   "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 15
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_energy_shield",
+                      "value": {
+                        "min": 25
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_3981240776",
+                      "value": {
+                        "min": 15
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_2704225257",
+                      "value": {
+                        "min": 15
+                      }
+                    }
+                  ]
                 }
               ],
               "filters": {
@@ -4440,8 +4664,9 @@
             "optional": false,
             "asks": [
               "resistencia al caos 12 % o más",
-              "al menos 1 de estas: resistencias elementales sumadas 30 % o más; vida 40 o más"
+              "40 puntos de defensa o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -4459,21 +4684,33 @@
                   ]
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 1
+                    "min": 40
                   },
                   "filters": [
                     {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
-                        "min": 30
+                        "weight": 1
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "weight": 1.5
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_life",
                       "value": {
-                        "min": 40
+                        "weight": 0.3
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_intelligence",
+                      "value": {
+                        "weight": 0.2
                       }
                     }
                   ]
@@ -4553,8 +4790,9 @@
             "asks": [
               "niveles a todos los hechizos 1 o más",
               "90 de escudo en la pieza o más",
-              "al menos 1 de estas: velocidad de lanzamiento 16 % o más; resistencias elementales sumadas 20 % o más"
+              "al menos 1 de estas: resistencias elementales sumadas 20 % o más; resistencia al caos 10 % o más"
             ],
+            "weighted": false,
             "query": {
               "status": {
                 "option": "securable"
@@ -4578,15 +4816,15 @@
                   },
                   "filters": [
                     {
-                      "id": "explicit.stat_2891184298",
-                      "value": {
-                        "min": 16
-                      }
-                    },
-                    {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
                         "min": 20
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 10
                       }
                     }
                   ]
@@ -4658,8 +4896,9 @@
             "optional": false,
             "asks": [
               "niveles a hechizos o a hechizos de caos 3 o más",
-              "al menos 1 de estas: velocidad de lanzamiento 19 % o más; magnitud de Marchitamiento 19 % o más"
+              "al menos 1 de estas: velocidad de lanzamiento 19 % o más; magnitud de Marchitamiento 19 % o más; magnitud de maldiciones 19 % o más; daño degenerativo 60 % o más"
             ],
+            "weighted": false,
             "query": {
               "status": {
                 "option": "securable"
@@ -4705,6 +4944,24 @@
                       "id": "explicit.stat_3973629633",
                       "value": {
                         "min": 19
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_2353576063",
+                      "value": {
+                        "min": 19
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_967627487",
+                      "value": {
+                        "min": 60
+                      }
+                    },
+                    {
+                      "id": "desecrated.stat_967627487",
+                      "value": {
+                        "min": 60
                       }
                     }
                   ]
@@ -4775,8 +5032,9 @@
             "optional": false,
             "asks": [
               "300 de escudo en la pieza o más",
-              "al menos 1 de estas: resistencias elementales sumadas 25 % o más; resistencia al caos 10 % o más; vida 50 o más"
+              "40 puntos de defensa o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -4787,27 +5045,33 @@
                   "filters": []
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 1
+                    "min": 40
                   },
                   "filters": [
                     {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
-                        "min": 25
+                        "weight": 1
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_chaos_resistance",
                       "value": {
-                        "min": 10
+                        "weight": 1.5
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_life",
                       "value": {
-                        "min": 50
+                        "weight": 0.3
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_intelligence",
+                      "value": {
+                        "weight": 0.2
                       }
                     }
                   ]
@@ -4873,6 +5137,7 @@
             "asks": [
               "al menos 2 de estas: daño de caos 8 % o más; escudo máximo aumentado 12 % o más; magnitud de Marchitamiento 6 % o más; daño de hechizos 8 % o más; velocidad de lanzamiento 2 % o más"
             ],
+            "weighted": false,
             "query": {
               "status": {
                 "option": "securable"
@@ -5024,8 +5289,9 @@
             "optional": false,
             "asks": [
               "niveles a hechizos o a hechizos de caos 4 o más",
-              "al menos 1 de estas: velocidad de lanzamiento 19 % o más; magnitud de Marchitamiento 25 % o más"
+              "al menos 1 de estas: velocidad de lanzamiento 19 % o más; magnitud de Marchitamiento 25 % o más; magnitud de maldiciones 19 % o más; daño degenerativo 70 % o más"
             ],
+            "weighted": false,
             "query": {
               "status": {
                 "option": "securable"
@@ -5071,6 +5337,24 @@
                       "id": "explicit.stat_3973629633",
                       "value": {
                         "min": 25
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_2353576063",
+                      "value": {
+                        "min": 19
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_967627487",
+                      "value": {
+                        "min": 70
+                      }
+                    },
+                    {
+                      "id": "desecrated.stat_967627487",
+                      "value": {
+                        "min": 70
                       }
                     }
                   ]
@@ -5140,9 +5424,10 @@
             "why": "Para Presencia marchitante (Withering Presence).",
             "optional": false,
             "asks": [
-              "Espíritu 30 o más",
+              "Espíritu 30 o más sumando el implícito",
               "al menos 1 de estas: niveles a todos los hechizos 1 o más; resistencias elementales sumadas 30 % o más; escudo de energía 40 o más; resistencia al caos 12 % o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -5153,21 +5438,27 @@
                   "filters": []
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 1
+                    "min": 30
                   },
                   "filters": [
                     {
                       "id": "explicit.stat_3981240776",
                       "value": {
-                        "min": 30
+                        "weight": 1
                       }
                     },
                     {
                       "id": "explicit.stat_2704225257",
                       "value": {
-                        "min": 30
+                        "weight": 1
+                      }
+                    },
+                    {
+                      "id": "implicit.stat_3981240776",
+                      "value": {
+                        "weight": 1
                       }
                     }
                   ]
@@ -5271,8 +5562,9 @@
             "asks": [
               "velocidad de movimiento 30 % o más",
               "100 de escudo en la pieza o más",
-              "al menos 1 de estas: resistencias elementales sumadas 25 % o más; resistencia al caos 12 % o más; vida 50 o más"
+              "30 puntos de defensa o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -5290,27 +5582,33 @@
                   ]
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 1
+                    "min": 30
                   },
                   "filters": [
                     {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
-                        "min": 25
+                        "weight": 1
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_chaos_resistance",
                       "value": {
-                        "min": 12
+                        "weight": 1.5
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_life",
                       "value": {
-                        "min": 50
+                        "weight": 0.3
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_intelligence",
+                      "value": {
+                        "weight": 0.2
                       }
                     }
                   ]
@@ -5382,8 +5680,9 @@
             "optional": false,
             "asks": [
               "170 de escudo en la pieza o más",
-              "al menos 1 de estas: resistencias elementales sumadas 30 % o más; resistencia al caos 15 % o más; vida 60 o más"
+              "45 puntos de defensa o más"
             ],
+            "weighted": true,
             "query": {
               "status": {
                 "option": "securable"
@@ -5394,27 +5693,33 @@
                   "filters": []
                 },
                 {
-                  "type": "count",
+                  "type": "weight2",
                   "value": {
-                    "min": 1
+                    "min": 45
                   },
                   "filters": [
                     {
                       "id": "pseudo.pseudo_total_elemental_resistance",
                       "value": {
-                        "min": 30
+                        "weight": 1
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_chaos_resistance",
                       "value": {
-                        "min": 15
+                        "weight": 1.5
                       }
                     },
                     {
                       "id": "pseudo.pseudo_total_life",
                       "value": {
-                        "min": 60
+                        "weight": 0.3
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_intelligence",
+                      "value": {
+                        "weight": 0.2
                       }
                     }
                   ]
@@ -5517,7 +5822,7 @@
         "icon": "prism-of-belief",
         "slot": "Joya (Diamante)",
         "verdict": "Objetivo",
-        "why": "Diamante corrupto con +1 a +3 niveles a una gema al azar. Para Drenar esencia (Essence Drain) puede superar a una joya rara, según la tirada y el escudo que pierdas. No entra en la Filacteria cristalina (Crystalline Phylactery).",
+        "why": "Diamante corrupto con +1 a +3 niveles a una gema al azar. Para Drenar esencia (Essence Drain) puede superar a una joya rara, según la tirada y el escudo que pierdas. No entra en la Filacteria cristalina (Crystalline Phylactery). La búsqueda ya filtra los que suben Drenar esencia.",
         "when": "Mapas",
         "from": "m1",
         "level": null,
@@ -5530,7 +5835,14 @@
           "stats": [
             {
               "type": "and",
-              "filters": []
+              "filters": [
+                {
+                  "id": "explicit.stat_448592698|139",
+                  "value": {
+                    "min": 1
+                  }
+                }
+              ]
             }
           ]
         },
@@ -5542,7 +5854,14 @@
           "stats": [
             {
               "type": "and",
-              "filters": []
+              "filters": [
+                {
+                  "id": "explicit.stat_448592698|139",
+                  "value": {
+                    "min": 1
+                  }
+                }
+              ]
             }
           ]
         }
@@ -5746,7 +6065,14 @@
           "stats": [
             {
               "type": "and",
-              "filters": []
+              "filters": [
+                {
+                  "id": "explicit.stat_3991877392",
+                  "value": {
+                    "min": 6
+                  }
+                }
+              ]
             }
           ]
         },
@@ -5758,7 +6084,14 @@
           "stats": [
             {
               "type": "and",
-              "filters": []
+              "filters": [
+                {
+                  "id": "explicit.stat_3991877392",
+                  "value": {
+                    "min": 6
+                  }
+                }
+              ]
             }
           ]
         }
