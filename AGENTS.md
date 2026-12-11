@@ -1,6 +1,6 @@
 # AGENTS.md — PoE2 Squad (Conquistadores de Wraeclast 1.0)
 
-Guía operativa obligatoria para todos los chats especialistas e hilos ayudantes que trabajen en este repositorio.
+Reglas obligatorias para el chat gestor, sus ayudantes y el barrido programado. Este es el único archivo de reglas.
 
 ## 1. Protocolo Estricto «Cero PoE1»
 - Este proyecto cubre **exclusivamente Path of Exile 2 (Parche 1.0 · Conquistadores de Wraeclast / Conquerors of Wraeclast)**.
@@ -11,31 +11,42 @@ Guía operativa obligatoria para todos los chats especialistas e hilos ayudantes
   python scripts/validate_poe2_only.py; python scripts/build_dashboard_data.py
   ```
 
-## 2. Fuente de Verdad del Parche 1.0
-- Lee las notas completas locales (solo lectura) en:
-  `C:\Users\Javi\.t3\projects\personal\poe2-patch-notes\public\ai\` (capítulos `01` a `13` y `poe2-1.0-completo.md`) y `public\data\patch-notes.json` (incluyendo *El Maestro de Armas*).
-- URL pública: `https://poe2-notas.pages.dev/llms.txt`.
-- Nombra siempre las entidades en **español con el nombre inglés oficial entre paréntesis** para facilitar búsquedas en `pathofexile.com/trade2`.
+## 2. Qué se considera verdad
+Orden de autoridad. Una fuente de abajo nunca contradice a una de arriba:
+1. Notas oficiales 1.0 locales (solo lectura): `C:\Users\Javi\.t3\projects\personal\poe2-patch-notes\public\ai\` (capítulos `01` a `13`) y `public\data\patch-notes.json`. URL pública: `https://poe2-notas.pages.dev/llms.txt`.
+2. Exportación oficial del árbol de GGG (`grindinggear/poe2-skilltree-export`).
+3. PoE2DB. Muchos valores aún pueden ser anteriores a la 1.0.
+4. Datos de ladder de ligas anteriores: dicen qué se jugó, no qué funciona en 1.0.
+5. Guías de autores y opinión de la comunidad.
 
-## 3. Política de Modelos (Reglas del Usuario)
-- **PROHIBIDO `gpt-6.2-astra`** (baneado explícitamente por consumo de cuota y baja calidad).
-- **Modelos permitidos en Codex:**
-  - Tareas rápidas, radar, síntesis, UI o ayudantes paralelos: `gpt-6-astra` (`reasoningEffort: "medium"`).
-  - Análisis cuantitativo profundo, profit-crafting y theorycrafting de builds: `gpt-6.2-sol` (o `gpt-6.1-sol` para rutinas frecuentes más ligeras).
-- **Pre-filtro mecánico gratuito (opcional):** `opencode/deepseek-v4.1-flash-free` (`agent: "build"`) para limpiar/etiquetar ruido bruto de RSS/vídeos antes de pasárselo a GPT.
-- **No delegar a Claude ni a Antigravity/Gemini** salvo que Javi lo autorice expresamente en el futuro.
-- **Lanzar hilos ayudantes:** Cualquier chat especialista puede lanzar `delegate_task` (`codex`/`gpt-6-astra` o `opencode`) si una investigación grande se beneficia de paralelismo, manteniendo cada informe actualizado en `reports/` + validado con `validate_poe2_only.py`.
+- Cada afirmación sobre la build es **confirmada**, **refutada** o **sin verificar**, con su fuente. Lo que no tiene fuente no se presenta como dato.
+- `knowledge/liche.md` registra lo ya decidido. Léelo antes de opinar. Para cambiar una decisión hace falta una fuente de igual o mayor autoridad, o una prueba dentro del juego, y se anota allí.
+- Nombra siempre las entidades en **español con el nombre inglés oficial entre paréntesis** para facilitar búsquedas en `trade2`.
 
-## 4. Memoria Compartida y Roles de los 3 Chats Especialistas
-La memoria persistente vive en archivos del repo (`data/*.json`, `reports/*.md|json`, `knowledge/`), nunca en historiales interminables:
-- **`📡 Radar Meta & Mercado` (`gpt-6-astra`):** Lee `data/market_latest.json`, `data/opportunities.json`, `data/community_latest.json`. Actualiza `reports/community-radar-launch.*` y dispara alertas de nichos/spikes. Los barridos programados deben usar `freshSession: true` para no inflar tokens.
-- **`⚒️ Crafting & Trade` (`gpt-6.2-sol`):** Asistente rápido de tasación, *Merchant's Tabs*, *Currency Exchange* (midiendo siempre **eficiencia de Oro / Divines por 10k Gold**), *Reforja Fracturada de Castillos*, bases Actos 5–6 y búsquedas en `trade2`. Actualiza `reports/day1-trade-playbook.*` y `data/live_searches.json`.
-- **`⚔️ Mi Personaje 1.0` (`gpt-6.2-sol`):** Progresión de campaña, upgrades por presupuesto, mapas seguros (cuidado con mapas *fail-on-death* de 1.0), rotación de **Comandantes del Atlas** y farmeo de Oro con builds de **<= 4-5 botones activos**. Actualiza `reports/starter-1.0-verdict.*` (guía **solo del Liche de Drenar esencia y Contagio**; la web la pinta tal cual, respetando su esquema JSON).
+## 3. Quién hace qué
+- **Chat gestor (Claude Sonnet 5.5):** el único que edita la guía, la web y las reglas, y el único que hace commit de ellas. Decide los desacuerdos según la sección 2.
+- **Ayudantes:** investigan o revisan y escriben su informe en `work/research/` (sin versionar). No editan nada más ni hacen commit.
+- **Barrido programado (cada 3 h, `freshSession: true`):** solo `data/` y `reports/community-radar-launch.*`.
+- La memoria vive en el repo (`knowledge/`, `reports/`, `data/`), no en historiales de chat.
 
-## 5. Web y Avisos (`data/alerts.json`)
-La web tiene solo dos vistas: **Mi Liche** (la guía de `reports/starter-1.0-verdict.json` + árbol 1.0) y **Comercio** (avisos, tasas, búsquedas `trade2`, precios). No añadas secciones internas (agentes, modelos, auditorías).
-- **Avisos:** cualquier chat que detecte algo explotable *ahora* añade una entrada a `data/alerts.json` → `alerts[]` con: `id` (único, kebab-case), `urgency` (`alta` | `media` | `baja`), `category` (`build`, `crafting`, `mercado`, `liga`…), `title`, `why`, `action` (qué hacer, en una frase), `items` (`[{"es","en"}]`), `tradeUrl` (o `null`), `createdAt` y `expiresAt` (ISO 8601 con zona). Los caducados se ocultan solos; borra los obsoletos al pasar. Sin emojis.
-- **Árbol de pasivas:** `python scripts/build_tree_data.py` regenera `web/public/data/tree-1.0.json` y el sprite desde la exportación oficial de GGG (`grindinggear/poe2-skilltree-export`, ref fijada en `EXPORT_REF`). Si cambias notables o etapas, actualiza a la vez `STAGES` del script y `tree.notables` del informe.
-- **Fichas al pasar el ratón (PoE2DB):** `python scripts/build_tooltips.py` regenera `web/public/data/tooltips.json` con la ficha en español de PoE2DB de cada gema, único, base y pasiva que nombra la guía, más los cambios 1.0 sacados de las notas. Ejecútalo tras editar la guía. Usa los nombres oficiales en español de PoE2DB.
-- **Enlaces trade2:** las búsquedas sin guardar van como `…/trade2/search/poe2/<liga>?q=<JSON>` (`scripts/trade2_links.py`). Nunca metas la consulta comprimida en la ruta: trade2 solo acepta ahí IDs de búsquedas guardadas.
+## 4. Modelos (reglas del usuario)
+- **PROHIBIDO `gpt-6.2-astra`.**
+- Codex: `gpt-6-astra` (`reasoningEffort: "medium"`) para tareas rápidas, radar y síntesis; `gpt-6.2-sol` (o `gpt-6.1-sol`) para análisis profundo de builds, mercado y crafteo.
+- Opcional: `opencode/deepseek-v4.1-flash-free` (`agent: "build"`) para limpiar ruido.
+- Claude: el gestor es `claude-sonnet-5-5`; `claude-opus-5-5` solo para arquitectura o diseño pesados.
+- No usar Antigravity/Gemini.
+
+## 5. El jugador
+- Estándar con comercio. Viernes de estreno largo; entre semana, sesiones cortas.
+- **Solo el Liche de Drenar esencia y Contagio**, con 4–5 botones activos como máximo.
+- En el mercado cuenta la **eficiencia de Oro (Divinos por cada 10k de Oro)**.
+- La red de clase bloquea `pathofexile.com`: no des por probado un enlace `trade2` que no hayas podido abrir.
+
+## 6. Web, datos y avisos
+La web tiene solo dos vistas: **Mi Liche** (la guía de `reports/starter-1.0-verdict.json` + árbol 1.0) y **Comercio** (avisos, tasas, búsquedas `trade2`, precios). No añadas secciones internas (agentes, modelos, auditorías). Sin emojis.
+- **Avisos:** lo explotable *ahora* va a `data/alerts.json` → `alerts[]` con: `id` (único, kebab-case), `urgency` (`alta` | `media` | `baja`), `category` (`build`, `crafting`, `mercado`, `liga`…), `title`, `why`, `action` (qué hacer, en una frase), `items` (`[{"es","en"}]`), `tradeUrl` (o `null`), `createdAt` y `expiresAt` (ISO 8601 con zona). Los caducados se ocultan solos; borra los obsoletos al pasar.
+- **Árbol de pasivas:** `python scripts/build_tree_data.py` regenera `web/public/data/tree-1.0.json` y el sprite (ref fijada en `EXPORT_REF`). Si cambias notables o etapas, actualiza a la vez `STAGES` del script y `tree.notables` del informe.
+- **Fichas al pasar el ratón (PoE2DB):** `python scripts/build_tooltips.py` regenera `web/public/data/tooltips.json`. Ejecútalo tras editar la guía. Usa los nombres oficiales en español de PoE2DB.
+- **Enlaces trade2:** las búsquedas sin guardar van como `…/trade2/search/poe2/<liga>?q=<JSON>` (`scripts/trade2_links.py`). Nunca metas la consulta comprimida en la ruta.
+- **Refresco de precios:** el Worker de Cloudflare `infra/price-cron/` lanza el workflow cada 20 min. Haz `git pull --rebase` antes de cada push.
 - Tras tocar la web: `npm --prefix web run build`.
