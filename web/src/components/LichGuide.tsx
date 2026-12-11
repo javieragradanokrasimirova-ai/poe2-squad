@@ -306,7 +306,7 @@ function Gear({ guide }: { guide: Guide }) {
           <p><Bilingual text={g.runes} /></p>
         </div>
         <div className="panel panel-body">
-          <p className="kicker" style={{ marginBottom: 8 }}>Frascos y amuletos</p>
+          <p className="kicker" style={{ marginBottom: 8 }}>Frascos, viales y amuleto</p>
           <p><Bilingual text={g.flasks} /></p>
         </div>
       </div>

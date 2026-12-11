@@ -34,7 +34,8 @@ SKIP = {"Move", "Life Flask", "Dodge Roll", "Jewel Socket"}
 # Extra entities the guide mentions in prose or that the trade view links to.
 EXTRA = ["Withered Wand", "Magus Tiara", "Havoc Raiment", "Sapphire", "Lapis Amulet", "Sapphire Ring",
          "Amethyst Ring", "Chaos Bolt", "Withering Disintegration", "Swift Affliction II", "Eldritch Battery", "Chaos Inoculation",
-         "Rupture the Soul", "Incessant Cacophony", "Legacy of Lifesprig"]
+         "Rupture the Soul", "Incessant Cacophony", "Legacy of Lifesprig", "Soul Core of Tacati",
+         "Soul Core of Citaqualotl", "Soul Core of Vizoma", "Iron Rune", "Diamond"]
 
 
 def guide_names(guide):

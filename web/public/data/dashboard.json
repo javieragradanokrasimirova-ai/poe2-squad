@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:56:21Z",
+  "generatedAt": "2026-12-11T09:18:58Z",
   "market": {
     "generatedAt": "2026-12-11T07:23:27Z",
     "league": "Standard",
@@ -1098,9 +1098,9 @@
       },
       {
         "id": "lich-jewel",
-        "name": "Joya · Zafiro (Sapphire)",
+        "name": "Joya · Zafiro (Sapphire) con 2 modificadores útiles",
         "pillar": "L",
-        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A8%7D%7D%7D%7D%2C%22type%22%3A%22Sapphire%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%2C%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A2%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_736967255%22%2C%22value%22%3A%7B%22min%22%3A8%7D%7D%2C%7B%22id%22%3A%22explicit.stat_2482852589%22%2C%22value%22%3A%7B%22min%22%3A12%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3973629633%22%2C%22value%22%3A%7B%22min%22%3A6%7D%7D%2C%7B%22id%22%3A%22explicit.stat_2974417149%22%2C%22value%22%3A%7B%22min%22%3A8%7D%7D%2C%7B%22id%22%3A%22explicit.stat_2891184298%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A8%7D%7D%7D%7D%2C%22type%22%3A%22Sapphire%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
         "query": {
           "status": {
             "option": "securable"
@@ -1109,6 +1109,44 @@
             {
               "type": "and",
               "filters": []
+            },
+            {
+              "type": "count",
+              "value": {
+                "min": 2
+              },
+              "filters": [
+                {
+                  "id": "explicit.stat_736967255",
+                  "value": {
+                    "min": 8
+                  }
+                },
+                {
+                  "id": "explicit.stat_2482852589",
+                  "value": {
+                    "min": 12
+                  }
+                },
+                {
+                  "id": "explicit.stat_3973629633",
+                  "value": {
+                    "min": 6
+                  }
+                },
+                {
+                  "id": "explicit.stat_2974417149",
+                  "value": {
+                    "min": 8
+                  }
+                },
+                {
+                  "id": "explicit.stat_2891184298",
+                  "value": {
+                    "min": 2
+                  }
+                }
+              ]
             }
           ],
           "filters": {
@@ -1129,9 +1167,77 @@
           },
           "type": "Sapphire"
         },
-        "filtersSummary": "Zafiro raro",
-        "why": "Escudo de energía % y daño de caos. La mejor va a la Filacteria cristalina.",
+        "filtersSummary": "Zafiro raro con 2 de: daño de caos, escudo %, Marchitamiento, daño de hechizos, velocidad de lanzamiento",
+        "why": "La mejor va a la Filacteria cristalina, que duplica sus valores.",
         "targetMaxPrice": "8 Exalted",
+        "goldCostWarning": "Comprueba el Oro que cobra el Tab de mercader antes de comprar.",
+        "requiresLaunch": false,
+        "availableInSelectedLeague": true,
+        "source": "curated"
+      },
+      {
+        "id": "lich-prism-of-belief",
+        "name": "Prism of Belief · +niveles a una gema",
+        "pillar": "U",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%7D%2C%22name%22%3A%22Prism%20of%20Belief%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
+        "query": {
+          "status": {
+            "option": "securable"
+          },
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ],
+          "filters": {
+            "type_filters": {
+              "filters": {
+                "rarity": {
+                  "option": "unique"
+                }
+              }
+            }
+          },
+          "name": "Prism of Belief"
+        },
+        "filtersSummary": "Diamante único Prism of Belief",
+        "why": "Da +1 a +3 niveles a una gema al azar: busca a mano los que suban Drenar esencia (Essence Drain) o Contagio (Contagion).",
+        "targetMaxPrice": null,
+        "goldCostWarning": "Comprueba el Oro que cobra el Tab de mercader antes de comprar.",
+        "requiresLaunch": false,
+        "availableInSelectedLeague": true,
+        "source": "curated"
+      },
+      {
+        "id": "lich-tacati",
+        "name": "Núcleo de alma de Tacati (Soul Core of Tacati)",
+        "pillar": "L",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A3%7D%7D%7D%7D%2C%22type%22%3A%22Soul%20Core%20of%20Tacati%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
+        "query": {
+          "status": {
+            "option": "securable"
+          },
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ],
+          "filters": {
+            "trade_filters": {
+              "filters": {
+                "price": {
+                  "max": 3
+                }
+              }
+            }
+          },
+          "type": "Soul Core of Tacati"
+        },
+        "filtersSummary": "Núcleo de alma de Tacati",
+        "why": "+13 % de resistencia al caos en cada engarce de armadura: sube a la vez defensa y daño con Peligro creciente.",
+        "targetMaxPrice": "3 Exalted",
         "goldCostWarning": "Comprueba el Oro que cobra el Tab de mercader antes de comprar.",
         "requiresLaunch": false,
         "availableInSelectedLeague": true,
@@ -1736,7 +1842,7 @@
       ]
     },
     "gems": {
-      "rules": "Puedes repetir la misma asistencia en habilidades distintas; dentro de una habilidad no se combinan dos de la misma categoría. Los huecos de asistencia se abren con Orbes de joyero (Jeweller's Orbs): el primero siempre en Drenar esencia (Essence Drain).",
+      "rules": "Cada habilidad admite hasta 5 asistencias. Puedes repetir la misma asistencia en habilidades distintas; dentro de una habilidad no se combinan dos de la misma categoría. Los huecos se abren con Orbes de joyero (Jeweller's Orbs): todos primero en Drenar esencia (Essence Drain), luego en la Efigie oscura (Dark Effigy). La asistencia nueva de 1.0 Decaimiento (Decay) multiplica el Decaimiento pero no hace daño por sí sola: solo tiene sentido si cambias la Efigie por Soul Extraction.",
       "stages": [
         {
           "id": "g1",
@@ -1837,7 +1943,7 @@
                 {
                   "es": "Aflicción veloz II",
                   "en": "Swift Affliction II",
-                  "icon": "swift-affliction"
+                  "icon": "swift-affliction-ii"
                 },
                 {
                   "es": "Acritud",
@@ -1848,9 +1954,14 @@
                   "es": "Lanzamiento calculado",
                   "en": "Considered Casting",
                   "icon": "considered-casting"
+                },
+                {
+                  "es": "Maestría de caos",
+                  "en": "Chaos Mastery",
+                  "icon": "chaos-mastery"
                 }
               ],
-              "note": "Sube su nivel antes que cualquier otra gema."
+              "note": "Cuatro huecos: abre el cuarto con un Orbe de joyero mayor (Greater Jeweller's Orb) antes que en cualquier otra gema. Sube su nivel antes que cualquier otra."
             },
             {
               "skillEs": "Efigie oscura",
@@ -1861,9 +1972,19 @@
                   "es": "Toque marchitante",
                   "en": "Withering Touch",
                   "icon": "withering-touch"
+                },
+                {
+                  "es": "Destrucción controlada",
+                  "en": "Controlled Destruction",
+                  "icon": "controlled-destruction"
+                },
+                {
+                  "es": "Lanzamiento calculado",
+                  "en": "Considered Casting",
+                  "icon": "considered-casting"
                 }
               ],
-              "note": "Grado 9: nivel 31 y 57 de Inteligencia. Sustituye a Tormenta de huesos. Toque marchitante ya no le quita daño en 1.0."
+              "note": "Grado 9: nivel 31 y 57 de Inteligencia. Sustituye a Tormenta de huesos (Bonestorm). Toque marchitante (Withering Touch) ya no le quita daño en 1.0, y cuanto más fuerte golpea la Efigie más Marchitamiento (Withered) aplica."
             },
             {
               "skillEs": "Contagio",
@@ -1873,15 +1994,20 @@
                 {
                   "es": "Área magnificada I",
                   "en": "Magnified Area I",
-                  "icon": null
+                  "icon": "magnified-area-i"
                 },
                 {
                   "es": "Lanzamiento rápido I",
                   "en": "Rapid Casting I",
-                  "icon": null
+                  "icon": "rapid-casting-i"
+                },
+                {
+                  "es": "Sobrecarga arcana",
+                  "en": "Arcane Surge",
+                  "icon": "arcane-surge"
                 }
               ],
-              "note": "Mantén su nivel moderado si agota el maná."
+              "note": "Sobrecarga arcana (Arcane Surge) en 1.0 se activa tras gastar el 40 % del maná máximo: con Contagio la mantienes casi siempre en mapas."
             }
           ]
         },
@@ -1898,7 +2024,7 @@
                 {
                   "es": "Aflicción veloz II",
                   "en": "Swift Affliction II",
-                  "icon": "swift-affliction"
+                  "icon": "swift-affliction-ii"
                 },
                 {
                   "es": "Acritud",
@@ -1911,12 +2037,17 @@
                   "icon": "considered-casting"
                 },
                 {
+                  "es": "Maestría de caos",
+                  "en": "Chaos Mastery",
+                  "icon": "chaos-mastery"
+                },
+                {
                   "es": "Enloquecer",
                   "en": "Derange",
                   "icon": "derange"
                 }
               ],
-              "note": "Enloquecer (Derange) en 1.0: 30 % más de daño degenerativo y paga el coste de maná también en escudo. Añádelo cuando el escudo cubra de sobra ese coste extra junto a Potenciación sobrenatural (Eldritch Empowerment) y Horizonte final (Event Horizon)."
+              "note": "Cinco huecos de daño: Aflicción veloz II (30 % más, 10 % menos de duración), Acritud (20 % más en 1.0 y anula la regeneración de vida enemiga), Lanzamiento calculado (35 % más), Maestría de caos (+1 nivel; cada nivel de Drenar esencia vale entre un 15 y un 18 % más de daño en niveles altos) y Enloquecer (30 % más). Coste: Acritud ×1,2 y Lanzamiento calculado ×1,15 suben el maná, y Enloquecer cobra lo mismo otra vez en escudo. Si el escudo no aguanta junto a Potenciación sobrenatural (Eldritch Empowerment), cambia Enloquecer por Agonía intensa (Intense Agony): 50 % más contra enemigos con la vida llena, ideal para limpiar mapas, pero solo cuenta en el primer lanzamiento contra jefes."
             },
             {
               "skillEs": "Efigie oscura",
@@ -1927,9 +2058,29 @@
                   "es": "Toque marchitante",
                   "en": "Withering Touch",
                   "icon": "withering-touch"
+                },
+                {
+                  "es": "Destrucción controlada",
+                  "en": "Controlled Destruction",
+                  "icon": "controlled-destruction"
+                },
+                {
+                  "es": "Lanzamiento calculado",
+                  "en": "Considered Casting",
+                  "icon": "considered-casting"
+                },
+                {
+                  "es": "Adaptación al caos",
+                  "en": "Chaos Attunement",
+                  "icon": "chaos-attunement"
+                },
+                {
+                  "es": "Maestría de caos",
+                  "en": "Chaos Mastery",
+                  "icon": "chaos-mastery"
                 }
               ],
-              "note": "Coloca la Efigie solo con el objetivo ya afectado por daño de caos."
+              "note": "Todo lo que sube el golpe de la Efigie sube también la probabilidad de Marchitamiento (Withered), que es hasta un 50 % más de daño recibido para el jefe. Destrucción controlada (30 % más de daño de golpes en 1.0) es segura porque esta build no usa críticos."
             },
             {
               "skillEs": "Contagio",
@@ -1937,24 +2088,50 @@
               "icon": "contagion",
               "supports": [
                 {
-                  "es": "Área magnificada I",
-                  "en": "Magnified Area I",
-                  "icon": null
+                  "es": "Área magnificada II",
+                  "en": "Magnified Area II",
+                  "icon": "magnified-area-ii"
                 },
                 {
-                  "es": "Lanzamiento rápido I",
-                  "en": "Rapid Casting I",
-                  "icon": null
+                  "es": "Lanzamiento rápido II",
+                  "en": "Rapid Casting II",
+                  "icon": "rapid-casting-ii"
+                },
+                {
+                  "es": "Sobrecarga arcana",
+                  "en": "Arcane Surge",
+                  "icon": "arcane-surge"
+                },
+                {
+                  "es": "Maestría de caos",
+                  "en": "Chaos Mastery",
+                  "icon": "chaos-mastery"
+                },
+                {
+                  "es": "Aflicción veloz II",
+                  "en": "Swift Affliction II",
+                  "icon": "swift-affliction-ii"
                 }
               ],
-              "note": "Contagio también aplica Decaimiento (Decay) en 1.0: 1–47 por segundo."
+              "note": "Área magnificada II amplía el radio de propagación (1,7 m de base), Lanzamiento rápido II acelera la limpieza y Sobrecarga arcana sostiene el maná. Maestría de caos y Aflicción veloz II solo suben el daño propio de Contagio, que crece un 100 % por cada propagación."
             },
             {
               "skillEs": "Blasfemia + Desesperación",
               "skillEn": "Blasphemy + Despair",
               "icon": "blasphemy",
-              "supports": [],
-              "note": "Si equipas Pecado original (Original Sin), comprueba si la maldición sigue aportando: el anillo fija en 0 la resistencia al caos enemiga."
+              "supports": [
+                {
+                  "es": "Maldición mejorada",
+                  "en": "Heightened Curse",
+                  "icon": "heightened-curse"
+                },
+                {
+                  "es": "Área magnificada II",
+                  "en": "Magnified Area II",
+                  "icon": "magnified-area-ii"
+                }
+              ],
+              "note": "Solo dos asistencias: Maldición mejorada (Heightened Curse, grado 5 en 1.0) sube la penalización de resistencia al caos y Área magnificada II el radio del aura. Las demás de maldición no sirven en un aura y suben la reserva de Espíritu (Spirit). Si llevas Pecado original (Original Sin), el anillo ya fija la resistencia al caos en 0; comprueba si Desesperación (Despair) sigue aportando antes de pagar su Espíritu."
             }
           ]
         }
@@ -2110,20 +2287,22 @@
           "slot": "Joyas",
           "slotEn": "Jewels",
           "icon": "sapphire",
-          "base": "Zafiro (Sapphire) raro",
+          "base": "Zafiro (Sapphire) raro; un Diamante (Diamond) raro puede salir con los mismos modificadores",
           "prefixes": [
-            "escudo de energía %",
-            "daño de caos"
+            "daño de caos (Chaos Damage) aumentado 8–12 %",
+            "escudo de energía máximo (maximum Energy Shield) aumentado 12–18 %",
+            "magnitud del Marchitamiento (Withered Magnitude) aumentada 6–9 %",
+            "daño de hechizos (Spell Damage) aumentado 8–12 %"
           ],
           "suffixes": [
-            "daño degenerativo",
-            "magnitud del Marchitamiento"
+            "velocidad de lanzamiento (Cast Speed) aumentada 2–4 %",
+            "duración de efecto de habilidad (Skill Effect Duration) 6–9 %"
           ],
-          "priority": "La mejor va a la Filacteria cristalina (Crystalline Phylactery): su efecto se duplica"
+          "priority": "Solo hay 2 huecos: el engarce de la ruta y la Filacteria cristalina (Crystalline Phylactery), que duplica una joya rara. En 1.0 las joyas no tienen modificadores de daño degenerativo ni de probabilidad de crítico."
         }
       ],
-      "runes": "Runa de hierro (Iron Rune) en los engarces del arma: 25/40/50/60 % de daño de hechizos aumentado según el grado. Runas de resistencia en armaduras para tapar huecos.",
-      "flasks": "Frasco de vida para emergencias (solo cura con el escudo a 0). El frasco de maná sobra desde Forma sin alma (Soulless Form)."
+      "runes": "Arma: Runa de hierro (Iron Rune), 25/40/50/60 % de daño de hechizos aumentado según el grado (en 1.0 sube desde 20/25/30/35 %). Armaduras: Núcleo de alma de Tacati (Soul Core of Tacati), +13 % de resistencia al caos por engarce; con Peligro creciente (Growing Peril) cada punto de resistencia al caos es también daño. Con la resistencia al caos al máximo, cambia a Núcleo de alma de Citaqualotl (Soul Core of Citaqualotl) (+6 % a todas las resistencias elementales) o a Runa de hierro (Iron Rune) (16–20 % de defensas de la pieza). El Núcleo de alma de Vizoma (Soul Core of Vizoma), nuevo en 1.0, solo da probabilidad de crítico a hechizos: no sirve a esta build.",
+      "flasks": "Frasco de vida para emergencias: con escudo activo la vida no se cura, así que úsalo solo con el escudo a 0. El frasco de maná sobra desde Forma sin alma (Soulless Form). Viales (Charms): Vial de piedra (Stone Charm) contra el aturdimiento y Vial de descongelación (Thawing Charm) contra la congelación; añade Vial de amatista (Amethyst Charm) (resistencia al caos) en mapas con daño de caos. Amuleto: busca Espíritu (Spirit) y escudo; el ungimiento final es Peligro creciente (Growing Peril)."
     },
     "uniques": [
       {
@@ -2134,6 +2313,15 @@
         "when": "Mapas",
         "verdict": "Objetivo",
         "why": "Cambio del 11 de diciembre: fija en 0 la resistencia al caos de los enemigos en tu presencia (antes no). Además da hasta un 36 % de resistencia al caos. Los ejemplares antiguos no cambian: compra solo los de la liga nueva."
+      },
+      {
+        "nameEs": "Prism of Belief",
+        "nameEn": "Prism of Belief",
+        "slot": "Joya (Diamante)",
+        "icon": "prism-of-belief",
+        "when": "Mapas",
+        "verdict": "Objetivo",
+        "why": "Diamante corrupto con +1 a +3 niveles a una gema concreta, que sale al azar. Con Drenar esencia (Essence Drain) o Contagio (Contagion) vale más que cualquier joya rara en el engarce del árbol. Es única: no entra en la Filacteria cristalina (Crystalline Phylactery)."
       },
       {
         "nameEs": "Ramito de vida",
@@ -2179,6 +2367,15 @@
         "when": "Puente de escudo",
         "verdict": "Con cuidado",
         "why": "Convierte vida en escudo y da resistencia al caos, pero menos vida significa menos maná con Forma sin alma (Soulless Form)."
+      },
+      {
+        "nameEs": "Contra la oscuridad",
+        "nameEn": "Against the Darkness",
+        "slot": "Joya (Diamante perdido en el tiempo)",
+        "icon": "against-the-darkness",
+        "when": "Si te falta Espíritu",
+        "verdict": "Situacional",
+        "why": "Cada notable asignada en su radio da +6–8 de Espíritu (Spirit) (antes +8–12) y el radio bajó un 30 % en 1.0. Solo compensa si te falta Espíritu para Presencia marchitante (Withering Presence): cuenta las notables del radio antes de comprarla."
       }
     ],
     "campaign": [

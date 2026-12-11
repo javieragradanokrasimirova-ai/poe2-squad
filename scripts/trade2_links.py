@@ -15,6 +15,16 @@ TRADE_ROOT = "https://www.pathofexile.com/trade2/search/poe2"
 GOLD_WARNING = "Comprueba el Oro que cobra el Tab de mercader antes de comprar."
 # Trade ids verified against Exiled Exchange 2 stat data (en/stats.ndjson).
 SPELL_LEVEL_STATS = ("explicit.stat_124131830", "explicit.stat_4226189338")  # all spells, all chaos spells
+# Jewel mods the Lich wants (same source): at least two of chaos damage, max ES %, Withered magnitude,
+# spell damage and cast speed, each near its 1.0 jewel range.
+JEWEL_MODS = (2, (
+    ("explicit.stat_736967255", 8),    # #% increased Chaos Damage (8-12)
+    ("explicit.stat_2482852589", 12),  # #% increased maximum Energy Shield (12-18)
+    ("explicit.stat_3973629633", 6),   # #% increased Withered Magnitude (6-9)
+    ("explicit.stat_2974417149", 8),   # #% increased Spell Damage (8-12)
+    ("explicit.stat_2891184298", 2),   # #% increased Cast Speed (2-4)
+))
+EXTRA_STATS = {"lich-jewel": JEWEL_MODS}
 PLAYBOOK = ROOT / "reports" / "day1-trade-playbook.json"
 
 # Columns: id, title, pillar, category, price in Exalted, item level, rarity,
@@ -38,9 +48,15 @@ PRESETS = (
     ("lich-boots", "Botas raras para lanzadores", "L", "armour.boots", 10,
      60, "rare", None, None, False, "Botas raras, nivel de objeto 60+",
      "Filtra a mano velocidad de movimiento 25 % o más, escudo y resistencias."),
-    ("lich-jewel", "Joya · Zafiro (Sapphire)", "L", None, 8,
-     None, "rare", None, "Sapphire", False, "Zafiro raro",
-     "Escudo de energía % y daño de caos. La mejor va a la Filacteria cristalina."),
+    ("lich-jewel", "Joya · Zafiro (Sapphire) con 2 modificadores útiles", "L", None, 8,
+     None, "rare", None, "Sapphire", False, "Zafiro raro con 2 de: daño de caos, escudo %, Marchitamiento, daño de hechizos, velocidad de lanzamiento",
+     "La mejor va a la Filacteria cristalina, que duplica sus valores."),
+    ("lich-prism-of-belief", "Prism of Belief · +niveles a una gema", "U", None, None,
+     None, "unique", None, "Prism of Belief", False, "Diamante único Prism of Belief",
+     "Da +1 a +3 niveles a una gema al azar: busca a mano los que suban Drenar esencia (Essence Drain) o Contagio (Contagion)."),
+    ("lich-tacati", "Núcleo de alma de Tacati (Soul Core of Tacati)", "L", None, 3,
+     None, None, None, "Soul Core of Tacati", False, "Núcleo de alma de Tacati",
+     "+13 % de resistencia al caos en cada engarce de armadura: sube a la vez defensa y daño con Peligro creciente."),
     ("lich-original-sin", "Pecado original (Original Sin)", "U", None, None,
      None, "unique", None, "Original Sin", True, "Anillo único Pecado original",
      "Reajustado el 11 de diciembre: fija en 0 la resistencia al caos enemiga. Solo ejemplares nuevos."),
@@ -56,7 +72,7 @@ PRESETS = (
 )
 
 
-def build_query(*, category=None, cap=None, ilvl=None, rarity=None, spell_levels=None, name=None):
+def build_query(*, category=None, cap=None, ilvl=None, rarity=None, spell_levels=None, name=None, mods=None):
     types = {}
     if category:
         types["category"] = {"option": category}
@@ -77,6 +93,11 @@ def build_query(*, category=None, cap=None, ilvl=None, rarity=None, spell_levels
         ]}]
     else:
         stats = [{"type": "and", "filters": []}]
+    if mods:
+        need, wanted = mods
+        stats.append({"type": "count", "value": {"min": need}, "filters": [
+            {"id": stat, "value": {"min": low}} for stat, low in wanted
+        ]})
     query = {"status": {"option": "securable"}, "stats": stats, "filters": filters}
     if name:
         query["name" if rarity == "unique" else "type"] = name
@@ -92,7 +113,8 @@ def search_url(base, query):
 
 def curated_searches(base, fallback):
     for (key, title, pillar, category, cap, ilvl, rarity, spell_levels, name, launch_only, summary, why) in PRESETS:
-        query = build_query(category=category, cap=cap, ilvl=ilvl, rarity=rarity, spell_levels=spell_levels, name=name)
+        query = build_query(category=category, cap=cap, ilvl=ilvl, rarity=rarity, spell_levels=spell_levels, name=name,
+                            mods=EXTRA_STATS.get(key))
         yield {
             "id": key,
             "name": title,

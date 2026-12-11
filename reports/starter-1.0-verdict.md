@@ -47,12 +47,20 @@ Ruta calculada sobre la [exportación oficial 1.0.0](https://github.com/grinding
 - Unción del amuleto: **Peligro creciente (Growing Peril)** = Melancolía líquida potente (Potent Liquid Melancholy) + Sufrimiento líquido concentrado (Concentrated Liquid Suffering) + Desesperación líquida (Liquid Despair).
 - Evitar: Desintegración marchitante (Withering Disintegration), que anula el daño degenerativo.
 
-## Gemas
+## Gemas · 5 asistencias en mapas
 
-- **Drenar esencia (Essence Drain):** Aflicción veloz I (Swift Affliction I), cambiada por la II (Swift Affliction II) en cuanto caiga (10 % menos de duración en vez de 20 %) → Acritud (Acrimony) → Lanzamiento calculado (Considered Casting) → Enloquecer (Derange) cuando el escudo cubra de sobra ese coste extra.
-- **Efigie oscura (Dark Effigy):** Toque marchitante (Withering Touch).
-- **Contagio (Contagion):** Área magnificada I (Magnified Area I) y Lanzamiento rápido I (Rapid Casting I).
-- Antes de la Efigie: Tormenta de huesos (Bonestorm) para jefes.
+Cada habilidad admite hasta 5 asistencias; la misma asistencia puede repetirse en habilidades distintas. Abre los huecos primero en Drenar esencia (Essence Drain).
+
+| Habilidad | Asistencias finales (mapas) |
+|---|---|
+| Drenar esencia (Essence Drain) | Aflicción veloz II (Swift Affliction II) · Acritud (Acrimony) · Lanzamiento calculado (Considered Casting) · Maestría de caos (Chaos Mastery) · Enloquecer (Derange) |
+| Efigie oscura (Dark Effigy) | Toque marchitante (Withering Touch) · Destrucción controlada (Controlled Destruction) · Lanzamiento calculado (Considered Casting) · Adaptación al caos (Chaos Attunement) · Maestría de caos (Chaos Mastery) |
+| Contagio (Contagion) | Área magnificada II (Magnified Area II) · Lanzamiento rápido II (Rapid Casting II) · Sobrecarga arcana (Arcane Surge) · Maestría de caos (Chaos Mastery) · Aflicción veloz II (Swift Affliction II) |
+| Blasfemia + Desesperación (Blasphemy + Despair) | Maldición mejorada (Heightened Curse) · Área magnificada II (Magnified Area II) |
+
+- Si el escudo no aguanta Enloquecer (Derange) junto a Potenciación sobrenatural (Eldritch Empowerment), cámbialo por Agonía intensa (Intense Agony) para mapas.
+- Campaña: Aflicción veloz I (Swift Affliction I) en Drenar esencia; Área magnificada I (Magnified Area I) y Lanzamiento rápido I (Rapid Casting I) en Contagio. Antes de la Efigie, Tormenta de huesos (Bonestorm) para jefes.
+- Decaimiento (Decay), asistencia nueva de 1.0: multiplica el Decaimiento pero no hace daño por sí sola. Solo sirve si cambias la Efigie por Soul Extraction.
 
 ## Equipo
 
@@ -61,18 +69,33 @@ Ruta calculada sobre la [exportación oficial 1.0.0](https://github.com/grinding
 - Varita: +3/+4 a hechizos de caos, prefijo rúnico, sufijo «de entropía» (of Entropy) con 31–37 % de magnitud de Marchitamiento.
 - Foco: +1 a hechizos, escudo alto, «del ocultista».
 - Armaduras: escudo de energía, resistencia al caos, vida. Botas con 25–30 % de movimiento.
-- Runa de hierro (Iron Rune) en el arma.
+- Runa de hierro (Iron Rune) en el arma (25/40/50/60 % de daño de hechizos en 1.0).
+- Núcleo de alma de Tacati (Soul Core of Tacati) en las armaduras: +13 % de resistencia al caos por engarce, que con Peligro creciente (Growing Peril) también es daño. Con el caos al máximo, Núcleo de alma de Citaqualotl (Soul Core of Citaqualotl) o Runa de hierro.
+- Viales (Charms): Vial de piedra (Stone Charm) y Vial de descongelación (Thawing Charm); Vial de amatista (Amethyst Charm) en mapas de caos.
+
+### Joyas
+
+Solo hay 2 huecos sin desviarse: el engarce de la ruta y la Filacteria cristalina (Crystalline Phylactery). Los demás engarces 1.0 quedan a 4–5 puntos de nodos inútiles.
+
+| Hueco | Qué poner |
+|---|---|
+| Filacteria cristalina | Zafiro (Sapphire) raro con efecto doble. Prefijos: daño de caos 8–12 %, escudo de energía máximo 12–18 %, magnitud del Marchitamiento (Withered Magnitude) 6–9 %, daño de hechizos 8–12 %. Sufijos: velocidad de lanzamiento 2–4 %, duración de efecto 6–9 % |
+| Engarce del árbol | Prism of Belief con +2/+3 a Drenar esencia (Essence Drain) o Contagio (Contagion); si no, otro zafiro raro. Contra la oscuridad (Against the Darkness) solo si te falta Espíritu |
+
+En 1.0 las joyas no tienen daño degenerativo ni probabilidad de crítico, y el radio de las joyas de radio bajó un 30 %.
 
 ## Únicos
 
 | Único | Momento | Motivo |
 |---|---|---|
 | Pecado original (Original Sin) | Mapas | 11-dic: fija en 0 la resistencia al caos de los enemigos en tu presencia. Solo ejemplares nuevos |
+| Prism of Belief | Mapas | Diamante corrupto: +1 a +3 niveles a una gema al azar. Objetivo si sale con Drenar esencia o Contagio |
 | Ramito de vida (Lifesprig) | Actos 1–2 | Varita puente con niveles |
 | Deseos del viajero (Wanderlust) | Campaña | Movimiento barato |
 | Trenza de medianoche (Midnight Braid) | Campaña | Resistencias y Sobrecarga arcana (Arcane Surge) |
 | Desdén de Atziri (Atziri's Disdain) | Con Vida eterna | Escudo extra; el daño que atraviesa no importa |
 | Angustia fantasmal (Ghostwrithe) | Puente | Escudo a costa de vida, y por tanto de maná |
+| Contra la oscuridad (Against the Darkness) | Si falta Espíritu | +6–8 de Espíritu por notable en radio (antes +8–12), radio −30 % |
 
 ## Cambios de 1.0 que afectan a la build
 
