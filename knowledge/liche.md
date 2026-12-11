@@ -41,11 +41,10 @@ Fuentes entre corchetes: **[N]** notas oficiales 1.0, **[A]** árbol oficial de 
 3. Escudo: coste combinado de Potenciación, Enloquecer y Horizonte final (Event Horizon); si un golpe que rompe el escudo toca la vida.
 4. Daño a jefes: dos Efigies frente a una; Extracción de alma (Soul Extraction) consumiendo Decaimiento (Decay).
 5. Maná con Descarga en Contagio y cuánto dura activa Sobrecarga arcana (Arcane Surge).
-6. Que los enlaces `trade2` abran con los filtros puestos (la web del mercado pide sesión). Detalles en `knowledge/trade2.md`.
-7. Unos 30 únicos nuevos sin ficha en PoE2DB: revisar cuando la tengan.
-8. Qué abre Ange en el acto 4 y puntos de pasivas/Espíritu al cerrar cada acto.
+6. Unos 30 únicos nuevos sin ficha en PoE2DB: revisar cuando la tengan.
+7. Qué abre Ange en el acto 4 y puntos de pasivas/Espíritu al cerrar cada acto.
 
-9. Códigos de zona de los actos 5 y 6 en el registro (el detector espera `G5_` y `G6_`).
+8. Códigos de zona de los actos 5 y 6 en el registro (el detector espera `G5_` y `G6_`).
 
 ## Informes completos
 `work/research/01-mecanicas.md`, `02-builds.md`, `03-comunidad.md` (solo en el PC, sin versionar).

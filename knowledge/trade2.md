@@ -10,7 +10,7 @@ Comprobado el 11-dic-2026, antes de abrir la liga, contra `https://www.pathofexi
 ## Enlaces
 - Búsqueda guardada: `…/trade2/search/poe2/<liga>/<id>` (el id pertenece a esa liga).
 - Búsqueda sin guardar: `…/trade2/search/poe2/<liga>?q=<JSON codificado>` con `{"query": …, "sort": {"price": "asc"}}`.
-- Que `?q=` rellene los filtros en la web: **sin verificar** desde aquí (pide sesión).
+- `?q=` rellena todos los filtros (comprobado con sesión el 11-dic). **Si no tenías sesión, al iniciarla se pierde la consulta:** vuelve a pulsar el enlace.
 
 ## Forma de una consulta
 ```json
@@ -42,7 +42,8 @@ Un único se busca con `"name": "Wanderlust"` (en la web en español, con su nom
 
 ## Grupos de modificadores
 - `and`: todos. `not`: ninguno. `count`: al menos N de la lista. `if`: si lo tiene, que cumpla el mínimo.
-- `weight2` (suma ponderada, se ordena con `"sort": {"statgroup.0": "desc"}`): sin sesión da `Query is too complex`. No lo usamos en enlaces.
+- `weight2` (suma ponderada): sin sesión da `Query is too complex`; **con sesión funciona**. Se ordena con `"sort": {"statgroup.N": "desc"}`, donde N es la posición del grupo en `stats` (empieza en 0). Como la web del mercado exige sesión, sirve en enlaces, pero la API anónima no puede validarlos.
+- La web ofrece búsqueda en vivo («Activate Live Search»).
 - La complejidad sube con cada filtro; las consultas anónimas tienen un límite menor.
 
 ## Filtros útiles

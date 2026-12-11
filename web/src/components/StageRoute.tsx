@@ -114,7 +114,7 @@ export default function StageRoute({ route, state, league }: { route: Route; sta
           <div className="panel-body" style={{ paddingBottom: 12 }}>
             <p className="kicker" style={{ marginBottom: 8 }}>Qué comprar</p>
             <p><Bilingual text={viewed.market} /></p>
-            {viewed.buy.length > 0 && <p className="faint small">Las búsquedas solo muestran objetos que se pueden equipar a nivel {cap}.</p>}
+            {viewed.buy.length > 0 && <p className="faint small">Las búsquedas solo muestran objetos que se pueden equipar a nivel {cap}. Si el mercado te pide iniciar sesión, entra y vuelve a pulsar «Buscar».</p>}
           </div>
           {viewed.buy.map((b) => (
             <div className="buy-row" key={b.title}>
