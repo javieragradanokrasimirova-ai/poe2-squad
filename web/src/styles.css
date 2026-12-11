@@ -90,7 +90,7 @@ main { padding-bottom: 72px; }
 .header-row { display: flex; align-items: center; gap: 20px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--gold-bright); }
 .brand:hover { text-decoration: none; }
-.brand img { width: 34px; height: 34px; }
+.brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--bronze); }
 .brand strong { font-family: var(--font-title); font-size: 1.15rem; letter-spacing: 0.08em; }
 .brand small { display: block; font-family: var(--font-body); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.02em; }
 .views { display: flex; gap: 2px; margin-left: 12px; }
@@ -171,8 +171,8 @@ main { padding-bottom: 72px; }
 .hero { padding: 40px 0 8px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
 .hero-main { display: grid; gap: 16px; align-content: start; }
 .hero-title { display: flex; align-items: center; gap: 18px; }
-.hero-title .portrait { width: 76px; height: 76px; flex: none; border-radius: 50%; border: 1px solid var(--bronze); box-shadow: 0 0 0 4px rgba(0,0,0,0.5), 0 0 0 5px var(--line-2), 0 0 30px rgba(180, 138, 232, 0.25); background: radial-gradient(circle, #2a1f33, #0c0910); display: grid; place-items: center; }
-.hero-title .portrait img { width: 56px; height: 56px; }
+.hero-title .portrait { width: 76px; height: 76px; flex: none; border-radius: 50%; border: 1px solid var(--bronze); box-shadow: 0 0 0 4px rgba(0,0,0,0.5), 0 0 0 5px var(--line-2), 0 0 30px rgba(180, 138, 232, 0.25); background: radial-gradient(circle, #2a1f33, #0c0910); padding: 3px; }
+.hero-title .portrait img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 30%; }
 .hero p.lead { font-size: 1.08rem; color: var(--text); max-width: 72ch; }
 .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
