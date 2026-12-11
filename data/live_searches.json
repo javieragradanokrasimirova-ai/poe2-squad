@@ -1,23 +1,32 @@
 {
-  "generatedAt": "2026-12-11T08:20:44Z",
+  "generatedAt": "2026-12-11T08:41:45Z",
   "league": "Standard",
   "baseTradeUrl": "https://www.pathofexile.com/trade2/search/poe2/Standard",
   "searches": [
     {
       "id": "lich-wand",
-      "name": "Varita (Wand) · +3 a todos los hechizos",
+      "name": "Varita (Wand) · +3 a hechizos",
       "pillar": "L",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWOzQqDMBCE32XPofjTQ_FVisg2bstCakKyVkXy7k0Uih56G3ZnvpkVnmyEfIBmBfHYU3c4HKTzrCmLN87QVIUC64TtAA3QjMnWQ4xRgSzuH0Kj0Mv6JetfeCJ0drhMOCSAAo-e5exIJ8rs9A2CklD3AzZp7rcRzrBmuWRPV1bXsi5vdQEKPmjGfTknXB1ju69Moa203bljOLUG0qPHh8nVX7gdD0ElAQAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_124131830%22%2C%22value%22%3A%7B%22min%22%3A3%7D%7D%2C%7B%22id%22%3A%22explicit.stat_4226189338%22%2C%22value%22%3A%7B%22min%22%3A3%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.wand%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A20%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
         },
         "stats": [
           {
-            "type": "and",
+            "type": "count",
+            "value": {
+              "min": 1
+            },
             "filters": [
               {
                 "id": "explicit.stat_124131830",
+                "value": {
+                  "min": 3
+                }
+              },
+              {
+                "id": "explicit.stat_4226189338",
                 "value": {
                   "min": 3
                 }
@@ -39,14 +48,13 @@
           "trade_filters": {
             "filters": {
               "price": {
-                "option": "exalted",
                 "max": 20
               }
             }
           }
         }
       },
-      "filtersSummary": "Varita rara con +3 o más a todos los hechizos",
+      "filtersSummary": "Varita rara con +3 a todos los hechizos o a los de caos",
       "why": "Arma principal del Liche. Revisa que el resto de prefijos sea «más daño de hechizos» o niveles de caos.",
       "targetMaxPrice": "20 Exalted",
       "goldCostWarning": "Comprueba el Oro que cobra el Tab de mercader antes de comprar.",
@@ -56,19 +64,28 @@
     },
     {
       "id": "lich-focus",
-      "name": "Foco (Focus) · +1 a todos los hechizos",
+      "name": "Foco (Focus) · +1 a hechizos",
       "pillar": "L",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWOzQqDMBCE32XPIk1_oPgqRWQbY1mIJmw2RZG8e5MKRQ-9Dbsz38wKA1kxHKBZQRh70-0OO-mZtClixBkadavAeSE3QQNmxmzrIaVUgSz-H0KjmJfjpehfGHl0kevB6Rgg5xmZ5GjJJ1Pg-RsEJbMeO27W1H9XeEuapC6eTp2v6qLulxNU8EYbt-mUcSqldptZ2qc8u924MRxag9GR8WlL9QdXWwt3JgEAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_124131830%22%2C%22value%22%3A%7B%22min%22%3A1%7D%7D%2C%7B%22id%22%3A%22explicit.stat_4226189338%22%2C%22value%22%3A%7B%22min%22%3A1%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.focus%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A15%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
         },
         "stats": [
           {
-            "type": "and",
+            "type": "count",
+            "value": {
+              "min": 1
+            },
             "filters": [
               {
                 "id": "explicit.stat_124131830",
+                "value": {
+                  "min": 1
+                }
+              },
+              {
+                "id": "explicit.stat_4226189338",
                 "value": {
                   "min": 1
                 }
@@ -90,14 +107,13 @@
           "trade_filters": {
             "filters": {
               "price": {
-                "option": "exalted",
                 "max": 15
               }
             }
           }
         }
       },
-      "filtersSummary": "Foco raro con +1 a todos los hechizos",
+      "filtersSummary": "Foco raro con +1 a todos los hechizos o a los de caos",
       "why": "Mano secundaria: niveles, escudo de energía alto y prefijo del ocultista.",
       "targetMaxPrice": "15 Exalted",
       "goldCostWarning": "Comprueba el Oro que cobra el Tab de mercader antes de comprar.",
@@ -107,19 +123,28 @@
     },
     {
       "id": "lich-staff",
-      "name": "Báculo (Staff) · +4 a todos los hechizos",
+      "name": "Báculo (Staff) · +4 a hechizos",
       "pillar": "L",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWOzQqDQAyE3yVnKfWnUHyVIpJqLIGtu-zGVpF992YrFD30NkxmvswKAxshH6BeQTz21O6MnXSeO0riiTPUxSUD64TtCDXQjBrrIcaYgSzuH6JDoYf1S9K_8pvQ2fEUBIcBtO_RsxwjalGC61Vjoqzbjqua--8KZ7hjSShp86LKy_xaniGDF5ppm86Kq2JstplawlFnNxt3CoevgbrJ492k1x90Uu8KJgEAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_124131830%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%2C%7B%22id%22%3A%22explicit.stat_4226189338%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.staff%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A25%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
         },
         "stats": [
           {
-            "type": "and",
+            "type": "count",
+            "value": {
+              "min": 1
+            },
             "filters": [
               {
                 "id": "explicit.stat_124131830",
+                "value": {
+                  "min": 4
+                }
+              },
+              {
+                "id": "explicit.stat_4226189338",
                 "value": {
                   "min": 4
                 }
@@ -141,14 +166,13 @@
           "trade_filters": {
             "filters": {
               "price": {
-                "option": "exalted",
                 "max": 25
               }
             }
           }
         }
       },
-      "filtersSummary": "Báculo raro con +4 o más a todos los hechizos",
+      "filtersSummary": "Báculo raro con +4 a todos los hechizos o a los de caos",
       "why": "Alternativa a varita + foco si aparece antes y barato.",
       "targetMaxPrice": "25 Exalted",
       "goldCostWarning": "Comprueba el Oro que cobra el Tab de mercader antes de comprar.",
@@ -160,7 +184,7 @@
       "id": "lich-helmet",
       "name": "Casco · Tiara de magus (Magus Tiara)",
       "pillar": "L",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWMQQqDQAxFr1KydtFu5w7ddSdSUk1LwOqQZECRubsZBJkuuvt83nsbvHk0EoWwgQkO9KyOakbhnsr44gLhdm1gjsbzBAFoQccGyDk3YGv8lxAUtrWsU_WLiueiGppjbaW03dFzECfvdweV9Keh1CfB1-ihE7_jJ-nlwSgIeQcB0tyv5AAAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A10%7D%7D%7D%7D%2C%22type%22%3A%22Magus%20Tiara%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -182,7 +206,6 @@
           "trade_filters": {
             "filters": {
               "price": {
-                "option": "exalted",
                 "max": 10
               }
             }
@@ -202,7 +225,7 @@
       "id": "lich-body",
       "name": "Pechera · Atuendo caótico (Havoc Raiment)",
       "pillar": "L",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWMMQrDMAxFr1I0Z-nQxSfo3DWEojoqCBLbyEpJCL57ZQLBHbp9Pu-9Hd48KUkGt4MKjvRsjmYmYU91zLiCu946iEk5BnBAKxo2QimlA93Sv4SgsG51napdVD0Ts6Ia1jdKPxw9AzFYfzioJf80MvlF8DVZ6MTv-In-8kCeKSiUL_5Ywu7mAAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A15%7D%7D%7D%7D%2C%22type%22%3A%22Havoc%20Raiment%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -224,7 +247,6 @@
           "trade_filters": {
             "filters": {
               "price": {
-                "option": "exalted",
                 "max": 15
               }
             }
@@ -244,7 +266,7 @@
       "id": "lich-boots",
       "name": "Botas raras para lanzadores",
       "pillar": "L",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnVOSwqDMBC9y6yl2E0XuYpIGXVaAtGEyaQokrs7qVDiorvH--_wsk6II5gdhHGiZ0VUMLAdqYAZVzD3tgEfxPoFDNCKapsg59yAbOFfxYhCb89bwb8w8uwT3wbvJYLmrfu474xV9dEqw8hWriGlqMypGgU1aLpqqevPG6V90Vv96Urx0hFpTIyDK0UHOFM1mwYBAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.boots%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%2C%22ilvl%22%3A%7B%22min%22%3A60%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A10%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -272,7 +294,6 @@
           "trade_filters": {
             "filters": {
               "price": {
-                "option": "exalted",
                 "max": 10
               }
             }
@@ -291,7 +312,7 @@
       "id": "lich-jewel",
       "name": "Joya · Zafiro (Sapphire)",
       "pillar": "L",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWMQQqEQAwE_5KzD5D5hkcRiZrFgKshE0GR-ftmEGQ87K1pquqCDy9GGiFcYIoT9cVRTFEeKY8vHhDqCjYx3lYIQAc6NUFKqQI75V9BUdnOvB7VL8qei9HQHGsLpe3unoO4er-7qT2-GpHGXXFYPPTgDYrMnNs_lFVx-uAAAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A8%7D%7D%7D%7D%2C%22type%22%3A%22Sapphire%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -313,7 +334,6 @@
           "trade_filters": {
             "filters": {
               "price": {
-                "option": "exalted",
                 "max": 8
               }
             }
@@ -333,7 +353,7 @@
       "id": "lich-original-sin",
       "name": "Pecado original (Original Sin)",
       "pillar": "U",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACClWNsQ6DMAxEf6W6OV_AT3ToiBBywUWWUgOOMyDEvzfAkno6n-7e7fhIdLaEZodvC_fVX0kjE99ONS8us6JBVlkz4ygXoPTl4j1NJlGKj5coApKTl3pbodouXDslTDri6O5UTn_sxEM2escT_wMKtvn3owAAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%7D%2C%22name%22%3A%22Original%20Sin%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -367,7 +387,7 @@
       "id": "lich-lifesprig",
       "name": "Ramito de vida (Lifesprig)",
       "pillar": "U",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWNwQqDMBBE_2XOufaSb-gfiJStrmVBY5psQBH_vRuEkh56G4Z5bw5MMiunDH9AE438aIomxiQD17DQBn9zWKPKGuDBG9lqxHmeDrrHf4ZESXSv6YuWIO_ClTQ00GIHuMvE2d5ecMhKamzXeLr-OrElBTvtr1XJP-LMQ0n0nKv7A2Z0olHjAAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A5%7D%7D%7D%7D%2C%22name%22%3A%22Lifesprig%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -389,7 +409,6 @@
           "trade_filters": {
             "filters": {
               "price": {
-                "option": "exalted",
                 "max": 5
               }
             }
@@ -409,7 +428,7 @@
       "id": "lich-atziris-disdain",
       "name": "Desdén de Atziri (Atziri's Disdain)",
       "pillar": "U",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACClWNMQ6DUAxDr1J56fJPwFapt0AIpSWVIkGgSf5AEXfn0y6_mRzLft7wkjHYHM2GWBfuq7-SRiaxnmpeQmZFg6zyzoy9XILSxMW7xUdMrn65iw8kigQPioJoK1zbpe9WKZAO2LtfKvsf3_mZjR7jOXEA_LUCYqcAAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%7D%2C%22name%22%3A%22Atziri%27s%20Disdain%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -443,7 +462,7 @@
       "id": "lich-wanderlust",
       "name": "Deseos del viajero (Wanderlust)",
       "pillar": "U",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWNQQrDIBBF7_LX7rrzIl2EUKZxCoIxdhwhIXj3KoFiF919hvfenHj5oCwZ9oQKOX4Mh2Em8Qv3sdIOezPYkvotwoJ3apRDrdVAj_SvICRej76-aon-XbibTY20tge4U3QsoWSFQVbSJk9DaJqvLw1tJOp8USX_lDMvRegZevwD_xOwaeQAAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A3%7D%7D%7D%7D%2C%22name%22%3A%22Wanderlust%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -465,7 +484,6 @@
           "trade_filters": {
             "filters": {
               "price": {
-                "option": "exalted",
                 "max": 3
               }
             }
@@ -487,7 +505,7 @@
       "baseOrItem": "Espada de comandante (Commander Sword)",
       "id": "B1",
       "name": "Espada de una mano del Duelista",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWNuwrDMAxFf6Vo7pBuJWs_oWMIxY1VMMSPyjJtCP73KDYUd8iky-WcqxVeZmakCP0K-E4mWHT8aMomBh3KtcZBf-m6nPMZmJTGI4HMhMVQX-ivlV_CEU6KDC978oGNlyd7hZCLGFmxYEOjDGPdE1A5DXmsVIp_GxGnROo5y9APv3lrRUE63T-eRN0AM_qu2QkBAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22type%22%3A%22Commander%20Sword%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22pdps%22%3A%7B%22min%22%3A100%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A8%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -539,7 +557,7 @@
       "baseOrItem": "Espada larga ornamentada (Flourished Longsword)",
       "id": "B2",
       "name": "Espada de dos manos del Duelista",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWNQQrCMBBFryKzdqHgqgdw5Q1KkdiMOpAmcTKhlpK7m6YicdHVfD7v_ZnhTkaQAzQz4CuSH9DKtSqr6LUvdyALzfF0SCntQVhp3BKYeiyGemfjK0x-i2fFJNOSnBdy-ctSIaQiBlGSsbZS2m7dy6CyGlK3UjH8bQTsI6ubyUM__GxcZApP1LuLs48wOs7-B-OlVhwPAQAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22type%22%3A%22Flourished%20Longsword%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22pdps%22%3A%7B%22min%22%3A140%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A10%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -592,7 +610,7 @@
       "baseOrItem": "Daga de sangría (Bloodletting Dagger)",
       "id": "B3",
       "name": "Daga de la Sombra",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWNMQrDMAxFr1I0d2yXjKW3CKGosWoEju3KMjQE372OAyUdMunzee9rgRc7JUnQLUDvzHEir49duYsmtjOxh-5yLaWcQQUNHeBReKQm4KcKGz_HI1xQWOc1hagc6o-1IihNTIpasX6n9MO2V0H0BsqwUTn9bSQas-DT1aEffnMhGEeq7O3pjtaSQPkCOkBQSwsBAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22type%22%3A%22Bloodletting%20Dagger%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22dps%22%3A%7B%22min%22%3A45%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A4%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -645,7 +663,7 @@
       "baseOrItem": "Trampa de púas (Spike Trap)",
       "id": "B4",
       "name": "Trampa de empalamiento de la Sombra",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWNQQrDMAwEv1J07gOKv9HeQiiqrYCoGxtZhobgv8eNoTiH3LRidnaFib2SJDArfDjZZ5e70waRHJXcL4SoHGYwMKFPBKWUK6igo5NyFLa0D-AXzK3xSzzDBYV1OQzV175Ti0lRKzZ0lWFsvgri7KCMjcrp4Ehks-DLV9Efv0d-0-UhGKFshDUeyAsBAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22type%22%3A%22Spike%20Trap%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22misc_filters%22%3A%7B%22filters%22%3A%7B%22corrupted%22%3A%7B%22option%22%3A%22false%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A8%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -697,7 +715,7 @@
       "baseOrItem": "Guantes raros de armadura",
       "id": "B5",
       "name": "Guantes de fuego para Herrero de Kitava",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWP4WrDMAyE30W_Swm2S2hepYziJloROLEny6Gl5N0nZ2OkrP1jzuK70-kBnxQEOUP3APwqlEac5LwZbqTn-o40QecOy7LsQNgP-IZOTD2uBn-D7pe_p3d47wWvke9VxyQUdYtuHGPh_TXEGTNoAHsmeWZ0hLCs8Vm8aNhpE6yaBqXwlgL1JPvKnK05Hq1rG2dhB7MPBf8us40mvTbZ1hyMM679ZzJq-vg5r7aeBqjf6ir5qWzGvrC_hNr4G-PgVCx8AQAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_3299347043%22%2C%22value%22%3A%7B%22min%22%3A30%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3372524247%22%2C%22value%22%3A%7B%22min%22%3A20%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.gloves%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22ar%22%3A%7B%22min%22%3A45%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A5%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -766,7 +784,7 @@
       "baseOrItem": "Joya (Jewel)",
       "id": "B6",
       "name": "Joya de veneno",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnVOSw6CQAy9S9fEGBAlXMUYUodqakaYdApCyNzdGdnAwt3r6_st8GCrJB7qBVSwpWZDbKATNpTAGyeoyxBCBjq7f3KDSs9e5oR7p9x3UMOLPmQhGgWFdf-LFEH4xXpFjSHXTWDE3EYVTc6yYT0kTZOfqktxLItzDhmMaId1IMe8KoTbOjC6sGshnck0-F2tJzMI3m3q_gLlX8ZvDAEAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2487305362%22%2C%22value%22%3A%7B%22min%22%3A8%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A5%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -821,7 +839,7 @@
       "baseOrItem": "Espada de comandante (Commander Sword)",
       "id": "C1",
       "name": "Base rara para marca de castillo",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWPzQqDMAzHX2Xk7FF38LpH2FFEsjZCoa4lTbeJ-O7LdAyFeUvS3_-jE_TOC3GCeoLBJdNt9s1oAnOOQvazhCgu3KGGHn0imAvoGY1kJts5oeEfMysljJYOAiI7Q0sJfEFdrfwYj3DnH_5Hn8tCu2tYVaqKkZ2Muw56WiroaxIUdWg2bk27RimIdwtzu1I57TwSmcx488t_v_glDINKiE_XZ2CVvgHVqacfTwEAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22type%22%3A%22Commander%20Sword%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%2C%22ilvl%22%3A%7B%22min%22%3A54%2C%22max%22%3A64%7D%7D%7D%2C%22misc_filters%22%3A%7B%22filters%22%3A%7B%22corrupted%22%3A%7B%22option%22%3A%22false%22%7D%2C%22fractured_item%22%3A%7B%22option%22%3A%22false%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A5%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -882,7 +900,7 @@
       "baseOrItem": "Varita rara con nivel para hechizos",
       "id": "C2",
       "name": "Varita de nivel para terminar",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCpWQ3WrDMAyF30XXpTRJA1lepYyiOcoQeLGR5f4Q8u6zk4sm21rYnWWd7xxJI_RslSRAO8IXB3Ne1auncSLRK3W5cF7ZDdBCjzYQTNO0AxXs6AnshQ3NAXiDtln0d_9MblDp08l9E3Ul9G7YX3HoIOGCwrpVpK95ltQNipqsTivb0_uSmYSLxbo3AqfFgG7esmHdZ_5clMeiKprqADu4oI3LBpyiyinjfyH1sW7qpirfXjG9oNEo1P0j5yfzMuixqnFx0F-SYpZkoxg2JwxkouCHzXf8BmJ20F0aAgAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%2C%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_124131830%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%2C%7B%22id%22%3A%22explicit.stat_1545858329%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%2C%7B%22id%22%3A%22fractured.stat_124131830%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%2C%7B%22id%22%3A%22fractured.stat_1545858329%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.wand%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22misc_filters%22%3A%7B%22filters%22%3A%7B%22corrupted%22%3A%7B%22option%22%3A%22false%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A8%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -969,7 +987,7 @@
       "baseOrItem": "Báculo raro con nivel para hechizos",
       "id": "C3",
       "name": "Báculo de niveles para hechizos",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCpWQ0W7CMAxF_8XPCBFKpdJfQQh5qYMiZU3kOBuo6r8vaR9o2UDaWxzfc6_tAYx1QhyhHeDTRn1Z1Iun9swpCHWl8EGs76EFgy4SjOO4AWHs6AUc2GqaAvAGrdrNwD280msUunq-r7K-CYPvt1HQGMg8I1tZS_LXNE3uZplkr9PC93SeQ7MQ-y5bLHsD2Lwa0C04q62UGLmo_UFVqql2sIEvdGneweaoaiz4X0h9qJu6qfbHd4xh1JKYun_kPDNvgx6rap96-SVRk6QYpbg6YSSdGD9cueMPaJo11xwCAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%2C%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_124131830%22%2C%22value%22%3A%7B%22min%22%3A3%7D%7D%2C%7B%22id%22%3A%22explicit.stat_1545858329%22%2C%22value%22%3A%7B%22min%22%3A3%7D%7D%2C%7B%22id%22%3A%22fractured.stat_124131830%22%2C%22value%22%3A%7B%22min%22%3A3%7D%7D%2C%7B%22id%22%3A%22fractured.stat_1545858329%22%2C%22value%22%3A%7B%22min%22%3A3%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.staff%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22misc_filters%22%3A%7B%22filters%22%3A%7B%22corrupted%22%3A%7B%22option%22%3A%22false%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A10%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -1056,7 +1074,7 @@
       "baseOrItem": "Foco raro (Rare Focus)",
       "id": "C4",
       "name": "Foco de +1 para hechizos",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCo2PQQvCMAyF_0vOIk49yP6KiMQsk0BdS5rKZOy_224Ht8PAW9O87728AVpxxhqhHuAlke6LefEkr5qCcVMGH0x8BzW06CLDOI47MMWGN-CgQjwFYA_1ZdZ_wpac0Pjp9bOKQn35pPvWU4qQeUUVW0vy13RM3kZDy17Xhe_1NocWr67JFsvdAJKbAffBCYntC3-vjufqVF1OB9jBG12aK0iOqsaCT0irSJaUmz-Y3wXkU2cbkuKT4qpZZEqKD1fqfQEoKms7sgEAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%2C%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_124131830%22%2C%22value%22%3A%7B%22min%22%3A1%7D%7D%2C%7B%22id%22%3A%22fractured.stat_124131830%22%2C%22value%22%3A%7B%22min%22%3A1%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.focus%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22misc_filters%22%3A%7B%22filters%22%3A%7B%22corrupted%22%3A%7B%22option%22%3A%22false%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A8%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -1131,7 +1149,7 @@
       "baseOrItem": "Anillo de rubí (Ruby Ring)",
       "id": "C5",
       "name": "Anillo para calidad fracturada",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWPwQqEMAxEf2XJea978TO8ikhs4xJQW9IUVqT_vrXdg8J6y4Q3M8kOE89KEqDZYeFghpM-jcaJRK9kD-G8sluhgQnnQJCeMAkajUJ2YKXlH5MypYKWbgq8sKFyBH6geVV-83e4oLBul6K8Kj3ZGBQ1Y93J0vU1L4O4Wkh9pWK4ZAQyUXCcy1M_vI3j9mh5fUP6AoLX15ouAQAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22type%22%3A%22Ruby%20Ring%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22misc_filters%22%3A%7B%22filters%22%3A%7B%22corrupted%22%3A%7B%22option%22%3A%22false%22%7D%2C%22fractured_item%22%3A%7B%22option%22%3A%22false%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A5%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -1186,7 +1204,7 @@
       "baseOrItem": "Benevolence",
       "id": "D1",
       "name": "Benevolence a precio inicial",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWNQQrDMAwE_6JzXpBjvxFCUR0FBI7sSnIhBP-9TnNxDr1pl53RAStHJzUYD9jYwrPL3RmSaslOyxlSdk4CI6wYjaDWOoDvmf6wisq-38Ai_C4_sqGCG7XuQUKfFEkCwQDm6I2eOtM0X2_aFmWBOl-rYje1USiKr3jav-g8Yr7eAAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22name%22%3A%22Benevolence%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%2C%22misc_filters%22%3A%7B%22filters%22%3A%7B%22corrupted%22%3A%7B%22option%22%3A%22false%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"
@@ -1231,7 +1249,7 @@
       "baseOrItem": "El vigilante en la oscuridad (The Watcher in the Dark)",
       "id": "D2",
       "name": "Báculo de esbirros en observación",
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWNMQ6DMAxFrxJ55gTMPUKlDghVbjDCakhSxxkQyt0byhKGbn7Wf__vMLNTkgT9Disn-2y4OW0QyVFpOiBE5eChhxldIiildKBbpD-uoLBuFzF7_uSfWVWPK9XffSHzQLULiWFvtOIN5Q0dJEWtTUPTOoznZPXQT1DGM5XTZSaRzYIvdyx9AdFJBgjqAAAA",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22name%22%3A%22The%20Watcher%20in%20the%20Dark%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%2C%22misc_filters%22%3A%7B%22filters%22%3A%7B%22corrupted%22%3A%7B%22option%22%3A%22false%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
       "query": {
         "status": {
           "option": "securable"

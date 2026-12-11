@@ -20,7 +20,7 @@ Persistentes: Blasfemia (Blasphemy) con Desesperación (Despair). Presencia marc
 
 Escudo de energía (Energy Shield) como reserva principal y Vida eterna (Eternal Life): la vida no cambia mientras quede escudo, así que el 10 % que atraviesa por Forma sin alma (Soulless Form) y el 5 % de Defensor pesado (Heavy Buffer) no hacen daño real. La vida sigue importando porque Forma sin alma regenera **maná** igual al 6 % de la vida máxima por segundo.
 
-- Descartadas: Inoculación del caos (Chaos Inoculation) deja la vida en 1 y rompe el maná; Batería sobrenatural (Eldritch Battery) anula Vida eterna.
+- Descartadas: Inoculación al caos (Chaos Inoculation) deja la vida en 1 y rompe el maná; Enlace sobrenatural (Eldritch Battery) anula Vida eterna.
 - Reglas: escudo por encima de la vida antes de Vida eterna, resistencia al caos alta (el caos quita el doble de escudo) y frasco de vida solo con el escudo a 0.
 
 ## Ascendencia (8 puntos)
@@ -40,9 +40,9 @@ Ruta calculada sobre la [exportación oficial 1.0.0](https://github.com/grinding
 |---|---:|---|
 | Actos 1–2 | 28 | Poder bruto (Raw Power), Espiral de locura (Spiral into Insanity), Espiral de manía (Spiral into Mania), Horror persistente (Lingering Horror) |
 | Actos 3–4 | 52 | Escudo amortiguador (Dampening Shield), Energía pura (Pure Energy), Conjuro potente (Potent Incantation), Defensor pesado (Heavy Buffer), Vacío (Void), Fusión (Melding) |
-| Actos 5–6 | 74 | Perspicacia (Insightfulness), Entradas oscuras (Dark Entries), Consumirse (Wither Away) |
-| Mapas 1–10 | 100 | Barrera mejorada (Enhanced Barrier), Voluntad sobrenatural (Eldritch Will), Atrapasueños (Dreamcatcher), Guardia fiable (Dependable Ward), Infusión de esencia (Essence Infusion) |
-| Mapas 11+ | 118 | Acólito de la cripta (Crypt Acolyte), Intensidad arcana (Arcane Intensity), engarce de joya (Jewel Socket), Horizonte de sucesos (Event Horizon) |
+| Actos 5–6 | 74 | Perspicacia (Insightfulness), Entradas oscuras (Dark Entries), Marchitamiento (Wither Away) |
+| Mapas 1–10 | 100 | Barrera mejorada (Enhanced Barrier), Voluntad sobrenatural (Eldritch Will), Atrapasueños (Dreamcatcher), Escudo confiable (Dependable Ward), Infusión de esencia (Essence Infusion) |
+| Mapas 11+ | 118 | Acólito de la cripta (Crypt Acolyte), Intensidad arcana (Arcane Intensity), engarce de joya (Jewel Socket), Horizonte final (Event Horizon) |
 
 - Unción del amuleto: **Peligro creciente (Growing Peril)** = Melancolía líquida potente (Potent Liquid Melancholy) + Sufrimiento líquido concentrado (Concentrated Liquid Suffering) + Desesperación líquida (Liquid Despair).
 - Evitar: Desintegración marchitante (Withering Disintegration), que anula el daño degenerativo.

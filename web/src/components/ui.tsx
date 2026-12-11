@@ -1,3 +1,4 @@
+import { Hover, useTooltipCards } from "./ItemTooltip";
 import type { ReactNode } from "react";
 
 const nf = (digits: number) => new Intl.NumberFormat("es-ES", { maximumFractionDigits: digits, minimumFractionDigits: 0 });
@@ -48,8 +49,17 @@ export function SectionHead({ id, kicker, title, children }: { id?: string; kick
   );
 }
 
-/** Renders "Nombre (English)" strings with the English part dimmed. */
+/** Renders "Nombre (English)" strings with the English part dimmed; names with a PoE2DB card get a hover card. */
 export function Bilingual({ text }: { text: string }) {
+  const cards = useTooltipCards();
   const parts = text.split(/(\([^()]*\))/g);
-  return <>{parts.map((part, i) => (part.startsWith("(") && part.endsWith(")") && /[A-Za-z]/.test(part) ? <span key={i} className="en">{part}</span> : part))}</>;
+  return <>{parts.map((part, i) => {
+    if (!(part.startsWith("(") && part.endsWith(")") && /[A-Za-z]/.test(part))) return part;
+    const names = part.slice(1, -1).split(/\s*(?:\+|\/|,)\s*/);
+    if (names.length === 1 && cards[names[0].toLowerCase()]) return <Hover key={i} en={names[0]} className="en">{part}</Hover>;
+    if (names.length > 1 && names.some((n) => cards[n.toLowerCase()])) {
+      return <span key={i} className="en">({names.map((n, j) => <span key={j}>{j > 0 && " + "}{cards[n.toLowerCase()] ? <Hover en={n}>{n}</Hover> : n}</span>)})</span>;
+    }
+    return <span key={i} className="en">{part}</span>;
+  })}</>;
 }

@@ -13,20 +13,21 @@ from collect_market import DATA, ROOT, read_json, timestamp, utf8_console, write
 
 TRADE_ROOT = "https://www.pathofexile.com/trade2/search/poe2"
 GOLD_WARNING = "Comprueba el Oro que cobra el Tab de mercader antes de comprar."
-SPELL_LEVEL = "explicit.stat_124131830"
+# Trade ids verified against Exiled Exchange 2 stat data (en/stats.ndjson).
+SPELL_LEVEL_STATS = ("explicit.stat_124131830", "explicit.stat_4226189338")  # all spells, all chaos spells
 PLAYBOOK = ROOT / "reports" / "day1-trade-playbook.json"
 
 # Columns: id, title, pillar, category, price in Exalted, item level, rarity,
 # spell levels, exact item or base name, launch item class, filter summary, reason.
 PRESETS = (
-    ("lich-wand", "Varita (Wand) · +3 a todos los hechizos", "L", "weapon.wand", 20,
-     None, "rare", 3, None, False, "Varita rara con +3 o más a todos los hechizos",
+    ("lich-wand", "Varita (Wand) · +3 a hechizos", "L", "weapon.wand", 20,
+     None, "rare", 3, None, False, "Varita rara con +3 a todos los hechizos o a los de caos",
      "Arma principal del Liche. Revisa que el resto de prefijos sea «más daño de hechizos» o niveles de caos."),
-    ("lich-focus", "Foco (Focus) · +1 a todos los hechizos", "L", "armour.focus", 15,
-     None, "rare", 1, None, False, "Foco raro con +1 a todos los hechizos",
+    ("lich-focus", "Foco (Focus) · +1 a hechizos", "L", "armour.focus", 15,
+     None, "rare", 1, None, False, "Foco raro con +1 a todos los hechizos o a los de caos",
      "Mano secundaria: niveles, escudo de energía alto y prefijo del ocultista."),
-    ("lich-staff", "Báculo (Staff) · +4 a todos los hechizos", "L", "weapon.staff", 25,
-     None, "rare", 4, None, False, "Báculo raro con +4 o más a todos los hechizos",
+    ("lich-staff", "Báculo (Staff) · +4 a hechizos", "L", "weapon.staff", 25,
+     None, "rare", 4, None, False, "Báculo raro con +4 a todos los hechizos o a los de caos",
      "Alternativa a varita + foco si aparece antes y barato."),
     ("lich-helmet", "Casco · Tiara de magus (Magus Tiara)", "L", None, 10,
      None, "rare", None, "Magus Tiara", False, "Tiara de magus rara",
@@ -67,18 +68,26 @@ def build_query(*, category=None, cap=None, ilvl=None, rarity=None, spell_levels
     if rarity == "normal":
         filters["misc_filters"] = {"filters": {"corrupted": {"option": "false"}}}
     if cap is not None:
-        filters["trade_filters"] = {"filters": {"price": {"option": "exalted", "max": cap}}}
-    stats = [{"id": SPELL_LEVEL, "value": {"min": spell_levels}}] if spell_levels else []
-    query = {"status": {"option": "securable"}, "stats": [{"type": "and", "filters": stats}], "filters": filters}
+        # No "option": trade2 then reads the cap as Exalted Orb equivalent.
+        filters["trade_filters"] = {"filters": {"price": {"max": cap}}}
+    if spell_levels:
+        # "+N to all Spell Skills" OR "+N to all Chaos Spell Skills": either one is enough for the Lich.
+        stats = [{"type": "count", "value": {"min": 1}, "filters": [
+            {"id": stat, "value": {"min": spell_levels}} for stat in SPELL_LEVEL_STATS
+        ]}]
+    else:
+        stats = [{"type": "and", "filters": []}]
+    query = {"status": {"option": "securable"}, "stats": stats, "filters": filters}
     if name:
         query["name" if rarity == "unique" else "type"] = name
     return query
 
 
 def search_url(base, query):
-    raw = json.dumps(query, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
-    encoded = base64.urlsafe_b64encode(gzip.compress(raw.encode("utf-8"), mtime=0)).decode("ascii").rstrip("=")
-    return f"{base}/{encoded}"
+    """trade2 only accepts saved search ids in the path; ad-hoc searches go in ?q=."""
+    payload = {"query": query, "sort": {"price": "asc"}}
+    raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    return f"{base}?q={quote(raw, safe='')}"
 
 
 def curated_searches(base, fallback):

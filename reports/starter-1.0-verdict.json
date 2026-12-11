@@ -37,7 +37,7 @@
   ],
   "persistent": [
     { "skillEs": "Blasfemia + Desesperación", "skillEn": "Blasphemy + Despair", "icon": "despair", "note": "Maldición en aura: Desesperación (Despair) queda aplicada sin pulsar nada. Reserva Espíritu (Spirit)." },
-    { "skillEs": "Presencia marchitante", "skillEn": "Withering Presence", "icon": "withering-presence", "note": "Solo si te sobra Espíritu tras la Blasfemia. Con la notable Consumirse (Wither Away) del árbol es secundaria." }
+    { "skillEs": "Presencia marchitante", "skillEn": "Withering Presence", "icon": "withering-presence", "note": "Solo si te sobra Espíritu tras la Blasfemia. Con la notable Marchitamiento (Wither Away) del árbol es secundaria." }
   ],
   "rotation": {
     "mapping": [
@@ -46,7 +46,7 @@
       "Sigue avanzando: no esperes a que mueran, el daño continúa mientras esquivas."
     ],
     "bossing": [
-      "Entra con el escudo lleno. La Blasfemia (Blasphemy) aplica Desesperación (Despair) y Consumirse (Wither Away) aplica Marchitamiento (Withered) al entrar en tu presencia.",
+      "Entra con el escudo lleno. La Blasfemia (Blasphemy) aplica Desesperación (Despair) y Marchitamiento (Wither Away) aplica Marchitamiento (Withered) al entrar en tu presencia.",
       "Coloca la Efigie oscura (Dark Effigy) donde el jefe vaya a pasar unos segundos.",
       "Mantén Drenar esencia (Essence Drain) y Contagio (Contagion) siempre activos sobre el jefe y reaplica antes de que expiren.",
       "Esquiva los golpes grandes: el daño sigue corriendo mientras te mueves."
@@ -62,8 +62,8 @@
       "Resistencias elementales al 75 % antes de entrar en mapas."
     ],
     "rejected": [
-      { "name": "Inoculación del caos (Chaos Inoculation)", "why": "Deja la vida máxima en 1, y Forma sin alma (Soulless Form) regenera maná según la vida máxima: te quedarías sin maná." },
-      { "name": "Batería sobrenatural (Eldritch Battery)", "why": "Convierte todo el escudo en maná y anula Vida eterna (Eternal Life)." },
+      { "name": "Inoculación al caos (Chaos Inoculation)", "why": "Deja la vida máxima en 1, y Forma sin alma (Soulless Form) regenera maná según la vida máxima: te quedarías sin maná." },
+      { "name": "Enlace sobrenatural (Eldritch Battery)", "why": "Convierte todo el escudo en maná y anula Vida eterna (Eternal Life)." },
       { "name": "Vida completa sin escudo", "why": "Desperdicia la ascendencia y los notables de escudo que ya están en la ruta; aguanta menos golpes por punto invertido." }
     ]
   },
@@ -87,8 +87,8 @@
     "anoint": { "nameEs": "Peligro creciente", "nameEn": "Growing Peril", "effect": "1 % más de daño de caos degenerativo por cada 1 % de resistencia al caos, hasta el límite.", "recipe": "Melancolía líquida potente (Potent Liquid Melancholy) + Sufrimiento líquido concentrado (Concentrated Liquid Suffering) + Desesperación líquida (Liquid Despair)", "when": "En el amuleto final, cuando tu resistencia al caos supere el 40 %." },
     "avoid": [
       { "nameEs": "Desintegración marchitante", "nameEn": "Withering Disintegration", "why": "Clave nueva: el personaje deja de infligir daño degenerativo. Incompatible." },
-      { "nameEs": "Inoculación del caos", "nameEn": "Chaos Inoculation", "why": "Rompe Forma sin alma (Soulless Form)." },
-      { "nameEs": "Batería sobrenatural", "nameEn": "Eldritch Battery", "why": "Anula Vida eterna (Eternal Life)." }
+      { "nameEs": "Inoculación al caos", "nameEn": "Chaos Inoculation", "why": "Rompe Forma sin alma (Soulless Form)." },
+      { "nameEs": "Enlace sobrenatural", "nameEn": "Eldritch Battery", "why": "Anula Vida eterna (Eternal Life)." }
     ],
     "notables": [
       { "id": "51184", "nameEs": "Poder bruto", "nameEn": "Raw Power", "stage": "s1", "why": "20 % de daño de hechizos y +10 de Inteligencia a 5 puntos de la salida." },
@@ -103,16 +103,16 @@
       { "id": "3215", "nameEs": "Fusión", "nameEn": "Melding", "stage": "s2", "why": "40 % de escudo a cambio de 10 % de maná máximo." },
       { "id": "116", "nameEs": "Perspicacia", "nameEn": "Insightfulness", "stage": "s3", "why": "18 % de escudo, regeneración de maná e Inteligencia." },
       { "id": "63074", "nameEs": "Entradas oscuras", "nameEn": "Dark Entries", "stage": "s3", "why": "+1 al nivel de todas las habilidades de caos: Drenar esencia, Contagio y Efigie a la vez." },
-      { "id": "44373", "nameEs": "Consumirse", "nameEn": "Wither Away", "stage": "s3", "why": "Aplica Marchitamiento (Withered) 8 s a todo lo que entra en tu presencia y le da un 20 % más de magnitud. En 1.0 el Marchitamiento amplifica el daño degenerativo." },
+      { "id": "44373", "nameEs": "Marchitamiento", "nameEn": "Wither Away", "stage": "s3", "why": "Aplica Marchitamiento (Withered) 8 s a todo lo que entra en tu presencia y le da un 20 % más de magnitud. En 1.0 el Marchitamiento amplifica el daño degenerativo." },
       { "id": "44299", "nameEs": "Barrera mejorada", "nameEn": "Enhanced Barrier", "stage": "s4", "why": "25 % de escudo y convierte el 5 % de la vida en escudo." },
       { "id": "3894", "nameEs": "Voluntad sobrenatural", "nameEn": "Eldritch Will", "stage": "s4", "why": "3 % de vida, maná y escudo y umbrales según escudo." },
       { "id": "11838", "nameEs": "Atrapasueños", "nameEn": "Dreamcatcher", "stage": "s4", "why": "75 % de escudo del foco equipado y 25 % de daño de hechizos con el escudo lleno." },
-      { "id": "4931", "nameEs": "Guardia fiable", "nameEn": "Dependable Ward", "stage": "s4", "why": "+8 % de resistencia al caos y recarga del escudo antes." },
+      { "id": "4931", "nameEs": "Escudo confiable", "nameEn": "Dependable Ward", "stage": "s4", "why": "+8 % de resistencia al caos y recarga del escudo antes." },
       { "id": "42077", "nameEs": "Infusión de esencia", "nameEn": "Essence Infusion", "stage": "s4", "why": "Recarga del escudo un 12 % antes y +12 de Inteligencia." },
       { "id": "7706", "nameEs": "Acólito de la cripta", "nameEn": "Crypt Acolyte", "stage": "s5", "why": "+12 % de resistencia al caos. El camino pasa por tres nodos de Decaimiento (Decay)." },
       { "id": "19044", "nameEs": "Intensidad arcana", "nameEn": "Arcane Intensity", "stage": "s5", "why": "3 % de daño de hechizos por cada 100 de maná máximo." },
       { "id": "47055", "nameEs": "Engarce de joya", "nameEn": "Jewel Socket", "stage": "s5", "why": "Joya rara de zafiro (Sapphire) con escudo % y daño de caos." },
-      { "id": "52191", "nameEs": "Horizonte de sucesos", "nameEn": "Event Horizon", "stage": "s5", "why": "53 % de daño de caos, pero cada habilidad de caos quita un 3 % de vida y escudo. Último punto: tómalo solo si el escudo aguanta el ritmo." }
+      { "id": "52191", "nameEs": "Horizonte final", "nameEn": "Event Horizon", "stage": "s5", "why": "53 % de daño de caos, pero cada habilidad de caos quita un 3 % de vida y escudo. Último punto: tómalo solo si el escudo aguanta el ritmo." }
     ]
   },
   "gems": {
@@ -188,7 +188,7 @@
     { "id": "c1", "act": "Acto 1", "levels": "1–12", "goal": "Drenar esencia (Essence Drain) en el clic derecho", "steps": ["Recoge Contagio (Contagion) y Drenar esencia (Essence Drain) en cuanto aparezcan sus gemas.", "Varita con +1 a hechizos de caos o a todos los hechizos.", "Resistencia al frío antes del conde Geonor (Count Geonor)."], "tree": "s1" },
     { "id": "c2", "act": "Actos 2–3", "levels": "12–35", "goal": "Primera ascensión y Efigie oscura (Dark Effigy)", "steps": ["Primera ascensión: Forma sin alma (Soulless Form).", "Usa tu primer Orbe de joyero menor (Lesser Jeweller's Orb) en Drenar esencia.", "Nivel 31 + 57 de Inteligencia: Efigie oscura (Dark Effigy) con Toque marchitante (Withering Touch).", "Empieza a acumular escudo de energía en pechera, casco y foco."], "tree": "s1–s2" },
     { "id": "c3", "act": "Acto 4", "levels": "35–45", "goal": "Comercio activo y varita + foco", "steps": ["Habla con Ange en Marca del Rey (Kingsmarch) para abrir el Mercado de Divisas (Currency Exchange) y el comercio asíncrono.", "Busca un foco con escudo y +1 a hechizos.", "Botas con 20–25 % de velocidad de movimiento."], "tree": "s2" },
-    { "id": "c4", "act": "Actos 5–6", "levels": "45–62", "goal": "Vida eterna y 75 % de resistencias", "steps": ["Segunda ascensión: Vida eterna (Eternal Life) cuando el escudo supere a la vida.", "Entradas oscuras (Dark Entries) y Consumirse (Wither Away) en el árbol.", "Resistencias elementales al 75 % y caos fuera de negativo antes del Atlas."], "tree": "s3" }
+    { "id": "c4", "act": "Actos 5–6", "levels": "45–62", "goal": "Vida eterna y 75 % de resistencias", "steps": ["Segunda ascensión: Vida eterna (Eternal Life) cuando el escudo supere a la vida.", "Entradas oscuras (Dark Entries) y Marchitamiento (Wither Away) en el árbol.", "Resistencias elementales al 75 % y caos fuera de negativo antes del Atlas."], "tree": "s3" }
   ],
   "endgame": {
     "mapping": [

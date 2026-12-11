@@ -1,0 +1,187 @@
+"""Build web/public/data/tooltips.json: PoE2DB (Spanish) hover cards for every
+gem, unique, base item and passive named in the Lich guide.
+
+The card parser is reused, read-only, from the patch-notes project
+(personal/poe2-patch-notes/scripts/build_poe2db_catalog.py). Raw pages are cached in
+data/cache/poe2db/ (gitignored); only the compact JSON output is committed.
+
+Run locally after editing reports/starter-1.0-verdict.json:
+    python scripts/build_tooltips.py [--refresh]
+"""
+
+import argparse
+import concurrent.futures
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+GUIDE = ROOT / "reports" / "starter-1.0-verdict.json"
+CACHE = ROOT / "data" / "cache" / "poe2db"
+OUTPUT = ROOT / "web" / "public" / "data" / "tooltips.json"
+PATCH_NOTES = Path(r"C:/Users/Javi/.t3/projects/personal/poe2-patch-notes")
+PATCH_NOTES_SCRIPTS = PATCH_NOTES / "scripts"
+PATCH_NOTES_FULL = PATCH_NOTES / "public" / "ai" / "poe2-1.0-completo.md"
+HEADERS = {"User-Agent": "PoE2-Squad/1.0 (personal non-commercial dashboard)"}
+
+# Names that are not a PoE2DB entity (hotbar actions, combos) are skipped.
+SKIP = {"Move", "Life Flask", "Dodge Roll", "Jewel Socket"}
+# Extra entities the guide mentions in prose or that the trade view links to.
+EXTRA = ["Withered Wand", "Magus Tiara", "Havoc Raiment", "Sapphire", "Lapis Amulet", "Sapphire Ring",
+         "Amethyst Ring", "Chaos Bolt", "Withering Disintegration", "Eldritch Battery", "Chaos Inoculation",
+         "Rupture the Soul", "Incessant Cacophony", "Legacy of Lifesprig"]
+
+
+def guide_names(guide):
+    names = []
+    add = names.append
+    for slot in guide["hotbar"]:
+        add(slot["skillEn"])
+    for item in guide["persistent"]:
+        names.extend(part.strip() for part in item["skillEn"].split("+"))
+    for stage in guide["gems"]["stages"]:
+        for setup in stage["setups"]:
+            names.extend(part.strip() for part in re.split(r"[/+]", setup["skillEn"]))
+            names.extend(s["en"] for s in setup["supports"])
+    names.extend(u["nameEn"] for u in guide["uniques"])
+    names.extend(n["nameEn"] for n in guide["tree"]["notables"])
+    names.extend(s["nameEn"] for s in guide["ascendancy"]["steps"])
+    names.extend(a["nameEn"] for a in guide["tree"]["avoid"])
+    names.append(guide["tree"]["anoint"]["nameEn"])
+    for slot in guide["gear"]["slots"]:
+        names.extend(re.findall(r"\(([A-Z][A-Za-z' ]+)\)", slot["base"]))
+    names.extend(EXTRA)
+    seen, unique = set(), []
+    for name in names:
+        if name and name not in SKIP and name.lower() not in seen:
+            seen.add(name.lower())
+            unique.append(name)
+    return unique
+
+
+def slugify(name):
+    return re.sub(r"\s+", "_", name.strip().replace("’", "'").replace("'", ""))
+
+
+def fetch(slug, refresh):
+    path = CACHE / f"{slug}.html"
+    if path.exists() and not refresh:
+        return path.read_text(encoding="utf-8", errors="replace")
+    url = f"https://poe2db.tw/sp/{urllib.parse.quote(slug)}"
+    for delay in (0, 1.5, 4):
+        time.sleep(delay)
+        try:
+            request = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(request, timeout=20) as response:
+                html = response.read().decode("utf-8", errors="replace")
+            CACHE.mkdir(parents=True, exist_ok=True)
+            path.write_text(html, encoding="utf-8")
+            return html
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                return None
+        except OSError:
+            pass
+    return None
+
+
+KEYWORD = re.compile(r"\{\{kw:[^|}]*\|([^}]*)\}\}")
+
+
+def compact(card, name_en):
+    strip = lambda text: KEYWORD.sub(r"\1", text) if isinstance(text, str) else text
+    lines = lambda key: [strip(line) for line in card.get(key) or []]
+    grants = card.get("grantsSkill")
+    return {
+        "slug": card["slug"],
+        "nameEn": name_en,
+        "nameEs": card["nameEs"],
+        "typeLineEs": card.get("typeLineEs"),
+        "category": card["category"],
+        "categoryLabelEs": card.get("categoryLabelEs"),
+        "iconUrl": card.get("iconUrl"),
+        "properties": lines("properties"),
+        "requirements": lines("requirements"),
+        "grants": strip(grants.get("rawText")) if grants else None,
+        "implicits": lines("implicits"),
+        "explicits": lines("explicits"),
+        "description": strip(card.get("description")),
+        "flavourEs": card.get("flavourEs"),
+        "poe2dbUrl": card["poe2dbUrl"],
+    }
+
+
+TAG = re.compile(r"\[(NERF|MEJORA|CAMBIO|NUEVO|ELIMINADO)\]\s*")
+
+
+def patch_changes(names):
+    """1.0 change bullets per entity, read from the Spanish patch notes. PoE2DB cards can
+    predate late changes (e.g. Original Sin on 11 Dec), so the tooltip shows both."""
+    if not PATCH_NOTES_FULL.is_file():
+        return {}
+    wanted = {name.lower() for name in names}
+    changes, current = {}, None
+    def add(key, text):
+        text = TAG.sub("", text).replace("(NUEVO) ", "").strip()
+        bucket = changes.setdefault(key, [])
+        if all(text[:40] != seen[:40] for seen in bucket) and len(bucket) < 4:
+            bucket.append(text)
+
+    for line in PATCH_NOTES_FULL.read_text(encoding="utf-8").splitlines():
+        inline = re.match(r"^- (?:\[[A-Z]+\]\s*)+(?:\(NUEVO\)\s*)?[^:()\[\]]+\(([^()]+)\): (.+)$", line)
+        if inline and inline.group(1).strip().lower() in wanted:
+            add(inline.group(1).strip().lower(), inline.group(2))
+            continue
+        header = re.match(r"^- .*\(([^()]+)\)\.?\s*$", line)
+        if header:
+            current = header.group(1).strip().lower()
+            current = current if current in wanted else None
+            continue
+        bullet = re.match(r"^\s{2,}- (.+)$", line)
+        if bullet and current:
+            add(current, bullet.group(1))
+        elif not bullet:
+            current = None
+    return changes
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--refresh", action="store_true", help="ignore the local PoE2DB page cache")
+    args = parser.parse_args()
+    sys.path.insert(0, str(PATCH_NOTES_SCRIPTS))
+    from build_poe2db_catalog import parse_popup_card  # noqa: E402  (read-only reuse)
+
+    guide = json.loads(GUIDE.read_text(encoding="utf-8"))
+    names = guide_names(guide)
+
+    def load(name):
+        slug = slugify(name)
+        html = fetch(slug, args.refresh)
+        if not html:
+            return name, None
+        card = parse_popup_card(html, slug, name, name, "base", "Objeto", None, {}, {})
+        return name, compact(card, name) if card else None
+
+    cards, missing = {}, []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        for name, card in pool.map(load, names):
+            if card:
+                cards[name.lower()] = card
+            else:
+                missing.append(name)
+    for key, lines in patch_changes(cards).items():
+        cards[key]["changes"] = lines
+    OUTPUT.write_text(json.dumps(cards, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"{len(cards)} tooltips de PoE2DB -> {OUTPUT.relative_to(ROOT)}")
+    if missing:
+        print("Sin ficha en PoE2DB:", ", ".join(missing))
+
+
+if __name__ == "__main__":
+    main()

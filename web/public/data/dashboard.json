@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:20:44Z",
+  "generatedAt": "2026-12-11T08:47:05Z",
   "market": {
     "generatedAt": "2026-12-11T07:23:27Z",
     "league": "Standard",
@@ -793,19 +793,28 @@
     "items": [
       {
         "id": "lich-wand",
-        "name": "Varita (Wand) · +3 a todos los hechizos",
+        "name": "Varita (Wand) · +3 a hechizos",
         "pillar": "L",
-        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWOzQqDMBCE32XPofjTQ_FVisg2bstCakKyVkXy7k0Uih56G3ZnvpkVnmyEfIBmBfHYU3c4HKTzrCmLN87QVIUC64TtAA3QjMnWQ4xRgSzuH0Kj0Mv6JetfeCJ0drhMOCSAAo-e5exIJ8rs9A2CklD3AzZp7rcRzrBmuWRPV1bXsi5vdQEKPmjGfTknXB1ju69Moa203bljOLUG0qPHh8nVX7gdD0ElAQAA",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_124131830%22%2C%22value%22%3A%7B%22min%22%3A3%7D%7D%2C%7B%22id%22%3A%22explicit.stat_4226189338%22%2C%22value%22%3A%7B%22min%22%3A3%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.wand%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A20%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
         "query": {
           "status": {
             "option": "securable"
           },
           "stats": [
             {
-              "type": "and",
+              "type": "count",
+              "value": {
+                "min": 1
+              },
               "filters": [
                 {
                   "id": "explicit.stat_124131830",
+                  "value": {
+                    "min": 3
+                  }
+                },
+                {
+                  "id": "explicit.stat_4226189338",
                   "value": {
                     "min": 3
                   }
@@ -827,14 +836,13 @@
             "trade_filters": {
               "filters": {
                 "price": {
-                  "option": "exalted",
                   "max": 20
                 }
               }
             }
           }
         },
-        "filtersSummary": "Varita rara con +3 o más a todos los hechizos",
+        "filtersSummary": "Varita rara con +3 a todos los hechizos o a los de caos",
         "why": "Arma principal del Liche. Revisa que el resto de prefijos sea «más daño de hechizos» o niveles de caos.",
         "targetMaxPrice": "20 Exalted",
         "goldCostWarning": "Comprueba el Oro que cobra el Tab de mercader antes de comprar.",
@@ -844,19 +852,28 @@
       },
       {
         "id": "lich-focus",
-        "name": "Foco (Focus) · +1 a todos los hechizos",
+        "name": "Foco (Focus) · +1 a hechizos",
         "pillar": "L",
-        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWOzQqDMBCE32XPIk1_oPgqRWQbY1mIJmw2RZG8e5MKRQ-9Dbsz38wKA1kxHKBZQRh70-0OO-mZtClixBkadavAeSE3QQNmxmzrIaVUgSz-H0KjmJfjpehfGHl0kevB6Rgg5xmZ5GjJJ1Pg-RsEJbMeO27W1H9XeEuapC6eTp2v6qLulxNU8EYbt-mUcSqldptZ2qc8u924MRxag9GR8WlL9QdXWwt3JgEAAA",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_124131830%22%2C%22value%22%3A%7B%22min%22%3A1%7D%7D%2C%7B%22id%22%3A%22explicit.stat_4226189338%22%2C%22value%22%3A%7B%22min%22%3A1%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.focus%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A15%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
         "query": {
           "status": {
             "option": "securable"
           },
           "stats": [
             {
-              "type": "and",
+              "type": "count",
+              "value": {
+                "min": 1
+              },
               "filters": [
                 {
                   "id": "explicit.stat_124131830",
+                  "value": {
+                    "min": 1
+                  }
+                },
+                {
+                  "id": "explicit.stat_4226189338",
                   "value": {
                     "min": 1
                   }
@@ -878,14 +895,13 @@
             "trade_filters": {
               "filters": {
                 "price": {
-                  "option": "exalted",
                   "max": 15
                 }
               }
             }
           }
         },
-        "filtersSummary": "Foco raro con +1 a todos los hechizos",
+        "filtersSummary": "Foco raro con +1 a todos los hechizos o a los de caos",
         "why": "Mano secundaria: niveles, escudo de energía alto y prefijo del ocultista.",
         "targetMaxPrice": "15 Exalted",
         "goldCostWarning": "Comprueba el Oro que cobra el Tab de mercader antes de comprar.",
@@ -895,19 +911,28 @@
       },
       {
         "id": "lich-staff",
-        "name": "Báculo (Staff) · +4 a todos los hechizos",
+        "name": "Báculo (Staff) · +4 a hechizos",
         "pillar": "L",
-        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWOzQqDQAyE3yVnKfWnUHyVIpJqLIGtu-zGVpF992YrFD30NkxmvswKAxshH6BeQTz21O6MnXSeO0riiTPUxSUD64TtCDXQjBrrIcaYgSzuH6JDoYf1S9K_8pvQ2fEUBIcBtO_RsxwjalGC61Vjoqzbjqua--8KZ7hjSShp86LKy_xaniGDF5ppm86Kq2JstplawlFnNxt3CoevgbrJ492k1x90Uu8KJgEAAA",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_124131830%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%2C%7B%22id%22%3A%22explicit.stat_4226189338%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.staff%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A25%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
         "query": {
           "status": {
             "option": "securable"
           },
           "stats": [
             {
-              "type": "and",
+              "type": "count",
+              "value": {
+                "min": 1
+              },
               "filters": [
                 {
                   "id": "explicit.stat_124131830",
+                  "value": {
+                    "min": 4
+                  }
+                },
+                {
+                  "id": "explicit.stat_4226189338",
                   "value": {
                     "min": 4
                   }
@@ -929,14 +954,13 @@
             "trade_filters": {
               "filters": {
                 "price": {
-                  "option": "exalted",
                   "max": 25
                 }
               }
             }
           }
         },
-        "filtersSummary": "Báculo raro con +4 o más a todos los hechizos",
+        "filtersSummary": "Báculo raro con +4 a todos los hechizos o a los de caos",
         "why": "Alternativa a varita + foco si aparece antes y barato.",
         "targetMaxPrice": "25 Exalted",
         "goldCostWarning": "Comprueba el Oro que cobra el Tab de mercader antes de comprar.",
@@ -948,7 +972,7 @@
         "id": "lich-helmet",
         "name": "Casco · Tiara de magus (Magus Tiara)",
         "pillar": "L",
-        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWMQQqDQAxFr1KydtFu5w7ddSdSUk1LwOqQZECRubsZBJkuuvt83nsbvHk0EoWwgQkO9KyOakbhnsr44gLhdm1gjsbzBAFoQccGyDk3YGv8lxAUtrWsU_WLiueiGppjbaW03dFzECfvdweV9Keh1CfB1-ihE7_jJ-nlwSgIeQcB0tyv5AAAAA",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A10%7D%7D%7D%7D%2C%22type%22%3A%22Magus%20Tiara%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
         "query": {
           "status": {
             "option": "securable"
@@ -970,7 +994,6 @@
             "trade_filters": {
               "filters": {
                 "price": {
-                  "option": "exalted",
                   "max": 10
                 }
               }
@@ -990,7 +1013,7 @@
         "id": "lich-body",
         "name": "Pechera · Atuendo caótico (Havoc Raiment)",
         "pillar": "L",
-        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWMMQrDMAxFr1I0Z-nQxSfo3DWEojoqCBLbyEpJCL57ZQLBHbp9Pu-9Hd48KUkGt4MKjvRsjmYmYU91zLiCu946iEk5BnBAKxo2QimlA93Sv4SgsG51napdVD0Ts6Ia1jdKPxw9AzFYfzioJf80MvlF8DVZ6MTv-In-8kCeKSiUL_5Ywu7mAAAA",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A15%7D%7D%7D%7D%2C%22type%22%3A%22Havoc%20Raiment%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
         "query": {
           "status": {
             "option": "securable"
@@ -1012,7 +1035,6 @@
             "trade_filters": {
               "filters": {
                 "price": {
-                  "option": "exalted",
                   "max": 15
                 }
               }
@@ -1032,7 +1054,7 @@
         "id": "lich-boots",
         "name": "Botas raras para lanzadores",
         "pillar": "L",
-        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnVOSwqDMBC9y6yl2E0XuYpIGXVaAtGEyaQokrs7qVDiorvH--_wsk6II5gdhHGiZ0VUMLAdqYAZVzD3tgEfxPoFDNCKapsg59yAbOFfxYhCb89bwb8w8uwT3wbvJYLmrfu474xV9dEqw8hWriGlqMypGgU1aLpqqevPG6V90Vv96Urx0hFpTIyDK0UHOFM1mwYBAAA",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.boots%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%2C%22ilvl%22%3A%7B%22min%22%3A60%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A10%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
         "query": {
           "status": {
             "option": "securable"
@@ -1060,7 +1082,6 @@
             "trade_filters": {
               "filters": {
                 "price": {
-                  "option": "exalted",
                   "max": 10
                 }
               }
@@ -1079,7 +1100,7 @@
         "id": "lich-jewel",
         "name": "Joya · Zafiro (Sapphire)",
         "pillar": "L",
-        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWMQQqEQAwE_5KzD5D5hkcRiZrFgKshE0GR-ftmEGQ87K1pquqCDy9GGiFcYIoT9cVRTFEeKY8vHhDqCjYx3lYIQAc6NUFKqQI75V9BUdnOvB7VL8qei9HQHGsLpe3unoO4er-7qT2-GpHGXXFYPPTgDYrMnNs_lFVx-uAAAAA",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A8%7D%7D%7D%7D%2C%22type%22%3A%22Sapphire%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
         "query": {
           "status": {
             "option": "securable"
@@ -1101,7 +1122,6 @@
             "trade_filters": {
               "filters": {
                 "price": {
-                  "option": "exalted",
                   "max": 8
                 }
               }
@@ -1121,7 +1141,7 @@
         "id": "lich-original-sin",
         "name": "Pecado original (Original Sin)",
         "pillar": "U",
-        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACClWNsQ6DMAxEf6W6OV_AT3ToiBBywUWWUgOOMyDEvzfAkno6n-7e7fhIdLaEZodvC_fVX0kjE99ONS8us6JBVlkz4ygXoPTl4j1NJlGKj5coApKTl3pbodouXDslTDri6O5UTn_sxEM2escT_wMKtvn3owAAAA",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%7D%2C%22name%22%3A%22Original%20Sin%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
         "query": {
           "status": {
             "option": "securable"
@@ -1155,7 +1175,7 @@
         "id": "lich-lifesprig",
         "name": "Ramito de vida (Lifesprig)",
         "pillar": "U",
-        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWNwQqDMBBE_2XOufaSb-gfiJStrmVBY5psQBH_vRuEkh56G4Z5bw5MMiunDH9AE438aIomxiQD17DQBn9zWKPKGuDBG9lqxHmeDrrHf4ZESXSv6YuWIO_ClTQ00GIHuMvE2d5ecMhKamzXeLr-OrElBTvtr1XJP-LMQ0n0nKv7A2Z0olHjAAAA",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A5%7D%7D%7D%7D%2C%22name%22%3A%22Lifesprig%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
         "query": {
           "status": {
             "option": "securable"
@@ -1177,7 +1197,6 @@
             "trade_filters": {
               "filters": {
                 "price": {
-                  "option": "exalted",
                   "max": 5
                 }
               }
@@ -1197,7 +1216,7 @@
         "id": "lich-atziris-disdain",
         "name": "Desdén de Atziri (Atziri's Disdain)",
         "pillar": "U",
-        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACClWNMQ6DUAxDr1J56fJPwFapt0AIpSWVIkGgSf5AEXfn0y6_mRzLft7wkjHYHM2GWBfuq7-SRiaxnmpeQmZFg6zyzoy9XILSxMW7xUdMrn65iw8kigQPioJoK1zbpe9WKZAO2LtfKvsf3_mZjR7jOXEA_LUCYqcAAAA",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%7D%2C%22name%22%3A%22Atziri%27s%20Disdain%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
         "query": {
           "status": {
             "option": "securable"
@@ -1231,7 +1250,7 @@
         "id": "lich-wanderlust",
         "name": "Deseos del viajero (Wanderlust)",
         "pillar": "U",
-        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard/H4sIAAAAAAACCnWNQQrDIBBF7_LX7rrzIl2EUKZxCoIxdhwhIXj3KoFiF919hvfenHj5oCwZ9oQKOX4Mh2Em8Qv3sdIOezPYkvotwoJ3apRDrdVAj_SvICRej76-aon-XbibTY20tge4U3QsoWSFQVbSJk9DaJqvLw1tJOp8USX_lDMvRegZevwD_xOwaeQAAAA",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%2C%22trade_filters%22%3A%7B%22filters%22%3A%7B%22price%22%3A%7B%22max%22%3A3%7D%7D%7D%7D%2C%22name%22%3A%22Wanderlust%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D",
         "query": {
           "status": {
             "option": "securable"
@@ -1253,7 +1272,6 @@
             "trade_filters": {
               "filters": {
                 "price": {
-                  "option": "exalted",
                   "max": 3
                 }
               }
@@ -1447,7 +1465,7 @@
         "skillEs": "Presencia marchitante",
         "skillEn": "Withering Presence",
         "icon": "withering-presence",
-        "note": "Solo si te sobra Espíritu tras la Blasfemia. Con la notable Consumirse (Wither Away) del árbol es secundaria."
+        "note": "Solo si te sobra Espíritu tras la Blasfemia. Con la notable Marchitamiento (Wither Away) del árbol es secundaria."
       }
     ],
     "rotation": {
@@ -1457,7 +1475,7 @@
         "Sigue avanzando: no esperes a que mueran, el daño continúa mientras esquivas."
       ],
       "bossing": [
-        "Entra con el escudo lleno. La Blasfemia (Blasphemy) aplica Desesperación (Despair) y Consumirse (Wither Away) aplica Marchitamiento (Withered) al entrar en tu presencia.",
+        "Entra con el escudo lleno. La Blasfemia (Blasphemy) aplica Desesperación (Despair) y Marchitamiento (Wither Away) aplica Marchitamiento (Withered) al entrar en tu presencia.",
         "Coloca la Efigie oscura (Dark Effigy) donde el jefe vaya a pasar unos segundos.",
         "Mantén Drenar esencia (Essence Drain) y Contagio (Contagion) siempre activos sobre el jefe y reaplica antes de que expiren.",
         "Esquiva los golpes grandes: el daño sigue corriendo mientras te mueves."
@@ -1474,11 +1492,11 @@
       ],
       "rejected": [
         {
-          "name": "Inoculación del caos (Chaos Inoculation)",
+          "name": "Inoculación al caos (Chaos Inoculation)",
           "why": "Deja la vida máxima en 1, y Forma sin alma (Soulless Form) regenera maná según la vida máxima: te quedarías sin maná."
         },
         {
-          "name": "Batería sobrenatural (Eldritch Battery)",
+          "name": "Enlace sobrenatural (Eldritch Battery)",
           "why": "Convierte todo el escudo en maná y anula Vida eterna (Eternal Life)."
         },
         {
@@ -1550,12 +1568,12 @@
           "why": "Clave nueva: el personaje deja de infligir daño degenerativo. Incompatible."
         },
         {
-          "nameEs": "Inoculación del caos",
+          "nameEs": "Inoculación al caos",
           "nameEn": "Chaos Inoculation",
           "why": "Rompe Forma sin alma (Soulless Form)."
         },
         {
-          "nameEs": "Batería sobrenatural",
+          "nameEs": "Enlace sobrenatural",
           "nameEn": "Eldritch Battery",
           "why": "Anula Vida eterna (Eternal Life)."
         }
@@ -1647,7 +1665,7 @@
         },
         {
           "id": "44373",
-          "nameEs": "Consumirse",
+          "nameEs": "Marchitamiento",
           "nameEn": "Wither Away",
           "stage": "s3",
           "why": "Aplica Marchitamiento (Withered) 8 s a todo lo que entra en tu presencia y le da un 20 % más de magnitud. En 1.0 el Marchitamiento amplifica el daño degenerativo."
@@ -1675,7 +1693,7 @@
         },
         {
           "id": "4931",
-          "nameEs": "Guardia fiable",
+          "nameEs": "Escudo confiable",
           "nameEn": "Dependable Ward",
           "stage": "s4",
           "why": "+8 % de resistencia al caos y recarga del escudo antes."
@@ -1710,7 +1728,7 @@
         },
         {
           "id": "52191",
-          "nameEs": "Horizonte de sucesos",
+          "nameEs": "Horizonte final",
           "nameEn": "Event Horizon",
           "stage": "s5",
           "why": "53 % de daño de caos, pero cada habilidad de caos quita un 3 % de vida y escudo. Último punto: tómalo solo si el escudo aguanta el ritmo."
@@ -2208,7 +2226,7 @@
         "goal": "Vida eterna y 75 % de resistencias",
         "steps": [
           "Segunda ascensión: Vida eterna (Eternal Life) cuando el escudo supere a la vida.",
-          "Entradas oscuras (Dark Entries) y Consumirse (Wither Away) en el árbol.",
+          "Entradas oscuras (Dark Entries) y Marchitamiento (Wither Away) en el árbol.",
           "Resistencias elementales al 75 % y caos fuera de negativo antes del Atlas."
         ],
         "tree": "s3"

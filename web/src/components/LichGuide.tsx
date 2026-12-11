@@ -3,6 +3,7 @@ import { ChevronRight, ExternalLink, FlaskConical, Footprints, MousePointer2, Sh
 import type { Guide } from "../types";
 import PassiveTree, { AscendancyTree, useTree } from "./PassiveTree";
 import { Bilingual, GameIcon, SectionHead, fmt } from "./ui";
+import { Hover } from "./ItemTooltip";
 
 export const GUIDE_SECTIONS = [
   ["resumen", "Resumen"],
@@ -82,14 +83,14 @@ function Overview({ guide }: { guide: Guide }) {
             {guide.hotbar.map((slot) => {
               const Fallback = KEY_ICON[slot.key] ?? Swords;
               return (
-                <div className="slot" key={slot.key}>
+                <Hover as="div" className="slot" key={slot.key} en={slot.skillEn}>
                   <span className="slot-key">{slot.key}</span>
                   <span className={`slot-icon${slot.active ? " on" : ""}`}>
                     {slot.icon ? <GameIcon slug={slot.icon} alt="" /> : <Fallback size={26} strokeWidth={1.5} />}
                   </span>
                   <strong>{slot.skillEs}</strong>
                   <small>{slot.role}</small>
-                </div>
+                </Hover>
               );
             })}
           </div>
@@ -100,7 +101,7 @@ function Overview({ guide }: { guide: Guide }) {
               <div key={p.skillEn} className="gem" style={{ alignItems: "start" }}>
                 <GameIcon slug={p.icon} size={36} />
                 <div>
-                  <span className="gem-name">{p.skillEs}</span> <span className="en">({p.skillEn})</span>
+                  <PairNames es={p.skillEs} en={p.skillEn} />
                   <p className="muted" style={{ fontSize: "0.9rem" }}><Bilingual text={p.note} /></p>
                 </div>
               </div>
@@ -188,7 +189,7 @@ function TreeSection({ guide }: { guide: Guide }) {
             <div className="gem" style={{ alignItems: "start" }}>
               <GameIcon slug="growing-peril" size={40} />
               <div>
-                <strong style={{ color: "var(--gold-bright)" }}>{t.anoint.nameEs}</strong> <span className="en">({t.anoint.nameEn})</span>
+                <Hover en={t.anoint.nameEn}><strong style={{ color: "var(--gold-bright)" }}>{t.anoint.nameEs}</strong> <span className="en">({t.anoint.nameEn})</span></Hover>
                 <p style={{ color: "var(--mod)", fontSize: "0.92rem", marginTop: 4 }}>{t.anoint.effect}</p>
               </div>
             </div>
@@ -200,7 +201,7 @@ function TreeSection({ guide }: { guide: Guide }) {
             <ul className="list bad">
               {t.avoid.map((a) => (
                 <li key={a.nameEn}>
-                  <strong>{a.nameEs}</strong> <span className="en">({a.nameEn})</span>
+                  <Hover en={a.nameEn}><strong>{a.nameEs}</strong> <span className="en">({a.nameEn})</span></Hover>
                   <p className="muted" style={{ fontSize: "0.9rem" }}><Bilingual text={a.why} /></p>
                 </li>
               ))}
@@ -241,15 +242,15 @@ function Gems({ guide }: { guide: Guide }) {
             <div className="setup" key={setup.skillEn + setup.note}>
               <GameIcon slug={setup.icon} size={48} />
               <div>
-                <h3>{setup.skillEs} <span className="en">({setup.skillEn})</span></h3>
+                <h3><PairNames es={setup.skillEs} en={setup.skillEn} /></h3>
                 {setup.supports.length > 0 && (
                   <div className="supports">
                     {setup.supports.map((s) => (
-                      <span className="gem" key={s.en}>
+                      <Hover className="gem" key={s.en} en={s.en}>
                         <GameIcon slug={s.icon} size={24} />
                         <span className="gem-name">{s.es}</span>
                         <span className="en">({s.en})</span>
-                      </span>
+                      </Hover>
                     ))}
                   </div>
                 )}
@@ -270,9 +271,9 @@ function Gear({ guide }: { guide: Guide }) {
     <section className="section" id="equipo">
       <SectionHead kicker="Equipo" title="Qué buscar en cada pieza" />
       <div className="panel framed panel-body" style={{ marginBottom: 16, display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)", gap: 20, alignItems: "center" }}>
-        <div style={{ display: "flex", gap: 8 }}>
-          <GameIcon slug="wand" size={56} />
-          <GameIcon slug="focus" size={56} />
+        <div className="weapon-pair">
+          <span className="item-frame"><GameIcon slug="wand" alt="Varita" /></span>
+          <span className="item-frame"><GameIcon slug="focus" alt="Foco" /></span>
         </div>
         <div>
           <p className="kicker">Arma recomendada</p>
@@ -320,9 +321,9 @@ function Uniques({ guide }: { guide: Guide }) {
       <div className="grid g3">
         {guide.uniques.map((u) => (
           <article className="panel unique-card" key={u.nameEn}>
-            <div className="art"><GameIcon slug={u.icon} alt={u.nameEs} /></div>
+            <Hover as="div" className="art" en={u.nameEn}><GameIcon slug={u.icon} alt={u.nameEs} /></Hover>
             <div>
-              <h3>{u.nameEs}</h3>
+              <h3><Hover en={u.nameEn}>{u.nameEs}</Hover></h3>
               <p className="en">{u.nameEn} · {u.slot}</p>
               <div className="hero-tags" style={{ margin: "8px 0" }}>
                 <span className={`tag ${/evita|trampa|cuidado/i.test(u.verdict) ? "media" : /objetivo|clave/i.test(u.verdict) ? "gold" : ""}`}>{u.verdict}</span>
@@ -447,4 +448,15 @@ function Faq({ guide }: { guide: Guide }) {
       </div>
     </section>
   );
+}
+
+/** "Blasfemia + Desesperación" / "Blasphemy + Despair": one hover card per skill. */
+function PairNames({ es, en }: { es: string; en: string }) {
+  const esParts = es.split(/\s*[+/]\s*/);
+  const enParts = en.split(/\s*[+/]\s*/);
+  const sep = en.includes("/") ? " / " : " + ";
+  if (esParts.length !== enParts.length) return <><span className="gem-name">{es}</span> <span className="en">({en})</span></>;
+  return <>{enParts.map((name, i) => (
+    <span key={name}>{i > 0 && <span className="faint">{sep}</span>}<Hover en={name}><span className="gem-name">{esParts[i]}</span> <span className="en">({name})</span></Hover></span>
+  ))}</>;
 }

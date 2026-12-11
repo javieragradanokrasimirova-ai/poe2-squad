@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Crosshair, Maximize2, Minus, Plus } from "lucide-react";
 import type { Guide, TreeData } from "../types";
+import { Hover } from "./ItemTooltip";
 import TreeCanvas, { KIND, SpriteIcon, type Sprite, type TreeCanvasHandle } from "./TreeCanvas";
 
 const KIND_LABEL: Record<number, string> = { 0: "Pasiva", 1: "Notable", 2: "Clave", 3: "Engarce de joya", 5: "Inicio de clase", 6: "Atributo", 7: "Ascendencia" };
@@ -223,7 +224,7 @@ export function AscendancyTree({ guide, tree, img }: { guide: Guide; tree: TreeD
               </div>
               <div>
                 <p className="kicker">{step.when}</p>
-                <h3>{step.nameEs} <span className="en">({step.nameEn})</span></h3>
+                <h3><Hover en={step.nameEn}>{step.nameEs} <span className="en">({step.nameEn})</span></Hover></h3>
                 <p className="effect">{step.effect}</p>
                 <p className="muted">{step.why}</p>
               </div>
