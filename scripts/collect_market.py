@@ -153,6 +153,22 @@ def select_league(scout_leagues, ninja_state, override):
     )
 
 
+def league_candidates(scout_leagues, selected, override):
+    """The new league is listed before it has any price: fall back until it does."""
+    if override is not None or TARGET_LEAGUE.casefold() not in selected.casefold():
+        return [selected]
+    current = [
+        row["Value"] for row in scout_leagues
+        if row.get("IsCurrent") is True and TARGET_LEAGUE.casefold() not in row["Value"].casefold()
+        and not re.search(r"\b(?:HC|hardcore|SSF|solo self[- ]found)\b", row["Value"], re.I)
+    ]
+    return list(dict.fromkeys((selected, *current, "Standard")))
+
+
+class NoMarketData(RuntimeError):
+    pass
+
+
 def category_id(name):
     key = re.sub(r"[^a-z0-9]", "", name.lower())
     return CATEGORY_ALIASES.get(key, key)
@@ -387,7 +403,18 @@ def collect(override=None):
     scout_status, ninja_status = {}, {}
     scout_leagues = fetch_json(client, SCOUT, "Leagues", scout_status, list)
     ninja_state = fetch_json(client, f"{NINJA}/data/index-state", "index-state", ninja_status, dict)
-    league = select_league(scout_leagues, ninja_state, override)
+    selected = select_league(scout_leagues, ninja_state, override)
+    candidates = league_candidates(scout_leagues, selected, override)
+    for league in candidates:
+        try:
+            return collect_league(client, league, scout_leagues, dict(scout_status), dict(ninja_status))
+        except NoMarketData as error:
+            if league == candidates[-1]:
+                raise
+            print(f"{error} Probando otra liga.", flush=True)
+
+
+def collect_league(client, league, scout_leagues, scout_status, ninja_status):
     fallback = TARGET_LEAGUE.casefold() not in league.casefold()
     print(f"Liga: {league}" + (" (prelanzamiento)" if fallback else ""), flush=True)
 
@@ -418,7 +445,7 @@ def collect(override=None):
 
     rates = derive_rates(league_row, overviews["Currency"])
     if not positive(rates["divineToExalted"]):
-        raise RuntimeError(f"No hay cotización Divine/Exalted verificada para {league}.")
+        raise NoMarketData(f"No hay cotización Divine/Exalted verificada para {league}.")
     base = snapshot.get("BaseCurrencyApiId") or league_row.get("BaseCurrencyApiId") or "exalted"
     items = scout_items(rows_by_category, base, rates)
     items.update(ninja_items(overviews, rates, items))
@@ -432,7 +459,7 @@ def collect(override=None):
         key=lambda item: (-item["valueExalted"], item["id"]),
     )
     if not items:
-        raise RuntimeError(f"No hay datos de mercado para {league}.")
+        raise NoMarketData(f"No hay datos de mercado para {league}.")
     pairs = [
         pair for pair in normalize_pairs(raw_pairs, rates, base)
         if allowed(pair["currencyOne"]) and allowed(pair["currencyTwo"])

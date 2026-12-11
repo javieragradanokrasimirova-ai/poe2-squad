@@ -233,13 +233,14 @@ def merge_playbook(base, curated, report):
 def main():
     utf8_console()
     market = read_json(DATA / "market_latest.json")
-    base = f"{TRADE_ROOT}/{quote(market['league'], safe='')}"
-    curated = list(curated_searches(base, market["isPreLaunchFallback"]))
+    league = market["targetLaunchLeague"]
+    base = f"{TRADE_ROOT}/{quote(league, safe='')}"
+    curated = list(curated_searches(base, False))
     report = read_json(PLAYBOOK) if PLAYBOOK.is_file() else {}
     searches = merge_playbook(base, curated, report)
-    output = {"generatedAt": timestamp(), "league": market["league"], "baseTradeUrl": base, "searches": searches}
+    output = {"generatedAt": timestamp(), "league": league, "baseTradeUrl": base, "searches": searches}
     write_json(DATA / "live_searches.json", output)
-    print(f"{len(searches)} búsquedas Trade2 para {market['league']}.")
+    print(f"{len(searches)} búsquedas Trade2 para {league}.")
 
 
 if __name__ == "__main__":

@@ -90,7 +90,7 @@ export default function App() {
               <span className="rate-chip" title="Caos por divino"><img src="./icons/divine.webp" alt="Divino" /><span className="num">{fmt(rates.divineToChaos)}</span><img src="./icons/chaos.webp" alt="Caos" /></span>
               <span style={{ display: "flex", alignItems: "center", gap: 8 }} title={`Datos de mercado: ${fmtDate(data.market.generatedAt)}`}>
                 <span className={`league-dot${live ? " live" : ""}`} aria-hidden="true" />
-                {live ? data.market.league : "Previa · Estándar"} · {ago(data.market.generatedAt)}
+                {live ? data.market.league : "Precios de " + data.market.league} · {ago(data.market.generatedAt)}
               </span>
               <button type="button" className="icon-btn" onClick={load} disabled={loading} title="Recargar datos" aria-label="Recargar datos"><RefreshCw size={15} /></button>
             </div>

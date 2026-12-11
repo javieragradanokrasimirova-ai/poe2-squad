@@ -18,7 +18,7 @@ export default function TradeView({ data }: { data: Dashboard }) {
       <div style={{ paddingTop: 32 }}>
         {market.isPreLaunchFallback && (
           <p className="notice">
-            Antes del lanzamiento las cifras vienen de la liga Estándar (Standard). Desde el lanzamiento se leen de <Bilingual text="Conquistadores de Wraeclast (Conquerors of Wraeclast)" /> y se actualizan cada 30 minutos.
+            Todavía no hay precios de <Bilingual text="Conquistadores de Wraeclast (Conquerors of Wraeclast)" />: las cifras son de la liga {market.league} y no valen para comprar. Cambian solas en cuanto haya mercado.
           </p>
         )}
       </div>
