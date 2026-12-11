@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-11T09:30:00+01:00",
+  "schema": "Cada aviso: id único, urgency (alta|media|baja), category (mercado|crafting|build|liga), title, why, action, opcional items[{es,en}], tradeUrl, createdAt, expiresAt (ISO). Los avisos caducados no se muestran.",
+  "alerts": [
+    {
+      "id": "original-sin-rework",
+      "urgency": "alta",
+      "category": "build",
+      "title": "Pecado original (Original Sin): reservar en cuanto aparezca",
+      "why": "El 11 de diciembre pasó a fijar en 0 la resistencia al caos de los enemigos en tu presencia. Solo los ejemplares nuevos lo tienen, así que la oferta del día 1 será mínima y su precio subirá con las builds de caos.",
+      "action": "Filtra el anillo en trade2 desde el primer día de mapas. Compra solo si la ficha muestra la línea nueva.",
+      "items": [{ "es": "Pecado original", "en": "Original Sin" }],
+      "tradeUrl": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22name%22%3A%22Original%20Sin%22%2C%22type%22%3A%22Amethyst%20Ring%22%7D%7D",
+      "createdAt": "2026-12-11T09:30:00+01:00",
+      "expiresAt": "2026-12-20T23:59:00+01:00"
+    },
+    {
+      "id": "spell-weapon-more-damage",
+      "urgency": "alta",
+      "category": "crafting",
+      "title": "Varitas y focos con prefijo rúnico: valen más que nunca",
+      "why": "Los prefijos de daño de varita, báculo y foco pasan a «más daño de hechizos» (varita rúnica 52–57 %, foco del ocultista 20–21 %). Todas las builds de hechizos van a pelear por las mismas bases.",
+      "action": "No vendas varitas ni focos con nivel de objeto alto sin mirar los prefijos. Guarda las bases buenas para fabricar.",
+      "items": [{ "es": "Varita", "en": "Wand" }, { "es": "Foco", "en": "Focus" }],
+      "tradeUrl": null,
+      "createdAt": "2026-12-11T09:30:00+01:00",
+      "expiresAt": "2026-12-18T23:59:00+01:00"
+    },
+    {
+      "id": "withered-suffix",
+      "urgency": "media",
+      "category": "crafting",
+      "title": "Sufijo nuevo «de entropía» (of Entropy) en varitas",
+      "why": "31–37 % de magnitud de Marchitamiento (Withered). En 1.0 el Marchitamiento amplifica el daño degenerativo recibido: es un sufijo de daño directo para tu Liche.",
+      "action": "Busca varitas con +niveles de caos y este sufijo. Si fabricas, intenta añadirlo a una base con buenos prefijos.",
+      "items": [{ "es": "Varita", "en": "Wand" }],
+      "tradeUrl": null,
+      "createdAt": "2026-12-11T09:30:00+01:00",
+      "expiresAt": "2026-12-25T23:59:00+01:00"
+    },
+    {
+      "id": "lifesprig-rune-trap",
+      "urgency": "media",
+      "category": "mercado",
+      "title": "No compres la runa Legado de Ramito de vida (Legacy of Lifesprig) por sus niveles",
+      "why": "El 10 de diciembre perdió el +2 a todos los hechizos. Habrá listados antiguos y compradores confundidos con la varita Ramito de vida (Lifesprig).",
+      "action": "Para la campaña, compra la varita, no la runa.",
+      "items": [{ "es": "Legado de Ramito de vida", "en": "Legacy of Lifesprig" }],
+      "tradeUrl": null,
+      "createdAt": "2026-12-11T09:30:00+01:00",
+      "expiresAt": "2026-12-14T23:59:00+01:00"
+    },
+    {
+      "id": "launch-ange",
+      "urgency": "media",
+      "category": "liga",
+      "title": "Acto 4: activa el comercio con Ange antes de gastar Oro",
+      "why": "El Mercado de Divisas (Currency Exchange) y el comercio asíncrono se abren al hablar con Ange en Marca del Rey (Kingsmarch).",
+      "action": "Guarda Oro (Gold) hasta entonces y compra la primera varita o el primer foco allí.",
+      "items": [],
+      "tradeUrl": null,
+      "createdAt": "2026-12-11T09:30:00+01:00",
+      "expiresAt": "2026-12-13T23:59:00+01:00"
+    }
+  ]
+}

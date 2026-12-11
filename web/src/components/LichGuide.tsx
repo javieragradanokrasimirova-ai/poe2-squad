@@ -1,0 +1,450 @@
+import { useState } from "react";
+import { ChevronRight, ExternalLink, FlaskConical, Footprints, MousePointer2, Shield, ShieldOff, Swords, Skull } from "lucide-react";
+import type { Guide } from "../types";
+import PassiveTree, { AscendancyTree, useTree } from "./PassiveTree";
+import { Bilingual, GameIcon, SectionHead, fmt } from "./ui";
+
+export const GUIDE_SECTIONS = [
+  ["resumen", "Resumen"],
+  ["defensa", "Defensa"],
+  ["arbol", "Árbol"],
+  ["ascendencia", "Ascendencia"],
+  ["gemas", "Gemas"],
+  ["equipo", "Equipo"],
+  ["unicos", "Únicos"],
+  ["campana", "Campaña"],
+  ["mapas", "Mapas"],
+  ["cambios", "Cambios 1.0"],
+  ["faq", "Preguntas"],
+] as const;
+
+export default function LichGuide({ guide }: { guide: Guide }) {
+  return (
+    <>
+      <Hero guide={guide} />
+      <Overview guide={guide} />
+      <Defense guide={guide} />
+      <TreeSection guide={guide} />
+      <Gems guide={guide} />
+      <Gear guide={guide} />
+      <Uniques guide={guide} />
+      <Campaign guide={guide} />
+      <Endgame guide={guide} />
+      <PatchChanges guide={guide} />
+      <Faq guide={guide} />
+    </>
+  );
+}
+
+function Hero({ guide }: { guide: Guide }) {
+  const { build } = guide;
+  return (
+    <section className="hero" id="resumen" aria-labelledby="build-title">
+      <div className="hero-main">
+        <div className="hero-title">
+          <div className="portrait"><img src="./icons/lich.webp" alt="" /></div>
+          <div>
+            <p className="kicker">{build.classEs} · {build.ascendancyEs}</p>
+            <h1 id="build-title" style={{ marginTop: 6 }}>{build.nameEs}</h1>
+            <p className="en" style={{ marginTop: 4, fontSize: "0.95rem" }}>{build.nameEn}</p>
+          </div>
+        </div>
+        <p className="lead">{build.tagline}</p>
+        <p className="muted" style={{ maxWidth: "72ch" }}><Bilingual text={guide.summary} /></p>
+        <div className="hero-tags">
+          <span className="tag gold">Parche {guide.patch}</span>
+          <span className="tag">Revisado {guide.reviewedOn.split("-").reverse().join("/")}</span>
+          <span className="tag">Daño de caos en el tiempo</span>
+          <span className="tag">Escudo de energía</span>
+        </div>
+      </div>
+      <div className="panel framed" style={{ alignSelf: "start" }}>
+        <dl className="facts" style={{ gridTemplateColumns: "1fr", margin: 0, border: 0 }}>
+          <div><dt>Liga</dt><dd><Bilingual text={guide.league} /></dd></div>
+          <div><dt>Lanzamiento</dt><dd>{guide.launch}</dd></div>
+          <div><dt>Dificultad</dt><dd>{build.difficulty}</dd></div>
+          <div><dt>Presupuesto</dt><dd>{build.budget}</dd></div>
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+const KEY_ICON: Record<string, typeof MousePointer2> = { "Clic izq.": MousePointer2, "Espacio": Footprints, "1": FlaskConical };
+
+function Overview({ guide }: { guide: Guide }) {
+  return (
+    <section className="section" aria-label="Botones y rotación">
+      <div className="grid g2" style={{ alignItems: "start" }}>
+        <div className="panel framed panel-body">
+          <p className="kicker" style={{ marginBottom: 16 }}>Barra de habilidades</p>
+          <div className="hotbar">
+            {guide.hotbar.map((slot) => {
+              const Fallback = KEY_ICON[slot.key] ?? Swords;
+              return (
+                <div className="slot" key={slot.key}>
+                  <span className="slot-key">{slot.key}</span>
+                  <span className={`slot-icon${slot.active ? " on" : ""}`}>
+                    {slot.icon ? <GameIcon slug={slot.icon} alt="" /> : <Fallback size={26} strokeWidth={1.5} />}
+                  </span>
+                  <strong>{slot.skillEs}</strong>
+                  <small>{slot.role}</small>
+                </div>
+              );
+            })}
+          </div>
+          <div className="divider" />
+          <p className="kicker" style={{ marginBottom: 10 }}>Siempre activas</p>
+          <div style={{ display: "grid", gap: 12 }}>
+            {guide.persistent.map((p) => (
+              <div key={p.skillEn} className="gem" style={{ alignItems: "start" }}>
+                <GameIcon slug={p.icon} size={36} />
+                <div>
+                  <span className="gem-name">{p.skillEs}</span> <span className="en">({p.skillEn})</span>
+                  <p className="muted" style={{ fontSize: "0.9rem" }}><Bilingual text={p.note} /></p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="grid" style={{ alignContent: "start" }}>
+          <div className="panel panel-body">
+            <p className="kicker" style={{ marginBottom: 12 }}>Rotación en mapas</p>
+            <ol className="list numbered">{guide.rotation.mapping.map((s) => <li key={s}><Bilingual text={s} /></li>)}</ol>
+          </div>
+          <div className="panel panel-body">
+            <p className="kicker" style={{ marginBottom: 12 }}>Rotación contra jefes</p>
+            <ol className="list numbered">{guide.rotation.bossing.map((s) => <li key={s}><Bilingual text={s} /></li>)}</ol>
+          </div>
+          <div className="grid g2">
+            <div className="panel panel-body">
+              <p className="kicker" style={{ marginBottom: 12 }}>Puntos fuertes</p>
+              <ul className="list good">{guide.strengths.map((s) => <li key={s}><Bilingual text={s} /></li>)}</ul>
+            </div>
+            <div className="panel panel-body">
+              <p className="kicker" style={{ marginBottom: 12 }}>Puntos débiles</p>
+              <ul className="list bad">{guide.weaknesses.map((s) => <li key={s}><Bilingual text={s} /></li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Defense({ guide }: { guide: Guide }) {
+  const d = guide.defense;
+  return (
+    <section className="section" id="defensa">
+      <SectionHead kicker="Defensa" title="Escudo de energía con Vida eterna" />
+      <div className="grid g2">
+        <div className="panel framed panel-body">
+          <div className="gem" style={{ marginBottom: 10 }}>
+            <Shield size={22} className="es" strokeWidth={1.5} />
+            <strong style={{ color: "var(--es)" }}><Bilingual text={d.choice} /></strong>
+          </div>
+          <p><Bilingual text={d.why} /></p>
+          <div className="divider" />
+          <p className="kicker" style={{ marginBottom: 10 }}>Reglas</p>
+          <ul className="list">{d.rules.map((r) => <li key={r}><Bilingual text={r} /></li>)}</ul>
+        </div>
+        <div className="panel panel-body">
+          <p className="kicker" style={{ marginBottom: 14 }}>Opciones descartadas</p>
+          <div style={{ display: "grid", gap: 16 }}>
+            {d.rejected.map((r) => (
+              <div key={r.name} style={{ display: "grid", gridTemplateColumns: "22px 1fr", gap: 10 }}>
+                <ShieldOff size={18} style={{ color: "var(--bad)", marginTop: 3 }} strokeWidth={1.5} />
+                <div>
+                  <strong><Bilingual text={r.name} /></strong>
+                  <p className="muted" style={{ fontSize: "0.92rem" }}><Bilingual text={r.why} /></p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TreeSection({ guide }: { guide: Guide }) {
+  const { tree, img, error } = useTree();
+  const t = guide.tree;
+  return (
+    <>
+      <section className="section" id="arbol">
+        <SectionHead kicker="Árbol de pasivas 1.0" title="Tu ruta por etapas">
+          Datos oficiales de GGG. Elige una etapa: en dorado brillante lo que asignas en ella, en dorado apagado lo que ya llevas y en discontinuo lo que viene después. Arrastra para moverte y usa la rueda para acercar.
+        </SectionHead>
+        {tree ? <PassiveTree guide={guide} tree={tree} img={img} /> : <div className="panel loading">{error ? `No se pudo cargar el árbol (${error}).` : "Cargando el árbol 1.0…"}</div>}
+        <div className="grid g3" style={{ marginTop: 16 }}>
+          <div className="panel panel-body">
+            <p className="kicker" style={{ marginBottom: 10 }}>Cómo se reparte</p>
+            <p><Bilingual text={t.summary} /></p>
+            <p className="muted" style={{ marginTop: 10, fontSize: "0.92rem" }}><Bilingual text={t.attributes} /></p>
+          </div>
+          <div className="panel panel-body">
+            <p className="kicker" style={{ marginBottom: 10 }}>Unción del amuleto</p>
+            <div className="gem" style={{ alignItems: "start" }}>
+              <GameIcon slug="growing-peril" size={40} />
+              <div>
+                <strong style={{ color: "var(--gold-bright)" }}>{t.anoint.nameEs}</strong> <span className="en">({t.anoint.nameEn})</span>
+                <p style={{ color: "var(--mod)", fontSize: "0.92rem", marginTop: 4 }}>{t.anoint.effect}</p>
+              </div>
+            </div>
+            <p className="muted" style={{ marginTop: 10, fontSize: "0.9rem" }}>Receta: <Bilingual text={t.anoint.recipe} /></p>
+            <p className="muted" style={{ marginTop: 6, fontSize: "0.9rem" }}><Bilingual text={t.anoint.when} /></p>
+          </div>
+          <div className="panel panel-body">
+            <p className="kicker" style={{ marginBottom: 10 }}>No cojas</p>
+            <ul className="list bad">
+              {t.avoid.map((a) => (
+                <li key={a.nameEn}>
+                  <strong>{a.nameEs}</strong> <span className="en">({a.nameEn})</span>
+                  <p className="muted" style={{ fontSize: "0.9rem" }}><Bilingual text={a.why} /></p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section className="section" id="ascendencia">
+        <SectionHead kicker="Ascendencia" title="Liche (Lich)">
+          <Bilingual text={guide.ascendancy.why} />
+        </SectionHead>
+        {tree ? <AscendancyTree guide={guide} tree={tree} img={img} /> : <div className="panel loading">Cargando la ascendencia…</div>}
+        <div className="notice" style={{ marginTop: 16 }}>
+          <strong>Alternativa: {guide.ascendancy.alternative.nameEs}.</strong> {guide.ascendancy.alternative.nodes}. <Bilingual text={guide.ascendancy.alternative.why} />
+        </div>
+      </section>
+    </>
+  );
+}
+
+function Gems({ guide }: { guide: Guide }) {
+  const stages = guide.gems.stages;
+  const [active, setActive] = useState(stages[stages.length - 1]?.id ?? "");
+  const stage = stages.find((s) => s.id === active) ?? stages[0];
+  return (
+    <section className="section" id="gemas">
+      <SectionHead kicker="Gemas" title="Enlaces por etapa"><Bilingual text={guide.gems.rules} /></SectionHead>
+      <div className="tabs" role="tablist" aria-label="Etapa de gemas" style={{ marginBottom: 14 }}>
+        {stages.map((s) => (
+          <button key={s.id} type="button" role="tab" className="tab" aria-selected={s.id === stage.id} onClick={() => setActive(s.id)}>
+            {s.label}<small>{s.levels}</small>
+          </button>
+        ))}
+      </div>
+      <div className="panel framed panel-body" role="tabpanel">
+        <div className="grid g2" style={{ gap: "0 36px" }}>
+          {stage.setups.map((setup) => (
+            <div className="setup" key={setup.skillEn + setup.note}>
+              <GameIcon slug={setup.icon} size={48} />
+              <div>
+                <h3>{setup.skillEs} <span className="en">({setup.skillEn})</span></h3>
+                {setup.supports.length > 0 && (
+                  <div className="supports">
+                    {setup.supports.map((s) => (
+                      <span className="gem" key={s.en}>
+                        <GameIcon slug={s.icon} size={24} />
+                        <span className="gem-name">{s.es}</span>
+                        <span className="en">({s.en})</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <p className="muted" style={{ fontSize: "0.92rem" }}><Bilingual text={setup.note} /></p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p className="muted" style={{ marginTop: 12 }}><strong style={{ color: "var(--text)" }}>Orden de subida:</strong> <Bilingual text={guide.gems.levelingOrder} /></p>
+    </section>
+  );
+}
+
+function Gear({ guide }: { guide: Guide }) {
+  const g = guide.gear;
+  return (
+    <section className="section" id="equipo">
+      <SectionHead kicker="Equipo" title="Qué buscar en cada pieza" />
+      <div className="panel framed panel-body" style={{ marginBottom: 16, display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)", gap: 20, alignItems: "center" }}>
+        <div style={{ display: "flex", gap: 8 }}>
+          <GameIcon slug="wand" size={56} />
+          <GameIcon slug="focus" size={56} />
+        </div>
+        <div>
+          <p className="kicker">Arma recomendada</p>
+          <h3 style={{ fontSize: "1.15rem", margin: "4px 0 6px" }}><Bilingual text={g.weaponChoice.pick} /></h3>
+          <p><Bilingual text={g.weaponChoice.why} /></p>
+          <p className="muted" style={{ marginTop: 6, fontSize: "0.92rem" }}><Bilingual text={g.weaponChoice.alternative} /></p>
+        </div>
+      </div>
+      <div className="grid g3">
+        {g.slots.map((slot) => (
+          <article className="panel gear-card" key={slot.slot}>
+            <div className="art"><GameIcon slug={slot.icon} /></div>
+            <div>
+              <h3>{slot.slot} <span className="en">({slot.slotEn})</span></h3>
+              <p className="base"><Bilingual text={slot.base} /></p>
+              <div className="mods">
+                {slot.prefixes.length > 0 && <span className="label">Prefijos</span>}
+                {slot.prefixes.map((m) => <span key={m}><Bilingual text={m} /></span>)}
+                {slot.suffixes.length > 0 && <span className="label">Sufijos</span>}
+                {slot.suffixes.map((m) => <span key={m}><Bilingual text={m} /></span>)}
+              </div>
+              <p className="prio"><span className="faint">Prioridad · </span>{slot.priority}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="grid g2" style={{ marginTop: 16 }}>
+        <div className="panel panel-body">
+          <div className="gem" style={{ marginBottom: 8 }}><GameIcon slug="iron-rune" size={28} /><p className="kicker">Runas</p></div>
+          <p><Bilingual text={g.runes} /></p>
+        </div>
+        <div className="panel panel-body">
+          <p className="kicker" style={{ marginBottom: 8 }}>Frascos y amuletos</p>
+          <p><Bilingual text={g.flasks} /></p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Uniques({ guide }: { guide: Guide }) {
+  return (
+    <section className="section" id="unicos">
+      <SectionHead kicker="Únicos" title="Los que merecen la pena">Ninguno es obligatorio. La build arranca y llega a mapas con objetos raros.</SectionHead>
+      <div className="grid g3">
+        {guide.uniques.map((u) => (
+          <article className="panel unique-card" key={u.nameEn}>
+            <div className="art"><GameIcon slug={u.icon} alt={u.nameEs} /></div>
+            <div>
+              <h3>{u.nameEs}</h3>
+              <p className="en">{u.nameEn} · {u.slot}</p>
+              <div className="hero-tags" style={{ margin: "8px 0" }}>
+                <span className={`tag ${/evita|trampa|cuidado/i.test(u.verdict) ? "media" : /objetivo|clave/i.test(u.verdict) ? "gold" : ""}`}>{u.verdict}</span>
+                <span className="tag">{u.when}</span>
+              </div>
+              <p className="muted" style={{ fontSize: "0.92rem" }}><Bilingual text={u.why} /></p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Campaign({ guide }: { guide: Guide }) {
+  return (
+    <section className="section" id="campana">
+      <SectionHead kicker="Campaña" title="Del Acto 1 a los mapas" />
+      <div className="timeline">
+        {guide.campaign.map((c) => (
+          <article className="panel framed act" key={c.id}>
+            <div className="act-head">
+              <h3>{c.act}</h3>
+              <span className="tag">Nivel {c.levels}</span>
+            </div>
+            <p className="goal"><Bilingual text={c.goal} /></p>
+            <ul className="list" style={{ fontSize: "0.94rem" }}>{c.steps.map((s) => <li key={s}><Bilingual text={s} /></li>)}</ul>
+            <a href="#arbol" className="btn ghost" style={{ marginTop: 14 }}>Árbol de esta etapa <ChevronRight size={14} /></a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Endgame({ guide }: { guide: Guide }) {
+  const e = guide.endgame;
+  return (
+    <section className="section" id="mapas">
+      <SectionHead kicker="Final del juego" title="Mapas, jefes y mejoras" />
+      <div className="grid g3">
+        <div className="panel panel-body">
+          <div className="gem" style={{ marginBottom: 12 }}><Footprints size={18} style={{ color: "var(--gold)" }} /><p className="kicker">Mapas</p></div>
+          <ul className="list">{e.mapping.map((s) => <li key={s}><Bilingual text={s} /></li>)}</ul>
+        </div>
+        <div className="panel panel-body">
+          <div className="gem" style={{ marginBottom: 12 }}><Skull size={18} style={{ color: "var(--gold)" }} /><p className="kicker">Jefes</p></div>
+          <ul className="list">{e.bossing.map((s) => <li key={s}><Bilingual text={s} /></li>)}</ul>
+        </div>
+        <div className="panel framed panel-body">
+          <p className="kicker" style={{ marginBottom: 12 }}>Orden de mejoras</p>
+          <ol className="list numbered">
+            {[...e.upgrades].sort((a, b) => a.order - b.order).map((u) => (
+              <li key={u.order}><strong><Bilingual text={u.item} /></strong><p className="muted" style={{ fontSize: "0.9rem" }}><Bilingual text={u.why} /></p></li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PatchChanges({ guide }: { guide: Guide }) {
+  const dps = guide.patchFacts.essenceDrainDps;
+  return (
+    <section className="section" id="cambios">
+      <SectionHead kicker="Parche 1.0" title="Lo que cambia para el Liche" />
+      <div className="grid g4" style={{ marginBottom: 16 }}>
+        {dps.map((row) => {
+          const delta = row.previous ? ((row.patch1 - row.previous) / row.previous) * 100 : 0;
+          return (
+            <div className="panel rate-card" key={row.gemLevel}>
+              <p className="kicker">Drenar esencia · nivel {row.gemLevel}</p>
+              <div className="big num">{fmt(row.patch1)}<span className="muted" style={{ fontSize: "0.9rem", fontFamily: "var(--font-body)" }}>daño/s</span></div>
+              <p className="delta num" style={{ color: delta >= 0 ? "var(--good)" : "var(--bad)" }}>
+                {delta >= 0 ? "+" : ""}{fmt(delta)} % frente a antes ({fmt(row.previous)})
+              </p>
+            </div>
+          );
+        })}
+        <div className="panel rate-card">
+          <p className="kicker">Lectura</p>
+          <p className="muted" style={{ fontSize: "0.92rem" }}>Daño base de la gema por segundo. Algo menos al principio, bastante más con niveles altos: los niveles de gema valen más que nunca.</p>
+        </div>
+      </div>
+      <div className="panel framed">
+        {guide.patchFacts.changes.map((c, i) => (
+          <div key={c.title} style={{ display: "grid", gridTemplateColumns: "110px minmax(0, 1fr)", gap: 16, padding: "14px 20px", borderTop: i ? "1px solid var(--line)" : 0 }}>
+            <span className="tag" style={{ justifySelf: "start", alignSelf: "start" }}>{c.date}</span>
+            <div>
+              <strong style={{ color: "var(--gold-bright)" }}><Bilingual text={c.title} /></strong>
+              <p className="muted" style={{ fontSize: "0.94rem" }}><Bilingual text={c.detail} /></p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Faq({ guide }: { guide: Guide }) {
+  return (
+    <section className="section" id="faq">
+      <SectionHead kicker="Dudas" title="Preguntas frecuentes" />
+      <div className="grid g2" style={{ alignItems: "start" }}>
+        <div className="panel">
+          {guide.faq.map((f) => (
+            <details className="faq" key={f.q}>
+              <summary><Bilingual text={f.q} /></summary>
+              <p><Bilingual text={f.a} /></p>
+            </details>
+          ))}
+        </div>
+        <div className="panel panel-body">
+          <p className="kicker" style={{ marginBottom: 12 }}>Fuentes</p>
+          <ul className="list">
+            {guide.sources.map((s) => (
+              <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label} <ExternalLink size={12} style={{ display: "inline", verticalAlign: "-1px" }} /></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}

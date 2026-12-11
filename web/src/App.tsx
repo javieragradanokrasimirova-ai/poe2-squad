@@ -1,146 +1,120 @@
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useState } from "react";
+import { RefreshCw } from "lucide-react";
 import type { Dashboard } from "./types";
-import Header from "./components/Header";
-import SquadsAuditModal from "./components/SquadsAuditModal";
-import OverviewTab from "./components/OverviewTab";
+import LichGuide, { GUIDE_SECTIONS } from "./components/LichGuide";
+import TradeView, { TRADE_SECTIONS } from "./components/TradeView";
+import { ago, fmt, fmtDate } from "./components/ui";
 
-const MarketTab = lazy(() => import("./components/MarketTab"));
-const RadarTab = lazy(() => import("./components/RadarTab"));
-const CraftingTradeTab = lazy(() => import("./components/CraftingTradeTab"));
-const StarterTab = lazy(() => import("./components/StarterTab"));
+type View = "liche" | "comercio";
+
+function initialView(): View {
+  if (typeof window === "undefined") return "liche";
+  const param = new URLSearchParams(window.location.search).get("vista");
+  if (param === "comercio" || param === "liche") return param;
+  return window.localStorage.getItem("poe2-squad-view") === "comercio" ? "comercio" : "liche";
+}
 
 export default function App() {
   const [data, setData] = useState<Dashboard | null>(null);
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [auto, setAuto] = useState(false);
-  const [audit, setAudit] = useState(false);
-  const [view, setView] = useState({ tab: 0, sub: 0, pillar: "Todos" });
-  const request = useRef<AbortController | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [view, setView] = useState<View>(initialView);
+  const [activeSection, setActiveSection] = useState("");
 
-  const refresh = useCallback(async () => {
-    request.current?.abort();
-    const controller = new AbortController();
-    request.current = controller;
+  const load = () => {
     setLoading(true);
-    setError("");
-    try {
-      const response = await fetch("./data/dashboard.json?t=" + Date.now(), {
-        signal: controller.signal,
-        cache: "no-store",
-      });
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const next = (await response.json()) as Dashboard;
-      if (
-        !next.market?.rates ||
-        !Array.isArray(next.market.items) ||
-        !next.opportunities ||
-        !next.community ||
-        !next.liveSearches ||
-        !next.audit ||
-        !next.config ||
-        !next.reports?.starterVerdict ||
-        !next.reports.tradePlaybook ||
-        !next.reports.communityRadar
-      ) {
-        throw new Error(
-          "El archivo no contiene todas las secciones necesarias.",
-        );
-      }
-      setData(next);
-    } catch (e) {
-      if (!controller.signal.aborted)
-        setError(
-          "No se pudieron actualizar los datos. " +
-            (e instanceof Error ? e.message : "Comprueba la conexión."),
-        );
-    } finally {
-      if (!controller.signal.aborted) setLoading(false);
-    }
+    fetch(`./data/dashboard.json?t=${Date.now()}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((json: Dashboard) => { setData(json); setError(""); })
+      .catch((e) => setError(e instanceof Error ? e.message : "Error"))
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    load();
+    const timer = window.setInterval(load, 10 * 60 * 1000);
+    return () => window.clearInterval(timer);
   }, []);
 
   useEffect(() => {
-    void refresh();
-    return () => request.current?.abort();
-  }, [refresh]);
-  useEffect(() => {
-    if (!auto) return;
-    const timer = setInterval(() => void refresh(), 300000);
-    return () => clearInterval(timer);
-  }, [auto, refresh]);
+    window.localStorage.setItem("poe2-squad-view", view);
+    const url = new URL(window.location.href);
+    url.searchParams.set("vista", view);
+    window.history.replaceState(null, "", url.pathname + url.search);
+  }, [view]);
 
-  function navigate(tab: number, sub = 0, pillar = "Todos") {
-    setView({ tab, sub, pillar });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  const sections = view === "liche" ? GUIDE_SECTIONS : TRADE_SECTIONS;
+
+  useEffect(() => {
+    if (!data) return;
+    const targets = sections.map(([id]) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActiveSection(visible[0].target.id);
+      },
+      { rootMargin: "-140px 0px -60% 0px" },
+    );
+    targets.forEach((t) => observer.observe(t));
+    return () => observer.disconnect();
+  }, [data, sections]);
+
+  const switchView = (next: View) => {
+    setView(next);
+    window.scrollTo({ top: 0 });
+  };
+
+  const rates = data?.market.rates;
+  const live = data ? !data.market.isPreLaunchFallback : false;
+  const urgent = data?.alerts.filter((a) => a.urgency === "alta").length ?? 0;
 
   return (
     <>
-      <a className="skip-link" href="#inicio">
-        Saltar al contenido
-      </a>
-      <Header
-        d={data}
-        loading={loading}
-        auto={auto}
-        setAuto={setAuto}
-        refresh={() => void refresh()}
-        tab={view.tab}
-        navigate={navigate}
-        openAudit={() => setAudit(true)}
-      />
-      <main id="inicio">
-        {error && (
-          <div role="alert" className="error">
-            <p>{error}</p>
-            {data && (
-              <small>
-                Se conservan los últimos datos cargados; comprueba su fecha.
-              </small>
-            )}
-            <button onClick={() => void refresh()}>Reintentar</button>
+      <a className="skip-link" href="#contenido">Saltar al contenido</a>
+      <header className="site-header">
+        <div className="wrap header-row">
+          <a className="brand" href="./" onClick={(e) => { e.preventDefault(); switchView("liche"); }}>
+            <img src="./icons/lich.webp" alt="" />
+            <span><strong>PoE2 Squad</strong><small>Parche 1.0 · Conquistadores de Wraeclast</small></span>
+          </a>
+          <nav className="views" aria-label="Vistas">
+            <button type="button" className="view-btn" aria-current={view === "liche" ? "page" : undefined} onClick={() => switchView("liche")}>Mi Liche</button>
+            <button type="button" className="view-btn" aria-current={view === "comercio" ? "page" : undefined} onClick={() => switchView("comercio")}>
+              Comercio
+              {data && data.alerts.length > 0 && <span className="count" title={`${data.alerts.length} avisos, ${urgent} de prioridad alta`}>{data.alerts.length}</span>}
+            </button>
+          </nav>
+          {data && rates && (
+            <div className="header-meta">
+              <span className="rate-chip" title="Exaltados por divino"><img src="./icons/divine.webp" alt="Divino" /><span className="num">{fmt(rates.divineToExalted)}</span><img src="./icons/exalted.webp" alt="Exaltados" /></span>
+              <span className="rate-chip" title="Caos por divino"><img src="./icons/divine.webp" alt="Divino" /><span className="num">{fmt(rates.divineToChaos)}</span><img src="./icons/chaos.webp" alt="Caos" /></span>
+              <span style={{ display: "flex", alignItems: "center", gap: 8 }} title={`Datos de mercado: ${fmtDate(data.market.generatedAt)}`}>
+                <span className={`league-dot${live ? " live" : ""}`} aria-hidden="true" />
+                {live ? data.market.league : "Previa · Estándar"} · {ago(data.market.generatedAt)}
+              </span>
+              <button type="button" className="icon-btn" onClick={load} disabled={loading} title="Recargar datos" aria-label="Recargar datos"><RefreshCw size={15} /></button>
+            </div>
+          )}
+        </div>
+        <nav className="subnav" aria-label="Secciones">
+          <div className="wrap">
+            {sections.map(([id, label]) => (
+              <a key={id} href={`#${id}`} className={activeSection === id ? "active" : undefined}>{label}</a>
+            ))}
           </div>
-        )}
-        {!data && loading && (
-          <p role="status" className="loading">
-            Cargando el panel…
-          </p>
-        )}
-        {data && (
-          <Suspense fallback={<p role="status">Cargando sección…</p>}>
-            {view.tab === 0 && <OverviewTab d={data} navigate={navigate} />}
-            {view.tab === 1 && <MarketTab d={data} />}
-            {view.tab === 2 && (
-              <RadarTab key={view.sub} d={data} initialSub={view.sub} />
-            )}
-            {view.tab === 3 && (
-              <CraftingTradeTab
-                key={view.sub + view.pillar}
-                d={data}
-                initialSub={view.sub}
-                initialPillar={view.pillar}
-              />
-            )}
-            {view.tab === 4 && <StarterTab d={data} />}
-          </Suspense>
-        )}
+        </nav>
+      </header>
+      <main id="contenido" className="wrap">
+        {error && !data && <p className="error">No se pudieron cargar los datos ({error}).</p>}
+        {!data && !error && <p className="loading">Cargando…</p>}
+        {data && view === "liche" && (data.guide ? <LichGuide guide={data.guide} /> : <p className="error">Falta la guía del Liche en los datos.</p>)}
+        {data && view === "comercio" && <TradeView data={data} />}
       </main>
-      {audit && data && (
-        <SquadsAuditModal d={data} close={() => setAudit(false)} />
-      )}
       <footer>
-        PoE2 Squad · Conquistadores de Wraeclast (Conquerors of Wraeclast) 1.0
-        <br />
-        <small>
-          Proyecto de comunidad, sin afiliación a Grinding Gear Games.
-        </small>
+        <div className="wrap">
+          <span>PoE2 Squad · uso personal. Path of Exile 2 es de Grinding Gear Games.</span>
+          {data && <span>Datos generados {fmtDate(data.generatedAt)}</span>}
+        </div>
       </footer>
     </>
   );

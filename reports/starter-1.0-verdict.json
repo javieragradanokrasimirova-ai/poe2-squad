@@ -1,354 +1,245 @@
 {
-  "generatedAt": "2026-12-10T09:38:09+01:00",
-  "summaryHeadline": "Empieza Conquistadores de Wraeclast (Conquerors of Wraeclast) Estándar con comercio con Liche de Drenar esencia y Contagio. Guarda el Herrero de Kitava como alternativa defensiva y el Duelista para cuando haya pruebas de mapas con una espada asequible.",
-  "recommendedBuild": {
-    "name": "Liche de Drenar esencia y Contagio",
-    "englishName": "Essence Drain / Contagion Lich",
-    "className": "Bruja (Witch)",
-    "ascendancy": "Liche (Lich)",
-    "activeButtons": 5,
-    "buttonList": [
-      "Drenar esencia (Essence Drain) — RMB",
-      "Contagio (Contagion) — 1. Para un jefe aislado, se puede cambiar por Desesperación (Despair) antes de entrar.",
-      "Efigie oscura (Dark Effigy) — 2. Cede el hueco al frasco de maná (Mana Flask) si hace falta.",
-      "Frasco de vida (Life Flask) — 3",
-      "Esquiva (Dodge Roll) — Espacio"
+  "generatedAt": "2026-12-11T09:30:00+01:00",
+  "patch": "1.0.0",
+  "reviewedOn": "2026-12-11",
+  "league": "Conquistadores de Wraeclast (Conquerors of Wraeclast) · Estándar con comercio",
+  "launch": "Viernes 11 de diciembre de 2026 · 20:00 España peninsular (19:00 UTC)",
+  "build": {
+    "nameEs": "Liche de Drenar esencia y Contagio",
+    "nameEn": "Essence Drain / Contagion Lich",
+    "classEs": "Bruja (Witch)",
+    "ascendancyEs": "Liche (Lich)",
+    "tagline": "Daño de caos degenerativo que se propaga solo por la pantalla, con escudo de energía y Vida eterna como defensa.",
+    "difficulty": "Fácil de jugar · exige cuidar el escudo y la resistencia al caos",
+    "budget": "Arranque sin únicos · escala con varita, foco y niveles de gema"
+  },
+  "summary": "Lanzas Contagio (Contagion) sobre un grupo y Drenar esencia (Essence Drain) sobre un enemigo de dentro: al morir, Contagio reparte Drenar esencia por todo el grupo y la limpieza se encadena sola. Contra raros y jefes, la Efigie oscura (Dark Effigy) dispara a todo lo que lleve daño degenerativo de caos y el Marchitamiento (Withered) multiplica el daño recibido. La defensa es una reserva grande de escudo de energía (Energy Shield): con Vida eterna (Eternal Life), la vida no cambia mientras quede escudo, así que el daño que atraviesa el escudo deja de importar.",
+  "strengths": [
+    "Limpia en cadena desde el acto 1 con dos botones y sigue al día en mapas gracias a la propagación de Contagio (Contagion).",
+    "En 1.0 Drenar esencia (Essence Drain) escala mejor a niveles altos de gema: 454,8 de daño por segundo a nivel 20 y 2.368,1 a nivel 30.",
+    "Todo el daño es degenerativo: no depende de críticos, que 1.0 casi ha eliminado del árbol.",
+    "Marchitamiento (Withered) ahora aumenta un 5 % por acumulación el daño degenerativo recibido, hasta 10 acumulaciones: es un multiplicador directo para este personaje.",
+    "La Efigie oscura (Dark Effigy) cuesta un 70 % menos de maná en 1.0 y ya no pierde objetivos lejanos."
+  ],
+  "weaknesses": [
+    "Los jefes de un solo objetivo tardan más que con armas marciales: el daño llega con unos segundos de retraso.",
+    "El daño de caos recibido elimina el doble de escudo: sin resistencia al caos el escudo se rompe rápido.",
+    "Con Vida eterna (Eternal Life), la vida tampoco se cura mientras quede escudo: si te bajan la vida, sigue baja hasta que el escudo vuelva a romperse.",
+    "Los mapas que fallan al morir castigan más que a otras configuraciones mientras el escudo sea pequeño."
+  ],
+  "hotbar": [
+    { "key": "Clic izq.", "skillEs": "Moverse e interactuar", "skillEn": "Move", "role": "Movimiento", "icon": null, "active": false },
+    { "key": "Clic der.", "skillEs": "Drenar esencia", "skillEn": "Essence Drain", "role": "Daño principal · cada lanzamiento", "icon": "essence-drain", "active": true },
+    { "key": "Q", "skillEs": "Contagio", "skillEn": "Contagion", "role": "Propagación en grupos", "icon": "contagion", "active": true },
+    { "key": "W", "skillEs": "Efigie oscura", "skillEn": "Dark Effigy", "role": "Raros y jefes · desde nivel 31", "icon": "dark-effigy", "active": true },
+    { "key": "1", "skillEs": "Frasco de vida", "skillEn": "Life Flask", "role": "Solo con el escudo a 0", "icon": null, "active": true },
+    { "key": "Espacio", "skillEs": "Esquiva", "skillEn": "Dodge Roll", "role": "Reposicionarse", "icon": null, "active": true }
+  ],
+  "persistent": [
+    { "skillEs": "Blasfemia + Desesperación", "skillEn": "Blasphemy + Despair", "icon": "despair", "note": "Maldición en aura: Desesperación (Despair) queda aplicada sin pulsar nada. Reserva Espíritu (Spirit)." },
+    { "skillEs": "Presencia marchitante", "skillEn": "Withering Presence", "icon": "withering-presence", "note": "Solo si te sobra Espíritu tras la Blasfemia. Con la notable Consumirse (Wither Away) del árbol es secundaria." }
+  ],
+  "rotation": {
+    "mapping": [
+      "Lanza Contagio (Contagion) en el centro del grupo.",
+      "Lanza Drenar esencia (Essence Drain) sobre un enemigo afectado: cuando muera, Contagio propaga Drenar esencia al resto.",
+      "Sigue avanzando: no esperes a que mueran, el daño continúa mientras esquivas."
     ],
-    "tier": "S+",
-    "playStyle": "LMB mueve e interactúa. Aplica Contagio y Drenar esencia sobre el mismo enemigo del grupo. Coloca la Efigie contra raros y jefes afectados por daño degenerativo de caos y esquiva mientras sigue el daño.",
-    "whyWinner": "Mejor equilibrio previsto para este perfil entre campaña, mapas repetibles, seguridad y coste. Usa dos habilidades para grupos, funciona con equipo corriente y deja margen para guardar Oro y Piedras guía.",
-    "campaignSpeed": "Alta prevista. Arranque algo más lento en 1.0 y transición temprana al dúo de caos. Exhumar (Unearth) y Volcán (Volcano) sirven al principio. Tormenta de huesos (Bonestorm) puede ocupar el hueco de jefe hasta la Efigie.",
-    "endgameCeiling": "Alto para mapas. Drenar esencia escala mejor a niveles altos y Efigie oscura cuesta un 70 % menos de maná. Los jefes solitarios pueden exigir más inversión en niveles de gema, daño y escudo de energía (Energy Shield).",
-    "goldFarmingRating": "Alta y regular en mapas compactos con densidad. Evaluación previa al lanzamiento mediante Oro neto por hora, Divinos netos por hora y Divinos netos por 10 000 de Oro gastado.",
-    "gearCostDay1": "Bajo al arrancar. Inflación media prevista en varitas (Wands), báculos (Staves) y focos (Foci) buenos con niveles a hechizos como prefijos. Prioriza botas de movimiento, resistencias y maná.",
-    "risks": [
-      "El gasto de maná y las resistencias bajas pueden frenar la transición a mapas.",
-      "Los grupos dispersos y los jefes aislados reducen la ventaja de la propagación.",
-      "La variante de vida completa necesita escudo de energía suficiente antes de depender de Vida eterna (Eternal Life).",
-      "Las tasas reales de Oro y Divinos por hora de la 1.0 están pendientes de medirse."
+    "bossing": [
+      "Entra con el escudo lleno. La Blasfemia (Blasphemy) aplica Desesperación (Despair) y Consumirse (Wither Away) aplica Marchitamiento (Withered) al entrar en tu presencia.",
+      "Coloca la Efigie oscura (Dark Effigy) donde el jefe vaya a pasar unos segundos.",
+      "Mantén Drenar esencia (Essence Drain) y Contagio (Contagion) siempre activos sobre el jefe y reaplica antes de que expiren.",
+      "Esquiva los golpes grandes: el daño sigue corriendo mientras te mueves."
     ]
   },
-  "backupBuild": {
-    "name": "Herrero de Kitava de Muro protector",
-    "englishName": "Shield Wall Smith of Kitava",
-    "className": "Guerrero (Warrior)",
-    "ascendancy": "Herrero de Kitava (Smith of Kitava)",
-    "activeButtons": 4,
-    "whyBackup": "Defensa con un escudo blindado de armadura alta y dos habilidades principales. LMB mueve, RMB coloca Muro protector (Shield Wall), 1 detona con Grito fortificador (Fortifying Cry), 2 queda libre, 3 usa frasco de vida (Life Flask) y Espacio esquiva (Dodge Roll). Usa Golpe con maza (Mace Strike) y Destrozahuesos (Boneshatter) al principio. Salto con impacto (Leap Slam) detona el muro hasta conseguir el grito."
+  "defense": {
+    "choice": "Escudo de energía (Energy Shield) como reserva principal con Vida eterna (Eternal Life)",
+    "why": "El árbol 1.0 alrededor de la Bruja está lleno de notables de escudo (Fusión, Defensor pesado, Energía pura, Barrera mejorada), y la Liche convierte el escudo en defensa casi total: con Vida eterna (Eternal Life) la vida no puede cambiar mientras quede escudo, de modo que el 10 % que atraviesa el escudo por Forma sin alma (Soulless Form) y el 5 % de Defensor pesado (Heavy Buffer) no hacen daño real. La vida no se abandona: Forma sin alma regenera maná igual al 6 % de tu vida máxima por segundo, así que la vida es tu motor de maná.",
+    "rules": [
+      "Mantén el escudo de energía por encima de la vida antes de tomar Vida eterna (Eternal Life).",
+      "Resistencia al caos lo más alta posible: el daño de caos quita el doble de escudo.",
+      "Si el escudo llega a 0 y pierdes vida, usa el frasco de vida en ese momento: con el escudo activo la vida no se cura.",
+      "Resistencias elementales al 75 % antes de entrar en mapas."
+    ],
+    "rejected": [
+      { "name": "Inoculación del caos (Chaos Inoculation)", "why": "Deja la vida máxima en 1, y Forma sin alma (Soulless Form) regenera maná según la vida máxima: te quedarías sin maná." },
+      { "name": "Batería sobrenatural (Eldritch Battery)", "why": "Convierte todo el escudo en maná y anula Vida eterna (Eternal Life)." },
+      { "name": "Vida completa sin escudo", "why": "Desperdicia la ascendencia y los notables de escudo que ya están en la ruta; aguanta menos golpes por punto invertido." }
+    ]
   },
-  "duelistVerdict": {
-    "honestVerdict": "El Caballero es el Duelista que elegiría con cinco botones. A 10 de diciembre es una apuesta de estreno por delante de la cual queda el Liche para este perfil. Presión de demanda alta prevista para espadas buenas y evidencia de rendimiento todavía limitada.",
-    "ascendanciesEvaluated": [
-      "El Caballero (The Knight)",
-      "El Maestro de Armas (The Master at Arms / Master-at-Arms)"
+  "ascendancy": {
+    "why": "Forma sin alma (Soulless Form) arregla el maná de toda la campaña; Vida eterna (Eternal Life) convierte el escudo en la defensa principal; Potenciación sobrenatural (Eldritch Empowerment) es el multiplicador de daño más alto disponible (30 % más en cada hechizo); Filacteria cristalina (Crystalline Phylactery) duplica una joya buena en mapas.",
+    "steps": [
+      { "nodeId": "33570", "points": "1–2", "nameEs": "Forma sin alma", "nameEn": "Soulless Form", "when": "1.ª ascensión (actos 2–3)", "effect": "El 10 % del daño recibido atraviesa el escudo. Sin regeneración de maná propia: regeneras maná igual al 6 % de tu vida máxima por segundo.", "why": "Más maná del que necesitas durante toda la campaña, sin frasco de maná." },
+      { "nodeId": "28431", "points": "3–4", "nameEs": "Vida eterna", "nameEn": "Eternal Life", "when": "2.ª ascensión (actos 4–6)", "effect": "La vida no puede cambiar mientras tengas escudo de energía.", "why": "Hace inofensivo el daño que atraviesa el escudo. Tómala cuando tu escudo supere a tu vida." },
+      { "nodeId": "58932", "points": "5–6", "nameEs": "Potenciación sobrenatural", "nameEn": "Eldritch Empowerment", "when": "3.ª ascensión (inicio de mapas)", "effect": "Sacrificas el 5 % del escudo máximo al lanzar un hechizo; los hechizos que lo pagan infligen un 30 % más de daño. El sacrificio no interrumpe la recarga.", "why": "El mayor salto de daño de la ascendencia. Con un escudo grande el coste es pequeño." },
+      { "nodeId": "17788", "points": "7–8", "nameEs": "Filacteria cristalina", "nameEn": "Crystalline Phylactery", "when": "4.ª ascensión (mapas)", "effect": "Engarza una joya básica no única con el doble de efecto. Los costes de maná suben un 50 % si te quedas sin escudo.", "why": "Una joya rara con escudo % y daño de caos vale el doble. Compra la joya antes de la prueba." }
     ],
-    "pros": [
-      "El Caballero combina Lead the Crusade con el escudero (Summon Squire), que puede usar habilidades engarzadas compatibles. Righteous Bastion genera Guardia (Guard) equivalente al 25 % del daño bloqueado durante 4 s.",
-      "Manifold Master añade un conjunto, una maestría por conjunto y reduce los requisitos de atributos de las armas un 20 %. Convierte 6 puntos pasivos en puntos de conjunto.",
-      "El Maestro de Armas puede jugar con un conjunto inicial y defensa pasiva mediante Consideration o Karui Artefacts. Deja las ramas elementales de lanzamiento y recuperación del arma para experimentar con más equipo."
-    ],
-    "cons": [
-      "Coste previsto alto para buenas espadas físicas y mayor coste si equipas dos conjuntos de ataque.",
-      "El maná y el tiempo de contacto de Ciclón (Cyclone) importan en jefes. La variante de espada a dos manos con escudo exige comprobar compatibilidad y coste.",
-      "Lessons in War añade un lanzamiento, recuperación del arma y posibles interacciones con otro conjunto. El techo real de las ramas nuevas está por medir."
-    ],
-    "bestDuelistSetup": "Caballero (The Knight), una espada rara de dos manos (Two Hand Sword) y Ciclón (Cyclone). Usa Charged Slash y Bloodied Blade antes de la gema de grado 7. Después LMB mueve, RMB Ciclón, 1 Bloodied Blade situacional, 2 Worldcutter desde grado 11 para jefes, 3 frasco de vida y Espacio esquiva.",
-    "whenToPickDuelist": "Si el mercado ofrece una espada dentro del presupuesto de arranque y hay pruebas de campaña y mapas iniciales con ese equipo, maná sostenible y hasta tres habilidades activas además de esquiva y frasco de vida."
+    "alternative": {
+      "nameEs": "Variante de maldiciones",
+      "nodes": "Rotura del alma (Rupture the Soul) → Cacofonía incesante (Incessant Cacophony)",
+      "why": "Maldiciones con duración infinita y una maldición adicional. Sustituye a Potenciación sobrenatural y Filacteria cristalina. Pierde el 30 % más de daño: solo compensa si juegas con dos auras de maldición y te sobra Espíritu."
+    }
   },
-  "candidates": [
-    {
-      "rank": 1,
-      "name": "Liche de Drenar esencia y Contagio",
-      "englishName": "Essence Drain / Contagion Lich",
-      "className": "Bruja (Witch)",
-      "ascendancy": "Liche (Lich)",
-      "activeButtons": 5,
-      "campaignRating": "Alta",
-      "endgameClear": "Alta en densidad",
-      "bossing": "Media-alta con Efigie",
-      "goldFarm": "Alta y regular",
-      "day1GearInflation": "Media",
-      "verdict": "Primera elección para progresar rápido con equipo corriente y reservar Oro para comercio y tropas."
-    },
-    {
-      "rank": 2,
-      "name": "Herrero de Kitava de Muro protector",
-      "englishName": "Shield Wall Smith of Kitava",
-      "className": "Guerrero (Warrior)",
-      "ascendancy": "Herrero de Kitava (Smith of Kitava)",
-      "activeButtons": 4,
-      "campaignRating": "Media-alta",
-      "endgameClear": "Media-alta",
-      "bossing": "Alta con buen escudo",
-      "goldFarm": "Alta si la defensa ahorra intentos",
-      "day1GearInflation": "Media",
-      "verdict": "Alternativa defensiva. El tiempo de ataque base del Muro protector baja de 1,25 a 1 s."
-    },
-    {
-      "rank": 3,
-      "name": "Rastreadora de arco de veneno",
-      "englishName": "Poison Bow Pathfinder",
-      "className": "Exploradora (Ranger)",
-      "ascendancy": "Rastreadora (Pathfinder)",
-      "activeButtons": 5,
-      "campaignRating": "Alta con arco al día",
-      "endgameClear": "Muy alta en densidad",
-      "bossing": "Media-alta con el objetivo dentro del gas",
-      "goldFarm": "Muy alta si mantiene el ritmo",
-      "day1GearInflation": "Alta",
-      "verdict": "RMB Flecha de estallido venenoso (Poisonburst Arrow), 1 Flecha de gas (Gas Arrow), 2 Crecimiento tóxico (Toxic Growth), 3 frasco de vida y Espacio esquiva. La nube mantiene un veneno necrótico fuera del límite de venenos normales."
-    },
-    {
-      "rank": 4,
-      "name": "Chamán oso de Descontrol",
-      "englishName": "Rampage Bear Shaman",
-      "className": "Druida (Druid)",
-      "ascendancy": "Chamán (Shaman)",
-      "activeButtons": 5,
-      "campaignRating": "Media-alta",
-      "endgameClear": "Alta con furia estable",
-      "bossing": "Alta con ventanas seguras",
-      "goldFarm": "Media-alta",
-      "day1GearInflation": "Media",
-      "verdict": "RMB Descontrol (Rampage), 1 Embate furioso (Furious Slam), 2 Rugido feroz (Ferocious Roar), 3 frasco de vida y Espacio esquiva. Descontrol cuesta 4 de furia por segundo. Las paradas para recoger botín pueden reducir su ritmo."
-    },
-    {
-      "rank": 5,
-      "name": "Caballero de Ciclón",
-      "englishName": "Cyclone Knight",
-      "className": "Duelista (Duelist)",
-      "ascendancy": "Caballero (The Knight)",
-      "activeButtons": 5,
-      "campaignRating": "Variable",
-      "endgameClear": "Alta potencial",
-      "bossing": "Media-alta potencial",
-      "goldFarm": "Alta potencial",
-      "day1GearInflation": "Alta",
-      "verdict": "Primera elección dentro del Duelista. Depende de la espada, el maná y las pruebas de lanzamiento."
-    }
-  ],
-  "fridayMarathonSteps": [
-    {
-      "phase": "Acto 1 y contacto con la liga",
-      "timeWindow": "Horas 0–2 desde la entrada en juego. Apertura a las 20:00 del viernes 11 de diciembre en la España peninsular.",
-      "goal": "Conseguir las primeras gemas y empezar el reclutamiento.",
-      "checklist": [
-        "Crear Bruja (Witch) en Conquistadores de Wraeclast (Conquerors of Wraeclast) Estándar con comercio.",
-        "Equipar Contagio (Contagion) y Drenar esencia (Essence Drain) conforme se desbloqueen.",
-        "Rescatar a Varric (Varek), recoger suministros de paso y hacer el primer encuentro que abre reclutamiento.",
-        "Llegar al jefe con frasco de vida y resistencia al frío."
-      ]
-    },
-    {
-      "phase": "Actos 2–3 y primera ascendencia",
-      "timeWindow": "Horas 2–5, estimadas.",
-      "goal": "Ascender a Liche y preparar el acceso a comercio.",
-      "checklist": [
-        "Hacer la Prueba de los Sekhemas (Trial of the Sekhemas) cuando el equipo permita completarla.",
-        "Recoger bonificaciones permanentes cercanas de Espíritu, pasivas y defensas.",
-        "Actualizar el arma y las botas si la limpieza se ralentiza. Reservar Oro para Ange."
-      ]
-    },
-    {
-      "phase": "Acto 4 y comercio",
-      "timeWindow": "Horas 5–7, estimadas.",
-      "goal": "Abrir Mercado de Divisas (Currency Exchange) y comercio asíncrono (Asynchronous Trade).",
-      "checklist": [
-        "Hablar con Ange en Marca del Rey (Kingsmarch) e invitarla al refugio (Hideout).",
-        "Publicar equipo si ya hay una Pestaña del comerciante (Merchant’s Tab) comprada o convertida.",
-        "Buscar en Trade2 dentro de la liga y comparar divisa más comisión en Oro antes de comprar."
-      ]
-    },
-    {
-      "phase": "Actos 5–6 y primeros mapas",
-      "timeWindow": "Horas 7–12, estimadas.",
-      "goal": "Acabar la campaña y arrancar el Atlas (Atlas).",
-      "checklist": [
-        "Seguir la misión principal, recoger defensas permanentes y completar resistencias.",
-        "Abrir mapas ordinarios con Piedras guía (Waystones) y reservar repuestos.",
-        "Priorizar objetivos de misión y mapas con icono de fortaleza para el árbol de 75 puntos.",
-        "Posponer The Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, The Patriarch Halls y The Matriarch Halls hasta tener defensas y tiempo. Morir hace fracasar esos mapas."
-      ]
-    },
-    {
-      "phase": "Bastión y primer Comandante del Atlas",
-      "timeWindow": "Hora 12 en adelante o siguiente bloque de juego, según la cadena de misiones.",
-      "goal": "Completar el primer envío con un comandante (Commander).",
-      "checklist": [
-        "Retomar la cadena de Varric (Varek), establecer el bastión (Stronghold), elegir facción y avanzar por los asedios requeridos.",
-        "Al desbloquear el primer comandante, asignar tropas, una Piedra guía sobrante y un destino de poco riesgo.",
-        "Guardar el saldo y el tiempo antes de desconectar. Al volver, comprobar avance, coste y botín. Presupuestar cero Oro pasivo de entrada.",
-        "Si queda un requisito al acabar el maratón, retomar el objetivo del diario en el próximo bloque."
-      ]
-    }
-  ],
-  "weekdayRoutine": [
-    {
-      "slot": "Hueco en clase",
-      "durationMin": 15,
-      "actions": [
-        "Recoger ventas y recompensas disponibles.",
-        "Enviar un comandante si hay tropas y Piedra guía sobrante.",
-        "Publicar una o dos piezas y quedarse en el refugio si puede haber interrupciones."
-      ]
-    },
-    {
-      "slot": "Tarde breve",
-      "durationMin": 25,
-      "actions": [
-        "Usar 3 minutos para preparar la sesión.",
-        "Dedicar 17 minutos a mapas compactos que quepan completos.",
-        "Usar 5 minutos para ventas y para dejar listo el siguiente envío."
-      ]
-    },
-    {
-      "slot": "Noche",
-      "durationMin": 45,
-      "actions": [
-        "Usar 5 minutos para gestión inicial.",
-        "Dedicar 32 minutos a mapas o a un objetivo del bastión.",
-        "Usar 8 minutos para liquidar apilables y revisar comisiones."
-      ]
-    }
-  ],
-  "lichProgression": {
-    "patch": "1.0.0",
-    "reviewedOn": "2026-12-10",
-    "title": "Mi Liche · Equipo y pasivas",
-    "build": "Bruja (Witch) → Liche (Lich) de Drenar esencia (Essence Drain) y Contagio (Contagion)",
-    "summary": "Vida completa, un conjunto de armas y una rotación de hasta cinco acciones. Campaña con equipo raro. En mapas, compra la mejora que resuelva la carencia actual.",
-    "releaseNotes": "Progresión de estreno. Las cifras de compra son objetivos orientativos. Los nombres de pasivas normales son referencias para buscar en 1.0. Las conexiones, los requisitos de puntos y los afijos finales se verifican con los datos de lanzamiento.",
-    "phases": [
+  "tree": {
+    "summary": "Ruta calculada sobre la exportación oficial 1.0.0 de GGG: 118 puntos hasta nivel 95+, sin pasar por nodos inútiles. Prioridad: daño de caos y hechizos en la campaña, escudo de energía y resistencia al caos al llegar a mapas.",
+    "attributes": "En los nodos de atributo elige Inteligencia (Intelligence) salvo que te falte Destreza para una asistencia (Swift Affliction pide Destreza). Ningún equipo de la build exige Fuerza.",
+    "anoint": { "nameEs": "Peligro creciente", "nameEn": "Growing Peril", "effect": "1 % más de daño de caos degenerativo por cada 1 % de resistencia al caos, hasta el límite.", "recipe": "Melancolía líquida potente (Potent Liquid Melancholy) + Sufrimiento líquido concentrado (Concentrated Liquid Suffering) + Desesperación líquida (Liquid Despair)", "when": "En el amuleto final, cuando tu resistencia al caos supere el 40 %." },
+    "avoid": [
+      { "nameEs": "Desintegración marchitante", "nameEn": "Withering Disintegration", "why": "Clave nueva: el personaje deja de infligir daño degenerativo. Incompatible." },
+      { "nameEs": "Inoculación del caos", "nameEn": "Chaos Inoculation", "why": "Rompe Forma sin alma (Soulless Form)." },
+      { "nameEs": "Batería sobrenatural", "nameEn": "Eldritch Battery", "why": "Anula Vida eterna (Eternal Life)." }
+    ],
+    "notables": [
+      { "id": "51184", "nameEs": "Poder bruto", "nameEn": "Raw Power", "stage": "s1", "why": "20 % de daño de hechizos y +10 de Inteligencia a 5 puntos de la salida." },
+      { "id": "2138", "nameEs": "Espiral de locura", "nameEn": "Spiral into Insanity", "stage": "s1", "why": "29 % de daño de caos y 20 % de defensas." },
+      { "id": "14934", "nameEs": "Espiral de manía", "nameEn": "Spiral into Mania", "stage": "s1", "why": "10 % de velocidad de lanzamiento y +13 % de resistencia al caos." },
+      { "id": "56063", "nameEs": "Horror persistente", "nameEn": "Lingering Horror", "stage": "s1", "why": "Sube a 29 % de daño de caos en 1.0 (antes 23 %) y 15 % de duración." },
+      { "id": "9642", "nameEs": "Escudo amortiguador", "nameEn": "Dampening Shield", "stage": "s2", "why": "28 % de escudo y umbrales de aturdimiento y estados alterados según escudo." },
+      { "id": "2254", "nameEs": "Energía pura", "nameEn": "Pure Energy", "stage": "s2", "why": "30 % de escudo y +10 de Inteligencia." },
+      { "id": "19125", "nameEs": "Conjuro potente", "nameEn": "Potent Incantation", "stage": "s2", "why": "30 % de daño de hechizos a cambio de 5 % de velocidad de lanzamiento." },
+      { "id": "27491", "nameEs": "Defensor pesado", "nameEn": "Heavy Buffer", "stage": "s2", "why": "40 % de escudo. Su 5 % de daño que atraviesa el escudo no afecta con Vida eterna." },
+      { "id": "3492", "nameEs": "Vacío", "nameEn": "Void", "stage": "s2", "why": "29 % de daño de caos y −3 % de resistencia al caos a los enemigos malditos." },
+      { "id": "3215", "nameEs": "Fusión", "nameEn": "Melding", "stage": "s2", "why": "40 % de escudo a cambio de 10 % de maná máximo." },
+      { "id": "116", "nameEs": "Perspicacia", "nameEn": "Insightfulness", "stage": "s3", "why": "18 % de escudo, regeneración de maná e Inteligencia." },
+      { "id": "63074", "nameEs": "Entradas oscuras", "nameEn": "Dark Entries", "stage": "s3", "why": "+1 al nivel de todas las habilidades de caos: Drenar esencia, Contagio y Efigie a la vez." },
+      { "id": "44373", "nameEs": "Consumirse", "nameEn": "Wither Away", "stage": "s3", "why": "Aplica Marchitamiento (Withered) 8 s a todo lo que entra en tu presencia y le da un 20 % más de magnitud. En 1.0 el Marchitamiento amplifica el daño degenerativo." },
+      { "id": "44299", "nameEs": "Barrera mejorada", "nameEn": "Enhanced Barrier", "stage": "s4", "why": "25 % de escudo y convierte el 5 % de la vida en escudo." },
+      { "id": "3894", "nameEs": "Voluntad sobrenatural", "nameEn": "Eldritch Will", "stage": "s4", "why": "3 % de vida, maná y escudo y umbrales según escudo." },
+      { "id": "11838", "nameEs": "Atrapasueños", "nameEn": "Dreamcatcher", "stage": "s4", "why": "75 % de escudo del foco equipado y 25 % de daño de hechizos con el escudo lleno." },
+      { "id": "4931", "nameEs": "Guardia fiable", "nameEn": "Dependable Ward", "stage": "s4", "why": "+8 % de resistencia al caos y recarga del escudo antes." },
+      { "id": "42077", "nameEs": "Infusión de esencia", "nameEn": "Essence Infusion", "stage": "s4", "why": "Recarga del escudo un 12 % antes y +12 de Inteligencia." },
+      { "id": "7706", "nameEs": "Acólito de la cripta", "nameEn": "Crypt Acolyte", "stage": "s5", "why": "+12 % de resistencia al caos. El camino pasa por tres nodos de Decaimiento (Decay)." },
+      { "id": "19044", "nameEs": "Intensidad arcana", "nameEn": "Arcane Intensity", "stage": "s5", "why": "3 % de daño de hechizos por cada 100 de maná máximo." },
+      { "id": "47055", "nameEs": "Engarce de joya", "nameEn": "Jewel Socket", "stage": "s5", "why": "Joya rara de zafiro (Sapphire) con escudo % y daño de caos." },
+      { "id": "52191", "nameEs": "Horizonte de sucesos", "nameEn": "Event Horizon", "stage": "s5", "why": "53 % de daño de caos, pero cada habilidad de caos quita un 3 % de vida y escudo. Último punto: tómalo solo si el escudo aguanta el ritmo." }
+    ]
+  },
+  "gems": {
+    "rules": "Una gema de asistencia solo puede usarse una vez en todo el personaje. Los huecos de asistencia se abren con Orbes de joyero (Jeweller's Orbs): el primero siempre en Drenar esencia (Essence Drain).",
+    "stages": [
       {
-        "id": "acto-1",
-        "label": "Acto 1",
-        "goal": "Consigue tu primer +1",
-        "weapon": "Varita marchita (Withered Wand) con +1 a hechizos de caos o a todos los hechizos. Vale un báculo (Staff) con niveles o daño de hechizos.",
-        "gear": "Botas con 10–15 % de movimiento como objetivo. Vida y resistencia al hielo antes del conde Geonor (Count Geonor).",
-        "gems": "Exhumar (Unearth) y Contagio (Contagion) → Drenar esencia (Essence Drain) de grado 3 con Aflicción veloz I (Swift Affliction I). Volcán (Volcano) o Tormenta de huesos (Bonestorm) de grado 5 para jefes.",
-        "tree": "Daño de hechizos o caos cercano e Inteligencia para equipar las gemas.",
-        "checkpoint": "El combo de dos lanzamientos propaga bien y puedes completar el jefe con vida y frío suficientes."
+        "id": "g1", "label": "Acto 1", "levels": "Nivel 1–12",
+        "setups": [
+          { "skillEs": "Contagio", "skillEn": "Contagion", "icon": "contagion", "supports": [], "note": "Gema de grado 1: tu primer botón de limpieza." },
+          { "skillEs": "Drenar esencia", "skillEn": "Essence Drain", "icon": "essence-drain", "supports": [{ "es": "Aflicción veloz I", "en": "Swift Affliction I", "icon": "swift-affliction" }], "note": "Gema de grado 3. En cuanto la tengas, es tu clic derecho." },
+          { "skillEs": "Exhumar / Volcán", "skillEn": "Unearth / Volcano", "icon": "unearth", "supports": [], "note": "Solo hasta tener Drenar esencia." }
+        ]
       },
       {
-        "id": "acto-2",
-        "label": "Acto 2",
-        "goal": "Asciende y mejora el arma",
-        "weapon": "Busca +2 a hechizos de caos o +1 con un buen prefijo de daño. Descarga de caos (Chaos Bolt) es una opción de jefe con coste base cero si usas Varita marchita (Withered Wand).",
-        "gear": "Mantén vida, resistencias y botas al día. Revisa el frasco de maná (Mana Flask) si agotas maná en jefes.",
-        "gems": "Sube primero Drenar esencia (Essence Drain) y dale el primer Orbe de joyero menor (Lesser Jeweller’s Orb). Desde asistencia de grado 2, prueba Acritud (Acrimony).",
-        "tree": "Prueba de las sekhemas (Trial of the Sekhemas) → Forma sin alma (Soulless Form). Prioriza daño y duración cercanos, con maná solo si hace falta.",
-        "checkpoint": "Forma sin alma, arma de caos y maná suficiente para lanzar y esquivar durante el jefe."
+        "id": "g2", "label": "Actos 2–3", "levels": "Nivel 12–31",
+        "setups": [
+          { "skillEs": "Drenar esencia", "skillEn": "Essence Drain", "icon": "essence-drain", "supports": [{ "es": "Aflicción veloz I", "en": "Swift Affliction I", "icon": "swift-affliction" }, { "es": "Acritud", "en": "Acrimony", "icon": "acrimony" }], "note": "Acritud (Acrimony): 20 % más de daño degenerativo en 1.0 a cambio de un 120 % de coste." },
+          { "skillEs": "Contagio", "skillEn": "Contagion", "icon": "contagion", "supports": [{ "es": "Área magnificada I", "en": "Magnified Area I", "icon": null }], "note": "Más área = más propagación." },
+          { "skillEs": "Tormenta de huesos", "skillEn": "Bonestorm", "icon": "bonestorm", "supports": [], "note": "Gema de grado 5 para jefes hasta tener la Efigie oscura." },
+          { "skillEs": "Blasfemia + Desesperación", "skillEn": "Blasphemy + Despair", "icon": "despair", "supports": [], "note": "En cuanto tengas Espíritu (Spirit) suficiente." }
+        ]
       },
       {
-        "id": "acto-3",
-        "label": "Acto 3",
-        "goal": "Estrena la Efigie y Vida eterna",
-        "weapon": "Conserva el arma de daño. Empieza a comparar una varita (Wand) con un foco (Focus) de mucho escudo.",
-        "gear": "Añade escudo de energía (Energy Shield) en pechera, casco y mano secundaria. Entra a los jefes con vida llena.",
-        "gems": "Efigie oscura (Dark Effigy) de grado 9, nivel 31 y 57 de Inteligencia. Pon Toque marchitante (Withering Touch) cuando puedas. Desesperación (Despair) puede ocupar la tecla de Contagio (Contagion) en jefes aislados.",
-        "tree": "Prueba del caos (Trial of Chaos) → Vida eterna (Eternal Life). Prioriza escudo si el equipo ya tiene una base apreciable.",
-        "checkpoint": "La Efigie ataca al jefe con el daño degenerativo aplicado y conservas margen para recargar escudo entre ráfagas."
+        "id": "g3", "label": "Actos 4–6", "levels": "Nivel 31–62",
+        "setups": [
+          { "skillEs": "Drenar esencia", "skillEn": "Essence Drain", "icon": "essence-drain", "supports": [{ "es": "Aflicción veloz I", "en": "Swift Affliction I", "icon": "swift-affliction" }, { "es": "Acritud", "en": "Acrimony", "icon": "acrimony" }, { "es": "Lanzamiento calculado", "en": "Considered Casting", "icon": "considered-casting" }], "note": "Sube su nivel antes que cualquier otra gema." },
+          { "skillEs": "Efigie oscura", "skillEn": "Dark Effigy", "icon": "dark-effigy", "supports": [{ "es": "Toque marchitante", "en": "Withering Touch", "icon": "withering-touch" }], "note": "Grado 9: nivel 31 y 57 de Inteligencia. Sustituye a Tormenta de huesos. Toque marchitante ya no le quita daño en 1.0." },
+          { "skillEs": "Contagio", "skillEn": "Contagion", "icon": "contagion", "supports": [{ "es": "Área magnificada I", "en": "Magnified Area I", "icon": null }, { "es": "Lanzamiento rápido I", "en": "Rapid Casting I", "icon": null }], "note": "Mantén su nivel moderado si agota el maná." }
+        ]
       },
       {
-        "id": "acto-4",
-        "label": "Acto 4",
-        "goal": "Pasa a equipo con escudo",
-        "weapon": "Varita (Wand) y foco (Focus) son la opción preferida. Busca en el foco buen escudo y +1 a todos los hechizos cuando encaje.",
-        "gear": "Botas de 20–25 % de movimiento como objetivo. Escudo plano y porcentual en pechera y casco. Vida y resistencias donde falten.",
-        "gems": "Prioriza Drenar esencia (Essence Drain) si consigues un Orbe de joyero mayor (Greater Jeweller’s Orb).",
-        "tree": "Busca escudo máximo e inicio de recarga más rápido. Fusión (Melding) y Defensor pesado (Heavy Buffer) sirven como referencias de búsqueda.",
-        "checkpoint": "Vida y escudo estables, con fuego, hielo y rayo cubiertos antes de Oriath."
-      },
-      {
-        "id": "actos-5-6",
-        "label": "Actos 5–6",
-        "goal": "Completa defensas para el Atlas",
-        "weapon": "Sube Drenar esencia (Essence Drain) con la mejor gema utilizable. Compara los niveles y el daño del conjunto varita (Wand) + foco (Focus) con el báculo (Staff).",
-        "gear": "Atuendo caótico (Havoc Raiment) y Tiara de magus (Magus Tiara) se equipan desde nivel 61. Túnica iluminada (Enlightened Robe) desde 67. Usa la mejor pieza completa por escudo, vida y resistencias.",
-        "gems": "Mantén el dúo de caos y la Efigie oscura (Dark Effigy). Actualiza frascos y prioriza daño sostenible.",
-        "tree": "Completa permanentes según el mapa. Ajusta escudo, recarga y atributos antes del Atlas.",
-        "checkpoint": "75 % efectivo de fuego, hielo y rayo para mapas. Procura sacar caos de negativo si encaja en el presupuesto y prueba que el maná aguanta un jefe largo."
-      },
-      {
-        "id": "mapas-iniciales",
-        "label": "Mapas 1–5",
-        "goal": "Compra según el problema",
-        "weapon": "Con defensa suficiente, busca varita (Wand) +2/+3 de caos, foco (Focus) +1 con escudo o amuleto con niveles. Si los raros ya caen rápido, la primera compra puede ser pechera o botas.",
-        "gear": "Botas con 25 % o más de movimiento y buenas resistencias. Sube escudo, recarga y resistencia al caos.",
-        "gems": "Prioriza niveles y engarces de Drenar esencia (Essence Drain). Deja Extracción de alma (Soul Extraction) para una prueba de jefe con el mismo número de teclas.",
-        "tree": "Filacteria cristalina (Crystalline Phylactery) con zafiro (Sapphire) raro útil. Deja Potenciación sobrenatural (Eldritch Empowerment) para cuando el escudo aguante su coste.",
-        "checkpoint": "Tres mapas ordinarios del mismo grado sin muertes y un jefe sostenido antes de subir la dificultad."
+        "id": "g4", "label": "Mapas", "levels": "Nivel 62+",
+        "setups": [
+          { "skillEs": "Drenar esencia", "skillEn": "Essence Drain", "icon": "essence-drain", "supports": [{ "es": "Aflicción veloz I", "en": "Swift Affliction I", "icon": "swift-affliction" }, { "es": "Acritud", "en": "Acrimony", "icon": "acrimony" }, { "es": "Lanzamiento calculado", "en": "Considered Casting", "icon": "considered-casting" }, { "es": "Enloquecer", "en": "Derange", "icon": "derange" }], "note": "Enloquecer (Derange) en 1.0: 30 % más de daño degenerativo y paga el coste de maná también en escudo. Solo con más de 3.000 de escudo." },
+          { "skillEs": "Efigie oscura", "skillEn": "Dark Effigy", "icon": "dark-effigy", "supports": [{ "es": "Toque marchitante", "en": "Withering Touch", "icon": "withering-touch" }], "note": "Coloca la Efigie solo con el objetivo ya afectado por daño de caos." },
+          { "skillEs": "Contagio", "skillEn": "Contagion", "icon": "contagion", "supports": [{ "es": "Área magnificada I", "en": "Magnified Area I", "icon": null }, { "es": "Lanzamiento rápido I", "en": "Rapid Casting I", "icon": null }], "note": "Contagio también aplica Decaimiento (Decay) en 1.0: 1–47 por segundo." },
+          { "skillEs": "Blasfemia + Desesperación", "skillEn": "Blasphemy + Despair", "icon": "blasphemy", "supports": [], "note": "Si equipas Pecado original (Original Sin), comprueba si la maldición sigue aportando: el anillo fija en 0 la resistencia al caos enemiga." }
+        ]
       }
     ],
-    "gearBySlot": [
-      { "slot": "Varita o báculo", "priority": "Niveles de hechizo → más daño de hechizos o caos → lanzamiento y maná. Runa de hierro (Iron Rune) para daño. Revisa el prefijo profanado nuevo de 74–89 % de daño degenerativo aumentado al mejorar en mapas." },
-      { "slot": "Foco", "priority": "Escudo de energía (Energy Shield) alto y +1 a todos los hechizos cuando encaje. Compara el conjunto completo con el báculo (Staff)." },
-      { "slot": "Pechera y casco", "priority": "Compara escudo mostrado, vida y resistencias de la pieza. En campaña también valen buenas bases híbridas." },
-      { "slot": "Botas y guantes", "priority": "Velocidad de movimiento en botas. Escudo, resistencias e Inteligencia o Destreza si las gemas lo piden." },
-      { "slot": "Amuleto", "priority": "Niveles de gemas si mantienes las defensas. Espíritu (Spirit) si completa una reserva. Peligro creciente (Growing Peril) es una unción 1.0 a valorar cuando tengas resistencia al caos." },
-      { "slot": "Anillos y cinturón", "priority": "Vida máxima y resistencias primero. Maná o regeneración si los necesitas. Compara viales (Charms), escudo y recuperación de frascos según la pieza." }
-    ],
-    "ascendancy": [
-      { "points": "1–2", "name": "Forma sin alma (Soulless Form)", "reason": "La regeneración base de maná pasa a ser el 6 % de vida máxima por segundo. El 10 % del daño atraviesa el escudo." },
-      { "points": "3–4", "name": "Vida eterna (Eternal Life)", "reason": "Con escudo activo impide cambiar la vida. El excedente de un golpe que rompe el escudo puede afectar a la vida." },
-      { "points": "5–6", "name": "Filacteria cristalina (Crystalline Phylactery)", "reason": "Duplica el efecto de una joya básica útil. Las habilidades cuestan un 50 % más de maná sin escudo." },
-      { "points": "7–8", "name": "Potenciación sobrenatural (Eldritch Empowerment)", "reason": "Cuando el escudo aguante, sacrifica el 5 % del máximo por hechizo para obtener un 30 % más de daño al pagar el coste completo. Rotura del alma (Rupture the Soul) es alternativa para limpiar con una maldición en aura." }
-    ],
-    "curseAscendancyAlternative": "Rotura del alma (Rupture the Soul) → Cacofonía incesante (Incessant Cacophony) consume los últimos cuatro puntos. Cacofonía permite una maldición adicional y hace persistir indefinidamente las que aplicas.",
-    "passiveSearches": [
-      "Conjuro potente (Potent Incantation)",
-      "Horror persistente (Lingering Horror)",
-      "Vacío (Void)",
-      "Entradas oscuras (Dark Entries)",
-      "Fusión (Melding)",
-      "Defensor pesado (Heavy Buffer)"
-    ],
-    "uniques": [
-      { "name": "Ramito de vida (Lifesprig)", "timing": "Actos 1–2", "decision": "Varita puente barata con buen resultado de niveles. La revisión del 10 de diciembre quita +2 a hechizos a la runa Legado de Ramito de vida (Legacy of Lifesprig)." },
-      { "name": "Deseos del viajero (Wanderlust)", "timing": "Campaña", "decision": "Movilidad si sale barata. Pasa a botas raras cuando necesites más vida, escudo o resistencias." },
-      { "name": "Trenza de medianoche (Midnight Braid)", "timing": "Campaña y mapas iniciales", "decision": "En 1.0, +10–15 % a resistencias elementales y Sobrecarga arcana (Arcane Surge) al usar frasco de maná. Útil si el problema es el maná." },
-      { "name": "Desdén de Atziri (Atziri’s Disdain)", "timing": "Con Vida eterna (Eternal Life) y escudo estable", "decision": "Primer único de defensa a vigilar. Compara escudo y resistencias con un casco raro. El daño que atraviesa deja de afectar a la vida mientras aguanta el escudo." },
-      { "name": "Angustia fantasmal (Ghostwrithe)", "timing": "Puente", "decision": "Convierte vida máxima en escudo y da resistencia al caos. Puede reducir el maná regenerado por Forma sin alma (Soulless Form)." },
-      { "name": "La mirada eterna (The Everlasting Gaze) y Talismán Ligurium (Ligurium Talisman)", "timing": "Experimental", "decision": "La mirada eterna se rediseña hacia hielo. Talismán Ligurium añade Autosacrificio (Self Sacrifice) y pasa a único vaal. Parte de un amuleto raro de niveles, Espíritu o defensas." },
-      { "name": "Botas de siete leguas (Seven-League Step) y Égida Aurora (Aegis Aurora)", "timing": "Pendiente de ficha y precio 1.0", "decision": "Únicos nuevos anunciados. Valora con su ficha final y compara con el equipo raro de la misma ranura." }
-    ],
-    "patchFacts": {
-      "essenceDrainDamagePerSecond": [
-        { "gemLevel": 3, "previous": 19.3, "patch1": 16.5 },
-        { "gemLevel": 20, "previous": 443.5, "patch1": 454.8 },
-        { "gemLevel": 30, "previous": 1955.8, "patch1": 2368.1 }
-      ],
-      "casterLevelCaps": [
-        { "slot": "Varita (Wand)", "allSpells": 3, "specificTag": 4 },
-        { "slot": "Báculo (Staff)", "allSpells": 4, "specificTag": 5 },
-        { "slot": "Foco (Focus)", "allSpells": 1, "specificTag": null }
-      ],
-      "keyChanges": [
-        "Los niveles de hechizos de varita, báculo y foco pasan a prefijos. Los prefijos de daño anunciados pasan a dar más daño y sus valores finales están pendientes.",
-        "Las runas de hierro (Iron Runes) en varita o báculo dan 25/40/50/60 % de daño de hechizos aumentado por grado.",
-        "Efigie oscura (Dark Effigy) cuesta un 70 % menos de maná. Toque marchitante (Withering Touch) pierde su penalización de daño.",
-        "Marchitamiento (Withered) amplifica el daño degenerativo recibido. Desintegración marchitante (Withering Disintegration) elimina el daño degenerativo propio.",
-        "Acritud (Acrimony) da 20 % más de daño degenerativo no procedente de estados alterados, reduce un 100 % la regeneración de vida de los enemigos afectados y multiplica el coste por 1,2.",
-        "Maleficio de decaimiento (Decaying Hex) aplica Decaimiento (Decay) sin su antiguo daño periódico. Extracción de alma (Soul Extraction) y Desgarrar alma (Soul Rend) son pruebas de jefe."
-      ]
+    "levelingOrder": "Drenar esencia (Essence Drain) primero, siempre. Después la Efigie oscura (Dark Effigy) y por último Contagio (Contagion)."
+  },
+  "gear": {
+    "weaponChoice": {
+      "pick": "Varita + foco (Wand + Focus)",
+      "why": "En 1.0 los prefijos de daño de las armas de hechizos dan «más daño». Un báculo rúnico (Runic) llega a 88–99 % más, y una varita rúnica (52–57 %) más un foco del ocultista (Occultist's, 20–21 %) multiplican casi lo mismo (≈90 %). El foco aporta además mucho escudo de energía, que la ruta del árbol amplía con Atrapasueños (Dreamcatcher) y nodos de foco.",
+      "alternative": "Báculo (Staff) +4/+5 a hechizos con un prefijo rúnico: mejor opción si encuentras uno antes que la pareja de varita y foco, sobre todo en campaña."
     },
-    "sources": [
-      { "label": "Notas 1.0 y revisión del 10 de diciembre en PoE2DB", "url": "https://poe2db.tw/us/Version_1.0.0" },
-      { "label": "Árbol de pasivas 1.0", "url": "https://poe2-notas.pages.dev/ai/06-arbol-de-habilidades-pasivas.md" },
-      { "label": "Habilidades 1.0", "url": "https://poe2-notas.pages.dev/ai/07-cambios-de-habilidades.md" },
-      { "label": "Asistencias 1.0", "url": "https://poe2-notas.pages.dev/ai/08-gemas-de-asistencia.md" },
-      { "label": "Equipo, bases y runas 1.0", "url": "https://poe2-notas.pages.dev/ai/09-cambios-de-objetos.md" },
-      { "label": "Exportación oficial del árbol de pasivas", "url": "https://github.com/grindinggear/poe2-skilltree-export" },
-      { "label": "Guía de DEADRABB1T", "url": "https://mobalytics.gg/poe-2/builds/chaos-dot-lich-starter-deadrabbit" },
-      { "label": "Guía de Ronarray", "url": "https://mobalytics.gg/poe-2/builds/ronarray-minion-lich" }
+    "slots": [
+      { "slot": "Varita", "slotEn": "Wand", "icon": "wand", "base": "Cualquier varita; la Varita marchita (Withered Wand) da Descarga de caos (Chaos Bolt)", "prefixes": ["+3/+4 a habilidades de hechizo de caos (Chaos Spell Skills)", "«rúnico» (Runic): 52–57 % más daño de hechizos", "«del liche» (Lich's): 25–28 % más daño de hechizos y maná"], "suffixes": ["«de entropía» (of Entropy): 31–37 % de magnitud de Marchitamiento (Withered)", "velocidad de lanzamiento (Cast Speed)", "Inteligencia (Intelligence)"], "priority": "Niveles > más daño > Marchitamiento > velocidad de lanzamiento" },
+      { "slot": "Foco", "slotEn": "Focus", "icon": "focus", "base": "Foco con el escudo base más alto que puedas usar", "prefixes": ["+1 a todos los hechizos", "escudo de energía plano y %", "«del ocultista» (Occultist's): 20–21 % más daño de hechizos"], "suffixes": ["resistencias", "velocidad de lanzamiento"], "priority": "+1 > escudo > más daño" },
+      { "slot": "Casco", "slotEn": "Helmet", "icon": "helmet", "base": "Tiara de magus (Magus Tiara): nivel 61 en 1.0", "prefixes": ["escudo de energía % y plano", "vida"], "suffixes": ["resistencia al caos", "resistencias elementales"], "priority": "Escudo > resistencia al caos > vida" },
+      { "slot": "Pechera", "slotEn": "Body Armour", "icon": "body", "base": "Atuendo caótico (Havoc Raiment): nivel 61; Túnica iluminada (Enlightened Robe): nivel 67", "prefixes": ["escudo de energía % y plano", "vida"], "suffixes": ["resistencias", "Inteligencia"], "priority": "La pieza que más escudo da: invierte aquí" },
+      { "slot": "Guantes", "slotEn": "Gloves", "icon": "gloves", "base": "Guantes de Inteligencia con escudo", "prefixes": ["escudo de energía", "vida"], "suffixes": ["resistencias", "atributos"], "priority": "Tapan las resistencias que falten" },
+      { "slot": "Botas", "slotEn": "Boots", "icon": "boots", "base": "Botas de Inteligencia con escudo", "prefixes": ["velocidad de movimiento 25–30 %", "escudo de energía", "vida"], "suffixes": ["resistencias"], "priority": "Velocidad de movimiento antes que nada" },
+      { "slot": "Amuleto", "slotEn": "Amulet", "icon": "amulet", "base": "Amuleto de lapislázuli (Lapis Amulet) o el que tenga mejores modificadores", "prefixes": ["escudo de energía", "vida o maná"], "suffixes": ["+niveles a habilidades si aparecen", "Espíritu (Spirit)", "resistencias"], "priority": "Ungido con Peligro creciente (Growing Peril)" },
+      { "slot": "Anillos", "slotEn": "Rings", "icon": "ring", "base": "Anillo de zafiro (Sapphire Ring) o Pecado original (Original Sin)", "prefixes": ["vida", "maná"], "suffixes": ["resistencia al caos", "resistencias elementales"], "priority": "Cierra resistencias; Pecado original como objetivo" },
+      { "slot": "Cinturón", "slotEn": "Belt", "icon": "belt", "base": "Cinturón de lino (Linen Belt) o Trenza de medianoche (Midnight Braid)", "prefixes": ["vida", "escudo"], "suffixes": ["resistencias"], "priority": "Vida y resistencias" },
+      { "slot": "Joyas", "slotEn": "Jewels", "icon": "sapphire", "base": "Zafiro (Sapphire) raro", "prefixes": ["escudo de energía %", "daño de caos"], "suffixes": ["daño degenerativo", "magnitud del Marchitamiento"], "priority": "La mejor va a la Filacteria cristalina (Crystalline Phylactery): su efecto se duplica" }
+    ],
+    "runes": "Runa de hierro (Iron Rune) en los engarces del arma: 25/40/50/60 % de daño de hechizos aumentado según el grado. Runas de resistencia en armaduras para tapar huecos.",
+    "flasks": "Frasco de vida para emergencias (solo cura con el escudo a 0). El frasco de maná sobra desde Forma sin alma (Soulless Form)."
+  },
+  "uniques": [
+    { "nameEs": "Pecado original", "nameEn": "Original Sin", "slot": "Anillo", "icon": "original-sin", "when": "Mapas", "verdict": "Objetivo", "why": "Cambio del 11 de diciembre: fija en 0 la resistencia al caos de los enemigos en tu presencia (antes no). Además da hasta un 36 % de resistencia al caos. Los ejemplares antiguos no cambian: compra solo los de la liga nueva." },
+    { "nameEs": "Ramito de vida", "nameEn": "Lifesprig", "slot": "Varita", "icon": "lifesprig", "when": "Actos 1–2", "verdict": "Puente", "why": "Varita barata con niveles a hechizos para la campaña. No confundir con la runa Legado de Ramito de vida (Legacy of Lifesprig), que el 10 de diciembre perdió su +2 a hechizos." },
+    { "nameEs": "Deseos del viajero", "nameEn": "Wanderlust", "slot": "Botas", "icon": "wanderlust", "when": "Campaña", "verdict": "Puente", "why": "Velocidad de movimiento pronto y barata. Cámbialas por botas raras con escudo y resistencias." },
+    { "nameEs": "Trenza de medianoche", "nameEn": "Midnight Braid", "slot": "Cinturón", "icon": "midnight-braid", "when": "Campaña y primeros mapas", "verdict": "Situacional", "why": "En 1.0 es un cinturón de lino con +10–15 % a todas las resistencias elementales y Sobrecarga arcana (Arcane Surge) al usar frasco de maná." },
+    { "nameEs": "Desdén de Atziri", "nameEn": "Atziri's Disdain", "slot": "Casco", "icon": "atziris-disdain", "when": "Con Vida eterna activa", "verdict": "Sinergia", "why": "Escudo extra según la vida a cambio de más daño que atraviesa el escudo, que con Vida eterna (Eternal Life) no importa. Compara con un casco raro con mucho escudo y resistencias." },
+    { "nameEs": "Angustia fantasmal", "nameEn": "Ghostwrithe", "slot": "Pechera", "icon": "ghostwrithe", "when": "Puente de escudo", "verdict": "Con cuidado", "why": "Convierte vida en escudo y da resistencia al caos, pero menos vida significa menos maná con Forma sin alma (Soulless Form)." }
+  ],
+  "campaign": [
+    { "id": "c1", "act": "Acto 1", "levels": "1–12", "goal": "Drenar esencia (Essence Drain) en el clic derecho", "steps": ["Recoge Contagio (Contagion) y Drenar esencia (Essence Drain) en cuanto aparezcan sus gemas.", "Varita con +1 a hechizos de caos o a todos los hechizos.", "Resistencia al frío antes del conde Geonor (Count Geonor)."], "tree": "s1" },
+    { "id": "c2", "act": "Actos 2–3", "levels": "12–35", "goal": "Primera ascensión y Efigie oscura (Dark Effigy)", "steps": ["Primera ascensión: Forma sin alma (Soulless Form).", "Usa tu primer Orbe de joyero menor (Lesser Jeweller's Orb) en Drenar esencia.", "Nivel 31 + 57 de Inteligencia: Efigie oscura (Dark Effigy) con Toque marchitante (Withering Touch).", "Empieza a acumular escudo de energía en pechera, casco y foco."], "tree": "s1–s2" },
+    { "id": "c3", "act": "Acto 4", "levels": "35–45", "goal": "Comercio activo y varita + foco", "steps": ["Habla con Ange en Marca del Rey (Kingsmarch) para abrir el Mercado de Divisas (Currency Exchange) y el comercio asíncrono.", "Busca un foco con escudo y +1 a hechizos.", "Botas con 20–25 % de velocidad de movimiento."], "tree": "s2" },
+    { "id": "c4", "act": "Actos 5–6", "levels": "45–62", "goal": "Vida eterna y 75 % de resistencias", "steps": ["Segunda ascensión: Vida eterna (Eternal Life) cuando el escudo supere a la vida.", "Entradas oscuras (Dark Entries) y Consumirse (Wither Away) en el árbol.", "Resistencias elementales al 75 % y caos fuera de negativo antes del Atlas."], "tree": "s3" }
+  ],
+  "endgame": {
+    "mapping": [
+      "Tres mapas ordinarios del mismo grado sin morir antes de subir de grado.",
+      "Los seis mapas que fallan al morir —Islas de Jade (The Jade Isles), Embalse Sagrado (Sacred Reservoir), Mansión Abandonada (Derelict Mansion), Cámara sellada (Sealed Vault), Los salones del patriarca (The Patriarch Halls) y Los salones de la matriarca (The Matriarch Halls)— solo con escudo estable y resistencias al máximo.",
+      "Compra por carencia: arma o foco si el daño falta, pechera o botas si mueres o vas lento."
+    ],
+    "bossing": [
+      "Efigie oscura (Dark Effigy) + Marchitamiento (Withered) al máximo es tu daño de jefe.",
+      "Prueba Extracción de alma (Soul Extraction) en el hueco de la Efigie solo como experimento: consume Decaimiento (Decay), y esta build acumula poco."
+    ],
+    "upgrades": [
+      { "order": 1, "item": "Foco +1 con escudo alto", "why": "Daño y defensa en una pieza." },
+      { "order": 2, "item": "Varita +4 a hechizos de caos con prefijo rúnico", "why": "El mayor salto de daño." },
+      { "order": 3, "item": "Pecado original (Original Sin)", "why": "Resistencia al caos y enemigos a 0 de resistencia al caos." },
+      { "order": 4, "item": "Pechera con más de 400 de escudo", "why": "La base de la defensa con Vida eterna." },
+      { "order": 5, "item": "Gema de Drenar esencia de nivel 21+ y Orbe de joyero perfecto", "why": "La progresión de 1.0 premia los niveles altos de gema." }
     ]
   },
-  "goldFarmingTips": [
-    "Medir tres mapas ordinarios compactos del mismo grado. Incluir preparación, recogida, viajes y muertes. Subir grado o añadir una Tablilla (Tablet) cuando mejore la mediana de Oro por minuto.",
-    "Aprovechar cámaras del tesoro (Treasuries) de la liga si el asedio cabe en la sesión. Registrar coste de tropas y retorno del comandante por separado.",
-    "Reservar Oro para el próximo reclutamiento o envío y las comisiones previstas de una sesión. Agrupar ventas líquidas de Esencias (Essences), Runas (Runes) y Piedras guía (Waystones) sobrantes.",
-    "Comparar el coste en divisas y Oro mostrado antes de comprar equipo en Pestañas del comerciante (Merchant’s Tabs) y revisar las comisiones de los apilables en el Mercado de Divisas (Currency Exchange).",
-    "Oro neto por hora es diferencia de saldo de Oro dividida por horas de sesión. Divinos netos por hora es ventas ejecutadas y divisas recogidas menos los insumos en divisas, todo valorado al cambio observado y dividido por horas de sesión.",
-    "Divinos netos por 10 000 de Oro es el beneficio en Divinos de las operaciones con comisión multiplicado por 10 000 y dividido por su Oro gastado. Ejemplo aritmético: 0,20 Divinos netos con 5 000 de Oro equivalen a 0,40 Divinos por 10 000 de Oro."
+  "patchFacts": {
+    "essenceDrainDps": [
+      { "gemLevel": 3, "previous": 19.3, "patch1": 16.5 },
+      { "gemLevel": 20, "previous": 443.5, "patch1": 454.8 },
+      { "gemLevel": 30, "previous": 1955.8, "patch1": 2368.1 }
+    ],
+    "changes": [
+      { "date": "1.0", "title": "Drenar esencia (Essence Drain)", "detail": "Menos daño al principio y más a nivel alto: 16,5 → 454,8 por segundo entre niveles 3 y 20; 2.368,1 a nivel 30." },
+      { "date": "1.0", "title": "Marchitamiento (Withered)", "detail": "Ahora aumenta un 5 % el daño degenerativo recibido por acumulación, hasta 10 (antes daño de caos recibido)." },
+      { "date": "1.0", "title": "Efigie oscura (Dark Effigy)", "detail": "Cuesta un 70 % menos de maná." },
+      { "date": "1.0", "title": "Acritud (Acrimony)", "detail": "20 % más de daño degenerativo, −100 % de regeneración de vida enemiga, coste 120 %." },
+      { "date": "1.0", "title": "Enloquecer (Derange)", "detail": "30 % más de daño degenerativo; paga el coste de maná también en escudo." },
+      { "date": "8 dic", "title": "Contagio (Contagion)", "detail": "Aplica 1–47 de Decaimiento (Decay) por segundo. Cada veneno se propaga a un solo enemigo; la propagación de Drenar esencia no cambia." },
+      { "date": "11 dic", "title": "Prefijos de varita, báculo y foco", "detail": "Pasan a «más daño de hechizos»: varita rúnica 52–57 %, báculo rúnico 88–99 %, foco del ocultista 20–21 %." },
+      { "date": "11 dic", "title": "Sufijos nuevos de varita y báculo", "detail": "Marchitamiento (31–37 %), Decaimiento (41–57 %) y efecto de maldición (19–25 %)." },
+      { "date": "11 dic", "title": "Pecado original (Original Sin)", "detail": "Fija en 0 la resistencia al caos de los enemigos en tu presencia. No afecta a ejemplares existentes." },
+      { "date": "11 dic", "title": "Árbol de pasivas 1.0.0", "detail": "GGG publica la exportación oficial. Horror persistente (Lingering Horror) sube a 29 % de daño de caos." }
+    ]
+  },
+  "faq": [
+    { "q": "¿Por qué no se cura mi vida con el frasco?", "a": "Por Vida eterna (Eternal Life): mientras tengas escudo, la vida no puede cambiar. El frasco de vida solo funciona con el escudo a 0." },
+    { "q": "Me quedo sin maná contra jefes.", "a": "Antes de Forma sin alma (Soulless Form), lleva el frasco de maná. Después, sube vida máxima: tu regeneración de maná es el 6 % de tu vida por segundo." },
+    { "q": "¿Varita y foco o báculo?", "a": "Varita y foco para el final: casi el mismo multiplicador de daño y mucho más escudo. Un báculo con niveles altos es perfecto si cae antes." },
+    { "q": "¿Desesperación (Despair) sigue sirviendo con Pecado original (Original Sin)?", "a": "Es la duda abierta del lanzamiento: el anillo fija en 0 la resistencia al caos enemiga y podría anular la reducción de la maldición. Mide el tiempo de un jefe con y sin la maldición." }
+  ],
+  "sources": [
+    { "label": "Exportación oficial del árbol 1.0.0", "url": "https://github.com/grindinggear/poe2-skilltree-export/releases/tag/1.0.0" },
+    { "label": "Notas oficiales 1.0", "url": "https://pathofexile2.com/community/post/683" },
+    { "label": "Notas en español (8–11 dic)", "url": "https://poe2-notas.pages.dev/ai/13-actualizaciones-8-dic.md" },
+    { "label": "Cambios de habilidades", "url": "https://poe2-notas.pages.dev/ai/07-cambios-de-habilidades.md" },
+    { "label": "Cambios de objetos", "url": "https://poe2-notas.pages.dev/ai/09-cambios-de-objetos.md" },
+    { "label": "Guía 1.0 de DEADRABB1T", "url": "https://mobalytics.gg/poe-2/builds/chaos-dot-lich-starter-deadrabbit" },
+    { "label": "Ascendencia de Liche en PoE2DB", "url": "https://poe2db.tw/sp/Lich" }
   ]
 }
