@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-11T23:21:28Z",
+  "generatedAt": "2026-12-11T23:41:07Z",
   "market": {
-    "generatedAt": "2026-12-11T23:21:09Z",
-    "league": "Standard",
+    "generatedAt": "2026-12-11T23:40:50Z",
+    "league": "Conquerors of Wraeclast",
     "targetLaunchLeague": "Conquerors of Wraeclast",
-    "isPreLaunchFallback": true,
+    "isPreLaunchFallback": false,
     "rates": {
-      "divineToExalted": 831.7647058823529,
-      "divineToChaos": 6.398190045248868,
-      "chaosToExalted": 130.0
+      "divineToExalted": 26.5,
+      "divineToChaos": 9.262135922330097,
+      "chaosToExalted": 2.861111111111111
     }
   },
   "watch": [
@@ -16,743 +16,92 @@
       "id": "divine",
       "name": "Divine Orb",
       "category": "currency",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png",
-      "valueExalted": 831.7647058823529,
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencymodvalues.webp",
+      "valueExalted": 26.5,
       "valueDivine": 1.0,
-      "valueChaos": 6.398190045248868,
-      "volumeExalted": 14996717.541,
-      "sparklineChange7d": 162.5022825916945,
+      "valueChaos": 9.262135922330097,
+      "volumeExalted": 8.83,
+      "sparklineChange7d": 0,
       "sparklineData": [
-        0.0,
-        -18.768952115308036,
-        -16.19818058225433,
-        368.06130924799936,
-        197.91577776911075,
-        319.3461336538202,
-        162.5022825916945
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
       ],
-      "source": "poe2scout",
+      "source": "poe.ninja",
       "nameEs": "Orbe divino"
     },
     {
       "id": "exalted",
       "name": "Exalted Orb",
       "category": "currency",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtorare.webp",
       "valueExalted": 1,
-      "valueDivine": 0.0012022630834512022,
-      "valueChaos": 0.007692307692307693,
-      "volumeExalted": 5022,
-      "sparklineChange7d": 0.0,
+      "valueDivine": 0.03773584905660377,
+      "valueChaos": 0.34951456310679613,
+      "volumeExalted": 17.17,
+      "sparklineChange7d": 0,
       "sparklineData": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
       ],
-      "source": "poe2scout",
+      "source": "poe.ninja",
       "nameEs": "Orbe exaltado"
     },
     {
       "id": "chaos",
       "name": "Chaos Orb",
       "category": "currency",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png",
-      "valueExalted": 130.0,
-      "valueDivine": 0.1562942008486563,
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp",
+      "valueExalted": 2.861111111111111,
+      "valueDivine": 0.1079664570230608,
       "valueChaos": 1.0,
-      "volumeExalted": 11700,
-      "sparklineChange7d": 38.4637237249601,
+      "volumeExalted": 17.17,
+      "sparklineChange7d": 0,
       "sparklineData": [
-        0.0,
-        -19.588398600739065,
-        -10.799280166716374,
-        105.23139173991787,
-        34.7603930837407,
-        119.3848001045568,
-        38.4637237249601
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
       ],
-      "source": "poe2scout",
+      "source": "poe.ninja",
       "nameEs": "Orbe de caos"
-    },
-    {
-      "id": "greater-exalted-orb",
-      "name": "Greater Exalted Orb",
-      "category": "currency",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png",
-      "valueExalted": 106,
-      "valueDivine": 0.12743988684582744,
-      "valueChaos": 0.8153846153846154,
-      "volumeExalted": 212,
-      "sparklineChange7d": 79.04699670421296,
-      "sparklineData": [
-        0.0,
-        -25.85354517829227,
-        -22.99567465808996,
-        67.87721849543473,
-        -12.388114853880673,
-        117.02430035574292,
-        79.04699670421296
-      ],
-      "source": "poe2scout",
-      "nameEs": "Orbe exaltado mayor"
     },
     {
       "id": "lesser-jewellers-orb",
       "name": "Lesser Jeweller's Orb",
       "category": "currency",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b0b9a43ed8/CurrencyRerollSocketNumbers01.png",
-      "valueExalted": 3.964989,
-      "valueDivine": 0.004766959900990099,
-      "valueChaos": 0.030499915384615384,
-      "volumeExalted": 1443.255996,
-      "sparklineChange7d": 750.4424085479901,
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollsocketnumbers01.webp",
+      "valueExalted": 1.17,
+      "valueDivine": 0.04415094339622641,
+      "valueChaos": 0.40893203883495144,
+      "volumeExalted": 9.0,
+      "sparklineChange7d": 0,
       "sparklineData": [
-        0.0,
-        0.6518761602962053,
-        1336.2527990203648,
-        1205.4065828218058,
-        388.9608891648643,
-        237.24668612755497,
-        750.4424085479901
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
       ],
-      "source": "poe2scout",
+      "source": "poe.ninja",
       "nameEs": "Orbe de joyero menor"
-    },
-    {
-      "id": "greater-jewellers-orb",
-      "name": "Greater Jeweller's Orb",
-      "category": "currency",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7dd6ee75be/CurrencyRerollSocketNumbers02.png",
-      "valueExalted": 5,
-      "valueDivine": 0.006011315417256012,
-      "valueChaos": 0.038461538461538464,
-      "volumeExalted": 25,
-      "sparklineChange7d": 17.208026005444044,
-      "sparklineData": [
-        0.0,
-        12.510917203588367,
-        -6.3812293153307165,
-        91.4671334861978,
-        87.84107947724212,
-        77.21919933526047,
-        17.208026005444044
-      ],
-      "source": "poe2scout",
-      "nameEs": "Orbe de joyero mayor"
-    },
-    {
-      "id": "perfect-jewellers-orb",
-      "name": "Perfect Jeweller's Orb",
-      "category": "currency",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png",
-      "valueExalted": 1624.3032,
-      "valueDivine": 1.952839773691655,
-      "valueChaos": 12.49464,
-      "volumeExalted": 341103.672,
-      "sparklineChange7d": 71.03226294929397,
-      "sparklineData": [
-        0.0,
-        -11.938321355726133,
-        -3.5733013975560723,
-        89.46573081264238,
-        75.25326352023885,
-        88.59738925758631,
-        71.03226294929397
-      ],
-      "source": "poe2scout",
-      "nameEs": "Orbe de joyero perfecto"
-    },
-    {
-      "id": "iron-rune",
-      "name": "Iron Rune",
-      "category": "runes",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/cfeb426ee0/EnhanceRune.png",
-      "valueExalted": 5537.446,
-      "valueDivine": 6.6574669024045265,
-      "valueChaos": 42.59573846153846,
-      "volumeExalted": 71986.798,
-      "sparklineChange7d": 117.58112691429741,
-      "sparklineData": [
-        0.0,
-        188.83923464596535,
-        83.17596024400571,
-        358.50740656241095,
-        201.90403889326873,
-        117.58112691429741
-      ],
-      "source": "poe2scout",
-      "nameEs": "Runa de hierro"
-    },
-    {
-      "id": "perfect-iron-rune",
-      "name": "Perfect Iron Rune",
-      "category": "runes",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvUGVyZmVjdFJ1bmVFbmhhbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4e46d225f8/PerfectRuneEnhance.png",
-      "valueExalted": 24952.941,
-      "valueDivine": 29.999999787835925,
-      "valueChaos": 191.9457,
-      "volumeExalted": 24952.941,
-      "sparklineChange7d": 10.732841092741863,
-      "sparklineData": [
-        0.0,
-        -22.608505257044676,
-        -25.203506674934275,
-        133.0658159719353,
-        22.817322544372608,
-        52.856001635988356,
-        10.732841092741863
-      ],
-      "source": "poe2scout",
-      "nameEs": "Runa de hierro perfecta"
-    },
-    {
-      "id": "liquid-despair",
-      "name": "Liquid Despair",
-      "category": "delirium",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlzdGlsbGVkRGVzcGFpciIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c676bf7dae/DistilledDespair.png",
-      "valueExalted": 3096.4866,
-      "valueDivine": 3.7227915275813297,
-      "valueChaos": 23.819127692307692,
-      "volumeExalted": 3096.4866,
-      "sparklineChange7d": 3945.4409938211656,
-      "sparklineData": [
-        0.0,
-        26.88526341788393,
-        42.07556825304244,
-        1153.5628453066931,
-        1809.0867201736664,
-        5069.702210000033,
-        3945.4409938211656
-      ],
-      "source": "poe2scout",
-      "nameEs": "Desesperación líquida"
-    },
-    {
-      "id": "concentrated-liquid-suffering",
-      "name": "Concentrated Liquid Suffering",
-      "category": "delirium",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkU3VmZmVyaW5nIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/10b12c3875/ConcentratedDistilledSuffering.png",
-      "valueExalted": 1439.256,
-      "valueDivine": 1.7303643564356437,
-      "valueChaos": 11.071200000000001,
-      "volumeExalted": 11514.048,
-      "sparklineChange7d": 33.85104650905053,
-      "sparklineData": [
-        0.0,
-        -23.292494006946505,
-        -31.505519184152142,
-        122.86820924404572,
-        37.95514420270727,
-        193.82428766791128,
-        33.85104650905053
-      ],
-      "source": "poe2scout",
-      "nameEs": "Sufrimiento líquido concentrado"
-    },
-    {
-      "id": "potent-liquid-melancholy",
-      "name": "Potent Liquid Melancholy",
-      "category": "delirium",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVW5pcXVlSHVtYW5zRW1vdGlvbiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/68f4574c82/UniqueHumansEmotion.png",
-      "valueExalted": 479.75198,
-      "valueDivine": 0.5767880947666195,
-      "valueChaos": 3.6903998461538463,
-      "volumeExalted": 2878.51188,
-      "sparklineChange7d": 23.972167940560986,
-      "sparklineData": [
-        0.0,
-        -19.41492760477159,
-        -12.063696993103601,
-        238.28659743172668,
-        19.615443131971077,
-        116.85897416261,
-        23.972167940560986
-      ],
-      "source": "poe2scout",
-      "nameEs": "Melancolía líquida potente"
-    },
-    {
-      "id": "uncut-skill-gem-20",
-      "name": "Uncut Skill Gem (Level 20)",
-      "category": "uncutgems",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "valueExalted": 14140,
-      "valueDivine": 17.0,
-      "valueChaos": 108.76923076923077,
-      "volumeExalted": 14140,
-      "sparklineChange7d": 222.09852058038368,
-      "sparklineData": [
-        0.0,
-        18.301847680550587,
-        31.8596222337693,
-        93.4023663444743,
-        119.77187904556476,
-        370.3281052149457,
-        222.09852058038368
-      ],
-      "source": "poe2scout",
-      "nameEs": "Gema de habilidad sin tallar (nivel 20)"
-    },
-    {
-      "id": "uncut-support-gem-5",
-      "name": "Uncut Support Gem (Level 5)",
-      "category": "uncutgems",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
-      "valueExalted": 415.88235,
-      "valueDivine": 0.49999999646393206,
-      "valueChaos": 3.199095,
-      "volumeExalted": 8317.646999999999,
-      "sparklineChange7d": 32.04390448209908,
-      "sparklineData": [
-        0.0,
-        0.2890548551272465,
-        19.47529266774972,
-        -47.771616438621564,
-        -18.64574971067735,
-        15.759378750721353,
-        32.04390448209908
-      ],
-      "source": "poe2scout",
-      "nameEs": "Gema de asistencia sin tallar (nivel 5)"
     }
   ],
-  "movers": [
-    {
-      "id": "essence-of-sorcery",
-      "name": "Essence of Sorcery",
-      "category": "essences",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9DYXN0ZXJFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6bb099115a/CasterEssence.png",
-      "valueExalted": 25126.117,
-      "valueDivine": 30.20820289957567,
-      "sparklineChange7d": 27638628.976387285,
-      "sparklineData": [
-        0.0,
-        19856099.198561992,
-        7329571.873296719,
-        27638628.976387285
-      ],
-      "signal": "Spike",
-      "source": "poe2scout"
-    },
-    {
-      "id": "essence-of-abrasion",
-      "name": "Essence of Abrasion",
-      "category": "essences",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9QaHlzaWNhbEVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e52cd05eeb/PhysicalEssence.png",
-      "valueExalted": 4889.2764,
-      "valueDivine": 5.878196520509194,
-      "sparklineChange7d": 408977.69,
-      "sparklineData": [
-        0.0,
-        0.0,
-        440662.5,
-        420809.57,
-        759102.83,
-        408977.69
-      ],
-      "signal": "Spike",
-      "source": "poe2scout"
-    },
-    {
-      "id": "soul-core-of-cholotl",
-      "name": "Soul Core of Cholotl",
-      "category": "ultimatum",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZURleCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c732c8a579/GreaterSoulCoreDex.png",
-      "valueExalted": 12233.676,
-      "valueDivine": 14.70809702970297,
-      "sparklineChange7d": 325446.24,
-      "sparklineData": [
-        0.0,
-        393332.96,
-        1368540.4000000001,
-        1086149.1,
-        1021313.7000000001,
-        325446.24
-      ],
-      "signal": "Spike",
-      "source": "poe2scout"
-    },
-    {
-      "id": "lesser-essence-of-insulation",
-      "name": "Lesser Essence of Insulation",
-      "category": "essences",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9GaXJlUmVzaXN0YW5jZUVzc2VuY2VMZXNzZXIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/82eb38b617/FireResistanceEssenceLesser.png",
-      "valueExalted": 13958.954,
-      "valueDivine": 16.782335077793494,
-      "sparklineChange7d": 270073.3119410746,
-      "sparklineData": [
-        0.0,
-        270073.3119410746
-      ],
-      "signal": "Spike",
-      "source": "poe2scout"
-    },
-    {
-      "id": "essence-of-thawing",
-      "name": "Essence of Thawing",
-      "category": "essences",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9Db2xkUmVzaXN0YW5jZUVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d36e512699/ColdResistanceEssence.png",
-      "valueExalted": 4045.585,
-      "valueDivine": 4.8638574964639325,
-      "sparklineChange7d": 216462.5,
-      "sparklineData": [
-        0.0,
-        400.0,
-        64271.78,
-        216462.5
-      ],
-      "signal": "Watch",
-      "source": "poe2scout"
-    },
-    {
-      "id": "gnawed-collarbone",
-      "name": "Gnawed Collarbone",
-      "category": "abyss",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvR25hd2VkQ2xhdmljbGUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ff42f1ab47/GnawedClavicle.png",
-      "valueExalted": 3711.7654,
-      "valueDivine": 4.462518514851485,
-      "sparklineChange7d": 199782.7,
-      "sparklineData": [
-        0.0,
-        266337.52,
-        151781.54,
-        244077.30000000002,
-        199782.7
-      ],
-      "signal": "Spike",
-      "source": "poe2scout"
-    },
-    {
-      "id": "lesser-essence-of-ice",
-      "name": "Lesser Essence of Ice",
-      "category": "essences",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9Db2xkRXNzZW5jZUxlc3NlciIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/7022aec9e5/ColdEssenceLesser.png",
-      "valueExalted": 1089.0969,
-      "valueDivine": 1.3093809971711456,
-      "sparklineChange7d": 99204.224,
-      "sparklineData": [
-        0.0,
-        99204.224
-      ],
-      "signal": "Watch",
-      "source": "poe2scout"
-    },
-    {
-      "id": "essence-of-insulation",
-      "name": "Essence of Insulation",
-      "category": "essences",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9GaXJlUmVzaXN0YW5jZUVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/228d48a458/FireResistanceEssence.png",
-      "valueExalted": 3492.34,
-      "valueDivine": 4.198711456859972,
-      "sparklineChange7d": 38479.512,
-      "sparklineData": [
-        0.0,
-        -26.66666666666667,
-        -86.66666666666667,
-        27298.534666666666,
-        38479.512
-      ],
-      "signal": "Watch",
-      "source": "poe2scout"
-    },
-    {
-      "id": "lesser-iron-rune",
-      "name": "Lesser Iron Rune",
-      "category": "runes",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmVUaWVyMSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/719e7a07b9/EnhanceRuneTier1.png",
-      "valueExalted": 3492.34,
-      "valueDivine": 4.198711456859972,
-      "sparklineChange7d": 37437.598,
-      "sparklineData": [
-        0.0,
-        81683.44,
-        15036.809,
-        73759.208,
-        150969.3,
-        102677.568,
-        37437.598
-      ],
-      "signal": "Watch",
-      "source": "poe2scout"
-    },
-    {
-      "id": "lesser-essence-of-thawing",
-      "name": "Lesser Essence of Thawing",
-      "category": "essences",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9Db2xkUmVzaXN0YW5jZUVzc2VuY2VMZXNzZXIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5d324717c4/ColdResistanceEssenceLesser.png",
-      "valueExalted": 3505.8276,
-      "valueDivine": 4.214927100424329,
-      "sparklineChange7d": 28778.537999999997,
-      "sparklineData": [
-        0.0,
-        28778.537999999997
-      ],
-      "signal": "Watch",
-      "source": "poe2scout"
-    },
-    {
-      "id": "lesser-adept-rune",
-      "name": "Lesser Adept Rune",
-      "category": "runes",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRGV4UnVuZVRpZXIxIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1a9c8cae19/DexRuneTier1.png",
-      "valueExalted": 9942.12,
-      "valueDivine": 11.953043847241869,
-      "sparklineChange7d": 15774.216158166726,
-      "sparklineData": [
-        0.0,
-        -84.03336898149819,
-        15774.216158166726
-      ],
-      "signal": "Spike",
-      "source": "poe2scout"
-    },
-    {
-      "id": "gnawed-jawbone",
-      "name": "Gnawed Jawbone",
-      "category": "abyss",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvR25hd2VkSmF3Ym9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6d343a5e8d/GnawedJawbone.png",
-      "valueExalted": 1919.0079,
-      "valueDivine": 2.3071523550212167,
-      "sparklineChange7d": 14034.856976744186,
-      "sparklineData": [
-        0.0,
-        1132.7386744186047,
-        4506.890697674418,
-        8244.632558139536,
-        8893.98023255814,
-        13683.881395348837,
-        14034.856976744186
-      ],
-      "signal": "Spike",
-      "source": "poe2scout"
-    },
-    {
-      "id": "essence-of-alacrity",
-      "name": "Essence of Alacrity",
-      "category": "essences",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9TcGVlZENhc3RlckVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2a866d411b/SpeedCasterEssence.png",
-      "valueExalted": 3404.8198,
-      "valueDivine": 4.093489151343706,
-      "sparklineChange7d": 11249.399333333333,
-      "sparklineData": [
-        0.0,
-        2997.1833333333334,
-        11249.399333333333
-      ],
-      "signal": "Watch",
-      "source": "poe2scout"
-    },
-    {
-      "id": "lesser-essence-of-electricity",
-      "name": "Lesser Essence of Electricity",
-      "category": "essences",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9MaWdodG5pbmdFc3NlbmNlTGVzc2VyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/49193c5226/LightningEssenceLesser.png",
-      "valueExalted": 2610.7012,
-      "valueDivine": 3.138749674681754,
-      "sparklineChange7d": 8602.337333333335,
-      "sparklineData": [
-        0.0,
-        3168.6081999999997,
-        8602.337333333335
-      ],
-      "signal": "Spike",
-      "source": "poe2scout"
-    },
-    {
-      "id": "lesser-ward-rune",
-      "name": "Lesser Ward Rune",
-      "category": "runes",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQWRkZWRXYXJkTGVzc2VyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/35e18e19ac/AddedWardLesser.png",
-      "valueExalted": 47115.293,
-      "valueDivine": 56.644977439886844,
-      "sparklineChange7d": 4758.661222607489,
-      "sparklineData": [
-        0.0,
-        132.79507353481054,
-        4758.661222607489
-      ],
-      "signal": "Spike",
-      "source": "poe2scout"
-    },
-    {
-      "id": "lesser-essence-of-enhancement",
-      "name": "Lesser Essence of Enhancement",
-      "category": "essences",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9EZWZlbmNlc0Vzc2VuY2VMZXNzZXIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ec9da3aad1/DefencesEssenceLesser.png",
-      "valueExalted": 5757.024,
-      "valueDivine": 6.921457425742575,
-      "sparklineChange7d": -99.8434533922996,
-      "sparklineData": [
-        0.0,
-        -99.88990912109786,
-        -99.92654594873142,
-        -99.99990030726299,
-        -99.8434533922996
-      ],
-      "signal": "Dip",
-      "source": "poe2scout"
-    },
-    {
-      "id": "mórrigans-insight",
-      "name": "Mórrigan's Insight",
-      "category": "lineagesupportgems",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL01vcnJpZ2Fuc1JlZnVnZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/38291028f0/MorrigansRefuge.png",
-      "valueExalted": 1439.256,
-      "valueDivine": 1.7303643564356437,
-      "sparklineChange7d": -98.42031307337984,
-      "sparklineData": [
-        0.0,
-        -67.53873098495451,
-        -76.98943829107337,
-        -0.9177686200466106,
-        -97.12564627976579,
-        -97.12606015419112,
-        -98.42031307337984
-      ],
-      "signal": "Watch",
-      "source": "poe2scout"
-    },
-    {
-      "id": "ancient-concentrated-liquid-fear",
-      "name": "Ancient Concentrated Liquid Fear",
-      "category": "delirium",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVGltZWxvc3RDb25jZW50cmF0ZWREaXN0aWxsZWRGZWFyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5beedf767c/TimelostConcentratedDistilledFear.png",
-      "valueExalted": 94.23058,
-      "valueDivine": 0.1132899476661952,
-      "sparklineChange7d": -94.35431440841032,
-      "sparklineData": [
-        0.0,
-        -48.11142404607494,
-        16.241128904893507,
-        69.92168823832927,
-        -57.66693523899862,
-        3.6034746006224916,
-        -94.35431440841032
-      ],
-      "signal": "Watch",
-      "source": "poe2scout"
-    },
-    {
-      "id": "exceptional-verisium",
-      "name": "Exceptional Verisium",
-      "category": "verisium",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUGVyZmVjdFZlcmlzaXVtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/fce9475fdb/PerfectVerisium.png",
-      "valueExalted": 89.11802,
-      "valueDivine": 0.10714330551626591,
-      "sparklineChange7d": -92.33112648796003,
-      "sparklineData": [
-        0.0,
-        -6.3582912552726185,
-        -9.964644312993787,
-        -38.833642949457214,
-        -72.83771087897459,
-        -74.7384376196224,
-        -92.33112648796003
-      ],
-      "signal": "Dip",
-      "source": "poe2scout"
-    },
-    {
-      "id": "olroths-reliquary-key",
-      "name": "Olroth's Reliquary Key",
-      "category": "vaultkeys",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI4LDE0LHsiZiI6IjJESXRlbXMvTWFwcy9Ud2lsaWdodE9yZGVyUmVsaXF1YXJ5S2V5RXhwZWRpdGlvbiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/58817f4ede/TwilightOrderReliquaryKeyExpedition.png",
-      "valueExalted": 18423.895,
-      "valueDivine": 22.15036881188119,
-      "sparklineChange7d": -87.87139363104511,
-      "sparklineData": [
-        0.0,
-        -51.81692795433004,
-        -35.62505855821504,
-        -87.87139363104511
-      ],
-      "signal": "Dip",
-      "source": "poe2scout"
-    },
-    {
-      "id": "tuls-catalyst",
-      "name": "Tul's Catalyst",
-      "category": "breach",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q29sZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c3bc9abf43/BreachCatalystCold.png",
-      "valueExalted": 418.69266,
-      "valueDivine": 0.5033787284299859,
-      "sparklineChange7d": -86.3621837117918,
-      "sparklineData": [
-        0.0,
-        -79.38043837591601,
-        -63.04089171257377,
-        -71.97888188125734,
-        -86.85103434368983,
-        -77.0750791025302,
-        -86.3621837117918
-      ],
-      "signal": "Dip",
-      "source": "poe2scout"
-    },
-    {
-      "id": "breachlords-amalgam",
-      "name": "Breachlord's Amalgam",
-      "category": "lineagesupportgems",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0JyZWFjaGxvcmRzQW1hbGdhbSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/bdbefcb65b/BreachlordsAmalgam.png",
-      "valueExalted": 115596.46,
-      "valueDivine": 138.97735643564357,
-      "sparklineChange7d": -86.06767996761832,
-      "sparklineData": [
-        0.0,
-        -19.29956683076436,
-        -40.863601651776236,
-        -55.228693639543216,
-        -81.29487410830983,
-        -75.89305590241406,
-        -86.06767996761832
-      ],
-      "signal": "Dip",
-      "source": "poe2scout"
-    },
-    {
-      "id": "tacatis-soul-core-of-affliction",
-      "name": "Tacati's Soul Core of Affliction",
-      "category": "ultimatum",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlQ2hhb3MxIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/276b585906/NewSoulCoreChaos1.png",
-      "valueExalted": 2095.404,
-      "valueDivine": 2.519226874115983,
-      "sparklineChange7d": -85.9870766238081,
-      "sparklineData": [
-        0.0,
-        -98.7083321964657,
-        67.5874558828486,
-        -43.12159641894723,
-        -54.842226848158894,
-        -85.9870766238081
-      ],
-      "signal": "Watch",
-      "source": "poe2scout"
-    },
-    {
-      "id": "uncut-spirit-gem-7",
-      "name": "Uncut Spirit Gem (Level 7)",
-      "category": "uncutgems",
-      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "valueExalted": 11514.048,
-      "valueDivine": 13.84291485148515,
-      "sparklineChange7d": -85.92166055849329,
-      "sparklineData": [
-        0.0,
-        -2.997567831104775,
-        -96.64109605927878,
-        -43.49569214572448,
-        -81.7255417461956,
-        -77.9997838331753,
-        -85.92166055849329
-      ],
-      "signal": "Dip",
-      "source": "poe2scout"
-    }
-  ],
+  "movers": [],
   "searches": {
     "league": "Conquerors of Wraeclast",
     "items": [
