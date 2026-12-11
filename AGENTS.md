@@ -40,13 +40,15 @@ Orden de autoridad. Una fuente de abajo nunca contradice a una de arriba:
 - Estándar con comercio. Viernes de estreno largo; entre semana, sesiones cortas.
 - **Solo el Liche de Drenar esencia y Contagio**, con 4–5 botones activos como máximo.
 - En el mercado cuenta la **eficiencia de Oro (Divinos por cada 10k de Oro)**.
-- La red de clase bloquea `pathofexile.com`: no des por probado un enlace `trade2` que no hayas podido abrir.
+- La red de clase puede bloquear `pathofexile.com`. La API de búsqueda valida consultas sin sesión, pero la web del mercado la exige: no des por probado que un enlace rellena los filtros si no lo has visto.
 
 ## 6. Web, datos y avisos
 La web tiene solo dos vistas: **Mi Liche** (la guía de `reports/starter-1.0-verdict.json` + árbol 1.0) y **Comercio** (avisos, tasas, búsquedas `trade2`, precios). No añadas secciones internas (agentes, modelos, auditorías). Sin emojis.
 - **Avisos:** lo explotable *ahora* va a `data/alerts.json` → `alerts[]` con: `id` (único, kebab-case), `urgency` (`alta` | `media` | `baja`), `category` (`build`, `crafting`, `mercado`, `liga`…), `title`, `why`, `action` (qué hacer, en una frase), `items` (`[{"es","en"}]`), `tradeUrl` (o `null`), `createdAt` y `expiresAt` (ISO 8601 con zona). Los caducados se ocultan solos; borra los obsoletos al pasar.
 - **Árbol de pasivas:** `python scripts/build_tree_data.py` regenera `web/public/data/tree-1.0.json` y el sprite (ref fijada en `EXPORT_REF`). Si cambias notables o etapas, actualiza a la vez `STAGES` del script y `tree.notables` del informe.
 - **Fichas al pasar el ratón (PoE2DB):** `python scripts/build_tooltips.py` regenera `web/public/data/tooltips.json`. Ejecútalo tras editar la guía. Usa los nombres oficiales en español de PoE2DB.
-- **Enlaces trade2:** las búsquedas sin guardar van como `…/trade2/search/poe2/<liga>?q=<JSON>` (`scripts/trade2_links.py`). Nunca metas la consulta comprimida en la ruta.
+- **Enlaces trade2:** las búsquedas sin guardar van como `…/trade2/search/poe2/<liga>?q=<JSON>` (`scripts/trade2_links.py`). Nunca metas la consulta comprimida en la ruta. Lee `knowledge/trade2.md` antes de crear filtros.
+- **Etapas («Tu etapa»):** pasos y compras por acto en `reports/liche-etapas.json`; los únicos y su nivel salen de `uniques` en la guía (`from`, `level`, `buy`). Tras cambiar filtros: `python scripts/stage_searches.py --validar`.
+- **Detector de nivel:** `detector-nivel.cmd` → `scripts/level_server.py`. Solo líneas de subida de nivel y de zona, solo en `127.0.0.1`. No amplíes lo que lee del registro: contiene chat ajeno.
 - **Refresco de precios:** el Worker de Cloudflare `infra/price-cron/` lanza el workflow cada 20 min. Haz `git pull --rebase` antes de cada push.
 - Tras tocar la web: `npm --prefix web run build`.

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T15:01:17Z",
+  "generatedAt": "2026-12-11T16:23:16Z",
   "market": {
     "generatedAt": "2026-12-11T15:00:57Z",
     "league": "Standard",
@@ -2311,16 +2311,21 @@
         "icon": "original-sin",
         "when": "Solo tras probarlo",
         "verdict": "Situacional",
-        "why": "Desde el 11 de diciembre fija en 0 la resistencia al caos de los enemigos en tu presencia. Para esta build puede no ser una mejora: Desesperación (Despair) y Vacío (Void) bajan esa resistencia, y con el 0 fijo se perdería (orden sin comprobar). Ayuda contra enemigos con resistencia positiva. No lo compres todavía."
+        "why": "Desde el 11 de diciembre fija en 0 la resistencia al caos de los enemigos en tu presencia. Para esta build puede no ser una mejora: Desesperación (Despair) y Vacío (Void) bajan esa resistencia, y con el 0 fijo se perdería (orden sin comprobar). Ayuda contra enemigos con resistencia positiva. No lo compres todavía.",
+        "level": 20,
+        "from": "m1",
+        "buy": false
       },
       {
-        "nameEs": "Prism of Belief",
+        "nameEs": "Prisma de creencia",
         "nameEn": "Prism of Belief",
         "slot": "Joya (Diamante)",
         "icon": "prism-of-belief",
         "when": "Mapas",
         "verdict": "Objetivo",
-        "why": "Diamante corrupto con +1 a +3 niveles a una gema al azar. Para Drenar esencia (Essence Drain) puede superar a una joya rara, según la tirada y el escudo que pierdas. No entra en la Filacteria cristalina (Crystalline Phylactery)."
+        "why": "Diamante corrupto con +1 a +3 niveles a una gema al azar. Para Drenar esencia (Essence Drain) puede superar a una joya rara, según la tirada y el escudo que pierdas. No entra en la Filacteria cristalina (Crystalline Phylactery).",
+        "level": null,
+        "from": "m1"
       },
       {
         "nameEs": "Ramito de vida",
@@ -2329,7 +2334,9 @@
         "icon": "lifesprig",
         "when": "Actos 1–2",
         "verdict": "Puente",
-        "why": "Varita barata con niveles a hechizos para la campaña. No confundir con la runa Legado de Ramito de vida (Legacy of Lifesprig), que el 10 de diciembre perdió su +2 a hechizos."
+        "why": "Varita barata con niveles a hechizos para la campaña. No confundir con la runa Legado de Ramito de vida (Legacy of Lifesprig), que el 10 de diciembre perdió su +2 a hechizos.",
+        "level": 2,
+        "from": "a1"
       },
       {
         "nameEs": "Deseos del viajero",
@@ -2338,7 +2345,9 @@
         "icon": "wanderlust",
         "when": "Campaña",
         "verdict": "Puente",
-        "why": "Velocidad de movimiento pronto y barata. Cámbialas por botas raras con escudo y resistencias."
+        "why": "Velocidad de movimiento pronto y barata. Cámbialas por botas raras con escudo y resistencias.",
+        "level": 11,
+        "from": "a2"
       },
       {
         "nameEs": "Trenza de medianoche",
@@ -2347,7 +2356,9 @@
         "icon": "midnight-braid",
         "when": "Campaña y primeros mapas",
         "verdict": "Situacional",
-        "why": "En 1.0 es un cinturón de lino con +10–15 % a todas las resistencias elementales y Sobrecarga arcana (Arcane Surge) al usar frasco de maná."
+        "why": "En 1.0 es un cinturón de lino con +10–15 % a todas las resistencias elementales y Sobrecarga arcana (Arcane Surge) al usar frasco de maná.",
+        "level": null,
+        "from": "a2"
       },
       {
         "nameEs": "Desdén de Atziri",
@@ -2356,7 +2367,9 @@
         "icon": "atziris-disdain",
         "when": "Con Vida eterna activa",
         "verdict": "Objetivo",
-        "why": "Escudo extra según la vida a cambio de más daño que atraviesa el escudo, que con Vida eterna (Eternal Life) no te baja la vida mientras quede escudo. En 0.5.5 lo llevaba el 68 % de los Liches con las tres gemas. Compáralo con un casco raro."
+        "why": "Escudo extra según la vida a cambio de más daño que atraviesa el escudo, que con Vida eterna (Eternal Life) no te baja la vida mientras quede escudo. En 0.5.5 lo llevaba el 68 % de los Liches con las tres gemas. Compáralo con un casco raro.",
+        "level": 40,
+        "from": "a5"
       },
       {
         "nameEs": "Angustia fantasmal",
@@ -2365,7 +2378,9 @@
         "icon": "ghostwrithe",
         "when": "Puente de escudo",
         "verdict": "Con cuidado",
-        "why": "Convierte vida en escudo y da resistencia al caos, pero menos vida significa menos maná con Forma sin alma (Soulless Form)."
+        "why": "Convierte vida en escudo y da resistencia al caos, pero menos vida significa menos maná con Forma sin alma (Soulless Form).",
+        "level": null,
+        "from": "a5"
       },
       {
         "nameEs": "Contra la oscuridad",
@@ -2374,58 +2389,9 @@
         "icon": "against-the-darkness",
         "when": "Si te falta Espíritu",
         "verdict": "Situacional",
-        "why": "Solo si la joya trae el modificador de Espíritu: cada notable asignada en su radio da +6–8 de Espíritu (Spirit) (antes +8–12) y el radio bajó un 30 % en 1.0. Solo compensa si te falta Espíritu para Presencia marchitante (Withering Presence): cuenta las notables del radio antes de comprarla."
-      }
-    ],
-    "campaign": [
-      {
-        "id": "c1",
-        "act": "Acto 1",
-        "levels": "1–12",
-        "goal": "Drenar esencia (Essence Drain) en el clic derecho",
-        "steps": [
-          "Recoge Contagio (Contagion) y Drenar esencia (Essence Drain) en cuanto aparezcan sus gemas.",
-          "Varita con +1 a hechizos de caos o a todos los hechizos.",
-          "Resistencia al frío antes del conde Geonor (Count Geonor)."
-        ],
-        "tree": "s1"
-      },
-      {
-        "id": "c2",
-        "act": "Actos 2–3",
-        "levels": "12–35",
-        "goal": "Primera ascensión y Efigie oscura (Dark Effigy)",
-        "steps": [
-          "Primera ascensión: Forma sin alma (Soulless Form).",
-          "Usa tu primer Orbe de joyero menor (Lesser Jeweller's Orb) en Drenar esencia.",
-          "Nivel 31 + 57 de Inteligencia: Efigie oscura (Dark Effigy) con Toque marchitante (Withering Touch).",
-          "Empieza a acumular escudo de energía en pechera, casco y foco."
-        ],
-        "tree": "s1–s2"
-      },
-      {
-        "id": "c3",
-        "act": "Acto 4",
-        "levels": "35–45",
-        "goal": "Comercio activo y varita + foco",
-        "steps": [
-          "Habla con Ange en Marca del Rey (Kingsmarch) para abrir el Mercado de Divisas (Currency Exchange) y el comercio asíncrono.",
-          "Busca un foco con escudo y +1 a hechizos.",
-          "Botas con 20–25 % de velocidad de movimiento."
-        ],
-        "tree": "s2"
-      },
-      {
-        "id": "c4",
-        "act": "Actos 5–6",
-        "levels": "45–62",
-        "goal": "Vida eterna y 75 % de resistencias",
-        "steps": [
-          "Segunda ascensión: Vida eterna (Eternal Life) cuando el escudo supere a la vida.",
-          "Entradas oscuras (Dark Entries) y Marchitamiento (Wither Away) en el árbol.",
-          "Resistencias elementales al 75 % y caos fuera de negativo antes del Atlas."
-        ],
-        "tree": "s3"
+        "why": "Solo si la joya trae el modificador de Espíritu: cada notable asignada en su radio da +6–8 de Espíritu (Spirit) (antes +8–12) y el radio bajó un 30 % en 1.0. Solo compensa si te falta Espíritu para Presencia marchitante (Withering Presence): cuenta las notables del radio antes de comprarla.",
+        "level": null,
+        "from": "m2"
       }
     ],
     "endgame": {
@@ -2587,6 +2553,3250 @@
       {
         "label": "Ladder 0.5.5 en poe.ninja: Liche con las tres gemas",
         "url": "https://poe.ninja/poe2/builds/forbiddenrites?class=Lich&skills=Essence+Drain%2CContagion%2CDark+Effigy"
+      }
+    ]
+  },
+  "route": {
+    "reviewedOn": "2026-12-11",
+    "stages": [
+      {
+        "id": "a1",
+        "label": "Acto 1",
+        "area": "G1",
+        "levels": [
+          1,
+          14
+        ],
+        "gems": "g1",
+        "tree": "s1",
+        "goal": "Poner en marcha Contagio (Contagion) y Drenar esencia (Essence Drain)",
+        "steps": [
+          "Recoge Contagio (Contagion) y Drenar esencia (Essence Drain) en cuanto aparezcan sus gemas.",
+          "Resistencia al frío antes del conde Geonor (Count Geonor).",
+          "No hace falta comprar nada: usa lo que caiga y guarda el Oro (Gold)."
+        ],
+        "market": "Aquí no se compra. Solo el Ramito de vida (Lifesprig) si te lo regalan o cuesta casi nada.",
+        "buy": []
+      },
+      {
+        "id": "a2",
+        "label": "Acto 2",
+        "area": "G2",
+        "levels": [
+          15,
+          29
+        ],
+        "gems": "g2",
+        "tree": "s1",
+        "goal": "Primera ascensión: Forma sin alma (Soulless Form)",
+        "steps": [
+          "Haz la primera prueba y coge Forma sin alma (Soulless Form).",
+          "Usa tu primer Orbe de joyero menor (Lesser Jeweller's Orb) en Drenar esencia (Essence Drain).",
+          "Varita o báculo con niveles a hechizos en cuanto caiga uno."
+        ],
+        "market": "Compras opcionales: solo si el daño o la velocidad se te atascan.",
+        "buy": [
+          {
+            "slot": "wand",
+            "icon": "wand",
+            "title": "Varita con niveles",
+            "why": "El mayor salto de daño por muy poco.",
+            "optional": true,
+            "asks": [
+              "niveles a hechizos o a hechizos de caos 1 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 1
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_4226189338",
+                      "value": {
+                        "min": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "weapon.wand"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 1
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_4226189338",
+                      "value": {
+                        "min": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "weapon.wand"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "staff",
+            "icon": "staff",
+            "title": "Báculo de +2",
+            "why": "Alternativa a varita y foco durante la campaña.",
+            "optional": true,
+            "asks": [
+              "niveles a hechizos o a hechizos de caos 2 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 2
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_4226189338",
+                      "value": {
+                        "min": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "weapon.staff"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 1
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_4226189338",
+                      "value": {
+                        "min": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "weapon.staff"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "boots",
+            "icon": "boots",
+            "title": "Botas rápidas",
+            "why": "Moverte más rápido acorta la campaña.",
+            "optional": true,
+            "asks": [
+              "velocidad de movimiento 15 % o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_increased_movement_speed",
+                      "value": {
+                        "min": 15
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.boots"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_increased_movement_speed",
+                      "value": {
+                        "min": 10
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.boots"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "a3",
+        "label": "Acto 3",
+        "area": "G3",
+        "levels": [
+          30,
+          41
+        ],
+        "gems": "g2",
+        "tree": "s2",
+        "goal": "Efigie oscura (Dark Effigy) y empezar a acumular escudo",
+        "steps": [
+          "Nivel 31 y 57 de Inteligencia: Efigie oscura (Dark Effigy) con Toque marchitante (Withering Touch).",
+          "Segunda ascensión: Vida eterna (Eternal Life) cuando tu escudo supere a tu vida.",
+          "Escudo de energía en pechera, casco y foco; no bases de vida."
+        ],
+        "market": "Primeras compras. Si el mercado aún no te deja comprar, hazlas al llegar al acto 4.",
+        "buy": [
+          {
+            "slot": "wand",
+            "icon": "wand",
+            "title": "Varita de +2",
+            "why": "El arma es lo que más daño da. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.",
+            "optional": false,
+            "asks": [
+              "niveles a hechizos o a hechizos de caos 2 o más",
+              "velocidad de lanzamiento 13 % o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 2
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_4226189338",
+                      "value": {
+                        "min": 2
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_2891184298",
+                      "value": {
+                        "min": 13
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "weapon.wand"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 1
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_4226189338",
+                      "value": {
+                        "min": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "weapon.wand"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "focus",
+            "icon": "focus",
+            "title": "Foco con escudo",
+            "why": "Escudo y daño en la otra mano.",
+            "optional": false,
+            "asks": [
+              "40 de escudo en la pieza o más",
+              "al menos 1 de estas: niveles a todos los hechizos 1 o más; velocidad de lanzamiento 13 % o más; resistencias elementales sumadas 15 % o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 1
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_2891184298",
+                      "value": {
+                        "min": 13
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 15
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.focus"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 40
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.focus"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 25
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "chest",
+            "icon": "body",
+            "title": "Pechera con escudo",
+            "why": "La pieza que más escudo da.",
+            "optional": false,
+            "asks": [
+              "90 de escudo en la pieza o más",
+              "al menos 1 de estas: resistencias elementales sumadas 15 % o más; vida 25 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 15
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 25
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.chest"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 90
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.chest"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 55
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "boots",
+            "icon": "boots",
+            "title": "Botas rápidas",
+            "why": "Velocidad antes que nada.",
+            "optional": false,
+            "asks": [
+              "velocidad de movimiento 20 % o más",
+              "al menos 1 de estas: resistencias elementales sumadas 10 % o más; vida 20 o más; escudo de energía 15 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_increased_movement_speed",
+                      "value": {
+                        "min": 20
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 10
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 20
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_energy_shield",
+                      "value": {
+                        "min": 15
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.boots"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_increased_movement_speed",
+                      "value": {
+                        "min": 15
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.boots"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "a4",
+        "label": "Acto 4",
+        "area": "G4",
+        "levels": [
+          42,
+          49
+        ],
+        "gems": "g3",
+        "tree": "s2",
+        "goal": "Abrir el comercio y renovar varita, foco y botas",
+        "steps": [
+          "Habla con Ange en Marca del Rey (Kingsmarch) para el Mercado de Divisas (Currency Exchange) y el comercio asíncrono (sin confirmar en 1.0).",
+          "Revisa resistencias: cambia primero la pieza que menos aporte.",
+          "Si ya tienes escudo por encima de la vida, asegúrate de llevar Vida eterna (Eternal Life)."
+        ],
+        "market": "Buen momento para gastar: varita, foco y botas te duran hasta mapas.",
+        "buy": [
+          {
+            "slot": "wand",
+            "icon": "wand",
+            "title": "Varita de +2 más rápida",
+            "why": "El mayor salto de daño. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.",
+            "optional": false,
+            "asks": [
+              "niveles a hechizos o a hechizos de caos 2 o más",
+              "velocidad de lanzamiento 16 % o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 2
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_4226189338",
+                      "value": {
+                        "min": 2
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_2891184298",
+                      "value": {
+                        "min": 16
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "weapon.wand"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 1
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_4226189338",
+                      "value": {
+                        "min": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "weapon.wand"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "focus",
+            "icon": "focus",
+            "title": "Foco con escudo",
+            "why": "Daño y defensa en una pieza.",
+            "optional": false,
+            "asks": [
+              "55 de escudo en la pieza o más",
+              "al menos 1 de estas: niveles a todos los hechizos 1 o más; velocidad de lanzamiento 16 % o más; resistencias elementales sumadas 20 % o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 1
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_2891184298",
+                      "value": {
+                        "min": 16
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 20
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.focus"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 55
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.focus"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 35
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "boots",
+            "icon": "boots",
+            "title": "Botas rápidas con escudo",
+            "why": "Velocidad y supervivencia.",
+            "optional": false,
+            "asks": [
+              "velocidad de movimiento 20 % o más",
+              "45 de escudo en la pieza o más",
+              "al menos 1 de estas: resistencias elementales sumadas 15 % o más; resistencia al caos 8 % o más; vida 25 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_increased_movement_speed",
+                      "value": {
+                        "min": 20
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 15
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 8
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 25
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.boots"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 45
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_increased_movement_speed",
+                      "value": {
+                        "min": 15
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.boots"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 25
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "ring",
+            "icon": "ring",
+            "title": "Anillo de resistencias",
+            "why": "La forma más barata de cerrar huecos.",
+            "optional": false,
+            "asks": [
+              "al menos 2 de estas: resistencias elementales sumadas 30 % o más; resistencia al caos 10 % o más; vida 30 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 2
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 30
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 10
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 30
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "accessory.ring"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 15
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 5
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 15
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "accessory.ring"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "a5",
+        "label": "Acto 5",
+        "area": "G5",
+        "levels": [
+          50,
+          56
+        ],
+        "gems": "g3",
+        "tree": "s3",
+        "goal": "Defensa: Vida eterna y resistencias arriba",
+        "steps": [
+          "Entradas oscuras (Dark Entries) y Marchitamiento (Wither Away) en el árbol.",
+          "Compra por carencia: si mueres, pechera o anillos; si matas lento, varita o foco."
+        ],
+        "market": "Compra solo lo que te falte.",
+        "buy": [
+          {
+            "slot": "chest",
+            "icon": "body",
+            "title": "Pechera con mucho escudo",
+            "why": "La base de la defensa.",
+            "optional": false,
+            "asks": [
+              "180 de escudo en la pieza o más",
+              "al menos 1 de estas: resistencias elementales sumadas 25 % o más; resistencia al caos 8 % o más; vida 40 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 25
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 8
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 40
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.chest"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 180
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.chest"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 115
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "ring",
+            "icon": "ring",
+            "title": "Anillo de resistencias",
+            "why": "Acércate al 75 %.",
+            "optional": false,
+            "asks": [
+              "al menos 2 de estas: resistencias elementales sumadas 40 % o más; resistencia al caos 12 % o más; vida 40 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 2
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 40
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 12
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 40
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "accessory.ring"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 25
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 5
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 25
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "accessory.ring"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "wand",
+            "icon": "wand",
+            "title": "Varita de +3",
+            "why": "Si matas lento.",
+            "optional": true,
+            "asks": [
+              "niveles a hechizos o a hechizos de caos 3 o más",
+              "velocidad de lanzamiento 16 % o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 3
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_4226189338",
+                      "value": {
+                        "min": 3
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_2891184298",
+                      "value": {
+                        "min": 16
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "weapon.wand"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 2
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_4226189338",
+                      "value": {
+                        "min": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "weapon.wand"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "belt",
+            "icon": "belt",
+            "title": "Cinturón de vida y resistencias",
+            "why": "Barato y tapa huecos.",
+            "optional": false,
+            "asks": [
+              "al menos 2 de estas: resistencias elementales sumadas 30 % o más; vida 40 o más; resistencia al caos 10 % o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 2
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 30
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 40
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 10
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "accessory.belt"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 15
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 25
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 5
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "accessory.belt"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "a6",
+        "label": "Acto 6",
+        "area": "G6",
+        "levels": [
+          57,
+          64
+        ],
+        "gems": "g3",
+        "tree": "s3",
+        "goal": "Llegar al Atlas con 75 % elemental y el caos fuera de negativo",
+        "steps": [
+          "Resistencias elementales al 75 % antes del Atlas.",
+          "Resistencia al caos en positivo.",
+          "A nivel 61 ya puedes usar Atuendo caótico (Havoc Raiment) y Tiara de magus (Magus Tiara)."
+        ],
+        "market": "Prepara los mapas: resistencias y escudo antes que daño.",
+        "buy": [
+          {
+            "slot": "helmet",
+            "icon": "helmet",
+            "title": "Casco con escudo",
+            "why": "Escudo y resistencias.",
+            "optional": false,
+            "asks": [
+              "100 de escudo en la pieza o más",
+              "al menos 1 de estas: resistencias elementales sumadas 25 % o más; resistencia al caos 10 % o más; vida 40 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 25
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 10
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 40
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.helmet"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 100
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.helmet"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 65
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "gloves",
+            "icon": "gloves",
+            "title": "Guantes con escudo",
+            "why": "Tapan las resistencias que falten.",
+            "optional": false,
+            "asks": [
+              "60 de escudo en la pieza o más",
+              "al menos 1 de estas: resistencias elementales sumadas 25 % o más; resistencia al caos 10 % o más; vida 40 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 25
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 10
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 40
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.gloves"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 60
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.gloves"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 35
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "amulet",
+            "icon": "amulet",
+            "title": "Amuleto de escudo y resistencias",
+            "why": "Defensa barata.",
+            "optional": false,
+            "asks": [
+              "al menos 1 de estas: resistencias elementales sumadas 30 % o más; escudo de energía 40 o más; Espíritu 30 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 30
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_energy_shield",
+                      "value": {
+                        "min": 40
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_3981240776",
+                      "value": {
+                        "min": 30
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_2704225257",
+                      "value": {
+                        "min": 30
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "accessory.amulet"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "accessory.amulet"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "ring",
+            "icon": "ring",
+            "title": "Anillo con caos",
+            "why": "Saca el caos del negativo.",
+            "optional": false,
+            "asks": [
+              "resistencia al caos 12 % o más",
+              "al menos 1 de estas: resistencias elementales sumadas 30 % o más; vida 40 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 12
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 30
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 40
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "accessory.ring"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 5
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "accessory.ring"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "m1",
+        "label": "Primeros mapas",
+        "area": "Map",
+        "levels": [
+          65,
+          79
+        ],
+        "gems": "g4",
+        "tree": "s4",
+        "goal": "Foco, varita y pechera buenos; no morir",
+        "steps": [
+          "Tercera ascensión: Filacteria cristalina (Crystalline Phylactery).",
+          "Tres mapas ordinarios del mismo grado sin morir antes de subir de grado.",
+          "Núcleo de alma de Tacati (Soul Core of Tacati) en las armaduras para la resistencia al caos.",
+          "Unge el amuleto con Peligro creciente (Growing Peril) cuando puedas."
+        ],
+        "market": "Orden de compra: foco, varita, pechera y, con Vida eterna, Desdén de Atziri (Atziri's Disdain).",
+        "buy": [
+          {
+            "slot": "focus",
+            "icon": "focus",
+            "title": "Foco +1 con escudo alto",
+            "why": "Mejora número 1: daño y defensa.",
+            "optional": false,
+            "asks": [
+              "niveles a todos los hechizos 1 o más",
+              "90 de escudo en la pieza o más",
+              "al menos 1 de estas: velocidad de lanzamiento 16 % o más; resistencias elementales sumadas 20 % o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_2891184298",
+                      "value": {
+                        "min": 16
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 20
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.focus"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 90
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.focus"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 55
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "wand",
+            "icon": "wand",
+            "title": "Varita de +3",
+            "why": "Mejora número 2: el mayor salto de daño. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.",
+            "optional": false,
+            "asks": [
+              "niveles a hechizos o a hechizos de caos 3 o más",
+              "al menos 1 de estas: velocidad de lanzamiento 19 % o más; magnitud de Marchitamiento 19 % o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 3
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_4226189338",
+                      "value": {
+                        "min": 3
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_2891184298",
+                      "value": {
+                        "min": 19
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_3973629633",
+                      "value": {
+                        "min": 19
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "weapon.wand"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 2
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_4226189338",
+                      "value": {
+                        "min": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "weapon.wand"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "chest",
+            "icon": "body",
+            "title": "Pechera de escudo alto",
+            "why": "Mejora número 3: la base de la defensa.",
+            "optional": false,
+            "asks": [
+              "300 de escudo en la pieza o más",
+              "al menos 1 de estas: resistencias elementales sumadas 25 % o más; resistencia al caos 10 % o más; vida 50 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 25
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 10
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 50
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.chest"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 300
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.chest"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 195
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "jewel",
+            "icon": "sapphire",
+            "title": "Joya para la ruta",
+            "why": "La Filacteria cristalina duplica su efecto.",
+            "optional": false,
+            "asks": [
+              "al menos 2 de estas: daño de caos 8 % o más; escudo máximo aumentado 12 % o más; magnitud de Marchitamiento 6 % o más; daño de hechizos 8 % o más; velocidad de lanzamiento 2 % o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 2
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_736967255",
+                      "value": {
+                        "min": 8
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_2482852589",
+                      "value": {
+                        "min": 12
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_3973629633",
+                      "value": {
+                        "min": 6
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_2974417149",
+                      "value": {
+                        "min": 8
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_2891184298",
+                      "value": {
+                        "min": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "jewel"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_736967255",
+                      "value": {
+                        "min": 5
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_2482852589",
+                      "value": {
+                        "min": 5
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_3973629633",
+                      "value": {
+                        "min": 3
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_2974417149",
+                      "value": {
+                        "min": 5
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_2891184298",
+                      "value": {
+                        "min": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "jewel"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "label": "Mapas altos",
+        "area": "Map",
+        "levels": [
+          80,
+          100
+        ],
+        "gems": "g4",
+        "tree": "s5",
+        "goal": "Subir niveles de gema, escudo y Espíritu",
+        "steps": [
+          "Cuarta ascensión: Potenciación sobrenatural (Eldritch Empowerment) cuando tu recarga lo aguante.",
+          "Gema de Drenar esencia (Essence Drain) de nivel 21 o más y Orbe de joyero perfecto (Perfect Jeweller's Orb).",
+          "Los mapas que fallan al morir, solo con escudo estable y resistencias al máximo."
+        ],
+        "market": "Mejoras una a una. Compara siempre el escudo que pierdes con el daño que ganas.",
+        "buy": [
+          {
+            "slot": "wand",
+            "icon": "wand",
+            "title": "Varita de +4",
+            "why": "El tope barato de daño. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.",
+            "optional": false,
+            "asks": [
+              "niveles a hechizos o a hechizos de caos 4 o más",
+              "al menos 1 de estas: velocidad de lanzamiento 19 % o más; magnitud de Marchitamiento 25 % o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 4
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_4226189338",
+                      "value": {
+                        "min": 4
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_2891184298",
+                      "value": {
+                        "min": 19
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_3973629633",
+                      "value": {
+                        "min": 25
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "weapon.wand"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 3
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_4226189338",
+                      "value": {
+                        "min": 3
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "weapon.wand"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "amulet",
+            "icon": "amulet",
+            "title": "Amuleto con Espíritu",
+            "why": "Para Presencia marchitante (Withering Presence).",
+            "optional": false,
+            "asks": [
+              "Espíritu 30 o más",
+              "al menos 1 de estas: niveles a todos los hechizos 1 o más; resistencias elementales sumadas 30 % o más; escudo de energía 40 o más; resistencia al caos 12 % o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_3981240776",
+                      "value": {
+                        "min": 30
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_2704225257",
+                      "value": {
+                        "min": 30
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_124131830",
+                      "value": {
+                        "min": 1
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 30
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_energy_shield",
+                      "value": {
+                        "min": 40
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 12
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "accessory.amulet"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "explicit.stat_3981240776",
+                      "value": {
+                        "min": 15
+                      }
+                    },
+                    {
+                      "id": "explicit.stat_2704225257",
+                      "value": {
+                        "min": 15
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "accessory.amulet"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "boots",
+            "icon": "boots",
+            "title": "Botas de 30 %",
+            "why": "Más mapas por hora.",
+            "optional": false,
+            "asks": [
+              "velocidad de movimiento 30 % o más",
+              "100 de escudo en la pieza o más",
+              "al menos 1 de estas: resistencias elementales sumadas 25 % o más; resistencia al caos 12 % o más; vida 50 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_increased_movement_speed",
+                      "value": {
+                        "min": 30
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 25
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 12
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 50
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.boots"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 100
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_increased_movement_speed",
+                      "value": {
+                        "min": 25
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.boots"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 65
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "slot": "helmet",
+            "icon": "helmet",
+            "title": "Casco de escudo alto",
+            "why": "Compáralo con Desdén de Atziri (Atziri's Disdain).",
+            "optional": false,
+            "asks": [
+              "170 de escudo en la pieza o más",
+              "al menos 1 de estas: resistencias elementales sumadas 30 % o más; resistencia al caos 15 % o más; vida 60 o más"
+            ],
+            "query": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                },
+                {
+                  "type": "count",
+                  "value": {
+                    "min": 1
+                  },
+                  "filters": [
+                    {
+                      "id": "pseudo.pseudo_total_elemental_resistance",
+                      "value": {
+                        "min": 30
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_chaos_resistance",
+                      "value": {
+                        "min": 15
+                      }
+                    },
+                    {
+                      "id": "pseudo.pseudo_total_life",
+                      "value": {
+                        "min": 60
+                      }
+                    }
+                  ]
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.helmet"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 170
+                    }
+                  }
+                }
+              }
+            },
+            "wide": {
+              "status": {
+                "option": "securable"
+              },
+              "stats": [
+                {
+                  "type": "and",
+                  "filters": []
+                }
+              ],
+              "filters": {
+                "type_filters": {
+                  "filters": {
+                    "category": {
+                      "option": "armour.helmet"
+                    },
+                    "rarity": {
+                      "option": "nonunique"
+                    }
+                  }
+                },
+                "equipment_filters": {
+                  "filters": {
+                    "es": {
+                      "min": 110
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "uniques": [
+      {
+        "nameEs": "Pecado original",
+        "nameEn": "Original Sin",
+        "icon": "original-sin",
+        "slot": "Anillo",
+        "verdict": "Situacional",
+        "why": "Desde el 11 de diciembre fija en 0 la resistencia al caos de los enemigos en tu presencia. Para esta build puede no ser una mejora: Desesperación (Despair) y Vacío (Void) bajan esa resistencia, y con el 0 fijo se perdería (orden sin comprobar). Ayuda contra enemigos con resistencia positiva. No lo compres todavía.",
+        "when": "Solo tras probarlo",
+        "from": "m1",
+        "level": 20,
+        "buy": false,
+        "query": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Original Sin",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        },
+        "queryEs": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Pecado original",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        }
+      },
+      {
+        "nameEs": "Prisma de creencia",
+        "nameEn": "Prism of Belief",
+        "icon": "prism-of-belief",
+        "slot": "Joya (Diamante)",
+        "verdict": "Objetivo",
+        "why": "Diamante corrupto con +1 a +3 niveles a una gema al azar. Para Drenar esencia (Essence Drain) puede superar a una joya rara, según la tirada y el escudo que pierdas. No entra en la Filacteria cristalina (Crystalline Phylactery).",
+        "when": "Mapas",
+        "from": "m1",
+        "level": null,
+        "buy": true,
+        "query": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Prism of Belief",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        },
+        "queryEs": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Prisma de creencia",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        }
+      },
+      {
+        "nameEs": "Ramito de vida",
+        "nameEn": "Lifesprig",
+        "icon": "lifesprig",
+        "slot": "Varita",
+        "verdict": "Puente",
+        "why": "Varita barata con niveles a hechizos para la campaña. No confundir con la runa Legado de Ramito de vida (Legacy of Lifesprig), que el 10 de diciembre perdió su +2 a hechizos.",
+        "when": "Actos 1–2",
+        "from": "a1",
+        "level": 2,
+        "buy": true,
+        "query": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Lifesprig",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        },
+        "queryEs": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Ramito de vida",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        }
+      },
+      {
+        "nameEs": "Deseos del viajero",
+        "nameEn": "Wanderlust",
+        "icon": "wanderlust",
+        "slot": "Botas",
+        "verdict": "Puente",
+        "why": "Velocidad de movimiento pronto y barata. Cámbialas por botas raras con escudo y resistencias.",
+        "when": "Campaña",
+        "from": "a2",
+        "level": 11,
+        "buy": true,
+        "query": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Wanderlust",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        },
+        "queryEs": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Deseos del viajero",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        }
+      },
+      {
+        "nameEs": "Trenza de medianoche",
+        "nameEn": "Midnight Braid",
+        "icon": "midnight-braid",
+        "slot": "Cinturón",
+        "verdict": "Situacional",
+        "why": "En 1.0 es un cinturón de lino con +10–15 % a todas las resistencias elementales y Sobrecarga arcana (Arcane Surge) al usar frasco de maná.",
+        "when": "Campaña y primeros mapas",
+        "from": "a2",
+        "level": null,
+        "buy": true,
+        "query": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Midnight Braid",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        },
+        "queryEs": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Trenza de medianoche",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        }
+      },
+      {
+        "nameEs": "Desdén de Atziri",
+        "nameEn": "Atziri's Disdain",
+        "icon": "atziris-disdain",
+        "slot": "Casco",
+        "verdict": "Objetivo",
+        "why": "Escudo extra según la vida a cambio de más daño que atraviesa el escudo, que con Vida eterna (Eternal Life) no te baja la vida mientras quede escudo. En 0.5.5 lo llevaba el 68 % de los Liches con las tres gemas. Compáralo con un casco raro.",
+        "when": "Con Vida eterna activa",
+        "from": "a5",
+        "level": 40,
+        "buy": true,
+        "query": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Atziri's Disdain",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        },
+        "queryEs": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Desdén de Atziri",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        }
+      },
+      {
+        "nameEs": "Angustia fantasmal",
+        "nameEn": "Ghostwrithe",
+        "icon": "ghostwrithe",
+        "slot": "Pechera",
+        "verdict": "Con cuidado",
+        "why": "Convierte vida en escudo y da resistencia al caos, pero menos vida significa menos maná con Forma sin alma (Soulless Form).",
+        "when": "Puente de escudo",
+        "from": "a5",
+        "level": null,
+        "buy": true,
+        "query": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Ghostwrithe",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        },
+        "queryEs": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Angustia fantasmal",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        }
+      },
+      {
+        "nameEs": "Contra la oscuridad",
+        "nameEn": "Against the Darkness",
+        "icon": "against-the-darkness",
+        "slot": "Joya (Diamante perdido en el tiempo)",
+        "verdict": "Situacional",
+        "why": "Solo si la joya trae el modificador de Espíritu: cada notable asignada en su radio da +6–8 de Espíritu (Spirit) (antes +8–12) y el radio bajó un 30 % en 1.0. Solo compensa si te falta Espíritu para Presencia marchitante (Withering Presence): cuenta las notables del radio antes de comprarla.",
+        "when": "Si te falta Espíritu",
+        "from": "m2",
+        "level": null,
+        "buy": true,
+        "query": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Against the Darkness",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        },
+        "queryEs": {
+          "status": {
+            "option": "securable"
+          },
+          "name": "Contra la oscuridad",
+          "stats": [
+            {
+              "type": "and",
+              "filters": []
+            }
+          ]
+        }
       }
     ]
   }

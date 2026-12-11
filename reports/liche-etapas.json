@@ -1,0 +1,167 @@
+{
+  "reviewedOn": "2026-12-11",
+  "stages": [
+    {
+      "id": "a1",
+      "label": "Acto 1",
+      "area": "G1",
+      "levels": [1, 14],
+      "gems": "g1",
+      "tree": "s1",
+      "goal": "Poner en marcha Contagio (Contagion) y Drenar esencia (Essence Drain)",
+      "steps": [
+        "Recoge Contagio (Contagion) y Drenar esencia (Essence Drain) en cuanto aparezcan sus gemas.",
+        "Resistencia al frío antes del conde Geonor (Count Geonor).",
+        "No hace falta comprar nada: usa lo que caiga y guarda el Oro (Gold)."
+      ],
+      "market": "Aquí no se compra. Solo el Ramito de vida (Lifesprig) si te lo regalan o cuesta casi nada.",
+      "buy": []
+    },
+    {
+      "id": "a2",
+      "label": "Acto 2",
+      "area": "G2",
+      "levels": [15, 29],
+      "gems": "g2",
+      "tree": "s1",
+      "goal": "Primera ascensión: Forma sin alma (Soulless Form)",
+      "steps": [
+        "Haz la primera prueba y coge Forma sin alma (Soulless Form).",
+        "Usa tu primer Orbe de joyero menor (Lesser Jeweller's Orb) en Drenar esencia (Essence Drain).",
+        "Varita o báculo con niveles a hechizos en cuanto caiga uno."
+      ],
+      "market": "Compras opcionales: solo si el daño o la velocidad se te atascan.",
+      "buy": [
+        { "slot": "wand", "title": "Varita con niveles", "why": "El mayor salto de daño por muy poco.", "optional": true, "must": { "levels": 1 } },
+        { "slot": "staff", "title": "Báculo de +2", "why": "Alternativa a varita y foco durante la campaña.", "optional": true, "must": { "levels": 2 } },
+        { "slot": "boots", "title": "Botas rápidas", "why": "Moverte más rápido acorta la campaña.", "optional": true, "must": { "ms": 15 } }
+      ]
+    },
+    {
+      "id": "a3",
+      "label": "Acto 3",
+      "area": "G3",
+      "levels": [30, 41],
+      "gems": "g2",
+      "tree": "s2",
+      "goal": "Efigie oscura (Dark Effigy) y empezar a acumular escudo",
+      "steps": [
+        "Nivel 31 y 57 de Inteligencia: Efigie oscura (Dark Effigy) con Toque marchitante (Withering Touch).",
+        "Segunda ascensión: Vida eterna (Eternal Life) cuando tu escudo supere a tu vida.",
+        "Escudo de energía en pechera, casco y foco; no bases de vida."
+      ],
+      "market": "Primeras compras. Si el mercado aún no te deja comprar, hazlas al llegar al acto 4.",
+      "buy": [
+        { "slot": "wand", "title": "Varita de +2", "why": "El arma es lo que más daño da. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.", "must": { "levels": 2 }, "any": { "castSpeed": 13 } },
+        { "slot": "focus", "title": "Foco con escudo", "why": "Escudo y daño en la otra mano.", "es": 40, "any": { "allSpells": 1, "castSpeed": 13, "eleRes": 15 } },
+        { "slot": "chest", "title": "Pechera con escudo", "why": "La pieza que más escudo da.", "es": 90, "any": { "eleRes": 15, "life": 25 } },
+        { "slot": "boots", "title": "Botas rápidas", "why": "Velocidad antes que nada.", "must": { "ms": 20 }, "any": { "eleRes": 10, "life": 20, "esFlat": 15 } }
+      ]
+    },
+    {
+      "id": "a4",
+      "label": "Acto 4",
+      "area": "G4",
+      "levels": [42, 49],
+      "gems": "g3",
+      "tree": "s2",
+      "goal": "Abrir el comercio y renovar varita, foco y botas",
+      "steps": [
+        "Habla con Ange en Marca del Rey (Kingsmarch) para el Mercado de Divisas (Currency Exchange) y el comercio asíncrono (sin confirmar en 1.0).",
+        "Revisa resistencias: cambia primero la pieza que menos aporte.",
+        "Si ya tienes escudo por encima de la vida, asegúrate de llevar Vida eterna (Eternal Life)."
+      ],
+      "market": "Buen momento para gastar: varita, foco y botas te duran hasta mapas.",
+      "buy": [
+        { "slot": "wand", "title": "Varita de +2 más rápida", "why": "El mayor salto de daño. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.", "must": { "levels": 2 }, "any": { "castSpeed": 16 } },
+        { "slot": "focus", "title": "Foco con escudo", "why": "Daño y defensa en una pieza.", "es": 55, "any": { "allSpells": 1, "castSpeed": 16, "eleRes": 20 } },
+        { "slot": "boots", "title": "Botas rápidas con escudo", "why": "Velocidad y supervivencia.", "must": { "ms": 20 }, "es": 45, "any": { "eleRes": 15, "chaosRes": 8, "life": 25 } },
+        { "slot": "ring", "title": "Anillo de resistencias", "why": "La forma más barata de cerrar huecos.", "any": { "eleRes": 30, "chaosRes": 10, "life": 30 }, "count": 2 }
+      ]
+    },
+    {
+      "id": "a5",
+      "label": "Acto 5",
+      "area": "G5",
+      "levels": [50, 56],
+      "gems": "g3",
+      "tree": "s3",
+      "goal": "Defensa: Vida eterna y resistencias arriba",
+      "steps": [
+        "Entradas oscuras (Dark Entries) y Marchitamiento (Wither Away) en el árbol.",
+        "Compra por carencia: si mueres, pechera o anillos; si matas lento, varita o foco."
+      ],
+      "market": "Compra solo lo que te falte.",
+      "buy": [
+        { "slot": "chest", "title": "Pechera con mucho escudo", "why": "La base de la defensa.", "es": 180, "any": { "eleRes": 25, "chaosRes": 8, "life": 40 } },
+        { "slot": "ring", "title": "Anillo de resistencias", "why": "Acércate al 75 %.", "any": { "eleRes": 40, "chaosRes": 12, "life": 40 }, "count": 2 },
+        { "slot": "wand", "title": "Varita de +3", "why": "Si matas lento.", "optional": true, "must": { "levels": 3 }, "any": { "castSpeed": 16 } },
+        { "slot": "belt", "title": "Cinturón de vida y resistencias", "why": "Barato y tapa huecos.", "any": { "eleRes": 30, "life": 40, "chaosRes": 10 }, "count": 2 }
+      ]
+    },
+    {
+      "id": "a6",
+      "label": "Acto 6",
+      "area": "G6",
+      "levels": [57, 64],
+      "gems": "g3",
+      "tree": "s3",
+      "goal": "Llegar al Atlas con 75 % elemental y el caos fuera de negativo",
+      "steps": [
+        "Resistencias elementales al 75 % antes del Atlas.",
+        "Resistencia al caos en positivo.",
+        "A nivel 61 ya puedes usar Atuendo caótico (Havoc Raiment) y Tiara de magus (Magus Tiara)."
+      ],
+      "market": "Prepara los mapas: resistencias y escudo antes que daño.",
+      "buy": [
+        { "slot": "helmet", "title": "Casco con escudo", "why": "Escudo y resistencias.", "es": 100, "any": { "eleRes": 25, "chaosRes": 10, "life": 40 } },
+        { "slot": "gloves", "title": "Guantes con escudo", "why": "Tapan las resistencias que falten.", "es": 60, "any": { "eleRes": 25, "chaosRes": 10, "life": 40 } },
+        { "slot": "amulet", "title": "Amuleto de escudo y resistencias", "why": "Defensa barata.", "any": { "eleRes": 30, "esFlat": 40, "spirit": 30 } },
+        { "slot": "ring", "title": "Anillo con caos", "why": "Saca el caos del negativo.", "must": { "chaosRes": 12 }, "any": { "eleRes": 30, "life": 40 } }
+      ]
+    },
+    {
+      "id": "m1",
+      "label": "Primeros mapas",
+      "area": "Map",
+      "levels": [65, 79],
+      "gems": "g4",
+      "tree": "s4",
+      "goal": "Foco, varita y pechera buenos; no morir",
+      "steps": [
+        "Tercera ascensión: Filacteria cristalina (Crystalline Phylactery).",
+        "Tres mapas ordinarios del mismo grado sin morir antes de subir de grado.",
+        "Núcleo de alma de Tacati (Soul Core of Tacati) en las armaduras para la resistencia al caos.",
+        "Unge el amuleto con Peligro creciente (Growing Peril) cuando puedas."
+      ],
+      "market": "Orden de compra: foco, varita, pechera y, con Vida eterna, Desdén de Atziri (Atziri's Disdain).",
+      "buy": [
+        { "slot": "focus", "title": "Foco +1 con escudo alto", "why": "Mejora número 1: daño y defensa.", "must": { "allSpells": 1 }, "es": 90, "any": { "castSpeed": 16, "eleRes": 20 } },
+        { "slot": "wand", "title": "Varita de +3", "why": "Mejora número 2: el mayor salto de daño. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.", "must": { "levels": 3 }, "any": { "castSpeed": 19, "withered": 19 } },
+        { "slot": "chest", "title": "Pechera de escudo alto", "why": "Mejora número 3: la base de la defensa.", "es": 300, "any": { "eleRes": 25, "chaosRes": 10, "life": 50 } },
+        { "slot": "jewel", "title": "Joya para la ruta", "why": "La Filacteria cristalina duplica su efecto.", "any": { "chaosDmg": 8, "esPct": 12, "withered": 6, "spellDmg": 8, "castSpeed": 2 }, "count": 2 }
+      ]
+    },
+    {
+      "id": "m2",
+      "label": "Mapas altos",
+      "area": "Map",
+      "levels": [80, 100],
+      "gems": "g4",
+      "tree": "s5",
+      "goal": "Subir niveles de gema, escudo y Espíritu",
+      "steps": [
+        "Cuarta ascensión: Potenciación sobrenatural (Eldritch Empowerment) cuando tu recarga lo aguante.",
+        "Gema de Drenar esencia (Essence Drain) de nivel 21 o más y Orbe de joyero perfecto (Perfect Jeweller's Orb).",
+        "Los mapas que fallan al morir, solo con escudo estable y resistencias al máximo."
+      ],
+      "market": "Mejoras una a una. Compara siempre el escudo que pierdes con el daño que ganas.",
+      "buy": [
+        { "slot": "wand", "title": "Varita de +4", "why": "El tope barato de daño. Entre las baratas, elige la que traiga «más daño de hechizos»: el mercado aún no deja filtrarlo.", "must": { "levels": 4 }, "any": { "castSpeed": 19, "withered": 25 } },
+        { "slot": "amulet", "title": "Amuleto con Espíritu", "why": "Para Presencia marchitante (Withering Presence).", "must": { "spirit": 30 }, "any": { "allSpells": 1, "eleRes": 30, "esFlat": 40, "chaosRes": 12 } },
+        { "slot": "boots", "title": "Botas de 30 %", "why": "Más mapas por hora.", "must": { "ms": 30 }, "es": 100, "any": { "eleRes": 25, "chaosRes": 12, "life": 50 } },
+        { "slot": "helmet", "title": "Casco de escudo alto", "why": "Compáralo con Desdén de Atziri (Atziri's Disdain).", "es": 170, "any": { "eleRes": 30, "chaosRes": 15, "life": 60 } }
+      ]
+    }
+  ]
+}

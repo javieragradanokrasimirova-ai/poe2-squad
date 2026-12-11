@@ -107,7 +107,7 @@ export default function App() {
       <main id="contenido" className="wrap">
         {error && !data && <p className="error">No se pudieron cargar los datos ({error}).</p>}
         {!data && !error && <p className="loading">Cargando…</p>}
-        {data && view === "liche" && (data.guide ? <LichGuide guide={data.guide} /> : <p className="error">Falta la guía del Liche en los datos.</p>)}
+        {data && view === "liche" && (data.guide && data.route ? <LichGuide guide={data.guide} route={data.route} league={data.market.targetLaunchLeague} /> : <p className="error">Falta la guía del Liche en los datos.</p>)}
         {data && view === "comercio" && <TradeView data={data} />}
       </main>
       <footer>

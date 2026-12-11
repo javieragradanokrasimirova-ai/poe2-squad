@@ -29,8 +29,10 @@ export function useTree() {
 
 type Hover = { id: string; x: number; y: number } | null;
 
-export default function PassiveTree({ guide, tree, img }: { guide: Guide; tree: TreeData; img: HTMLImageElement | null }) {
-  const [stageIndex, setStageIndex] = useState(tree.route.length - 1);
+export default function PassiveTree({ guide, tree, img, stageId }: { guide: Guide; tree: TreeData; img: HTMLImageElement | null; stageId: string }) {
+  const wanted = Math.max(0, tree.route.findIndex((s) => s.id === stageId));
+  const [stageIndex, setStageIndex] = useState(wanted);
+  useEffect(() => setStageIndex(wanted), [wanted]);
   const [hover, setHover] = useState<Hover>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const canvas = useRef<TreeCanvasHandle>(null);

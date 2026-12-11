@@ -828,16 +828,21 @@
       "icon": "original-sin",
       "when": "Solo tras probarlo",
       "verdict": "Situacional",
-      "why": "Desde el 11 de diciembre fija en 0 la resistencia al caos de los enemigos en tu presencia. Para esta build puede no ser una mejora: Desesperación (Despair) y Vacío (Void) bajan esa resistencia, y con el 0 fijo se perdería (orden sin comprobar). Ayuda contra enemigos con resistencia positiva. No lo compres todavía."
+      "why": "Desde el 11 de diciembre fija en 0 la resistencia al caos de los enemigos en tu presencia. Para esta build puede no ser una mejora: Desesperación (Despair) y Vacío (Void) bajan esa resistencia, y con el 0 fijo se perdería (orden sin comprobar). Ayuda contra enemigos con resistencia positiva. No lo compres todavía.",
+      "level": 20,
+      "from": "m1",
+      "buy": false
     },
     {
-      "nameEs": "Prism of Belief",
+      "nameEs": "Prisma de creencia",
       "nameEn": "Prism of Belief",
       "slot": "Joya (Diamante)",
       "icon": "prism-of-belief",
       "when": "Mapas",
       "verdict": "Objetivo",
-      "why": "Diamante corrupto con +1 a +3 niveles a una gema al azar. Para Drenar esencia (Essence Drain) puede superar a una joya rara, según la tirada y el escudo que pierdas. No entra en la Filacteria cristalina (Crystalline Phylactery)."
+      "why": "Diamante corrupto con +1 a +3 niveles a una gema al azar. Para Drenar esencia (Essence Drain) puede superar a una joya rara, según la tirada y el escudo que pierdas. No entra en la Filacteria cristalina (Crystalline Phylactery).",
+      "level": null,
+      "from": "m1"
     },
     {
       "nameEs": "Ramito de vida",
@@ -846,7 +851,9 @@
       "icon": "lifesprig",
       "when": "Actos 1–2",
       "verdict": "Puente",
-      "why": "Varita barata con niveles a hechizos para la campaña. No confundir con la runa Legado de Ramito de vida (Legacy of Lifesprig), que el 10 de diciembre perdió su +2 a hechizos."
+      "why": "Varita barata con niveles a hechizos para la campaña. No confundir con la runa Legado de Ramito de vida (Legacy of Lifesprig), que el 10 de diciembre perdió su +2 a hechizos.",
+      "level": 2,
+      "from": "a1"
     },
     {
       "nameEs": "Deseos del viajero",
@@ -855,7 +862,9 @@
       "icon": "wanderlust",
       "when": "Campaña",
       "verdict": "Puente",
-      "why": "Velocidad de movimiento pronto y barata. Cámbialas por botas raras con escudo y resistencias."
+      "why": "Velocidad de movimiento pronto y barata. Cámbialas por botas raras con escudo y resistencias.",
+      "level": 11,
+      "from": "a2"
     },
     {
       "nameEs": "Trenza de medianoche",
@@ -864,7 +873,9 @@
       "icon": "midnight-braid",
       "when": "Campaña y primeros mapas",
       "verdict": "Situacional",
-      "why": "En 1.0 es un cinturón de lino con +10–15 % a todas las resistencias elementales y Sobrecarga arcana (Arcane Surge) al usar frasco de maná."
+      "why": "En 1.0 es un cinturón de lino con +10–15 % a todas las resistencias elementales y Sobrecarga arcana (Arcane Surge) al usar frasco de maná.",
+      "level": null,
+      "from": "a2"
     },
     {
       "nameEs": "Desdén de Atziri",
@@ -873,7 +884,9 @@
       "icon": "atziris-disdain",
       "when": "Con Vida eterna activa",
       "verdict": "Objetivo",
-      "why": "Escudo extra según la vida a cambio de más daño que atraviesa el escudo, que con Vida eterna (Eternal Life) no te baja la vida mientras quede escudo. En 0.5.5 lo llevaba el 68 % de los Liches con las tres gemas. Compáralo con un casco raro."
+      "why": "Escudo extra según la vida a cambio de más daño que atraviesa el escudo, que con Vida eterna (Eternal Life) no te baja la vida mientras quede escudo. En 0.5.5 lo llevaba el 68 % de los Liches con las tres gemas. Compáralo con un casco raro.",
+      "level": 40,
+      "from": "a5"
     },
     {
       "nameEs": "Angustia fantasmal",
@@ -882,7 +895,9 @@
       "icon": "ghostwrithe",
       "when": "Puente de escudo",
       "verdict": "Con cuidado",
-      "why": "Convierte vida en escudo y da resistencia al caos, pero menos vida significa menos maná con Forma sin alma (Soulless Form)."
+      "why": "Convierte vida en escudo y da resistencia al caos, pero menos vida significa menos maná con Forma sin alma (Soulless Form).",
+      "level": null,
+      "from": "a5"
     },
     {
       "nameEs": "Contra la oscuridad",
@@ -891,58 +906,9 @@
       "icon": "against-the-darkness",
       "when": "Si te falta Espíritu",
       "verdict": "Situacional",
-      "why": "Solo si la joya trae el modificador de Espíritu: cada notable asignada en su radio da +6–8 de Espíritu (Spirit) (antes +8–12) y el radio bajó un 30 % en 1.0. Solo compensa si te falta Espíritu para Presencia marchitante (Withering Presence): cuenta las notables del radio antes de comprarla."
-    }
-  ],
-  "campaign": [
-    {
-      "id": "c1",
-      "act": "Acto 1",
-      "levels": "1–12",
-      "goal": "Drenar esencia (Essence Drain) en el clic derecho",
-      "steps": [
-        "Recoge Contagio (Contagion) y Drenar esencia (Essence Drain) en cuanto aparezcan sus gemas.",
-        "Varita con +1 a hechizos de caos o a todos los hechizos.",
-        "Resistencia al frío antes del conde Geonor (Count Geonor)."
-      ],
-      "tree": "s1"
-    },
-    {
-      "id": "c2",
-      "act": "Actos 2–3",
-      "levels": "12–35",
-      "goal": "Primera ascensión y Efigie oscura (Dark Effigy)",
-      "steps": [
-        "Primera ascensión: Forma sin alma (Soulless Form).",
-        "Usa tu primer Orbe de joyero menor (Lesser Jeweller's Orb) en Drenar esencia.",
-        "Nivel 31 + 57 de Inteligencia: Efigie oscura (Dark Effigy) con Toque marchitante (Withering Touch).",
-        "Empieza a acumular escudo de energía en pechera, casco y foco."
-      ],
-      "tree": "s1–s2"
-    },
-    {
-      "id": "c3",
-      "act": "Acto 4",
-      "levels": "35–45",
-      "goal": "Comercio activo y varita + foco",
-      "steps": [
-        "Habla con Ange en Marca del Rey (Kingsmarch) para abrir el Mercado de Divisas (Currency Exchange) y el comercio asíncrono.",
-        "Busca un foco con escudo y +1 a hechizos.",
-        "Botas con 20–25 % de velocidad de movimiento."
-      ],
-      "tree": "s2"
-    },
-    {
-      "id": "c4",
-      "act": "Actos 5–6",
-      "levels": "45–62",
-      "goal": "Vida eterna y 75 % de resistencias",
-      "steps": [
-        "Segunda ascensión: Vida eterna (Eternal Life) cuando el escudo supere a la vida.",
-        "Entradas oscuras (Dark Entries) y Marchitamiento (Wither Away) en el árbol.",
-        "Resistencias elementales al 75 % y caos fuera de negativo antes del Atlas."
-      ],
-      "tree": "s3"
+      "why": "Solo si la joya trae el modificador de Espíritu: cada notable asignada en su radio da +6–8 de Espíritu (Spirit) (antes +8–12) y el radio bajó un 30 % en 1.0. Solo compensa si te falta Espíritu para Presencia marchitante (Withering Presence): cuenta las notables del radio antes de comprarla.",
+      "level": null,
+      "from": "m2"
     }
   ],
   "endgame": {

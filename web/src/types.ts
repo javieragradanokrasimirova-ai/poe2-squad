@@ -80,7 +80,6 @@ export type Guide = {
     flasks: string;
   };
   uniques: { nameEs: string; nameEn: string; slot: string; icon: string; when: string; verdict: string; why: string }[];
-  campaign: { id: string; act: string; levels: string; goal: string; steps: string[]; tree: string }[];
   endgame: { mapping: string[]; bossing: string[]; upgrades: { order: number; item: string; why: string }[] };
   patchFacts: {
     essenceDrainDps: { gemLevel: number; previous: number; patch1: number }[];
@@ -90,6 +89,25 @@ export type Guide = {
   sources: { label: string; url: string }[];
 };
 
+export type TradeQuery = { filters?: Record<string, unknown>; [key: string]: unknown };
+
+export type StageBuy = {
+  slot: string; icon: string; title: string; why: string; optional: boolean;
+  asks: string[]; query: TradeQuery; wide: TradeQuery;
+};
+
+export type Stage = {
+  id: string; label: string; area: string; levels: [number, number]; gems: string; tree: string;
+  goal: string; steps: string[]; market: string; buy: StageBuy[];
+};
+
+export type RouteUnique = {
+  nameEs: string; nameEn: string; icon: string; slot: string; verdict: string; why: string; when: string;
+  from: string; level: number | null; buy: boolean; query: TradeQuery; queryEs: TradeQuery;
+};
+
+export type Route = { reviewedOn: string; stages: Stage[]; uniques: RouteUnique[] };
+
 export type Dashboard = {
   generatedAt: string;
   market: { generatedAt: string; league: string; targetLaunchLeague: string; isPreLaunchFallback: boolean; rates: Rates };
@@ -98,6 +116,7 @@ export type Dashboard = {
   searches: { league: string; items: TradeSearch[] };
   alerts: Alert[];
   guide: Guide | null;
+  route: Route | null;
 };
 
 /** Compact passive tree produced by scripts/build_tree_data.py */

@@ -1,35 +1,38 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronRight, ExternalLink, FlaskConical, Footprints, MousePointer2, Shield, ShieldOff, Swords, Skull } from "lucide-react";
-import type { Guide } from "../types";
+import type { Guide, Route } from "../types";
+import { useRoute } from "../route";
+import StageRoute from "./StageRoute";
 import PassiveTree, { AscendancyTree, useTree } from "./PassiveTree";
 import { Bilingual, GameIcon, SectionHead, fmt } from "./ui";
 import { Hover } from "./ItemTooltip";
 
 export const GUIDE_SECTIONS = [
   ["resumen", "Resumen"],
+  ["etapa", "Tu etapa"],
   ["defensa", "Defensa"],
   ["arbol", "Árbol"],
   ["ascendencia", "Ascendencia"],
   ["gemas", "Gemas"],
   ["equipo", "Equipo"],
   ["unicos", "Únicos"],
-  ["campana", "Campaña"],
   ["mapas", "Mapas"],
   ["cambios", "Cambios 1.0"],
   ["faq", "Preguntas"],
 ] as const;
 
-export default function LichGuide({ guide }: { guide: Guide }) {
+export default function LichGuide({ guide, route, league }: { guide: Guide; route: Route; league: string }) {
+  const state = useRoute(route);
   return (
     <>
       <Hero guide={guide} />
+      <StageRoute route={route} state={state} league={league} />
       <Overview guide={guide} />
       <Defense guide={guide} />
-      <TreeSection guide={guide} />
-      <Gems guide={guide} />
+      <TreeSection guide={guide} stageId={state.viewed.tree} />
+      <Gems guide={guide} stageId={state.viewed.gems} />
       <Gear guide={guide} />
       <Uniques guide={guide} />
-      <Campaign guide={guide} />
       <Endgame guide={guide} />
       <PatchChanges guide={guide} />
       <Faq guide={guide} />
@@ -168,7 +171,7 @@ function Defense({ guide }: { guide: Guide }) {
   );
 }
 
-function TreeSection({ guide }: { guide: Guide }) {
+function TreeSection({ guide, stageId }: { guide: Guide; stageId: string }) {
   const { tree, img, error } = useTree();
   const t = guide.tree;
   return (
@@ -177,7 +180,7 @@ function TreeSection({ guide }: { guide: Guide }) {
         <SectionHead kicker="Árbol de pasivas 1.0" title="Tu ruta por etapas">
           Datos oficiales de GGG. Elige una etapa: en dorado brillante lo que asignas en ella, en dorado apagado lo que ya llevas y en discontinuo lo que viene después. Arrastra para moverte y usa la rueda para acercar.
         </SectionHead>
-        {tree ? <PassiveTree guide={guide} tree={tree} img={img} /> : <div className="panel loading">{error ? `No se pudo cargar el árbol (${error}).` : "Cargando el árbol 1.0…"}</div>}
+        {tree ? <PassiveTree guide={guide} tree={tree} img={img} stageId={stageId} /> : <div className="panel loading">{error ? `No se pudo cargar el árbol (${error}).` : "Cargando el árbol 1.0…"}</div>}
         <div className="grid g3" style={{ marginTop: 16 }}>
           <div className="panel panel-body">
             <p className="kicker" style={{ marginBottom: 10 }}>Cómo se reparte</p>
@@ -222,9 +225,10 @@ function TreeSection({ guide }: { guide: Guide }) {
   );
 }
 
-function Gems({ guide }: { guide: Guide }) {
+function Gems({ guide, stageId }: { guide: Guide; stageId: string }) {
   const stages = guide.gems.stages;
-  const [active, setActive] = useState(stages[stages.length - 1]?.id ?? "");
+  const [active, setActive] = useState(stageId);
+  useEffect(() => setActive(stageId), [stageId]);
   const stage = stages.find((s) => s.id === active) ?? stages[0];
   return (
     <section className="section" id="gemas">
@@ -331,27 +335,6 @@ function Uniques({ guide }: { guide: Guide }) {
               </div>
               <p className="muted" style={{ fontSize: "0.92rem" }}><Bilingual text={u.why} /></p>
             </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Campaign({ guide }: { guide: Guide }) {
-  return (
-    <section className="section" id="campana">
-      <SectionHead kicker="Campaña" title="Del Acto 1 a los mapas" />
-      <div className="timeline">
-        {guide.campaign.map((c) => (
-          <article className="panel framed act" key={c.id}>
-            <div className="act-head">
-              <h3>{c.act}</h3>
-              <span className="tag">Nivel {c.levels}</span>
-            </div>
-            <p className="goal"><Bilingual text={c.goal} /></p>
-            <ul className="list" style={{ fontSize: "0.94rem" }}>{c.steps.map((s) => <li key={s}><Bilingual text={s} /></li>)}</ul>
-            <a href="#arbol" className="btn ghost" style={{ marginTop: 14 }}>Árbol de esta etapa <ChevronRight size={14} /></a>
           </article>
         ))}
       </div>

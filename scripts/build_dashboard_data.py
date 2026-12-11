@@ -3,6 +3,7 @@
 from datetime import datetime
 
 from collect_market import DATA, ROOT, read_json, timestamp, utf8_console, write_json
+from stage_searches import build_stages
 
 DASHBOARD = ROOT / "web" / "public" / "data" / "dashboard.json"
 
@@ -70,6 +71,8 @@ def main():
         for item in (opportunities.get("momentumMovers") or [])[:24]
     ]
 
+    guide = optional_report("starter-1.0-verdict.json")
+
     dashboard = {
         "generatedAt": timestamp(),
         "market": {
@@ -83,7 +86,8 @@ def main():
             "items": [row for row in searches.get("searches", []) if row.get("pillar") in LICH_PILLARS],
         },
         "alerts": active_alerts(feed, now),
-        "guide": optional_report("starter-1.0-verdict.json"),
+        "guide": guide,
+        "route": build_stages(guide),
     }
     write_json(DASHBOARD, dashboard)
     print(DASHBOARD.relative_to(ROOT).as_posix())
