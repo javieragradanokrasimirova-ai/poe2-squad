@@ -1,0 +1,13 @@
+# Despliegue:  npx wrangler deploy            (desde esta carpeta)
+# Secreto:     npx wrangler secret put GH_TOKEN
+#   Token fino de GitHub, solo el repositorio poe2-squad, permiso Actions: lectura y escritura.
+name = "poe2-squad-cron"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+crons = ["*/20 * * * *"]
+
+[observability]
+enabled = true
