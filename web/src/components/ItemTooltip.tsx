@@ -85,7 +85,7 @@ export function Hover({ en, children, className, as: Tag = "span" }: { en: strin
 }
 
 const RARITY: Record<string, string> = {
-  unique: "unique", skill: "gem", support: "gem", passive: "passive", ascendancy: "passive", base: "base", currency: "base",
+  unique: "r-unique", skill: "r-gem", support: "r-gem", passive: "r-passive", ascendancy: "r-passive", base: "r-base", currency: "r-base",
 };
 
 function Line({ text }: { text: string }) {
@@ -121,7 +121,7 @@ function FloatingCard({ card, rect }: { card: TooltipCard; rect: DOMRect }) {
   return (
     <div
       ref={ref}
-      className={`item-card ${RARITY[card.category] ?? "base"}`}
+      className={`item-card ${RARITY[card.category] ?? "r-base"}`}
       style={pos ? { left: pos.left, top: pos.top } : { left: -9999, top: 0 }}
       role="tooltip"
     >
@@ -131,6 +131,12 @@ function FloatingCard({ card, rect }: { card: TooltipCard; rect: DOMRect }) {
         <small>{card.nameEn}{card.categoryLabelEs ? ` · ${card.categoryLabelEs}` : ""}</small>
       </header>
       <div className="ic-body">
+        {card.changes && card.changes.length > 0 && (
+          <div className="ic-changes">
+            <span className="label">Cambios 1.0 · mandan sobre los valores de abajo</span>
+            {card.changes.map((c, i) => <p key={i}>{c}</p>)}
+          </div>
+        )}
         {card.iconUrl && <img className="ic-art" src={card.iconUrl} alt="" />}
         {group(card.properties, "props")}
         {group(card.requirements, "reqs")}
@@ -139,14 +145,8 @@ function FloatingCard({ card, rect }: { card: TooltipCard; rect: DOMRect }) {
         {group(card.explicits, "mods")}
         {card.description && group([card.description], "desc")}
         {card.flavourEs && <p className="flavour">{card.flavourEs}</p>}
-        {card.changes && card.changes.length > 0 && (
-          <div className="ic-changes">
-            <span className="label">Cambios 1.0</span>
-            {card.changes.map((c, i) => <p key={i}>{c}</p>)}
-          </div>
-        )}
       </div>
-      <footer>PoE2DB · {card.slug.replace(/_/g, " ")}</footer>
+      <footer>Ficha de PoE2DB{card.changes?.length ? " · valores previos a los cambios 1.0" : ""}</footer>
     </div>
   );
 }

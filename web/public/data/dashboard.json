@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:47:05Z",
+  "generatedAt": "2026-12-11T08:56:21Z",
   "market": {
     "generatedAt": "2026-12-11T07:23:27Z",
     "league": "Standard",
@@ -1533,7 +1533,7 @@
           "nameEn": "Eldritch Empowerment",
           "when": "3.ª ascensión (inicio de mapas)",
           "effect": "Sacrificas el 5 % del escudo máximo al lanzar un hechizo; los hechizos que lo pagan infligen un 30 % más de daño. El sacrificio no interrumpe la recarga.",
-          "why": "El mayor salto de daño de la ascendencia. Con un escudo grande el coste es pequeño."
+          "why": "El mayor salto de daño de la ascendencia. Cada lanzamiento cuesta un 5 % del escudo máximo, sea cual sea su tamaño: necesitas que la recarga del escudo vaya por delante de tu ritmo de lanzamientos."
         },
         {
           "nodeId": "17788",
@@ -1557,7 +1557,7 @@
       "anoint": {
         "nameEs": "Peligro creciente",
         "nameEn": "Growing Peril",
-        "effect": "1 % más de daño de caos degenerativo por cada 1 % de resistencia al caos, hasta el límite.",
+        "effect": "1 % de daño de caos degenerativo aumentado por cada punto de resistencia al caos, hasta su límite. Es daño aumentado (aditivo), no un multiplicador «más».",
         "recipe": "Melancolía líquida potente (Potent Liquid Melancholy) + Sufrimiento líquido concentrado (Concentrated Liquid Suffering) + Desesperación líquida (Liquid Despair)",
         "when": "En el amuleto final, cuando tu resistencia al caos supere el 40 %."
       },
@@ -1736,7 +1736,7 @@
       ]
     },
     "gems": {
-      "rules": "Una gema de asistencia solo puede usarse una vez en todo el personaje. Los huecos de asistencia se abren con Orbes de joyero (Jeweller's Orbs): el primero siempre en Drenar esencia (Essence Drain).",
+      "rules": "Puedes repetir la misma asistencia en habilidades distintas; dentro de una habilidad no se combinan dos de la misma categoría. Los huecos de asistencia se abren con Orbes de joyero (Jeweller's Orbs): el primero siempre en Drenar esencia (Essence Drain).",
       "stages": [
         {
           "id": "g1",
@@ -1835,8 +1835,8 @@
               "icon": "essence-drain",
               "supports": [
                 {
-                  "es": "Aflicción veloz I",
-                  "en": "Swift Affliction I",
+                  "es": "Aflicción veloz II",
+                  "en": "Swift Affliction II",
                   "icon": "swift-affliction"
                 },
                 {
@@ -1896,8 +1896,8 @@
               "icon": "essence-drain",
               "supports": [
                 {
-                  "es": "Aflicción veloz I",
-                  "en": "Swift Affliction I",
+                  "es": "Aflicción veloz II",
+                  "en": "Swift Affliction II",
                   "icon": "swift-affliction"
                 },
                 {
@@ -1916,7 +1916,7 @@
                   "icon": "derange"
                 }
               ],
-              "note": "Enloquecer (Derange) en 1.0: 30 % más de daño degenerativo y paga el coste de maná también en escudo. Solo con más de 3.000 de escudo."
+              "note": "Enloquecer (Derange) en 1.0: 30 % más de daño degenerativo y paga el coste de maná también en escudo. Añádelo cuando el escudo cubra de sobra ese coste extra junto a Potenciación sobrenatural (Eldritch Empowerment) y Horizonte final (Event Horizon)."
             },
             {
               "skillEs": "Efigie oscura",

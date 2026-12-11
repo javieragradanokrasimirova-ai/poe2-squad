@@ -49,7 +49,7 @@ Ruta calculada sobre la [exportación oficial 1.0.0](https://github.com/grinding
 
 ## Gemas
 
-- **Drenar esencia (Essence Drain):** Aflicción veloz I (Swift Affliction I) → Acritud (Acrimony) → Lanzamiento calculado (Considered Casting) → Enloquecer (Derange) con más de 3.000 de escudo.
+- **Drenar esencia (Essence Drain):** Aflicción veloz I (Swift Affliction I), cambiada por la II (Swift Affliction II) en cuanto caiga (10 % menos de duración en vez de 20 %) → Acritud (Acrimony) → Lanzamiento calculado (Considered Casting) → Enloquecer (Derange) cuando el escudo cubra de sobra ese coste extra.
 - **Efigie oscura (Dark Effigy):** Toque marchitante (Withering Touch).
 - **Contagio (Contagion):** Área magnificada I (Magnified Area I) y Lanzamiento rápido I (Rapid Casting I).
 - Antes de la Efigie: Tormenta de huesos (Bonestorm) para jefes.

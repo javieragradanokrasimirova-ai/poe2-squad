@@ -132,7 +132,9 @@ function Searches({ items, league }: { items: TradeSearch[]; league: string }) {
         <p>{s.filtersSummary}{s.targetMaxPrice ? ` · tope ${s.targetMaxPrice}` : ""}</p>
         <p className="faint" style={{ fontSize: "0.84rem" }}><Bilingual text={s.why} /></p>
       </div>
-      <a className="btn ghost" href={s.url} target="_blank" rel="noreferrer">Buscar <ExternalLink size={13} /></a>
+      {s.availableInSelectedLeague === false
+        ? <span className="tag" title="Solo los ejemplares de la liga nueva tienen el cambio de 1.0">Desde el lanzamiento</span>
+        : <a className="btn ghost" href={s.url} target="_blank" rel="noreferrer">Buscar <ExternalLink size={13} /></a>}
     </div>
   );
   return (

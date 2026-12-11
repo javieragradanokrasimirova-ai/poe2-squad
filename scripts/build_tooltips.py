@@ -33,7 +33,7 @@ HEADERS = {"User-Agent": "PoE2-Squad/1.0 (personal non-commercial dashboard)"}
 SKIP = {"Move", "Life Flask", "Dodge Roll", "Jewel Socket"}
 # Extra entities the guide mentions in prose or that the trade view links to.
 EXTRA = ["Withered Wand", "Magus Tiara", "Havoc Raiment", "Sapphire", "Lapis Amulet", "Sapphire Ring",
-         "Amethyst Ring", "Chaos Bolt", "Withering Disintegration", "Eldritch Battery", "Chaos Inoculation",
+         "Amethyst Ring", "Chaos Bolt", "Withering Disintegration", "Swift Affliction II", "Eldritch Battery", "Chaos Inoculation",
          "Rupture the Soul", "Incessant Cacophony", "Legacy of Lifesprig"]
 
 
@@ -93,9 +93,20 @@ def fetch(slug, refresh):
 KEYWORD = re.compile(r"\{\{kw:[^|}]*\|([^}]*)\}\}")
 
 
+# PoE2DB dumps engine stat ids for some skills ("base is projectile [1]"); they are noise.
+INTERNAL = re.compile(r"^[a-z][a-z0-9 _+%.,'-]*\[[^\]]*\]$")
+
+
 def compact(card, name_en):
     strip = lambda text: KEYWORD.sub(r"\1", text) if isinstance(text, str) else text
-    lines = lambda key: [strip(line) for line in card.get(key) or []]
+
+    def lines(key):
+        out = []
+        for line in card.get(key) or []:
+            line = strip(line).strip()
+            if line and not INTERNAL.match(line) and line not in out:
+                out.append(line)
+        return out
     grants = card.get("grantsSkill")
     return {
         "slug": card["slug"],
@@ -133,6 +144,11 @@ def patch_changes(names):
             bucket.append(text)
 
     for line in PATCH_NOTES_FULL.read_text(encoding="utf-8").splitlines():
+        # Narrative form: "La pasiva notable Peligro creciente (Growing Peril), ... ahora otorga ..."
+        narrative = re.match(r"^- (?:\[[A-Z]+\]\s*)+(?:\(NUEVO\)\s*)?(.{0,90}?)\(([^()]+)\)[,:]? (.*\bahora\b.*)$", line)
+        if narrative and narrative.group(2).strip().lower() in wanted and not re.search(r"\): ", line[:140]):
+            add(narrative.group(2).strip().lower(), line[2:])
+            continue
         inline = re.match(r"^- (?:\[[A-Z]+\]\s*)+(?:\(NUEVO\)\s*)?[^:()\[\]]+\(([^()]+)\): (.+)$", line)
         if inline and inline.group(1).strip().lower() in wanted:
             add(inline.group(1).strip().lower(), inline.group(2))
