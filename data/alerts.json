@@ -3,6 +3,93 @@
   "schema": "Cada aviso: id único, urgency (alta|media|baja), category (mercado|crafting|build|liga), title, why, action, opcional items[{es,en}], tradeUrl, createdAt, expiresAt (ISO). Los avisos caducados no se muestran.",
   "alerts": [
     {
+      "id": "divine-rising-day1",
+      "urgency": "alta",
+      "category": "mercado",
+      "title": "El Orbe divino (Divine Orb) sube: no guardes exaltados de sobra",
+      "why": "Pasó de 26 a 44 exaltados en las primeras ocho horas (poe.ninja). Que siga subiendo no está garantizado.",
+      "action": "Lo que no vayas a gastar en mejoras, cámbialo a divinos en el Mercado de Divisas.",
+      "items": [
+        {
+          "es": "Orbe divino",
+          "en": "Divine Orb"
+        },
+        {
+          "es": "Orbe exaltado",
+          "en": "Exalted Orb"
+        }
+      ],
+      "tradeUrl": null,
+      "createdAt": "2026-12-12T08:30:00+01:00",
+      "expiresAt": "2026-12-12T23:59:00+01:00"
+    },
+    {
+      "id": "sell-campaign-stackables",
+      "urgency": "alta",
+      "category": "mercado",
+      "title": "Apilables de campaña que se pagan bien ahora",
+      "why": "Esencia de abrasión (Essence of Abrasion) 11,6 ex y mandíbulas 4,7 a 9,4 ex, subiendo. Anulación 4,5, joyero superior 5,4 y gema de asistencia de nivel 5 2,2 ex, bajando.",
+      "action": "Vende en el Mercado de Divisas lo que no uses, empezando por lo que baja.",
+      "items": [
+        {
+          "es": "Esencia de abrasión",
+          "en": "Essence of Abrasion"
+        },
+        {
+          "es": "Mandíbula preservada",
+          "en": "Preserved Jawbone"
+        },
+        {
+          "es": "Orbe de anulación",
+          "en": "Orb of Annulment"
+        },
+        {
+          "es": "Orbe de joyero superior",
+          "en": "Greater Jeweller's Orb"
+        }
+      ],
+      "tradeUrl": null,
+      "createdAt": "2026-12-12T08:30:00+01:00",
+      "expiresAt": "2026-12-12T23:59:00+01:00"
+    },
+    {
+      "id": "rare-uniques-day1",
+      "urgency": "media",
+      "category": "mercado",
+      "title": "Únicos que conviene tasar antes de soltarlos",
+      "why": "Pocos anuncios y precio alto el primer día: de 12 caos a 3 divinos pedidos. Son precios pedidos, no ventas.",
+      "action": "Si te cae uno, míralo en el mercado. Los únicos básicos de campaña rondan 1 caos.",
+      "items": [
+        {
+          "es": "El virtuosismo de Maligaro",
+          "en": "Maligaro's Virtuosity"
+        },
+        {
+          "es": "Pase de Berek",
+          "en": "Berek's Pass"
+        },
+        {
+          "es": "El legado del cobarde",
+          "en": "Coward's Legacy"
+        },
+        {
+          "es": "Ensoñación",
+          "en": "Reverie"
+        },
+        {
+          "es": "Pecado original",
+          "en": "Original Sin"
+        },
+        {
+          "es": "Astramentis",
+          "en": "Astramentis"
+        }
+      ],
+      "tradeUrl": null,
+      "createdAt": "2026-12-12T08:30:00+01:00",
+      "expiresAt": "2026-12-12T23:59:00+01:00"
+    },
+    {
       "id": "original-sin-rework",
       "urgency": "baja",
       "category": "mercado",
