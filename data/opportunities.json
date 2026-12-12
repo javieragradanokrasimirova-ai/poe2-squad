@@ -1,42 +1,17 @@
 {
-  "generatedAt": "2026-12-12T08:20:56Z",
+  "generatedAt": "2026-12-12T08:40:54Z",
   "league": "Conquerors of Wraeclast",
   "isPreLaunchFallback": false,
   "summary": {
     "pairsAnalyzed": 122,
-    "directSpreads": 96,
+    "directSpreads": 85,
     "triangularPaths": 20,
-    "momentumMovers": 29,
+    "momentumMovers": 30,
     "minPairVolumeDivine": 1,
     "minPairStockDivine": 0.25,
     "goldMethod": "Eficiencia orientativa según el margen, el valor por unidad y las órdenes. Los Divinos por hora y por 10.000 de Oro requieren comisiones y tiempos reales."
   },
   "directSpreads": [
-    {
-      "currencyOne": {
-        "id": "voranas-siege",
-        "name": "Vorana's Siege",
-        "category": "lineagesupportgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1ZvcmFuYXNTaWVnZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c3df9f3c9a/VoranasSiege.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Vorana's Siege / Divine Orb",
-      "directRate": 2.0,
-      "impliedRate": 0.32240429,
-      "directValueExalted": 93.05087029,
-      "impliedValueExalted": 15,
-      "divergencePct": 520.34,
-      "volumeExalted": 930.50870291,
-      "stockValue": 372.20348116,
-      "goldEfficiency": "Alta",
-      "score": 77.58,
-      "actionHint": "Compara una venta de Vorana's Siege por Divine Orb con el coste de recompra."
-    },
     {
       "currencyOne": {
         "id": "greater-essence-of-abrasion",
@@ -52,10 +27,10 @@
       },
       "pair": "Greater Essence of Abrasion / Exalted Orb",
       "directRate": 2.94337607,
-      "impliedRate": 6.03,
+      "impliedRate": 5.04,
       "directValueExalted": 2.94337607,
-      "impliedValueExalted": 6.03,
-      "divergencePct": -51.19,
+      "impliedValueExalted": 5.04,
+      "divergencePct": -41.6,
       "volumeExalted": 2755.0,
       "stockValue": 236.0,
       "goldEfficiency": "Alta",
@@ -77,215 +52,15 @@
       },
       "pair": "Divine Orb / Omen of Light",
       "directRate": 0.4,
-      "impliedRate": 0.51551729,
-      "directValueExalted": 36.1,
+      "impliedRate": 0.46834543,
+      "directValueExalted": 39.736,
       "impliedValueExalted": 46.52543514555617,
-      "divergencePct": -22.41,
+      "divergencePct": -14.59,
       "volumeExalted": 930.50870291,
       "stockValue": 596.10522175,
       "goldEfficiency": "Alta",
-      "score": 54.62,
+      "score": 42.89,
       "actionHint": "Compara una compra de Divine Orb con Omen of Light frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "perfect-jewellers-orb",
-        "name": "Perfect Jeweller's Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png"
-      },
-      "pair": "Chaos Orb / Perfect Jeweller's Orb",
-      "directRate": 0.04266667,
-      "impliedRate": 0.03625521,
-      "directValueExalted": 2.68074667,
-      "impliedValueExalted": 2.2779150197628457,
-      "divergencePct": 17.68,
-      "volumeExalted": 854.21813241,
-      "stockValue": 338.4291656,
-      "goldEfficiency": "Alta",
-      "score": 43.43,
-      "actionHint": "Compara una venta de Chaos Orb por Perfect Jeweller's Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "perfect-exalted-orb",
-        "name": "Perfect Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Exalted Orb / Perfect Exalted Orb",
-      "directRate": 0.03658537,
-      "impliedRate": 0.02437835,
-      "directValueExalted": 1.50073171,
-      "impliedValueExalted": 1,
-      "divergencePct": 50.07,
-      "volumeExalted": 164.0,
-      "stockValue": 240.0,
-      "goldEfficiency": "Media",
-      "score": 43.25,
-      "actionHint": "Compara una venta de Exalted Orb por Perfect Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "perfect-jewellers-orb",
-        "name": "Perfect Jeweller's Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png"
-      },
-      "pair": "Exalted Orb / Perfect Jeweller's Orb",
-      "directRate": 0.01805897,
-      "impliedRate": 0.01591596,
-      "directValueExalted": 1.13464496,
-      "impliedValueExalted": 1,
-      "divergencePct": 13.46,
-      "volumeExalted": 8140.0,
-      "stockValue": 752.0,
-      "goldEfficiency": "Alta",
-      "score": 42.94,
-      "actionHint": "Compara una venta de Exalted Orb por Perfect Jeweller's Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "preserved-cranium",
-        "name": "Preserved Cranium",
-        "category": "abyss",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkQ3Jhbml1bSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/791fdae503/PreservedCranium.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Preserved Cranium / Exalted Orb",
-      "directRate": 6.29268293,
-      "impliedRate": 11.0,
-      "directValueExalted": 6.29268293,
-      "impliedValueExalted": 11,
-      "divergencePct": -42.79,
-      "volumeExalted": 258.0,
-      "stockValue": 113.0,
-      "goldEfficiency": "Media",
-      "score": 41.91,
-      "actionHint": "Compara una compra de Preserved Cranium con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "concentrated-liquid-fear",
-        "name": "Concentrated Liquid Fear",
-        "category": "delirium",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkRmVhciIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2c3300fcdf/ConcentratedDistilledFear.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Concentrated Liquid Fear / Exalted Orb",
-      "directRate": 14.14285714,
-      "impliedRate": 10.0,
-      "directValueExalted": 14.14285714,
-      "impliedValueExalted": 10,
-      "divergencePct": 41.43,
-      "volumeExalted": 99.0,
-      "stockValue": 99.0,
-      "goldEfficiency": "Media",
-      "score": 41.47,
-      "actionHint": "Compara una venta de Concentrated Liquid Fear por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "lesser-jewellers-orb",
-        "name": "Lesser Jeweller's Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b0b9a43ed8/CurrencyRerollSocketNumbers01.png"
-      },
-      "pair": "Exalted Orb / Lesser Jeweller's Orb",
-      "directRate": 3.27663934,
-      "impliedRate": 1.99560966,
-      "directValueExalted": 1.64192398,
-      "impliedValueExalted": 1,
-      "divergencePct": 64.19,
-      "volumeExalted": 976.0,
-      "stockValue": 98.0,
-      "goldEfficiency": "Media",
-      "score": 41.44,
-      "actionHint": "Compara una venta de Exalted Orb por Lesser Jeweller's Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "omen-of-abyssal-echoes",
-        "name": "Omen of Abyssal Echoes",
-        "category": "ritual",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NSZXJvbGxPcHRpb25zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9690f99016/OmenOnAbyssRerollOptions.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Omen of Abyssal Echoes / Exalted Orb",
-      "directRate": 35.52083333,
-      "impliedRate": 30.33,
-      "directValueExalted": 35.52083333,
-      "impliedValueExalted": 30.33,
-      "divergencePct": 17.11,
-      "volumeExalted": 1705.0,
-      "stockValue": 284.90575536,
-      "goldEfficiency": "Alta",
-      "score": 41.38,
-      "actionHint": "Compara una venta de Omen of Abyssal Echoes por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "voranas-siege",
-        "name": "Vorana's Siege",
-        "category": "lineagesupportgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1ZvcmFuYXNTaWVnZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c3df9f3c9a/VoranasSiege.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Vorana's Siege / Exalted Orb",
-      "directRate": 100.0,
-      "impliedRate": 15.0,
-      "directValueExalted": 100.0,
-      "impliedValueExalted": 15,
-      "divergencePct": 566.67,
-      "volumeExalted": 200.0,
-      "stockValue": 94.20905858,
-      "goldEfficiency": "Media",
-      "score": 41.31,
-      "actionHint": "Compara una venta de Vorana's Siege por Exalted Orb con el coste de recompra."
     },
     {
       "currencyOne": {
@@ -302,10 +77,10 @@
       },
       "pair": "Uncut Skill Gem (Level 20) / Divine Orb",
       "directRate": 1.0,
-      "impliedRate": 0.25792343,
+      "impliedRate": 0.4584589,
       "directValueExalted": 46.52543515,
-      "impliedValueExalted": 12,
-      "divergencePct": 287.71,
+      "impliedValueExalted": 21.33,
+      "divergencePct": 118.12,
       "volumeExalted": 93.05087029,
       "stockValue": 139.57630544,
       "goldEfficiency": "Media",
@@ -327,115 +102,15 @@
       },
       "pair": "Omen of Light / Exalted Orb",
       "directRate": 31.5,
-      "impliedRate": 90.25,
+      "impliedRate": 99.34,
       "directValueExalted": 31.5,
-      "impliedValueExalted": 90.25,
-      "divergencePct": -65.1,
+      "impliedValueExalted": 99.34,
+      "divergencePct": -68.29,
       "volumeExalted": 63.0,
       "stockValue": 198.70174058,
       "goldEfficiency": "Media",
       "score": 40.11,
       "actionHint": "Compara una compra de Omen of Light con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "perfect-essence-of-sorcery",
-        "name": "Perfect Essence of Sorcery",
-        "category": "essences",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9DYXN0ZXJFc3NlbmNlUGVyZmVjdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5aa3698010/CasterEssencePerfect.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Perfect Essence of Sorcery / Exalted Orb",
-      "directRate": 14.33333333,
-      "impliedRate": 10.5,
-      "directValueExalted": 14.33333333,
-      "impliedValueExalted": 10.5,
-      "divergencePct": 36.51,
-      "volumeExalted": 387.0,
-      "stockValue": 139.0,
-      "goldEfficiency": "Media",
-      "score": 39.5,
-      "actionHint": "Compara una venta de Perfect Essence of Sorcery por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "greater-essence-of-opulence",
-        "name": "Greater Essence of Opulence",
-        "category": "essences",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyUmFyaXR5UmVzaXN0YW5jZUVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/dfc7c22676/GreaterRarityResistanceEssence.png"
-      },
-      "pair": "Exalted Orb / Greater Essence of Opulence",
-      "directRate": 0.31010453,
-      "impliedRate": 0.22026432,
-      "directValueExalted": 1.40787456,
-      "impliedValueExalted": 1,
-      "divergencePct": 40.79,
-      "volumeExalted": 287.0,
-      "stockValue": 45.0,
-      "goldEfficiency": "Media",
-      "score": 39.25,
-      "actionHint": "Compara una venta de Exalted Orb por Greater Essence of Opulence con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "greater-iron-rune",
-        "name": "Greater Iron Rune",
-        "category": "runes",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5fdc6a72ed/EnhanceRuneTier2.png"
-      },
-      "currencyTwo": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "pair": "Greater Iron Rune / Chaos Orb",
-      "directRate": 2.54117647,
-      "impliedRate": 1.83062141,
-      "directValueExalted": 5.78858405,
-      "impliedValueExalted": 4.17,
-      "divergencePct": 38.81,
-      "volumeExalted": 492.02964427,
-      "stockValue": 63.78162055,
-      "goldEfficiency": "Media",
-      "score": 39.08,
-      "actionHint": "Compara una venta de Greater Iron Rune por Chaos Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "uncut-skill-gem-7",
-        "name": "Uncut Skill Gem (Level 7)",
-        "category": "uncutgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Uncut Skill Gem (Level 7) / Exalted Orb",
-      "directRate": 1.0,
-      "impliedRate": 1.9,
-      "directValueExalted": 1.0,
-      "impliedValueExalted": 1.9,
-      "divergencePct": -47.37,
-      "volumeExalted": 79.0,
-      "stockValue": 39.0,
-      "goldEfficiency": "Media",
-      "score": 38.92,
-      "actionHint": "Compara una compra de Uncut Skill Gem (Level 7) con Exalted Orb frente a otras cotizaciones."
     },
     {
       "currencyOne": {
@@ -452,40 +127,15 @@
       },
       "pair": "Ancient Collarbone / Exalted Orb",
       "directRate": 70.0,
-      "impliedRate": 41.02,
+      "impliedRate": 43.11,
       "directValueExalted": 70.0,
-      "impliedValueExalted": 41.02,
-      "divergencePct": 70.65,
+      "impliedValueExalted": 43.11,
+      "divergencePct": 62.38,
       "volumeExalted": 70.0,
       "stockValue": 39.0,
       "goldEfficiency": "Media",
       "score": 38.92,
       "actionHint": "Compara una venta de Ancient Collarbone por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "romiras-requital",
-        "name": "Romira's Requital",
-        "category": "lineagesupportgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VSb21pcmEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/62c07d95f0/LineageRomira.png"
-      },
-      "pair": "Exalted Orb / Romira's Requital",
-      "directRate": 0.26373626,
-      "impliedRate": 0.6993007,
-      "directValueExalted": 0.37714286,
-      "impliedValueExalted": 1,
-      "divergencePct": -62.29,
-      "volumeExalted": 91.0,
-      "stockValue": 37.0,
-      "goldEfficiency": "Media",
-      "score": 38.81,
-      "actionHint": "Compara una compra de Exalted Orb con Romira's Requital frente a otras cotizaciones."
     },
     {
       "currencyOne": {
@@ -502,40 +152,15 @@
       },
       "pair": "Ahn's Citadel / Divine Orb",
       "directRate": 1.0,
-      "impliedRate": 0.32240429,
+      "impliedRate": 0.46576673,
       "directValueExalted": 46.52543515,
-      "impliedValueExalted": 15,
-      "divergencePct": 210.17,
+      "impliedValueExalted": 21.67,
+      "divergencePct": 114.7,
       "volumeExalted": 93.05087029,
       "stockValue": 35.61017406,
       "goldEfficiency": "Media",
       "score": 38.73,
       "actionHint": "Compara una venta de Ahn's Citadel por Divine Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "uncut-skill-gem-19",
-        "name": "Uncut Skill Gem (Level 19)",
-        "category": "uncutgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png"
-      },
-      "pair": "Exalted Orb / Uncut Skill Gem (Level 19)",
-      "directRate": 0.3125,
-      "impliedRate": 0.20533881,
-      "directValueExalted": 1.521875,
-      "impliedValueExalted": 1,
-      "divergencePct": 52.19,
-      "volumeExalted": 96.0,
-      "stockValue": 30.0,
-      "goldEfficiency": "Media",
-      "score": 38.39,
-      "actionHint": "Compara una venta de Exalted Orb por Uncut Skill Gem (Level 19) con el coste de recompra."
     },
     {
       "currencyOne": {
@@ -564,6 +189,181 @@
     },
     {
       "currencyOne": {
+        "id": "uncut-skill-gem-7",
+        "name": "Uncut Skill Gem (Level 7)",
+        "category": "uncutgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Uncut Skill Gem (Level 7) / Exalted Orb",
+      "directRate": 1.0,
+      "impliedRate": 1.63,
+      "directValueExalted": 1.0,
+      "impliedValueExalted": 1.63,
+      "divergencePct": -38.65,
+      "volumeExalted": 79.0,
+      "stockValue": 39.0,
+      "goldEfficiency": "Media",
+      "score": 37.71,
+      "actionHint": "Compara una compra de Uncut Skill Gem (Level 7) con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "greater-iron-rune",
+        "name": "Greater Iron Rune",
+        "category": "runes",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5fdc6a72ed/EnhanceRuneTier2.png"
+      },
+      "currencyTwo": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "pair": "Greater Iron Rune / Chaos Orb",
+      "directRate": 2.54117647,
+      "impliedRate": 1.90086108,
+      "directValueExalted": 5.78858405,
+      "impliedValueExalted": 4.33,
+      "divergencePct": 33.69,
+      "volumeExalted": 492.02964427,
+      "stockValue": 63.78162055,
+      "goldEfficiency": "Media",
+      "score": 34.46,
+      "actionHint": "Compara una venta de Greater Iron Rune por Chaos Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "perfect-jewellers-orb",
+        "name": "Perfect Jeweller's Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png"
+      },
+      "pair": "Chaos Orb / Perfect Jeweller's Orb",
+      "directRate": 0.04266667,
+      "impliedRate": 0.03825857,
+      "directValueExalted": 2.54037333,
+      "impliedValueExalted": 2.2779150197628457,
+      "divergencePct": 11.52,
+      "volumeExalted": 854.21813241,
+      "stockValue": 338.4291656,
+      "goldEfficiency": "Alta",
+      "score": 34.19,
+      "actionHint": "Compara una venta de Chaos Orb por Perfect Jeweller's Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "currencyTwo": {
+        "id": "rakiatas-flow",
+        "name": "Rakiata's Flow",
+        "category": "lineagesupportgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1Jha2lhdGEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/20a70b7bd3/Rakiata.png"
+      },
+      "pair": "Divine Orb / Rakiata's Flow",
+      "directRate": 0.09090909,
+      "impliedRate": 0.09811353,
+      "directValueExalted": 43.10909091,
+      "impliedValueExalted": 46.52543514555617,
+      "divergencePct": -7.34,
+      "volumeExalted": 1023.5595732,
+      "stockValue": 790.93239747,
+      "goldEfficiency": "Alta",
+      "score": 34.14,
+      "actionHint": "Compara una compra de Divine Orb con Rakiata's Flow frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "perfect-jewellers-orb",
+        "name": "Perfect Jeweller's Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png"
+      },
+      "pair": "Exalted Orb / Perfect Jeweller's Orb",
+      "directRate": 0.01805897,
+      "impliedRate": 0.01679543,
+      "directValueExalted": 1.07523096,
+      "impliedValueExalted": 1,
+      "divergencePct": 7.52,
+      "volumeExalted": 8140.0,
+      "stockValue": 752.0,
+      "goldEfficiency": "Alta",
+      "score": 34.03,
+      "actionHint": "Compara una venta de Exalted Orb por Perfect Jeweller's Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "currencyTwo": {
+        "id": "omen-of-abyssal-echoes",
+        "name": "Omen of Abyssal Echoes",
+        "category": "ritual",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NSZXJvbGxPcHRpb25zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9690f99016/OmenOnAbyssRerollOptions.png"
+      },
+      "pair": "Divine Orb / Omen of Abyssal Echoes",
+      "directRate": 1.0,
+      "impliedRate": 1.41414696,
+      "directValueExalted": 32.9,
+      "impliedValueExalted": 46.52543514555617,
+      "divergencePct": -29.29,
+      "volumeExalted": 93.05087029,
+      "stockValue": 71.22643884,
+      "goldEfficiency": "Media",
+      "score": 30.81,
+      "actionHint": "Compara una compra de Divine Orb con Omen of Abyssal Echoes frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "preserved-cranium",
+        "name": "Preserved Cranium",
+        "category": "abyss",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkQ3Jhbml1bSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/791fdae503/PreservedCranium.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Preserved Cranium / Exalted Orb",
+      "directRate": 6.29268293,
+      "impliedRate": 8.67,
+      "directValueExalted": 6.29268293,
+      "impliedValueExalted": 8.67,
+      "divergencePct": -27.42,
+      "volumeExalted": 258.0,
+      "stockValue": 113.0,
+      "goldEfficiency": "Media",
+      "score": 30.59,
+      "actionHint": "Compara una compra de Preserved Cranium con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
         "id": "greater-essence-of-enhancement",
         "name": "Greater Essence of Enhancement",
         "category": "essences",
@@ -577,14 +377,14 @@
       },
       "pair": "Greater Essence of Enhancement / Exalted Orb",
       "directRate": 1.88797814,
-      "impliedRate": 3.08,
+      "impliedRate": 2.69,
       "directValueExalted": 1.88797814,
-      "impliedValueExalted": 3.08,
-      "divergencePct": -38.7,
+      "impliedValueExalted": 2.69,
+      "divergencePct": -29.81,
       "volumeExalted": 691.0,
       "stockValue": 45.0,
       "goldEfficiency": "Media",
-      "score": 38.08,
+      "score": 30.08,
       "actionHint": "Compara una compra de Greater Essence of Enhancement con Exalted Orb frente a otras cotizaciones."
     },
     {
@@ -602,115 +402,90 @@
       },
       "pair": "Primate Idol / Exalted Orb",
       "directRate": 7.2173913,
-      "impliedRate": 4.86,
+      "impliedRate": 5.51,
       "directValueExalted": 7.2173913,
-      "impliedValueExalted": 4.86,
-      "divergencePct": 48.51,
+      "impliedValueExalted": 5.51,
+      "divergencePct": 30.99,
       "volumeExalted": 166.0,
       "stockValue": 24.0,
       "goldEfficiency": "Media",
-      "score": 38.0,
+      "score": 29.89,
       "actionHint": "Compara una venta de Primate Idol por Exalted Orb con el coste de recompra."
     },
     {
       "currencyOne": {
-        "id": "greater-orb-of-augmentation",
-        "name": "Greater Orb of Augmentation",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Greater Orb of Augmentation / Exalted Orb",
-      "directRate": 0.26656151,
-      "impliedRate": 0.4744,
-      "directValueExalted": 0.26656151,
-      "impliedValueExalted": 0.4744,
-      "divergencePct": -43.81,
-      "volumeExalted": 169.0,
-      "stockValue": 20.0,
-      "goldEfficiency": "Media",
-      "score": 37.72,
-      "actionHint": "Compara una compra de Greater Orb of Augmentation con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "lesser-jewellers-orb",
-        "name": "Lesser Jeweller's Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b0b9a43ed8/CurrencyRerollSocketNumbers01.png"
-      },
-      "pair": "Chaos Orb / Lesser Jeweller's Orb",
-      "directRate": 2.12280702,
-      "impliedRate": 4.54582922,
-      "directValueExalted": 1.0637386,
-      "impliedValueExalted": 2.2779150197628457,
-      "divergencePct": -53.3,
-      "volumeExalted": 129.84115613,
-      "stockValue": 15.94540514,
-      "goldEfficiency": "Media",
-      "score": 37.41,
-      "actionHint": "Compara una compra de Chaos Orb con Lesser Jeweller's Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "doedres-undoing",
-        "name": "Doedre's Undoing",
+        "id": "voranas-siege",
+        "name": "Vorana's Siege",
         "category": "lineagesupportgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VEb2VkcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/83dad35313/LineageDoedre.png"
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1ZvcmFuYXNTaWVnZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c3df9f3c9a/VoranasSiege.png"
       },
       "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Doedre's Undoing / Exalted Orb",
-      "directRate": 40.33333333,
-      "impliedRate": 61.54,
-      "directValueExalted": 40.33333333,
-      "impliedValueExalted": 61.54,
-      "divergencePct": -34.46,
-      "volumeExalted": 121.0,
-      "stockValue": 89.67336021,
-      "goldEfficiency": "Media",
-      "score": 36.17,
-      "actionHint": "Compara una compra de Doedre's Undoing con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
         "id": "divine",
         "name": "Divine Orb",
         "category": "currency",
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
       },
-      "currencyTwo": {
+      "pair": "Vorana's Siege / Divine Orb",
+      "directRate": 2.0,
+      "impliedRate": 1.85317987,
+      "directValueExalted": 93.05087029,
+      "impliedValueExalted": 86.22,
+      "divergencePct": 7.92,
+      "volumeExalted": 930.50870291,
+      "stockValue": 372.20348116,
+      "goldEfficiency": "Alta",
+      "score": 29.46,
+      "actionHint": "Compara una venta de Vorana's Siege por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
         "id": "omen-of-abyssal-echoes",
         "name": "Omen of Abyssal Echoes",
         "category": "ritual",
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NSZXJvbGxPcHRpb25zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9690f99016/OmenOnAbyssRerollOptions.png"
       },
-      "pair": "Divine Orb / Omen of Abyssal Echoes",
-      "directRate": 1.0,
-      "impliedRate": 1.53397412,
-      "directValueExalted": 30.33,
-      "impliedValueExalted": 46.52543514555617,
-      "divergencePct": -34.81,
-      "volumeExalted": 93.05087029,
-      "stockValue": 71.22643884,
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Omen of Abyssal Echoes / Exalted Orb",
+      "directRate": 35.52083333,
+      "impliedRate": 32.9,
+      "directValueExalted": 35.52083333,
+      "impliedValueExalted": 32.9,
+      "divergencePct": 7.97,
+      "volumeExalted": 1705.0,
+      "stockValue": 284.90575536,
+      "goldEfficiency": "Alta",
+      "score": 27.66,
+      "actionHint": "Compara una venta de Omen of Abyssal Echoes por Exalted Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "perfect-essence-of-sorcery",
+        "name": "Perfect Essence of Sorcery",
+        "category": "essences",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9DYXN0ZXJFc3NlbmNlUGVyZmVjdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5aa3698010/CasterEssencePerfect.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Perfect Essence of Sorcery / Exalted Orb",
+      "directRate": 14.33333333,
+      "impliedRate": 11.75,
+      "directValueExalted": 14.33333333,
+      "impliedValueExalted": 11.75,
+      "divergencePct": 21.99,
+      "volumeExalted": 387.0,
+      "stockValue": 139.0,
       "goldEfficiency": "Media",
-      "score": 35.79,
-      "actionHint": "Compara una compra de Divine Orb con Omen of Abyssal Echoes frente a otras cotizaciones."
+      "score": 26.43,
+      "actionHint": "Compara una venta de Perfect Essence of Sorcery por Exalted Orb con el coste de recompra."
     },
     {
       "currencyOne": {
@@ -727,15 +502,65 @@
       },
       "pair": "Uncut Support Gem (Level 4) / Exalted Orb",
       "directRate": 1.49559471,
-      "impliedRate": 1.13,
+      "impliedRate": 1.22,
       "directValueExalted": 1.49559471,
-      "impliedValueExalted": 1.13,
-      "divergencePct": 32.35,
+      "impliedValueExalted": 1.22,
+      "divergencePct": 22.59,
       "volumeExalted": 1358.0,
       "stockValue": 109.0,
       "goldEfficiency": "Media",
-      "score": 34.91,
+      "score": 26.12,
       "actionHint": "Compara una venta de Uncut Support Gem (Level 4) por Exalted Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "greater-essence-of-opulence",
+        "name": "Greater Essence of Opulence",
+        "category": "essences",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyUmFyaXR5UmVzaXN0YW5jZUVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/dfc7c22676/GreaterRarityResistanceEssence.png"
+      },
+      "pair": "Exalted Orb / Greater Essence of Opulence",
+      "directRate": 0.31010453,
+      "impliedRate": 0.24752475,
+      "directValueExalted": 1.2528223,
+      "impliedValueExalted": 1,
+      "divergencePct": 25.28,
+      "volumeExalted": 287.0,
+      "stockValue": 45.0,
+      "goldEfficiency": "Media",
+      "score": 26.0,
+      "actionHint": "Compara una venta de Exalted Orb por Greater Essence of Opulence con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "doedres-undoing",
+        "name": "Doedre's Undoing",
+        "category": "lineagesupportgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VEb2VkcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/83dad35313/LineageDoedre.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Doedre's Undoing / Exalted Orb",
+      "directRate": 40.33333333,
+      "impliedRate": 52.35,
+      "directValueExalted": 40.33333333,
+      "impliedValueExalted": 52.35,
+      "divergencePct": -22.95,
+      "volumeExalted": 121.0,
+      "stockValue": 89.67336021,
+      "goldEfficiency": "Media",
+      "score": 25.81,
+      "actionHint": "Compara una compra de Doedre's Undoing con Exalted Orb frente a otras cotizaciones."
     },
     {
       "currencyOne": {
@@ -752,14 +577,14 @@
       },
       "pair": "Uncut Support Gem (Level 3) / Exalted Orb",
       "directRate": 1.36040609,
-      "impliedRate": 1.09,
+      "impliedRate": 1.15,
       "directValueExalted": 1.36040609,
-      "impliedValueExalted": 1.09,
-      "divergencePct": 24.81,
+      "impliedValueExalted": 1.15,
+      "divergencePct": 18.3,
       "volumeExalted": 804.0,
       "stockValue": 219.0,
       "goldEfficiency": "Media",
-      "score": 30.69,
+      "score": 24.83,
       "actionHint": "Compara una venta de Uncut Support Gem (Level 3) por Exalted Orb con el coste de recompra."
     },
     {
@@ -777,115 +602,15 @@
       },
       "pair": "Uncut Spirit Gem (Level 8) / Exalted Orb",
       "directRate": 5.58823529,
-      "impliedRate": 4.3,
+      "impliedRate": 4.54,
       "directValueExalted": 5.58823529,
-      "impliedValueExalted": 4.3,
-      "divergencePct": 29.96,
+      "impliedValueExalted": 4.54,
+      "divergencePct": 23.09,
       "volumeExalted": 95.0,
       "stockValue": 46.27184892,
       "goldEfficiency": "Media",
-      "score": 30.28,
+      "score": 24.09,
       "actionHint": "Compara una venta de Uncut Spirit Gem (Level 8) por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "uncut-skill-gem-18",
-        "name": "Uncut Skill Gem (Level 18)",
-        "category": "uncutgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Uncut Skill Gem (Level 18) / Exalted Orb",
-      "directRate": 4.89361702,
-      "impliedRate": 3.76,
-      "directValueExalted": 4.89361702,
-      "impliedValueExalted": 3.76,
-      "divergencePct": 30.15,
-      "volumeExalted": 230.0,
-      "stockValue": 35.0,
-      "goldEfficiency": "Media",
-      "score": 29.83,
-      "actionHint": "Compara una venta de Uncut Skill Gem (Level 18) por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "greater-essence-of-ruin",
-        "name": "Greater Essence of Ruin",
-        "category": "essences",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyQ2hhb3NFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5c71ec7418/GreaterChaosEssence.png"
-      },
-      "pair": "Exalted Orb / Greater Essence of Ruin",
-      "directRate": 0.58646617,
-      "impliedRate": 0.44642857,
-      "directValueExalted": 1.31368421,
-      "impliedValueExalted": 1,
-      "divergencePct": 31.37,
-      "volumeExalted": 133.0,
-      "stockValue": 13.0,
-      "goldEfficiency": "Media",
-      "score": 29.41,
-      "actionHint": "Compara una venta de Exalted Orb por Greater Essence of Ruin con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "gnawed-collarbone",
-        "name": "Gnawed Collarbone",
-        "category": "abyss",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvR25hd2VkQ2xhdmljbGUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ff42f1ab47/GnawedClavicle.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Gnawed Collarbone / Exalted Orb",
-      "directRate": 2.26260504,
-      "impliedRate": 1.82,
-      "directValueExalted": 2.26260504,
-      "impliedValueExalted": 1.82,
-      "divergencePct": 24.32,
-      "volumeExalted": 1077.0,
-      "stockValue": 152.12948815,
-      "goldEfficiency": "Media",
-      "score": 28.85,
-      "actionHint": "Compara una venta de Gnawed Collarbone por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "doedres-undoing",
-        "name": "Doedre's Undoing",
-        "category": "lineagesupportgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VEb2VkcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/83dad35313/LineageDoedre.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Doedre's Undoing / Divine Orb",
-      "directRate": 1.0,
-      "impliedRate": 1.32271734,
-      "directValueExalted": 46.52543515,
-      "impliedValueExalted": 61.54,
-      "divergencePct": -24.4,
-      "volumeExalted": 372.20348116,
-      "stockValue": 139.57630544,
-      "goldEfficiency": "Media",
-      "score": 28.61,
-      "actionHint": "Compara una compra de Doedre's Undoing con Divine Orb frente a otras cotizaciones."
     },
     {
       "currencyOne": {
@@ -902,14 +627,14 @@
       },
       "pair": "Essence of Ice / Exalted Orb",
       "directRate": 1.74509804,
-      "impliedRate": 2.48,
+      "impliedRate": 2.32,
       "directValueExalted": 1.74509804,
-      "impliedValueExalted": 2.48,
-      "divergencePct": -29.63,
+      "impliedValueExalted": 2.32,
+      "divergencePct": -24.78,
       "volumeExalted": 89.0,
       "stockValue": 18.0,
       "goldEfficiency": "Media",
-      "score": 28.24,
+      "score": 23.87,
       "actionHint": "Compara una compra de Essence of Ice con Exalted Orb frente a otras cotizaciones."
     },
     {
@@ -927,90 +652,15 @@
       },
       "pair": "Essence of Abrasion / Exalted Orb",
       "directRate": 8.67065868,
-      "impliedRate": 11.28,
+      "impliedRate": 10.66,
       "directValueExalted": 8.67065868,
-      "impliedValueExalted": 11.28,
-      "divergencePct": -23.13,
+      "impliedValueExalted": 10.66,
+      "divergencePct": -18.66,
       "volumeExalted": 1448.0,
       "stockValue": 152.0,
       "goldEfficiency": "Media",
-      "score": 27.78,
+      "score": 23.76,
       "actionHint": "Compara una compra de Essence of Abrasion con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "greater-essence-of-haste",
-        "name": "Greater Essence of Haste",
-        "category": "essences",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyU3BlZWRFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5a72f95c24/GreaterSpeedEssence.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Greater Essence of Haste / Exalted Orb",
-      "directRate": 1.33757962,
-      "impliedRate": 1.87,
-      "directValueExalted": 1.33757962,
-      "impliedValueExalted": 1.87,
-      "divergencePct": -28.47,
-      "volumeExalted": 210.0,
-      "stockValue": 23.0,
-      "goldEfficiency": "Media",
-      "score": 27.55,
-      "actionHint": "Compara una compra de Greater Essence of Haste con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "omen-of-dextral-necromancy",
-        "name": "Omen of Dextral Necromancy",
-        "category": "ritual",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NBZGRTdWZmaXhlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/93e1dd20ce/OmenOnAbyssAddSuffixes.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Omen of Dextral Necromancy / Exalted Orb",
-      "directRate": 8.421875,
-      "impliedRate": 11.46,
-      "directValueExalted": 8.421875,
-      "impliedValueExalted": 11.46,
-      "divergencePct": -26.51,
-      "volumeExalted": 539.0,
-      "stockValue": 45.0,
-      "goldEfficiency": "Media",
-      "score": 27.11,
-      "actionHint": "Compara una compra de Omen of Dextral Necromancy con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "perfect-essence-of-battle",
-        "name": "Perfect Essence of Battle",
-        "category": "essences",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9BdHRhY2tFc3NlbmNlUGVyZmVjdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4e86ee5d8d/AttackEssencePerfect.png"
-      },
-      "pair": "Exalted Orb / Perfect Essence of Battle",
-      "directRate": 0.02915452,
-      "impliedRate": 0.03177629,
-      "directValueExalted": 0.91749271,
-      "impliedValueExalted": 1,
-      "divergencePct": -8.25,
-      "volumeExalted": 1029.0,
-      "stockValue": 235.0,
-      "goldEfficiency": "Alta",
-      "score": 26.78,
-      "actionHint": "Compara una compra de Exalted Orb con Perfect Essence of Battle frente a otras cotizaciones."
     },
     {
       "currencyOne": {
@@ -1027,565 +677,40 @@
       },
       "pair": "Greater Jeweller's Orb / Exalted Orb",
       "directRate": 4.67676768,
-      "impliedRate": 5.24,
+      "impliedRate": 5.03,
       "directValueExalted": 4.67676768,
-      "impliedValueExalted": 5.24,
-      "divergencePct": -10.75,
+      "impliedValueExalted": 5.03,
+      "divergencePct": -7.02,
       "volumeExalted": 12501.0,
       "stockValue": 1409.74747833,
       "goldEfficiency": "Media",
-      "score": 26.2,
+      "score": 22.85,
       "actionHint": "Compara una compra de Greater Jeweller's Orb con Exalted Orb frente a otras cotizaciones."
     },
     {
       "currencyOne": {
-        "id": "perfect-orb-of-augmentation",
-        "name": "Perfect Orb of Augmentation",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png"
-      },
-      "currencyTwo": {
         "id": "exalted",
         "name": "Exalted Orb",
         "category": "currency",
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
       },
-      "pair": "Perfect Orb of Augmentation / Exalted Orb",
-      "directRate": 3.85,
-      "impliedRate": 5.04,
-      "directValueExalted": 3.85,
-      "impliedValueExalted": 5.04,
-      "divergencePct": -23.61,
-      "volumeExalted": 385.0,
-      "stockValue": 81.0,
-      "goldEfficiency": "Media",
-      "score": 26.09,
-      "actionHint": "Compara una compra de Perfect Orb of Augmentation con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "uncut-support-gem-2",
-        "name": "Uncut Support Gem (Level 2)",
+      "currencyTwo": {
+        "id": "uncut-skill-gem-19",
+        "name": "Uncut Skill Gem (Level 19)",
         "category": "uncutgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png"
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png"
       },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Uncut Support Gem (Level 2) / Exalted Orb",
-      "directRate": 0.81481481,
-      "impliedRate": 0.6514,
-      "directValueExalted": 0.81481481,
-      "impliedValueExalted": 0.6514,
-      "divergencePct": 25.09,
-      "volumeExalted": 264.0,
-      "stockValue": 33.0,
-      "goldEfficiency": "Media",
-      "score": 25.15,
-      "actionHint": "Compara una venta de Uncut Support Gem (Level 2) por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "rune-of-the-prism",
-        "name": "Rune of the Prism",
-        "category": "runes",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lOCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f2f016e6cd/EarlyMythicRune8.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Rune of the Prism / Exalted Orb",
-      "directRate": 2.6,
-      "impliedRate": 3.48,
-      "directValueExalted": 2.6,
-      "impliedValueExalted": 3.48,
-      "divergencePct": -25.29,
-      "volumeExalted": 78.0,
-      "stockValue": 17.0,
-      "goldEfficiency": "Media",
-      "score": 24.25,
-      "actionHint": "Compara una compra de Rune of the Prism con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "soul-core-of-tacati",
-        "name": "Soul Core of Tacati",
-        "category": "ultimatum",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUNoYW9zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cd9c4fb0a7/GreaterSoulCoreChaos.png"
-      },
-      "pair": "Exalted Orb / Soul Core of Tacati",
-      "directRate": 0.69565217,
-      "impliedRate": 0.9009009,
-      "directValueExalted": 0.77217391,
+      "pair": "Exalted Orb / Uncut Skill Gem (Level 19)",
+      "directRate": 0.3125,
+      "impliedRate": 0.25510204,
+      "directValueExalted": 1.225,
       "impliedValueExalted": 1,
-      "divergencePct": -22.78,
-      "volumeExalted": 230.0,
-      "stockValue": 43.0,
+      "divergencePct": 22.5,
+      "volumeExalted": 96.0,
+      "stockValue": 30.0,
       "goldEfficiency": "Media",
-      "score": 23.65,
-      "actionHint": "Compara una compra de Exalted Orb con Soul Core of Tacati frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "lesser-iron-rune",
-        "name": "Lesser Iron Rune",
-        "category": "runes",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmVUaWVyMSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/719e7a07b9/EnhanceRuneTier1.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Lesser Iron Rune / Exalted Orb",
-      "directRate": 1.63257576,
-      "impliedRate": 1.37,
-      "directValueExalted": 1.63257576,
-      "impliedValueExalted": 1.37,
-      "divergencePct": 19.17,
-      "volumeExalted": 862.0,
-      "stockValue": 115.99375829,
-      "goldEfficiency": "Media",
-      "score": 23.25,
-      "actionHint": "Compara una venta de Lesser Iron Rune por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "iron-rune",
-        "name": "Iron Rune",
-        "category": "runes",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/cfeb426ee0/EnhanceRune.png"
-      },
-      "pair": "Exalted Orb / Iron Rune",
-      "directRate": 0.31732777,
-      "impliedRate": 0.36900369,
-      "directValueExalted": 0.85995825,
-      "impliedValueExalted": 1,
-      "divergencePct": -14.0,
-      "volumeExalted": 958.0,
-      "stockValue": 367.98228816,
-      "goldEfficiency": "Media",
-      "score": 23.1,
-      "actionHint": "Compara una compra de Exalted Orb con Iron Rune frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "gcp",
-        "name": "Gemcutter's Prism",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lHZW1RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f4bace18d7/CurrencyGemQuality.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Gemcutter's Prism / Exalted Orb",
-      "directRate": 1.18991382,
-      "impliedRate": 1.05,
-      "directValueExalted": 1.18991382,
-      "impliedValueExalted": 1.05,
-      "divergencePct": 13.33,
-      "volumeExalted": 3728.0,
-      "stockValue": 421.0,
-      "goldEfficiency": "Media",
-      "score": 23.07,
-      "actionHint": "Compara una venta de Gemcutter's Prism por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "preserved-jawbone",
-        "name": "Preserved Jawbone",
-        "category": "abyss",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkSmF3Ym9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2bb7939b21/PreservedJawbone.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Preserved Jawbone / Exalted Orb",
-      "directRate": 7.84061135,
-      "impliedRate": 9.0,
-      "directValueExalted": 7.84061135,
-      "impliedValueExalted": 9.0,
-      "divergencePct": -12.88,
-      "volumeExalted": 7182.0,
-      "stockValue": 425.0,
-      "goldEfficiency": "Media",
-      "score": 22.71,
-      "actionHint": "Compara una compra de Preserved Jawbone con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "essence-of-enhancement",
-        "name": "Essence of Enhancement",
-        "category": "essences",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9EZWZlbmNlc0Vzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e1e5c1ccb8/DefencesEssence.png"
-      },
-      "pair": "Exalted Orb / Essence of Enhancement",
-      "directRate": 0.47340426,
-      "impliedRate": 0.4,
-      "directValueExalted": 1.18351064,
-      "impliedValueExalted": 1,
-      "divergencePct": 18.35,
-      "volumeExalted": 188.0,
-      "stockValue": 97.47279894,
-      "goldEfficiency": "Media",
-      "score": 21.94,
-      "actionHint": "Compara una venta de Exalted Orb por Essence of Enhancement con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "hedgewitch-assandras-rune-of-wisdom",
-        "name": "Hedgewitch Assandra's Rune of Wisdom",
-        "category": "runes",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ea21196cfb/NewRune1.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Hedgewitch Assandra's Rune of Wisdom / Exalted Orb",
-      "directRate": 6.0,
-      "impliedRate": 7.76,
-      "directValueExalted": 6.0,
-      "impliedValueExalted": 7.76,
-      "divergencePct": -22.68,
-      "volumeExalted": 108.0,
-      "stockValue": 15.0,
-      "goldEfficiency": "Media",
-      "score": 21.75,
-      "actionHint": "Compara una compra de Hedgewitch Assandra's Rune of Wisdom con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "greater-iron-rune",
-        "name": "Greater Iron Rune",
-        "category": "runes",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5fdc6a72ed/EnhanceRuneTier2.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Greater Iron Rune / Exalted Orb",
-      "directRate": 4.51026758,
-      "impliedRate": 4.17,
-      "directValueExalted": 4.51026758,
-      "impliedValueExalted": 4.17,
-      "divergencePct": 8.16,
-      "volumeExalted": 7248.0,
-      "stockValue": 837.13086578,
-      "goldEfficiency": "Media",
-      "score": 21.48,
-      "actionHint": "Compara una venta de Greater Iron Rune por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "gnawed-jawbone",
-        "name": "Gnawed Jawbone",
-        "category": "abyss",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvR25hd2VkSmF3Ym9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6d343a5e8d/GnawedJawbone.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Gnawed Jawbone / Exalted Orb",
-      "directRate": 5.33755274,
-      "impliedRate": 4.93,
-      "directValueExalted": 5.33755274,
-      "impliedValueExalted": 4.93,
-      "divergencePct": 8.27,
-      "volumeExalted": 5060.0,
-      "stockValue": 807.0,
-      "goldEfficiency": "Media",
-      "score": 21.41,
-      "actionHint": "Compara una venta de Gnawed Jawbone por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "uncut-spirit-gem-14",
-        "name": "Uncut Spirit Gem (Level 14)",
-        "category": "uncutgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Uncut Spirit Gem (Level 14) / Exalted Orb",
-      "directRate": 5.56949153,
-      "impliedRate": 6.61,
-      "directValueExalted": 5.56949153,
-      "impliedValueExalted": 6.61,
-      "divergencePct": -15.74,
-      "volumeExalted": 1643.0,
-      "stockValue": 128.0,
-      "goldEfficiency": "Media",
-      "score": 20.51,
-      "actionHint": "Compara una compra de Uncut Spirit Gem (Level 14) con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "storm-rune",
-        "name": "Storm Rune",
-        "category": "runes",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlnaHRuaW5nUnVuZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/98319b3998/LightningRune.png"
-      },
-      "pair": "Exalted Orb / Storm Rune",
-      "directRate": 0.50600601,
-      "impliedRate": 0.58823529,
-      "directValueExalted": 0.86021021,
-      "impliedValueExalted": 1,
-      "divergencePct": -13.98,
-      "volumeExalted": 666.0,
-      "stockValue": 156.0,
-      "goldEfficiency": "Media",
-      "score": 19.64,
-      "actionHint": "Compara una compra de Exalted Orb con Storm Rune frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "omen-of-the-liege",
-        "name": "Omen of the Liege",
-        "category": "ritual",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NHdWFyZW50ZWVkTGljaFR5cGVNb2QyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/675e1d439a/OmenOnAbyssGuarenteedLichTypeMod2.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Omen of the Liege / Exalted Orb",
-      "directRate": 17.29166667,
-      "impliedRate": 20.12,
-      "directValueExalted": 17.29166667,
-      "impliedValueExalted": 20.12,
-      "divergencePct": -14.06,
-      "volumeExalted": 415.0,
-      "stockValue": 151.0,
-      "goldEfficiency": "Media",
-      "score": 19.59,
-      "actionHint": "Compara una compra de Omen of the Liege con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "uncut-support-gem-5",
-        "name": "Uncut Support Gem (Level 5)",
-        "category": "uncutgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Uncut Support Gem (Level 5) / Exalted Orb",
-      "directRate": 1.87322443,
-      "impliedRate": 2.02,
-      "directValueExalted": 1.87322443,
-      "impliedValueExalted": 2.02,
-      "divergencePct": -7.27,
-      "volumeExalted": 5275.0,
-      "stockValue": 577.24221181,
-      "goldEfficiency": "Media",
-      "score": 19.0,
-      "actionHint": "Compara una compra de Uncut Support Gem (Level 5) con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "glacial-rune",
-        "name": "Glacial Rune",
-        "category": "runes",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvQ29sZFJ1bmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/499bfe179a/ColdRune.png"
-      },
-      "pair": "Exalted Orb / Glacial Rune",
-      "directRate": 0.6509636,
-      "impliedRate": 0.76923077,
-      "directValueExalted": 0.84625268,
-      "impliedValueExalted": 1,
-      "divergencePct": -15.37,
-      "volumeExalted": 467.0,
-      "stockValue": 78.0,
-      "goldEfficiency": "Media",
-      "score": 18.56,
-      "actionHint": "Compara una compra de Exalted Orb con Glacial Rune frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "essence-of-thawing",
-        "name": "Essence of Thawing",
-        "category": "essences",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9Db2xkUmVzaXN0YW5jZUVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d36e512699/ColdResistanceEssence.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Essence of Thawing / Exalted Orb",
-      "directRate": 2.8974359,
-      "impliedRate": 2.53,
-      "directValueExalted": 2.8974359,
-      "impliedValueExalted": 2.53,
-      "divergencePct": 14.52,
-      "volumeExalted": 226.0,
-      "stockValue": 97.98622777,
-      "goldEfficiency": "Media",
-      "score": 18.51,
-      "actionHint": "Compara una venta de Essence of Thawing por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "omen-of-greater-exaltation",
-        "name": "Omen of Greater Exaltation",
-        "category": "ritual",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMxWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/22d9b6478d/VoodooOmens1Yellow.png"
-      },
-      "pair": "Exalted Orb / Omen of Greater Exaltation",
-      "directRate": 0.15942029,
-      "impliedRate": 0.18975332,
-      "directValueExalted": 0.84014493,
-      "impliedValueExalted": 1,
-      "divergencePct": -15.99,
-      "volumeExalted": 552.0,
-      "stockValue": 62.72727273,
-      "goldEfficiency": "Media",
-      "score": 18.48,
-      "actionHint": "Compara una compra de Exalted Orb con Omen of Greater Exaltation frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "lesser-essence-of-abrasion",
-        "name": "Lesser Essence of Abrasion",
-        "category": "essences",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9QaHlzaWNhbEVzc2VuY2VMZXNzZXIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/21723a9133/PhysicalEssenceLesser.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Lesser Essence of Abrasion / Exalted Orb",
-      "directRate": 4.0877193,
-      "impliedRate": 4.89,
-      "directValueExalted": 4.0877193,
-      "impliedValueExalted": 4.89,
-      "divergencePct": -16.41,
-      "volumeExalted": 233.0,
-      "stockValue": 53.0,
-      "goldEfficiency": "Media",
-      "score": 18.42,
-      "actionHint": "Compara una compra de Lesser Essence of Abrasion con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "regal",
-        "name": "Regal Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png"
-      },
-      "pair": "Exalted Orb / Regal Orb",
-      "directRate": 4.77981651,
-      "impliedRate": 3.23624595,
-      "directValueExalted": 1.4769633,
-      "impliedValueExalted": 1,
-      "divergencePct": 47.7,
-      "volumeExalted": 872.0,
-      "stockValue": 162.0,
-      "goldEfficiency": "Baja",
-      "score": 18.0,
-      "actionHint": "Compara una venta de Exalted Orb por Regal Orb con el coste de recompra. Evita órdenes pequeñas si el Oro consume el margen."
-    },
-    {
-      "currencyOne": {
-        "id": "greater-storm-rune",
-        "name": "Greater Storm Rune",
-        "category": "runes",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlnaHRuaW5nUnVuZVRpZXIyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/47c9eb3f9e/LightningRuneTier2.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Greater Storm Rune / Exalted Orb",
-      "directRate": 3.048,
-      "impliedRate": 3.4,
-      "directValueExalted": 3.048,
-      "impliedValueExalted": 3.4,
-      "divergencePct": -10.35,
-      "volumeExalted": 2286.0,
-      "stockValue": 229.0,
-      "goldEfficiency": "Media",
-      "score": 17.86,
-      "actionHint": "Compara una compra de Greater Storm Rune con Exalted Orb frente a otras cotizaciones."
+      "score": 22.64,
+      "actionHint": "Compara una venta de Exalted Orb por Uncut Skill Gem (Level 19) con el coste de recompra."
     },
     {
       "currencyOne": {
@@ -1602,97 +727,72 @@
       },
       "pair": "Greater Jeweller's Orb / Chaos Orb",
       "directRate": 2.578125,
-      "impliedRate": 2.3003492,
+      "impliedRate": 2.20815964,
       "directValueExalted": 5.87274966,
-      "impliedValueExalted": 5.24,
-      "divergencePct": 12.08,
+      "impliedValueExalted": 5.03,
+      "divergencePct": 16.75,
       "volumeExalted": 1503.42391304,
       "stockValue": 148.06447628,
       "goldEfficiency": "Media",
-      "score": 17.74,
+      "score": 21.95,
       "actionHint": "Compara una venta de Greater Jeweller's Orb por Chaos Orb con el coste de recompra."
     },
     {
       "currencyOne": {
+        "id": "gnawed-collarbone",
+        "name": "Gnawed Collarbone",
+        "category": "abyss",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvR25hd2VkQ2xhdmljbGUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ff42f1ab47/GnawedClavicle.png"
+      },
+      "currencyTwo": {
         "id": "exalted",
         "name": "Exalted Orb",
         "category": "currency",
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
       },
-      "currencyTwo": {
-        "id": "essence-of-electricity",
-        "name": "Essence of Electricity",
-        "category": "essences",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9MaWdodG5pbmdFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2c3725fdad/LightningEssence.png"
-      },
-      "pair": "Exalted Orb / Essence of Electricity",
-      "directRate": 0.4939759,
-      "impliedRate": 0.41841004,
-      "directValueExalted": 1.18060241,
-      "impliedValueExalted": 1,
-      "divergencePct": 18.06,
-      "volumeExalted": 83.0,
-      "stockValue": 14.0,
+      "pair": "Gnawed Collarbone / Exalted Orb",
+      "directRate": 2.26260504,
+      "impliedRate": 1.95,
+      "directValueExalted": 2.26260504,
+      "impliedValueExalted": 1.95,
+      "divergencePct": 16.03,
+      "volumeExalted": 1077.0,
+      "stockValue": 152.12948815,
       "goldEfficiency": "Media",
-      "score": 17.52,
-      "actionHint": "Compara una venta de Exalted Orb por Essence of Electricity con el coste de recompra."
+      "score": 21.4,
+      "actionHint": "Compara una venta de Gnawed Collarbone por Exalted Orb con el coste de recompra."
     },
     {
       "currencyOne": {
+        "id": "uncut-support-gem-2",
+        "name": "Uncut Support Gem (Level 2)",
+        "category": "uncutgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png"
+      },
+      "currencyTwo": {
         "id": "exalted",
         "name": "Exalted Orb",
         "category": "currency",
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
       },
-      "currencyTwo": {
-        "id": "rathas-assault",
-        "name": "Ratha's Assault",
+      "pair": "Uncut Support Gem (Level 2) / Exalted Orb",
+      "directRate": 0.81481481,
+      "impliedRate": 0.6826,
+      "directValueExalted": 0.81481481,
+      "impliedValueExalted": 0.6826,
+      "divergencePct": 19.37,
+      "volumeExalted": 264.0,
+      "stockValue": 33.0,
+      "goldEfficiency": "Media",
+      "score": 20.01,
+      "actionHint": "Compara una venta de Uncut Support Gem (Level 2) por Exalted Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "voranas-siege",
+        "name": "Vorana's Siege",
         "category": "lineagesupportgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0F6YWRpYW4iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a77457eef2/Azadian.png"
-      },
-      "pair": "Exalted Orb / Ratha's Assault",
-      "directRate": 0.22981366,
-      "impliedRate": 0.26954178,
-      "directValueExalted": 0.8526087,
-      "impliedValueExalted": 1,
-      "divergencePct": -14.74,
-      "volumeExalted": 161.0,
-      "stockValue": 43.0,
-      "goldEfficiency": "Media",
-      "score": 16.41,
-      "actionHint": "Compara una compra de Exalted Orb con Ratha's Assault frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "whetstone",
-        "name": "Blacksmith's Whetstone",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/18715ea7be/CurrencyWeaponQuality.png"
-      },
-      "currencyTwo": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "pair": "Blacksmith's Whetstone / Chaos Orb",
-      "directRate": 0.2775842,
-      "impliedRate": 0.17880386,
-      "directValueExalted": 0.63231323,
-      "impliedValueExalted": 0.4073,
-      "divergencePct": 55.25,
-      "volumeExalted": 544.42168972,
-      "stockValue": 45.5583004,
-      "goldEfficiency": "Baja",
-      "score": 16.37,
-      "actionHint": "Compara una venta de Blacksmith's Whetstone por Chaos Orb con el coste de recompra. Evita órdenes pequeñas si el Oro consume el margen."
-    },
-    {
-      "currencyOne": {
-        "id": "annul",
-        "name": "Orb of Annulment",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQW5udWxsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2daba8ccca/AnnullOrb.png"
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1ZvcmFuYXNTaWVnZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c3df9f3c9a/VoranasSiege.png"
       },
       "currencyTwo": {
         "id": "exalted",
@@ -1700,42 +800,67 @@
         "category": "currency",
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
       },
-      "pair": "Orb of Annulment / Exalted Orb",
-      "directRate": 4.00660066,
-      "impliedRate": 4.38,
-      "directValueExalted": 4.00660066,
-      "impliedValueExalted": 4.38,
-      "divergencePct": -8.53,
-      "volumeExalted": 1214.0,
-      "stockValue": 235.52810136,
+      "pair": "Vorana's Siege / Exalted Orb",
+      "directRate": 100.0,
+      "impliedRate": 86.22,
+      "directValueExalted": 100.0,
+      "impliedValueExalted": 86.22,
+      "divergencePct": 15.98,
+      "volumeExalted": 200.0,
+      "stockValue": 94.20905858,
       "goldEfficiency": "Media",
-      "score": 16.32,
-      "actionHint": "Compara una compra de Orb of Annulment con Exalted Orb frente a otras cotizaciones."
+      "score": 19.7,
+      "actionHint": "Compara una venta de Vorana's Siege por Exalted Orb con el coste de recompra."
     },
     {
       "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "perfect-essence-of-abrasion",
-        "name": "Perfect Essence of Abrasion",
+        "id": "greater-essence-of-haste",
+        "name": "Greater Essence of Haste",
         "category": "essences",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9QaHlzaWNhbEVzc2VuY2VQZXJmZWN0Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9690e5eb39/PhysicalEssencePerfect.png"
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyU3BlZWRFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5a72f95c24/GreaterSpeedEssence.png"
       },
-      "pair": "Exalted Orb / Perfect Essence of Abrasion",
-      "directRate": 0.07744108,
-      "impliedRate": 0.08787346,
-      "directValueExalted": 0.88127946,
-      "impliedValueExalted": 1,
-      "divergencePct": -11.87,
-      "volumeExalted": 297.0,
-      "stockValue": 85.0,
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Greater Essence of Haste / Exalted Orb",
+      "directRate": 1.33757962,
+      "impliedRate": 1.66,
+      "directValueExalted": 1.33757962,
+      "impliedValueExalted": 1.66,
+      "divergencePct": -19.42,
+      "volumeExalted": 210.0,
+      "stockValue": 23.0,
       "goldEfficiency": "Media",
-      "score": 15.67,
-      "actionHint": "Compara una compra de Exalted Orb con Perfect Essence of Abrasion frente a otras cotizaciones."
+      "score": 19.41,
+      "actionHint": "Compara una compra de Greater Essence of Haste con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "gcp",
+        "name": "Gemcutter's Prism",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lHZW1RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f4bace18d7/CurrencyGemQuality.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Gemcutter's Prism / Exalted Orb",
+      "directRate": 1.18991382,
+      "impliedRate": 1.09,
+      "directValueExalted": 1.18991382,
+      "impliedValueExalted": 1.09,
+      "divergencePct": 9.17,
+      "volumeExalted": 3728.0,
+      "stockValue": 421.0,
+      "goldEfficiency": "Media",
+      "score": 19.33,
+      "actionHint": "Compara una venta de Gemcutter's Prism por Exalted Orb con el coste de recompra."
     },
     {
       "currencyOne": {
@@ -1752,65 +877,15 @@
       },
       "pair": "Chaos Orb / Gnawed Jawbone",
       "directRate": 0.52238806,
-      "impliedRate": 0.46205173,
-      "directValueExalted": 2.57537313,
+      "impliedRate": 0.44317413,
+      "directValueExalted": 2.68507463,
       "impliedValueExalted": 2.2779150197628457,
-      "divergencePct": 13.06,
+      "divergencePct": 17.87,
       "volumeExalted": 305.24061265,
       "stockValue": 43.28038538,
       "goldEfficiency": "Media",
-      "score": 14.91,
+      "score": 19.24,
       "actionHint": "Compara una venta de Chaos Orb por Gnawed Jawbone con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "greater-chaos-orb",
-        "name": "Greater Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Greater Chaos Orb / Exalted Orb",
-      "directRate": 5.25,
-      "impliedRate": 4.85,
-      "directValueExalted": 5.25,
-      "impliedValueExalted": 4.85,
-      "divergencePct": 8.25,
-      "volumeExalted": 546.0,
-      "stockValue": 174.0,
-      "goldEfficiency": "Media",
-      "score": 14.89,
-      "actionHint": "Compara una venta de Greater Chaos Orb por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "chance",
-        "name": "Orb of Chance",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/93c6cc8d5b/CurrencyUpgradeToUnique.png"
-      },
-      "pair": "Exalted Orb / Orb of Chance",
-      "directRate": 0.77325581,
-      "impliedRate": 0.70921986,
-      "directValueExalted": 1.0902907,
-      "impliedValueExalted": 1,
-      "divergencePct": 9.03,
-      "volumeExalted": 688.0,
-      "stockValue": 130.0,
-      "goldEfficiency": "Media",
-      "score": 14.53,
-      "actionHint": "Compara una venta de Exalted Orb por Orb of Chance con el coste de recompra."
     },
     {
       "currencyOne": {
@@ -1827,15 +902,40 @@
       },
       "pair": "Chaos Orb / Preserved Jawbone",
       "directRate": 0.2195122,
-      "impliedRate": 0.25310167,
-      "directValueExalted": 1.97560976,
+      "impliedRate": 0.26862205,
+      "directValueExalted": 1.86146341,
       "impliedValueExalted": 2.2779150197628457,
-      "divergencePct": -13.27,
+      "divergencePct": -18.28,
       "volumeExalted": 186.78903162,
       "stockValue": 31.557983,
       "goldEfficiency": "Media",
-      "score": 14.43,
+      "score": 18.94,
       "actionHint": "Compara una compra de Chaos Orb con Preserved Jawbone frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "rune-of-the-prism",
+        "name": "Rune of the Prism",
+        "category": "runes",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lOCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f2f016e6cd/EarlyMythicRune8.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Rune of the Prism / Exalted Orb",
+      "directRate": 2.6,
+      "impliedRate": 3.2,
+      "directValueExalted": 2.6,
+      "impliedValueExalted": 3.2,
+      "divergencePct": -18.75,
+      "volumeExalted": 78.0,
+      "stockValue": 17.0,
+      "goldEfficiency": "Media",
+      "score": 18.37,
+      "actionHint": "Compara una compra de Rune of the Prism con Exalted Orb frente a otras cotizaciones."
     },
     {
       "currencyOne": {
@@ -1845,22 +945,797 @@
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
       },
       "currencyTwo": {
-        "id": "oisins-oath",
-        "name": "Oisín's Oath",
-        "category": "lineagesupportgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1dhbGtlcm9mdGhlV2lsZHMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/50c27082f9/WalkeroftheWilds.png"
+        "id": "greater-essence-of-ruin",
+        "name": "Greater Essence of Ruin",
+        "category": "essences",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyQ2hhb3NFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5c71ec7418/GreaterChaosEssence.png"
       },
-      "pair": "Exalted Orb / Oisín's Oath",
-      "directRate": 0.140625,
-      "impliedRate": 0.16366612,
-      "directValueExalted": 0.85921875,
+      "pair": "Exalted Orb / Greater Essence of Ruin",
+      "directRate": 0.58646617,
+      "impliedRate": 0.49261084,
+      "directValueExalted": 1.19052632,
       "impliedValueExalted": 1,
-      "divergencePct": -14.08,
-      "volumeExalted": 64.0,
-      "stockValue": 16.0,
+      "divergencePct": 19.05,
+      "volumeExalted": 133.0,
+      "stockValue": 13.0,
       "goldEfficiency": "Media",
-      "score": 14.09,
-      "actionHint": "Compara una compra de Exalted Orb con Oisín's Oath frente a otras cotizaciones."
+      "score": 18.33,
+      "actionHint": "Compara una venta de Exalted Orb por Greater Essence of Ruin con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "iron-rune",
+        "name": "Iron Rune",
+        "category": "runes",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/cfeb426ee0/EnhanceRune.png"
+      },
+      "pair": "Exalted Orb / Iron Rune",
+      "directRate": 0.31732777,
+      "impliedRate": 0.34602076,
+      "directValueExalted": 0.91707724,
+      "impliedValueExalted": 1,
+      "divergencePct": -8.29,
+      "volumeExalted": 958.0,
+      "stockValue": 367.98228816,
+      "goldEfficiency": "Media",
+      "score": 17.96,
+      "actionHint": "Compara una compra de Exalted Orb con Iron Rune frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "preserved-jawbone",
+        "name": "Preserved Jawbone",
+        "category": "abyss",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkSmF3Ym9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2bb7939b21/PreservedJawbone.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Preserved Jawbone / Exalted Orb",
+      "directRate": 7.84061135,
+      "impliedRate": 8.48,
+      "directValueExalted": 7.84061135,
+      "impliedValueExalted": 8.48,
+      "divergencePct": -7.54,
+      "volumeExalted": 7182.0,
+      "stockValue": 425.0,
+      "goldEfficiency": "Media",
+      "score": 17.9,
+      "actionHint": "Compara una compra de Preserved Jawbone con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "soul-core-of-tacati",
+        "name": "Soul Core of Tacati",
+        "category": "ultimatum",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUNoYW9zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cd9c4fb0a7/GreaterSoulCoreChaos.png"
+      },
+      "pair": "Exalted Orb / Soul Core of Tacati",
+      "directRate": 0.69565217,
+      "impliedRate": 0.82644628,
+      "directValueExalted": 0.84173913,
+      "impliedValueExalted": 1,
+      "divergencePct": -15.83,
+      "volumeExalted": 230.0,
+      "stockValue": 43.0,
+      "goldEfficiency": "Media",
+      "score": 17.39,
+      "actionHint": "Compara una compra de Exalted Orb con Soul Core of Tacati frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "lesser-jewellers-orb",
+        "name": "Lesser Jeweller's Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b0b9a43ed8/CurrencyRerollSocketNumbers01.png"
+      },
+      "pair": "Exalted Orb / Lesser Jeweller's Orb",
+      "directRate": 3.27663934,
+      "impliedRate": 2.27427792,
+      "directValueExalted": 1.44073832,
+      "impliedValueExalted": 1,
+      "divergencePct": 44.07,
+      "volumeExalted": 976.0,
+      "stockValue": 98.0,
+      "goldEfficiency": "Baja",
+      "score": 17.27,
+      "actionHint": "Compara una venta de Exalted Orb por Lesser Jeweller's Orb con el coste de recompra. Evita órdenes pequeñas si el Oro consume el margen."
+    },
+    {
+      "currencyOne": {
+        "id": "lesser-essence-of-abrasion",
+        "name": "Lesser Essence of Abrasion",
+        "category": "essences",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9QaHlzaWNhbEVzc2VuY2VMZXNzZXIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/21723a9133/PhysicalEssenceLesser.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Lesser Essence of Abrasion / Exalted Orb",
+      "directRate": 4.0877193,
+      "impliedRate": 4.79,
+      "directValueExalted": 4.0877193,
+      "impliedValueExalted": 4.79,
+      "divergencePct": -14.66,
+      "volumeExalted": 233.0,
+      "stockValue": 53.0,
+      "goldEfficiency": "Media",
+      "score": 16.85,
+      "actionHint": "Compara una compra de Lesser Essence of Abrasion con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "uncut-skill-gem-18",
+        "name": "Uncut Skill Gem (Level 18)",
+        "category": "uncutgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Uncut Skill Gem (Level 18) / Exalted Orb",
+      "directRate": 4.89361702,
+      "impliedRate": 4.23,
+      "directValueExalted": 4.89361702,
+      "impliedValueExalted": 4.23,
+      "divergencePct": 15.69,
+      "volumeExalted": 230.0,
+      "stockValue": 35.0,
+      "goldEfficiency": "Media",
+      "score": 16.81,
+      "actionHint": "Compara una venta de Uncut Skill Gem (Level 18) por Exalted Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "doedres-undoing",
+        "name": "Doedre's Undoing",
+        "category": "lineagesupportgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VEb2VkcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/83dad35313/LineageDoedre.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Doedre's Undoing / Divine Orb",
+      "directRate": 1.0,
+      "impliedRate": 1.12519098,
+      "directValueExalted": 46.52543515,
+      "impliedValueExalted": 52.35,
+      "divergencePct": -11.13,
+      "volumeExalted": 372.20348116,
+      "stockValue": 139.57630544,
+      "goldEfficiency": "Media",
+      "score": 16.67,
+      "actionHint": "Compara una compra de Doedre's Undoing con Divine Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "whetstone",
+        "name": "Blacksmith's Whetstone",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/18715ea7be/CurrencyWeaponQuality.png"
+      },
+      "currencyTwo": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "pair": "Blacksmith's Whetstone / Chaos Orb",
+      "directRate": 0.2775842,
+      "impliedRate": 0.18969101,
+      "directValueExalted": 0.63231323,
+      "impliedValueExalted": 0.4321,
+      "divergencePct": 46.33,
+      "volumeExalted": 544.42168972,
+      "stockValue": 45.5583004,
+      "goldEfficiency": "Baja",
+      "score": 16.37,
+      "actionHint": "Compara una venta de Blacksmith's Whetstone por Chaos Orb con el coste de recompra. Evita órdenes pequeñas si el Oro consume el margen."
+    },
+    {
+      "currencyOne": {
+        "id": "lesser-iron-rune",
+        "name": "Lesser Iron Rune",
+        "category": "runes",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmVUaWVyMSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/719e7a07b9/EnhanceRuneTier1.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Lesser Iron Rune / Exalted Orb",
+      "directRate": 1.63257576,
+      "impliedRate": 1.47,
+      "directValueExalted": 1.63257576,
+      "impliedValueExalted": 1.47,
+      "divergencePct": 11.06,
+      "volumeExalted": 862.0,
+      "stockValue": 115.99375829,
+      "goldEfficiency": "Media",
+      "score": 15.96,
+      "actionHint": "Compara una venta de Lesser Iron Rune por Exalted Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "lesser-jewellers-orb",
+        "name": "Lesser Jeweller's Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b0b9a43ed8/CurrencyRerollSocketNumbers01.png"
+      },
+      "pair": "Chaos Orb / Lesser Jeweller's Orb",
+      "directRate": 2.12280702,
+      "impliedRate": 5.18061183,
+      "directValueExalted": 0.93339825,
+      "impliedValueExalted": 2.2779150197628457,
+      "divergencePct": -59.02,
+      "volumeExalted": 129.84115613,
+      "stockValue": 15.94540514,
+      "goldEfficiency": "Baja",
+      "score": 15.59,
+      "actionHint": "Compara una compra de Chaos Orb con Lesser Jeweller's Orb frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "storm-rune",
+        "name": "Storm Rune",
+        "category": "runes",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlnaHRuaW5nUnVuZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/98319b3998/LightningRune.png"
+      },
+      "pair": "Exalted Orb / Storm Rune",
+      "directRate": 0.50600601,
+      "impliedRate": 0.55865922,
+      "directValueExalted": 0.90575075,
+      "impliedValueExalted": 1,
+      "divergencePct": -9.42,
+      "volumeExalted": 666.0,
+      "stockValue": 156.0,
+      "goldEfficiency": "Media",
+      "score": 15.54,
+      "actionHint": "Compara una compra de Exalted Orb con Storm Rune frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "omen-of-dextral-necromancy",
+        "name": "Omen of Dextral Necromancy",
+        "category": "ritual",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NBZGRTdWZmaXhlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/93e1dd20ce/OmenOnAbyssAddSuffixes.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Omen of Dextral Necromancy / Exalted Orb",
+      "directRate": 8.421875,
+      "impliedRate": 9.75,
+      "directValueExalted": 8.421875,
+      "impliedValueExalted": 9.75,
+      "divergencePct": -13.62,
+      "volumeExalted": 539.0,
+      "stockValue": 45.0,
+      "goldEfficiency": "Media",
+      "score": 15.51,
+      "actionHint": "Compara una compra de Omen of Dextral Necromancy con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "romiras-requital",
+        "name": "Romira's Requital",
+        "category": "lineagesupportgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VSb21pcmEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/62c07d95f0/LineageRomira.png"
+      },
+      "pair": "Exalted Orb / Romira's Requital",
+      "directRate": 0.26373626,
+      "impliedRate": 0.30674847,
+      "directValueExalted": 0.85978022,
+      "impliedValueExalted": 1,
+      "divergencePct": -14.02,
+      "volumeExalted": 91.0,
+      "stockValue": 37.0,
+      "goldEfficiency": "Media",
+      "score": 15.43,
+      "actionHint": "Compara una compra de Exalted Orb con Romira's Requital frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "greater-storm-rune",
+        "name": "Greater Storm Rune",
+        "category": "runes",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlnaHRuaW5nUnVuZVRpZXIyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/47c9eb3f9e/LightningRuneTier2.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Greater Storm Rune / Exalted Orb",
+      "directRate": 3.048,
+      "impliedRate": 3.3,
+      "directValueExalted": 3.048,
+      "impliedValueExalted": 3.3,
+      "divergencePct": -7.64,
+      "volumeExalted": 2286.0,
+      "stockValue": 229.0,
+      "goldEfficiency": "Media",
+      "score": 15.41,
+      "actionHint": "Compara una compra de Greater Storm Rune con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "uncut-spirit-gem-14",
+        "name": "Uncut Spirit Gem (Level 14)",
+        "category": "uncutgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Uncut Spirit Gem (Level 14) / Exalted Orb",
+      "directRate": 5.56949153,
+      "impliedRate": 6.19,
+      "directValueExalted": 5.56949153,
+      "impliedValueExalted": 6.19,
+      "divergencePct": -10.02,
+      "volumeExalted": 1643.0,
+      "stockValue": 128.0,
+      "goldEfficiency": "Media",
+      "score": 15.37,
+      "actionHint": "Compara una compra de Uncut Spirit Gem (Level 14) con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "regal",
+        "name": "Regal Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png"
+      },
+      "pair": "Exalted Orb / Regal Orb",
+      "directRate": 4.77981651,
+      "impliedRate": 3.62581581,
+      "directValueExalted": 1.31827339,
+      "impliedValueExalted": 1,
+      "divergencePct": 31.83,
+      "volumeExalted": 872.0,
+      "stockValue": 162.0,
+      "goldEfficiency": "Baja",
+      "score": 14.94,
+      "actionHint": "Compara una venta de Exalted Orb por Regal Orb con el coste de recompra. Evita órdenes pequeñas si el Oro consume el margen."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "essence-of-enhancement",
+        "name": "Essence of Enhancement",
+        "category": "essences",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9EZWZlbmNlc0Vzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e1e5c1ccb8/DefencesEssence.png"
+      },
+      "pair": "Exalted Orb / Essence of Enhancement",
+      "directRate": 0.47340426,
+      "impliedRate": 0.42918455,
+      "directValueExalted": 1.10303191,
+      "impliedValueExalted": 1,
+      "divergencePct": 10.3,
+      "volumeExalted": 188.0,
+      "stockValue": 97.47279894,
+      "goldEfficiency": "Media",
+      "score": 14.7,
+      "actionHint": "Compara una venta de Exalted Orb por Essence of Enhancement con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "essence-of-thawing",
+        "name": "Essence of Thawing",
+        "category": "essences",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9Db2xkUmVzaXN0YW5jZUVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d36e512699/ColdResistanceEssence.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Essence of Thawing / Exalted Orb",
+      "directRate": 2.8974359,
+      "impliedRate": 2.64,
+      "directValueExalted": 2.8974359,
+      "impliedValueExalted": 2.64,
+      "divergencePct": 9.75,
+      "volumeExalted": 226.0,
+      "stockValue": 97.98622777,
+      "goldEfficiency": "Media",
+      "score": 14.22,
+      "actionHint": "Compara una venta de Essence of Thawing por Exalted Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "glacial-rune",
+        "name": "Glacial Rune",
+        "category": "runes",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvQ29sZFJ1bmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/499bfe179a/ColdRune.png"
+      },
+      "pair": "Exalted Orb / Glacial Rune",
+      "directRate": 0.6509636,
+      "impliedRate": 0.72463768,
+      "directValueExalted": 0.89832976,
+      "impliedValueExalted": 1,
+      "divergencePct": -10.17,
+      "volumeExalted": 467.0,
+      "stockValue": 78.0,
+      "goldEfficiency": "Media",
+      "score": 13.88,
+      "actionHint": "Compara una compra de Exalted Orb con Glacial Rune frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "omen-of-the-liege",
+        "name": "Omen of the Liege",
+        "category": "ritual",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NHdWFyZW50ZWVkTGljaFR5cGVNb2QyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/675e1d439a/OmenOnAbyssGuarenteedLichTypeMod2.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Omen of the Liege / Exalted Orb",
+      "directRate": 17.29166667,
+      "impliedRate": 18.73,
+      "directValueExalted": 17.29166667,
+      "impliedValueExalted": 18.73,
+      "divergencePct": -7.68,
+      "volumeExalted": 415.0,
+      "stockValue": 151.0,
+      "goldEfficiency": "Media",
+      "score": 13.85,
+      "actionHint": "Compara una compra de Omen of the Liege con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "annul",
+        "name": "Orb of Annulment",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQW5udWxsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2daba8ccca/AnnullOrb.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Orb of Annulment / Exalted Orb",
+      "directRate": 4.00660066,
+      "impliedRate": 4.24,
+      "directValueExalted": 4.00660066,
+      "impliedValueExalted": 4.24,
+      "divergencePct": -5.5,
+      "volumeExalted": 1214.0,
+      "stockValue": 235.52810136,
+      "goldEfficiency": "Media",
+      "score": 13.6,
+      "actionHint": "Compara una compra de Orb of Annulment con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "essence-of-electricity",
+        "name": "Essence of Electricity",
+        "category": "essences",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9MaWdodG5pbmdFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2c3725fdad/LightningEssence.png"
+      },
+      "pair": "Exalted Orb / Essence of Electricity",
+      "directRate": 0.4939759,
+      "impliedRate": 0.43478261,
+      "directValueExalted": 1.13614458,
+      "impliedValueExalted": 1,
+      "divergencePct": 13.61,
+      "volumeExalted": 83.0,
+      "stockValue": 14.0,
+      "goldEfficiency": "Media",
+      "score": 13.52,
+      "actionHint": "Compara una venta de Exalted Orb por Essence of Electricity con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "greater-orb-of-augmentation",
+        "name": "Greater Orb of Augmentation",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Greater Orb of Augmentation / Exalted Orb",
+      "directRate": 0.26656151,
+      "impliedRate": 0.3988,
+      "directValueExalted": 0.26656151,
+      "impliedValueExalted": 0.3988,
+      "divergencePct": -33.16,
+      "volumeExalted": 169.0,
+      "stockValue": 20.0,
+      "goldEfficiency": "Baja",
+      "score": 13.15,
+      "actionHint": "Compara una compra de Greater Orb of Augmentation con Exalted Orb frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
+    },
+    {
+      "currencyOne": {
+        "id": "perfect-orb-of-augmentation",
+        "name": "Perfect Orb of Augmentation",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Perfect Orb of Augmentation / Exalted Orb",
+      "directRate": 3.85,
+      "impliedRate": 4.23,
+      "directValueExalted": 3.85,
+      "impliedValueExalted": 4.23,
+      "divergencePct": -8.98,
+      "volumeExalted": 385.0,
+      "stockValue": 81.0,
+      "goldEfficiency": "Media",
+      "score": 12.93,
+      "actionHint": "Compara una compra de Perfect Orb of Augmentation con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "greater-essence-of-abrasion",
+        "name": "Greater Essence of Abrasion",
+        "category": "essences",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyUGh5c2ljYWxFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a28c932def/GreaterPhysicalEssence.png"
+      },
+      "currencyTwo": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "pair": "Greater Essence of Abrasion / Chaos Orb",
+      "directRate": 2.5,
+      "impliedRate": 2.21254962,
+      "directValueExalted": 5.69478755,
+      "impliedValueExalted": 5.04,
+      "divergencePct": 12.99,
+      "volumeExalted": 148.06447628,
+      "stockValue": 13.66749012,
+      "goldEfficiency": "Media",
+      "score": 12.93,
+      "actionHint": "Compara una venta de Greater Essence of Abrasion por Chaos Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "hedgewitch-assandras-rune-of-wisdom",
+        "name": "Hedgewitch Assandra's Rune of Wisdom",
+        "category": "runes",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ea21196cfb/NewRune1.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Hedgewitch Assandra's Rune of Wisdom / Exalted Orb",
+      "directRate": 6.0,
+      "impliedRate": 6.86,
+      "directValueExalted": 6.0,
+      "impliedValueExalted": 6.86,
+      "divergencePct": -12.54,
+      "volumeExalted": 108.0,
+      "stockValue": 15.0,
+      "goldEfficiency": "Media",
+      "score": 12.62,
+      "actionHint": "Compara una compra de Hedgewitch Assandra's Rune of Wisdom con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "concentrated-liquid-fear",
+        "name": "Concentrated Liquid Fear",
+        "category": "delirium",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkRmVhciIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2c3300fcdf/ConcentratedDistilledFear.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Concentrated Liquid Fear / Exalted Orb",
+      "directRate": 14.14285714,
+      "impliedRate": 13.22,
+      "directValueExalted": 14.14285714,
+      "impliedValueExalted": 13.22,
+      "divergencePct": 6.98,
+      "volumeExalted": 99.0,
+      "stockValue": 99.0,
+      "goldEfficiency": "Media",
+      "score": 11.76,
+      "actionHint": "Compara una venta de Concentrated Liquid Fear por Exalted Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "perfect-essence-of-abrasion",
+        "name": "Perfect Essence of Abrasion",
+        "category": "essences",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9QaHlzaWNhbEVzc2VuY2VQZXJmZWN0Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9690e5eb39/PhysicalEssencePerfect.png"
+      },
+      "pair": "Exalted Orb / Perfect Essence of Abrasion",
+      "directRate": 0.07744108,
+      "impliedRate": 0.08354219,
+      "directValueExalted": 0.9269697,
+      "impliedValueExalted": 1,
+      "divergencePct": -7.3,
+      "volumeExalted": 297.0,
+      "stockValue": 85.0,
+      "goldEfficiency": "Media",
+      "score": 11.56,
+      "actionHint": "Compara una compra de Exalted Orb con Perfect Essence of Abrasion frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "rathas-assault",
+        "name": "Ratha's Assault",
+        "category": "lineagesupportgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0F6YWRpYW4iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a77457eef2/Azadian.png"
+      },
+      "pair": "Exalted Orb / Ratha's Assault",
+      "directRate": 0.22981366,
+      "impliedRate": 0.25252525,
+      "directValueExalted": 0.91006211,
+      "impliedValueExalted": 1,
+      "divergencePct": -8.99,
+      "volumeExalted": 161.0,
+      "stockValue": 43.0,
+      "goldEfficiency": "Media",
+      "score": 11.24,
+      "actionHint": "Compara una compra de Exalted Orb con Ratha's Assault frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "omen-of-greater-exaltation",
+        "name": "Omen of Greater Exaltation",
+        "category": "ritual",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMxWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/22d9b6478d/VoodooOmens1Yellow.png"
+      },
+      "pair": "Exalted Orb / Omen of Greater Exaltation",
+      "directRate": 0.15942029,
+      "impliedRate": 0.17301038,
+      "directValueExalted": 0.92144928,
+      "impliedValueExalted": 1,
+      "divergencePct": -7.86,
+      "volumeExalted": 552.0,
+      "stockValue": 62.72727273,
+      "goldEfficiency": "Media",
+      "score": 11.17,
+      "actionHint": "Compara una compra de Exalted Orb con Omen of Greater Exaltation frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "gcp",
+        "name": "Gemcutter's Prism",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lHZW1RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f4bace18d7/CurrencyGemQuality.png"
+      },
+      "currencyTwo": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "pair": "Gemcutter's Prism / Chaos Orb",
+      "directRate": 0.43037975,
+      "impliedRate": 0.47850775,
+      "directValueExalted": 0.98036849,
+      "impliedValueExalted": 1.09,
+      "divergencePct": -10.06,
+      "volumeExalted": 232.34733202,
+      "stockValue": 20.50123518,
+      "goldEfficiency": "Media",
+      "score": 10.8,
+      "actionHint": "Compara una compra de Gemcutter's Prism con Chaos Orb frente a otras cotizaciones."
     },
     {
       "currencyOne": {
@@ -1877,90 +1752,65 @@
       },
       "pair": "Exalted Orb / Greater Regal Orb",
       "directRate": 0.57309942,
-      "impliedRate": 0.50251256,
-      "directValueExalted": 1.14046784,
+      "impliedRate": 0.52356021,
+      "directValueExalted": 1.09461988,
       "impliedValueExalted": 1,
-      "divergencePct": 14.05,
+      "divergencePct": 9.46,
       "volumeExalted": 171.0,
       "stockValue": 16.0,
       "goldEfficiency": "Media",
-      "score": 14.06,
+      "score": 9.93,
       "actionHint": "Compara una venta de Exalted Orb por Greater Regal Orb con el coste de recompra."
     },
     {
       "currencyOne": {
-        "id": "desert-rune",
-        "name": "Desert Rune",
-        "category": "runes",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRmlyZVJ1bmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/eeabf0e7a0/FireRune.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Desert Rune / Exalted Orb",
-      "directRate": 1.28306878,
-      "impliedRate": 1.16,
-      "directValueExalted": 1.28306878,
-      "impliedValueExalted": 1.16,
-      "divergencePct": 10.61,
-      "volumeExalted": 485.0,
-      "stockValue": 66.0,
-      "goldEfficiency": "Media",
-      "score": 13.79,
-      "actionHint": "Compara una venta de Desert Rune por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
         "id": "exalted",
         "name": "Exalted Orb",
         "category": "currency",
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
       },
       "currencyTwo": {
-        "id": "omen-of-sinistral-necromancy",
-        "name": "Omen of Sinistral Necromancy",
-        "category": "ritual",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NBZGRQcmVmaXhlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1c0a646414/OmenOnAbyssAddPrefixes.png"
+        "id": "oisins-oath",
+        "name": "Oisín's Oath",
+        "category": "lineagesupportgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1dhbGtlcm9mdGhlV2lsZHMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/50c27082f9/WalkeroftheWilds.png"
       },
-      "pair": "Exalted Orb / Omen of Sinistral Necromancy",
-      "directRate": 0.03947368,
-      "impliedRate": 0.04173623,
-      "directValueExalted": 0.94578947,
+      "pair": "Exalted Orb / Oisín's Oath",
+      "directRate": 0.140625,
+      "impliedRate": 0.1552795,
+      "directValueExalted": 0.905625,
       "impliedValueExalted": 1,
-      "divergencePct": -5.42,
-      "volumeExalted": 1216.0,
-      "stockValue": 199.64632572,
+      "divergencePct": -9.44,
+      "volumeExalted": 64.0,
+      "stockValue": 16.0,
       "goldEfficiency": "Media",
-      "score": 12.88,
-      "actionHint": "Compara una compra de Exalted Orb con Omen of Sinistral Necromancy frente a otras cotizaciones."
+      "score": 9.91,
+      "actionHint": "Compara una compra de Exalted Orb con Oisín's Oath frente a otras cotizaciones."
     },
     {
       "currencyOne": {
-        "id": "greater-exalted-orb",
-        "name": "Greater Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+        "id": "expedition-logbook",
+        "name": "Expedition Logbook",
+        "category": "expedition",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRXhwZWRpdGlvbkxvZ2Jvb2s1Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/841a5e9622/ExpeditionLogbook5.png"
       },
       "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
+        "id": "divine",
+        "name": "Divine Orb",
         "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
       },
-      "pair": "Greater Exalted Orb / Exalted Orb",
-      "directRate": 6.06515581,
-      "impliedRate": 6.54,
-      "directValueExalted": 6.06515581,
-      "impliedValueExalted": 6.54,
-      "divergencePct": -7.26,
-      "volumeExalted": 2141.0,
-      "stockValue": 107.0,
+      "pair": "Expedition Logbook / Divine Orb",
+      "directRate": 1.0,
+      "impliedRate": 0.9442147,
+      "directValueExalted": 46.52543515,
+      "impliedValueExalted": 43.93,
+      "divergencePct": 5.91,
+      "volumeExalted": 93.05087029,
+      "stockValue": 46.52543515,
       "goldEfficiency": "Media",
-      "score": 12.27,
-      "actionHint": "Compara una compra de Greater Exalted Orb con Exalted Orb frente a otras cotizaciones."
+      "score": 8.64,
+      "actionHint": "Compara una venta de Expedition Logbook por Divine Orb con el coste de recompra."
     },
     {
       "currencyOne": {
@@ -1977,14 +1827,14 @@
       },
       "pair": "Essence of Insulation / Exalted Orb",
       "directRate": 2.56818182,
-      "impliedRate": 2.33,
+      "impliedRate": 2.43,
       "directValueExalted": 2.56818182,
-      "impliedValueExalted": 2.33,
-      "divergencePct": 10.22,
+      "impliedValueExalted": 2.43,
+      "divergencePct": 5.69,
       "volumeExalted": 226.0,
       "stockValue": 33.38636364,
       "goldEfficiency": "Media",
-      "score": 11.8,
+      "score": 7.71,
       "actionHint": "Compara una venta de Essence of Insulation por Exalted Orb con el coste de recompra."
     },
     {
@@ -2002,140 +1852,40 @@
       },
       "pair": "Blacksmith's Whetstone / Exalted Orb",
       "directRate": 0.47521743,
-      "impliedRate": 0.4073,
+      "impliedRate": 0.4321,
       "directValueExalted": 0.47521743,
-      "impliedValueExalted": 0.4073,
-      "divergencePct": 16.68,
+      "impliedValueExalted": 0.4321,
+      "divergencePct": 9.98,
       "volumeExalted": 5628.0,
       "stockValue": 285.0,
       "goldEfficiency": "Baja",
-      "score": 10.18,
+      "score": 7.67,
       "actionHint": "Compara una venta de Blacksmith's Whetstone por Exalted Orb con el coste de recompra. Evita órdenes pequeñas si el Oro consume el margen."
     },
     {
       "currencyOne": {
-        "id": "omen-of-sinistral-exaltation",
-        "name": "Omen of Sinistral Exaltation",
-        "category": "ritual",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMyWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6d316b47ee/VoodooOmens2Yellow.png"
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
       },
       "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
+        "id": "regal",
+        "name": "Regal Orb",
         "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png"
       },
-      "pair": "Omen of Sinistral Exaltation / Exalted Orb",
-      "directRate": 3.6,
-      "impliedRate": 3.28,
-      "directValueExalted": 3.6,
-      "impliedValueExalted": 3.28,
-      "divergencePct": 9.76,
-      "volumeExalted": 126.0,
-      "stockValue": 13.0,
-      "goldEfficiency": "Media",
-      "score": 9.96,
-      "actionHint": "Compara una venta de Omen of Sinistral Exaltation por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "farruls-rune-of-the-hunt",
-        "name": "Farrul's Rune of the Hunt",
-        "category": "runes",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8040a2785b/NewRune9.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Farrul's Rune of the Hunt / Exalted Orb",
-      "directRate": 6.15789474,
-      "impliedRate": 5.68,
-      "directValueExalted": 6.15789474,
-      "impliedValueExalted": 5.68,
-      "divergencePct": 8.41,
-      "volumeExalted": 117.0,
-      "stockValue": 18.0,
-      "goldEfficiency": "Media",
-      "score": 9.14,
-      "actionHint": "Compara una venta de Farrul's Rune of the Hunt por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "omen-of-dextral-exaltation",
-        "name": "Omen of Dextral Exaltation",
-        "category": "ritual",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMzWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ed7cf06fa4/VoodooOmens3Yellow.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Omen of Dextral Exaltation / Exalted Orb",
-      "directRate": 11.275,
-      "impliedRate": 12.03,
-      "directValueExalted": 11.275,
-      "impliedValueExalted": 12.03,
-      "divergencePct": -6.28,
-      "volumeExalted": 451.0,
-      "stockValue": 45.1,
-      "goldEfficiency": "Media",
-      "score": 8.9,
-      "actionHint": "Compara una compra de Omen of Dextral Exaltation con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "greater-essence-of-command",
-        "name": "Greater Essence of Command",
-        "category": "essences",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyQWxseUVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/55b6ba3361/GreaterAllyEssence.png"
-      },
-      "pair": "Exalted Orb / Greater Essence of Command",
-      "directRate": 0.62878788,
-      "impliedRate": 0.58823529,
-      "directValueExalted": 1.06893939,
-      "impliedValueExalted": 1,
-      "divergencePct": 6.89,
-      "volumeExalted": 132.0,
-      "stockValue": 31.0,
-      "goldEfficiency": "Media",
-      "score": 8.66,
-      "actionHint": "Compara una venta de Exalted Orb por Greater Essence of Command con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "artificers",
-        "name": "Artificer's Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRFcXVpcG1lbnRTb2NrZXQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5131fd4774/CurrencyAddEquipmentSocket.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Artificer's Orb / Exalted Orb",
-      "directRate": 0.39488286,
-      "impliedRate": 0.3349,
-      "directValueExalted": 0.39488286,
-      "impliedValueExalted": 0.3349,
-      "divergencePct": 17.91,
-      "volumeExalted": 1281.0,
-      "stockValue": 20.0,
+      "pair": "Chaos Orb / Regal Orb",
+      "directRate": 7.0,
+      "impliedRate": 8.25930029,
+      "directValueExalted": 1.9306,
+      "impliedValueExalted": 2.2779150197628457,
+      "divergencePct": -15.25,
+      "volumeExalted": 225.51358696,
+      "stockValue": 54.66996047,
       "goldEfficiency": "Baja",
-      "score": 7.43,
-      "actionHint": "Compara una venta de Artificer's Orb por Exalted Orb con el coste de recompra. Evita órdenes pequeñas si el Oro consume el margen."
+      "score": 7.27,
+      "actionHint": "Compara una compra de Chaos Orb con Regal Orb frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
     },
     {
       "currencyOne": {
@@ -2152,15 +1902,40 @@
       },
       "pair": "Exalted Orb / Armourer's Scrap",
       "directRate": 6.27947598,
-      "impliedRate": 7.12758375,
-      "directValueExalted": 0.88101048,
+      "impliedRate": 6.83060109,
+      "directValueExalted": 0.91931528,
       "impliedValueExalted": 1,
-      "divergencePct": -11.9,
+      "divergencePct": -8.07,
       "volumeExalted": 1374.0,
       "stockValue": 147.0,
       "goldEfficiency": "Baja",
-      "score": 7.31,
+      "score": 5.88,
       "actionHint": "Compara una compra de Exalted Orb con Armourer's Scrap frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
+    },
+    {
+      "currencyOne": {
+        "id": "artificers",
+        "name": "Artificer's Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRFcXVpcG1lbnRTb2NrZXQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5131fd4774/CurrencyAddEquipmentSocket.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Artificer's Orb / Exalted Orb",
+      "directRate": 0.39488286,
+      "impliedRate": 0.3506,
+      "directValueExalted": 0.39488286,
+      "impliedValueExalted": 0.3506,
+      "divergencePct": 12.63,
+      "volumeExalted": 1281.0,
+      "stockValue": 20.0,
+      "goldEfficiency": "Baja",
+      "score": 5.45,
+      "actionHint": "Compara una venta de Artificer's Orb por Exalted Orb con el coste de recompra. Evita órdenes pequeñas si el Oro consume el margen."
     },
     {
       "currencyOne": {
@@ -2177,65 +1952,15 @@
       },
       "pair": "Uncut Support Gem (Level 1) / Exalted Orb",
       "directRate": 0.47852761,
-      "impliedRate": 0.5684,
+      "impliedRate": 0.5445,
       "directValueExalted": 0.47852761,
-      "impliedValueExalted": 0.5684,
-      "divergencePct": -15.81,
+      "impliedValueExalted": 0.5445,
+      "divergencePct": -12.12,
       "volumeExalted": 156.0,
       "stockValue": 15.0,
       "goldEfficiency": "Baja",
-      "score": 6.49,
+      "score": 5.1,
       "actionHint": "Compara una compra de Uncut Support Gem (Level 1) con Exalted Orb frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
-    },
-    {
-      "currencyOne": {
-        "id": "greater-essence-of-abrasion",
-        "name": "Greater Essence of Abrasion",
-        "category": "essences",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyUGh5c2ljYWxFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a28c932def/GreaterPhysicalEssence.png"
-      },
-      "currencyTwo": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "pair": "Greater Essence of Abrasion / Chaos Orb",
-      "directRate": 2.5,
-      "impliedRate": 2.64715758,
-      "directValueExalted": 5.69478755,
-      "impliedValueExalted": 6.03,
-      "divergencePct": -5.56,
-      "volumeExalted": 148.06447628,
-      "stockValue": 13.66749012,
-      "goldEfficiency": "Media",
-      "score": 6.24,
-      "actionHint": "Compara una compra de Greater Essence of Abrasion con Chaos Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "scrap",
-        "name": "Armourer's Scrap",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBcm1vdXJRdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d5868f596d/CurrencyArmourQuality.png"
-      },
-      "pair": "Chaos Orb / Armourer's Scrap",
-      "directRate": 14.53571429,
-      "impliedRate": 16.23603008,
-      "directValueExalted": 2.03936071,
-      "impliedValueExalted": 2.2779150197628457,
-      "divergencePct": -10.47,
-      "volumeExalted": 63.78162055,
-      "stockValue": 22.7791502,
-      "goldEfficiency": "Baja",
-      "score": 4.72,
-      "actionHint": "Compara una compra de Chaos Orb con Armourer's Scrap frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
     },
     {
       "currencyOne": {
@@ -2252,22 +1977,47 @@
       },
       "pair": "Chaos Orb / Orb of Alchemy",
       "directRate": 6.0617284,
-      "impliedRate": 6.56270533,
-      "directValueExalted": 2.10402593,
+      "impliedRate": 6.65667744,
+      "directValueExalted": 2.07432346,
       "impliedValueExalted": 2.2779150197628457,
-      "divergencePct": -7.63,
+      "divergencePct": -8.94,
       "volumeExalted": 184.5111166,
       "stockValue": 61.50370553,
       "goldEfficiency": "Baja",
-      "score": 4.55,
+      "score": 5.04,
       "actionHint": "Compara una compra de Chaos Orb con Orb of Alchemy frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
     },
     {
       "currencyOne": {
-        "id": "vaal",
-        "name": "Vaal Orb",
+        "id": "exalted",
+        "name": "Exalted Orb",
         "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lWYWFsIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72bc84396c/CurrencyVaal.png"
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "chance",
+        "name": "Orb of Chance",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/93c6cc8d5b/CurrencyUpgradeToUnique.png"
+      },
+      "pair": "Exalted Orb / Orb of Chance",
+      "directRate": 0.77325581,
+      "impliedRate": 0.73529412,
+      "directValueExalted": 1.05162791,
+      "impliedValueExalted": 1,
+      "divergencePct": 5.16,
+      "volumeExalted": 688.0,
+      "stockValue": 130.0,
+      "goldEfficiency": "Baja",
+      "score": 4.6,
+      "actionHint": "Compara una venta de Exalted Orb por Orb of Chance con el coste de recompra. Evita órdenes pequeñas si el Oro consume el margen."
+    },
+    {
+      "currencyOne": {
+        "id": "desert-rune",
+        "name": "Desert Rune",
+        "category": "runes",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRmlyZVJ1bmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/eeabf0e7a0/FireRune.png"
       },
       "currencyTwo": {
         "id": "exalted",
@@ -2275,17 +2025,42 @@
         "category": "currency",
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
       },
-      "pair": "Vaal Orb / Exalted Orb",
-      "directRate": 0.25811966,
-      "impliedRate": 0.2797,
-      "directValueExalted": 0.25811966,
-      "impliedValueExalted": 0.2797,
-      "divergencePct": -7.72,
-      "volumeExalted": 151.0,
-      "stockValue": 48.0,
+      "pair": "Desert Rune / Exalted Orb",
+      "directRate": 1.28306878,
+      "impliedRate": 1.2,
+      "directValueExalted": 1.28306878,
+      "impliedValueExalted": 1.2,
+      "divergencePct": 6.92,
+      "volumeExalted": 485.0,
+      "stockValue": 66.0,
       "goldEfficiency": "Baja",
-      "score": 4.31,
-      "actionHint": "Compara una compra de Vaal Orb con Exalted Orb frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
+      "score": 4.36,
+      "actionHint": "Compara una venta de Desert Rune por Exalted Orb con el coste de recompra. Evita órdenes pequeñas si el Oro consume el margen."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "scrap",
+        "name": "Armourer's Scrap",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBcm1vdXJRdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d5868f596d/CurrencyArmourQuality.png"
+      },
+      "pair": "Chaos Orb / Armourer's Scrap",
+      "directRate": 14.53571429,
+      "impliedRate": 15.55952882,
+      "directValueExalted": 2.12802857,
+      "impliedValueExalted": 2.2779150197628457,
+      "divergencePct": -6.58,
+      "volumeExalted": 63.78162055,
+      "stockValue": 22.7791502,
+      "goldEfficiency": "Baja",
+      "score": 3.26,
+      "actionHint": "Compara una compra de Chaos Orb con Armourer's Scrap frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
     },
     {
       "currencyOne": {
@@ -2302,14 +2077,14 @@
       },
       "pair": "Lesser Storm Rune / Exalted Orb",
       "directRate": 0.71634615,
-      "impliedRate": 0.7881,
+      "impliedRate": 0.7667,
       "directValueExalted": 0.71634615,
-      "impliedValueExalted": 0.7881,
-      "divergencePct": -9.1,
+      "impliedValueExalted": 0.7667,
+      "divergencePct": -6.57,
       "volumeExalted": 149.0,
       "stockValue": 22.0,
       "goldEfficiency": "Baja",
-      "score": 4.19,
+      "score": 3.24,
       "actionHint": "Compara una compra de Lesser Storm Rune con Exalted Orb frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
     },
     {
@@ -2327,90 +2102,40 @@
       },
       "pair": "Exalted Orb / Orb of Augmentation",
       "directRate": 39.95,
-      "impliedRate": 43.49717268,
-      "directValueExalted": 0.9184505,
+      "impliedRate": 42.53509145,
+      "directValueExalted": 0.9392245,
       "impliedValueExalted": 1,
-      "divergencePct": -8.15,
+      "divergencePct": -6.08,
       "volumeExalted": 140.0,
       "stockValue": 19.0,
       "goldEfficiency": "Baja",
-      "score": 3.74,
+      "score": 2.96,
       "actionHint": "Compara una compra de Exalted Orb con Orb of Augmentation frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
     },
     {
       "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "regal",
-        "name": "Regal Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png"
-      },
-      "pair": "Chaos Orb / Regal Orb",
-      "directRate": 7.0,
-      "impliedRate": 7.37189327,
-      "directValueExalted": 2.163,
-      "impliedValueExalted": 2.2779150197628457,
-      "divergencePct": -5.04,
-      "volumeExalted": 225.51358696,
-      "stockValue": 54.66996047,
-      "goldEfficiency": "Baja",
-      "score": 3.45,
-      "actionHint": "Compara una compra de Chaos Orb con Regal Orb frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
-    },
-    {
-      "currencyOne": {
-        "id": "gcp",
-        "name": "Gemcutter's Prism",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lHZW1RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f4bace18d7/CurrencyGemQuality.png"
-      },
-      "currencyTwo": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "pair": "Gemcutter's Prism / Chaos Orb",
-      "directRate": 0.43037975,
-      "impliedRate": 0.46094784,
-      "directValueExalted": 0.98036849,
-      "impliedValueExalted": 1.05,
-      "divergencePct": -6.63,
-      "volumeExalted": 232.34733202,
-      "stockValue": 20.50123518,
-      "goldEfficiency": "Baja",
-      "score": 3.22,
-      "actionHint": "Compara una compra de Gemcutter's Prism con Chaos Orb frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
-    },
-    {
-      "currencyOne": {
-        "id": "transmute",
-        "name": "Orb of Transmutation",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9NYWdpYyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f8e1ff9f8/CurrencyUpgradeToMagic.png"
-      },
-      "currencyTwo": {
         "id": "exalted",
         "name": "Exalted Orb",
         "category": "currency",
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
       },
-      "pair": "Orb of Transmutation / Exalted Orb",
-      "directRate": 0.03412616,
-      "impliedRate": 0.03643,
-      "directValueExalted": 0.03412616,
-      "impliedValueExalted": 0.03643,
-      "divergencePct": -6.32,
-      "volumeExalted": 99.0,
-      "stockValue": 18.0,
+      "currencyTwo": {
+        "id": "greater-essence-of-command",
+        "name": "Greater Essence of Command",
+        "category": "essences",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyQWxseUVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/55b6ba3361/GreaterAllyEssence.png"
+      },
+      "pair": "Exalted Orb / Greater Essence of Command",
+      "directRate": 0.62878788,
+      "impliedRate": 0.5988024,
+      "directValueExalted": 1.05007576,
+      "impliedValueExalted": 1,
+      "divergencePct": 5.01,
+      "volumeExalted": 132.0,
+      "stockValue": 31.0,
       "goldEfficiency": "Baja",
-      "score": 3.03,
-      "actionHint": "Compara una compra de Orb of Transmutation con Exalted Orb frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
+      "score": 2.9,
+      "actionHint": "Compara una venta de Exalted Orb por Greater Essence of Command con el coste de recompra. Evita órdenes pequeñas si el Oro consume el margen."
     }
   ],
   "triangularPaths": [
@@ -2472,26 +2197,6 @@
       "minStockValue": 198.70174058,
       "goldEfficiency": "Media",
       "score": 40.11,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Exalted Orb",
-        "Lesser Jeweller's Orb",
-        "Chaos Orb",
-        "Exalted Orb"
-      ],
-      "currencyIds": [
-        "exalted",
-        "lesser-jewellers-orb",
-        "chaos",
-        "exalted"
-      ],
-      "grossEdgePct": 251.61,
-      "minLiquidityExalted": 15.94540514,
-      "minStockValue": 15.94540514,
-      "goldEfficiency": "Media",
-      "score": 37.41,
       "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
     },
     {
@@ -2717,6 +2422,26 @@
     {
       "path": [
         "Exalted Orb",
+        "Lesser Jeweller's Orb",
+        "Chaos Orb",
+        "Exalted Orb"
+      ],
+      "currencyIds": [
+        "exalted",
+        "lesser-jewellers-orb",
+        "chaos",
+        "exalted"
+      ],
+      "grossEdgePct": 251.61,
+      "minLiquidityExalted": 15.94540514,
+      "minStockValue": 15.94540514,
+      "goldEfficiency": "Baja",
+      "score": 15.59,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Exalted Orb",
         "Blacksmith's Whetstone",
         "Chaos Orb",
         "Exalted Orb"
@@ -2817,15 +2542,59 @@
   ],
   "momentumMovers": [
     {
+      "id": "uncut-spirit-gem-14",
+      "name": "Uncut Spirit Gem (Level 14)",
+      "category": "uncutgems",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/uncutreservationgemstackable/uncutskillgembuff.webp",
+      "valueExalted": 6.19,
+      "valueDivine": 0.13304550469295787,
+      "valueChaos": 2.7173972454180677,
+      "volumeExalted": 724.0,
+      "sparklineChange7d": 51.15,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        51.15
+      ],
+      "source": "poe.ninja",
+      "signal": "Spike"
+    },
+    {
+      "id": "rathas-assault",
+      "name": "Ratha's Assault",
+      "category": "lineagesupportgems",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/supportskillgem/azadian.webp",
+      "valueExalted": 3.96,
+      "valueDivine": 0.08511473321229614,
+      "valueChaos": 1.7384318403643857,
+      "volumeExalted": 74.0,
+      "sparklineChange7d": 45.1,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        45.1
+      ],
+      "source": "poe.ninja",
+      "signal": "Watch"
+    },
+    {
       "id": "uncut-spirit-gem-8",
       "name": "Uncut Spirit Gem (Level 8)",
       "category": "uncutgems",
       "iconUrl": "https://assets.poe.ninja/poe2/items/uncutreservationgemstackable/uncutskillgembuff.webp",
-      "valueExalted": 4.3,
-      "valueDivine": 0.09242256384163469,
-      "valueChaos": 1.8876911397896108,
-      "volumeExalted": 81.0,
-      "sparklineChange7d": 40.99,
+      "valueExalted": 4.54,
+      "valueDivine": 0.0975810325211678,
+      "valueChaos": 1.9930506452662402,
+      "volumeExalted": 94.5,
+      "sparklineChange7d": 32.71,
       "sparklineData": [
         null,
         null,
@@ -2833,87 +2602,21 @@
         null,
         null,
         null,
-        40.99
+        32.71
       ],
       "source": "poe.ninja",
       "signal": "Watch"
     },
     {
-      "id": "greater-desert-rune",
-      "name": "Greater Desert Rune",
-      "category": "runes",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/firerunetier2.webp",
-      "valueExalted": 2.41,
-      "valueDivine": 0.051799622990311545,
-      "valueChaos": 1.057985034161154,
-      "volumeExalted": 420.8,
-      "sparklineChange7d": 30.45,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        30.45
-      ],
-      "source": "poe.ninja",
-      "signal": "Spike"
-    },
-    {
-      "id": "iron-rune",
-      "name": "Iron Rune",
-      "category": "runes",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/enhancerune.webp",
-      "valueExalted": 2.71,
-      "valueDivine": 0.058247708839727914,
-      "valueChaos": 1.1896844160069406,
-      "volumeExalted": 809.0,
-      "sparklineChange7d": 28.66,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        28.66
-      ],
-      "source": "poe.ninja",
-      "signal": "Spike"
-    },
-    {
-      "id": "greater-essence-of-command",
-      "name": "Greater Essence of Command",
-      "category": "essences",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/greaterallyessence.webp",
-      "valueExalted": 1.7,
-      "valueDivine": 0.03653915314669279,
-      "valueChaos": 0.7462964971261252,
-      "volumeExalted": 59.33,
-      "sparklineChange7d": 25.8,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        25.8
-      ],
-      "source": "poe.ninja",
-      "signal": "Watch"
-    },
-    {
-      "id": "whetstone",
-      "name": "Blacksmith's Whetstone",
+      "id": "greater-regal-orb",
+      "name": "Greater Regal Orb",
       "category": "currency",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyweaponquality.webp",
-      "valueExalted": 0.4073,
-      "valueDivine": 0.00875435122155763,
-      "valueChaos": 0.17880386075262988,
-      "volumeExalted": 2735,
-      "sparklineChange7d": 24.58,
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgrademagictorare.webp",
+      "valueExalted": 1.91,
+      "valueDivine": 0.04105281324128424,
+      "valueChaos": 0.838486064418176,
+      "volumeExalted": 87.5,
+      "sparklineChange7d": 31.25,
       "sparklineData": [
         null,
         null,
@@ -2921,54 +2624,10 @@
         null,
         null,
         null,
-        24.58
+        31.25
       ],
       "source": "poe.ninja",
-      "signal": "Spike"
-    },
-    {
-      "id": "gnawed-jawbone",
-      "name": "Gnawed Jawbone",
-      "category": "abyss",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/gnawedjawbone.webp",
-      "valueExalted": 4.93,
-      "valueDivine": 0.10596354412540908,
-      "valueChaos": 2.164259841665763,
-      "volumeExalted": 3460,
-      "sparklineChange7d": 23.7,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        23.7
-      ],
-      "source": "poe.ninja",
-      "signal": "Spike"
-    },
-    {
-      "id": "greater-iron-rune",
-      "name": "Greater Iron Rune",
-      "category": "runes",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/enhancerunetier2.webp",
-      "valueExalted": 4.17,
-      "valueDivine": 0.0896283933068876,
-      "valueChaos": 1.8306214076564364,
-      "volumeExalted": 2744,
-      "sparklineChange7d": 23.42,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        23.42
-      ],
-      "source": "poe.ninja",
-      "signal": "Spike"
+      "signal": "Watch"
     },
     {
       "id": "lesser-glacial-rune",
@@ -2978,8 +2637,8 @@
       "valueExalted": 0.8663,
       "valueDivine": 0.018619922571164682,
       "valueChaos": 0.38030391497668364,
-      "volumeExalted": 47.5,
-      "sparklineChange7d": 20.51,
+      "volumeExalted": 56.17,
+      "sparklineChange7d": 30.21,
       "sparklineData": [
         null,
         null,
@@ -2987,29 +2646,7 @@
         null,
         null,
         null,
-        20.51
-      ],
-      "source": "poe.ninja",
-      "signal": "Watch"
-    },
-    {
-      "id": "greater-essence-of-opulence",
-      "name": "Greater Essence of Opulence",
-      "category": "essences",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/greaterrarityresistanceessence.webp",
-      "valueExalted": 4.54,
-      "valueDivine": 0.0975810325211678,
-      "valueChaos": 1.9930506452662402,
-      "volumeExalted": 107.5,
-      "sparklineChange7d": 20.45,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        20.45
+        30.21
       ],
       "source": "poe.ninja",
       "signal": "Watch"
@@ -3019,11 +2656,11 @@
       "name": "Lesser Iron Rune",
       "category": "runes",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/enhancerunetier1.webp",
-      "valueExalted": 1.37,
-      "valueDivine": 0.029446258712334777,
-      "valueChaos": 0.6014271770957598,
-      "volumeExalted": 519.7,
-      "sparklineChange7d": 19.45,
+      "valueExalted": 1.47,
+      "valueDivine": 0.03159562066214023,
+      "valueChaos": 0.6453269710443553,
+      "volumeExalted": 638.0,
+      "sparklineChange7d": 29.91,
       "sparklineData": [
         null,
         null,
@@ -3031,7 +2668,7 @@
         null,
         null,
         null,
-        19.45
+        29.91
       ],
       "source": "poe.ninja",
       "signal": "Spike"
@@ -3041,11 +2678,11 @@
       "name": "Gnawed Collarbone",
       "category": "abyss",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/gnawedclavicle.webp",
-      "valueExalted": 1.82,
-      "valueDivine": 0.039118387486459336,
-      "valueChaos": 0.7989762498644399,
-      "volumeExalted": 459.2,
-      "sparklineChange7d": 17.47,
+      "valueExalted": 1.95,
+      "valueDivine": 0.04191255802120643,
+      "valueChaos": 0.8560459819976142,
+      "volumeExalted": 629.8,
+      "sparklineChange7d": 28.5,
       "sparklineData": [
         null,
         null,
@@ -3053,21 +2690,43 @@
         null,
         null,
         null,
-        17.47
+        28.5
       ],
       "source": "poe.ninja",
       "signal": "Spike"
     },
     {
-      "id": "divine",
-      "name": "Divine Orb",
+      "id": "iron-rune",
+      "name": "Iron Rune",
+      "category": "runes",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/enhancerune.webp",
+      "valueExalted": 2.89,
+      "valueDivine": 0.062116560349377736,
+      "valueChaos": 1.268704045114413,
+      "volumeExalted": 914.0,
+      "sparklineChange7d": 28.42,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        28.42
+      ],
+      "source": "poe.ninja",
+      "signal": "Spike"
+    },
+    {
+      "id": "whetstone",
+      "name": "Blacksmith's Whetstone",
       "category": "currency",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencymodvalues.webp",
-      "valueExalted": 46.52543514555617,
-      "valueDivine": 1.0,
-      "valueChaos": 20.42457016258664,
-      "volumeExalted": 43069,
-      "sparklineChange7d": 16.68,
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyweaponquality.webp",
+      "valueExalted": 0.4321,
+      "valueDivine": 0.009287392985109383,
+      "valueChaos": 0.18969100965188157,
+      "volumeExalted": 3531,
+      "sparklineChange7d": 24.17,
       "sparklineData": [
         null,
         null,
@@ -3075,21 +2734,43 @@
         null,
         null,
         null,
-        16.68
+        24.17
       ],
       "source": "poe.ninja",
       "signal": "Spike"
     },
     {
-      "id": "essence-of-thawing",
-      "name": "Essence of Thawing",
+      "id": "greater-robust-rune",
+      "name": "Greater Robust Rune",
+      "category": "runes",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/strengthrunetier3.webp",
+      "valueExalted": 2.18,
+      "valueDivine": 0.046856090505758986,
+      "valueChaos": 0.9570155080793842,
+      "volumeExalted": 59.67,
+      "sparklineChange7d": 24.16,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        24.16
+      ],
+      "source": "poe.ninja",
+      "signal": "Watch"
+    },
+    {
+      "id": "greater-essence-of-opulence",
+      "name": "Greater Essence of Opulence",
       "category": "essences",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/coldresistanceessence.webp",
-      "valueExalted": 2.53,
-      "valueDivine": 0.054378857330078086,
-      "valueChaos": 1.1106647868994686,
-      "volumeExalted": 145.3,
-      "sparklineChange7d": 15.29,
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/greaterrarityresistanceessence.webp",
+      "valueExalted": 4.04,
+      "valueDivine": 0.0868342227721405,
+      "valueChaos": 1.7735516755232623,
+      "volumeExalted": 155.0,
+      "sparklineChange7d": 23.59,
       "sparklineData": [
         null,
         null,
@@ -3097,21 +2778,21 @@
         null,
         null,
         null,
-        15.29
+        23.59
       ],
       "source": "poe.ninja",
       "signal": "Watch"
     },
     {
-      "id": "uncut-skill-gem-7",
-      "name": "Uncut Skill Gem (Level 7)",
-      "category": "uncutgems",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/uncutskillgemstackable/uncutskillgem.webp",
-      "valueExalted": 1.9,
-      "valueDivine": 0.0408378770463037,
-      "valueChaos": 0.8340960850233163,
-      "volumeExalted": 59.83,
-      "sparklineChange7d": 15.14,
+      "id": "greater-iron-rune",
+      "name": "Greater Iron Rune",
+      "category": "runes",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/enhancerunetier2.webp",
+      "valueExalted": 4.33,
+      "valueDivine": 0.09306737242657634,
+      "valueChaos": 1.9008610779741895,
+      "volumeExalted": 3854,
+      "sparklineChange7d": 22.77,
       "sparklineData": [
         null,
         null,
@@ -3119,21 +2800,65 @@
         null,
         null,
         null,
-        15.14
+        22.77
+      ],
+      "source": "poe.ninja",
+      "signal": "Spike"
+    },
+    {
+      "id": "gnawed-jawbone",
+      "name": "Gnawed Jawbone",
+      "category": "abyss",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/gnawedjawbone.webp",
+      "valueExalted": 5.14,
+      "valueDivine": 0.11047720422000054,
+      "valueChaos": 2.2564494089578138,
+      "volumeExalted": 4072,
+      "sparklineChange7d": 22.03,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        22.03
+      ],
+      "source": "poe.ninja",
+      "signal": "Spike"
+    },
+    {
+      "id": "essence-of-insulation",
+      "name": "Essence of Insulation",
+      "category": "essences",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/fireresistanceessence.webp",
+      "valueExalted": 2.43,
+      "valueDivine": 0.052229495380272634,
+      "valueChaos": 1.0667649929508731,
+      "volumeExalted": 182.7,
+      "sparklineChange7d": 20.6,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        20.6
       ],
       "source": "poe.ninja",
       "signal": "Watch"
     },
     {
-      "id": "uncut-skill-gem-11",
-      "name": "Uncut Skill Gem (Level 11)",
-      "category": "uncutgems",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/uncutskillgemstackable/uncutskillgem.webp",
-      "valueExalted": 0.9021,
-      "valueDivine": 0.019389394149195036,
-      "valueChaos": 0.3960200412102809,
-      "volumeExalted": 58.33,
-      "sparklineChange7d": 15.01,
+      "id": "lesser-desert-rune",
+      "name": "Lesser Desert Rune",
+      "category": "runes",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/firerunetier1.webp",
+      "valueExalted": 0.7546,
+      "valueDivine": 0.016219085273231987,
+      "valueChaos": 0.3312678451361024,
+      "volumeExalted": 47.67,
+      "sparklineChange7d": 20.29,
       "sparklineData": [
         null,
         null,
@@ -3141,51 +2866,7 @@
         null,
         null,
         null,
-        15.01
-      ],
-      "source": "poe.ninja",
-      "signal": "Watch"
-    },
-    {
-      "id": "uncut-support-gem-5",
-      "name": "Uncut Support Gem (Level 5)",
-      "category": "uncutgems",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/uncutsupportgemstackable/uncutsupportgem.webp",
-      "valueExalted": 2.02,
-      "valueDivine": 0.04341711138607025,
-      "valueChaos": 0.8867758377616312,
-      "volumeExalted": 2423,
-      "sparklineChange7d": -62.46,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        -62.46
-      ],
-      "source": "poe.ninja",
-      "signal": "Dip"
-    },
-    {
-      "id": "greater-orb-of-augmentation",
-      "name": "Greater Orb of Augmentation",
-      "category": "currency",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtomagic.webp",
-      "valueExalted": 0.4744,
-      "valueDivine": 0.010196573089877092,
-      "valueChaos": 0.20826062249213753,
-      "volumeExalted": 105.0,
-      "sparklineChange7d": -57.57,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        -57.57
+        20.29
       ],
       "source": "poe.ninja",
       "signal": "Watch"
@@ -3195,11 +2876,11 @@
       "name": "Greater Essence of Sorcery",
       "category": "essences",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/greatercasteressence.webp",
-      "valueExalted": 2.07,
-      "valueDivine": 0.044491792360972976,
-      "valueChaos": 0.9087257347359289,
-      "volumeExalted": 303.0,
-      "sparklineChange7d": -41.48,
+      "valueExalted": 1.82,
+      "valueDivine": 0.039118387486459336,
+      "valueChaos": 0.7989762498644399,
+      "volumeExalted": 323.0,
+      "sparklineChange7d": -59.26,
       "sparklineData": [
         null,
         null,
@@ -3207,21 +2888,21 @@
         null,
         null,
         null,
-        -41.48
+        -59.26
       ],
       "source": "poe.ninja",
       "signal": "Dip"
     },
     {
-      "id": "annul",
-      "name": "Orb of Annulment",
-      "category": "currency",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/annullorb.webp",
-      "valueExalted": 4.38,
-      "valueDivine": 0.09414205340147906,
-      "valueChaos": 1.9228109749484872,
-      "volumeExalted": 504.0,
-      "sparklineChange7d": -32.03,
+      "id": "uncut-support-gem-5",
+      "name": "Uncut Support Gem (Level 5)",
+      "category": "uncutgems",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/uncutsupportgemstackable/uncutsupportgem.webp",
+      "valueExalted": 1.92,
+      "valueDivine": 0.041267749436264795,
+      "valueChaos": 0.8428760438130355,
+      "volumeExalted": 3151,
+      "sparklineChange7d": -57.01,
       "sparklineData": [
         null,
         null,
@@ -3229,65 +2910,21 @@
         null,
         null,
         null,
-        -32.03
+        -57.01
       ],
       "source": "poe.ninja",
       "signal": "Dip"
-    },
-    {
-      "id": "essence-of-enhancement",
-      "name": "Essence of Enhancement",
-      "category": "essences",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/defencesessence.webp",
-      "valueExalted": 2.5,
-      "valueDivine": 0.05373404874513645,
-      "valueChaos": 1.09749484871489,
-      "volumeExalted": 271.3,
-      "sparklineChange7d": -27.47,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        -27.47
-      ],
-      "source": "poe.ninja",
-      "signal": "Dip"
-    },
-    {
-      "id": "aug",
-      "name": "Orb of Augmentation",
-      "category": "currency",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtomagic.webp",
-      "valueExalted": 0.02299,
-      "valueDivine": 0.0004941383122602748,
-      "valueChaos": 0.010092562628782128,
-      "volumeExalted": 57.5,
-      "sparklineChange7d": -27.44,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        -27.44
-      ],
-      "source": "poe.ninja",
-      "signal": "Watch"
     },
     {
       "id": "greater-essence-of-enhancement",
       "name": "Greater Essence of Enhancement",
       "category": "essences",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/greaterdefencesessence.webp",
-      "valueExalted": 3.08,
-      "valueDivine": 0.06620034805400811,
-      "valueChaos": 1.3521136536167444,
-      "volumeExalted": 405.2,
-      "sparklineChange7d": -23.81,
+      "valueExalted": 2.69,
+      "valueDivine": 0.05781783644976682,
+      "valueChaos": 1.1809044572172216,
+      "volumeExalted": 516.8,
+      "sparklineChange7d": -52.66,
       "sparklineData": [
         null,
         null,
@@ -3295,21 +2932,21 @@
         null,
         null,
         null,
-        -23.81
+        -52.66
       ],
       "source": "poe.ninja",
       "signal": "Dip"
     },
     {
-      "id": "transmute",
-      "name": "Orb of Transmutation",
-      "category": "currency",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetomagic.webp",
-      "valueExalted": 0.03643,
-      "valueDivine": 0.0007830125583141283,
-      "valueChaos": 0.015992694935473374,
-      "volumeExalted": 59.33,
-      "sparklineChange7d": -20.26,
+      "id": "greater-essence-of-abrasion",
+      "name": "Greater Essence of Abrasion",
+      "category": "essences",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/greaterphysicalessence.webp",
+      "valueExalted": 5.04,
+      "valueDivine": 0.10832784227019508,
+      "valueChaos": 2.2125496150092183,
+      "volumeExalted": 2596,
+      "sparklineChange7d": -50.54,
       "sparklineData": [
         null,
         null,
@@ -3317,109 +2954,43 @@
         null,
         null,
         null,
-        -20.26
+        -50.54
+      ],
+      "source": "poe.ninja",
+      "signal": "Dip"
+    },
+    {
+      "id": "greater-orb-of-augmentation",
+      "name": "Greater Orb of Augmentation",
+      "category": "currency",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtomagic.webp",
+      "valueExalted": 0.3988,
+      "valueDivine": 0.008571655455824166,
+      "valueChaos": 0.17507237826699926,
+      "volumeExalted": 128.0,
+      "sparklineChange7d": -49.9,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        -49.9
       ],
       "source": "poe.ninja",
       "signal": "Watch"
     },
     {
-      "id": "alch",
-      "name": "Orb of Alchemy",
-      "category": "currency",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetorare.webp",
-      "valueExalted": 0.3471,
-      "valueDivine": 0.007460435327774745,
-      "valueChaos": 0.15237618479557533,
-      "volumeExalted": 641.0,
-      "sparklineChange7d": -19.99,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        -19.99
-      ],
-      "source": "poe.ninja",
-      "signal": "Dip"
-    },
-    {
-      "id": "regal",
-      "name": "Regal Orb",
-      "category": "currency",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgrademagictorare.webp",
-      "valueExalted": 0.309,
-      "valueDivine": 0.006641528424898865,
-      "valueChaos": 0.1356503633011604,
-      "volumeExalted": 854.8,
-      "sparklineChange7d": -19.62,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        -19.62
-      ],
-      "source": "poe.ninja",
-      "signal": "Dip"
-    },
-    {
-      "id": "lesser-jewellers-orb",
-      "name": "Lesser Jeweller's Orb",
-      "category": "currency",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollsocketnumbers01.webp",
-      "valueExalted": 0.5011,
-      "valueDivine": 0.01077045273047515,
-      "valueChaos": 0.21998186747641255,
-      "volumeExalted": 1152,
-      "sparklineChange7d": -18.54,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        -18.54
-      ],
-      "source": "poe.ninja",
-      "signal": "Dip"
-    },
-    {
-      "id": "exalted",
-      "name": "Exalted Orb",
-      "category": "currency",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtorare.webp",
-      "valueExalted": 1,
-      "valueDivine": 0.02149361949805458,
-      "valueChaos": 0.438997939485956,
-      "volumeExalted": 43069,
-      "sparklineChange7d": -16.68,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        -16.68
-      ],
-      "source": "poe.ninja",
-      "signal": "Dip"
-    },
-    {
-      "id": "essence-of-ice",
-      "name": "Essence of Ice",
+      "id": "greater-essence-of-electricity",
+      "name": "Greater Essence of Electricity",
       "category": "essences",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/coldessence.webp",
-      "valueExalted": 2.48,
-      "valueDivine": 0.053304176355175356,
-      "valueChaos": 1.0887148899251708,
-      "volumeExalted": 139.2,
-      "sparklineChange7d": -15.33,
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/greaterlightningessence.webp",
+      "valueExalted": 1.89,
+      "valueDivine": 0.040622940851323154,
+      "valueChaos": 0.8297061056284568,
+      "volumeExalted": 145.5,
+      "sparklineChange7d": -30.89,
       "sparklineData": [
         null,
         null,
@@ -3427,7 +2998,29 @@
         null,
         null,
         null,
-        -15.33
+        -30.89
+      ],
+      "source": "poe.ninja",
+      "signal": "Watch"
+    },
+    {
+      "id": "greater-essence-of-haste",
+      "name": "Greater Essence of Haste",
+      "category": "essences",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/greaterspeedessence.webp",
+      "valueExalted": 1.66,
+      "valueDivine": 0.0356794083667706,
+      "valueChaos": 0.7287365795466869,
+      "volumeExalted": 114.2,
+      "sparklineChange7d": -28.68,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        -28.68
       ],
       "source": "poe.ninja",
       "signal": "Watch"
@@ -3437,11 +3030,11 @@
       "name": "Essence of Sorcery",
       "category": "essences",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/casteressence.webp",
-      "valueExalted": 1.92,
-      "valueDivine": 0.041267749436264795,
-      "valueChaos": 0.8428760438130355,
-      "volumeExalted": 112.3,
-      "sparklineChange7d": -15.27,
+      "valueExalted": 1.69,
+      "valueDivine": 0.036324216951712236,
+      "valueChaos": 0.7419065177312656,
+      "volumeExalted": 91.33,
+      "sparklineChange7d": -25.73,
       "sparklineData": [
         null,
         null,
@@ -3449,7 +3042,161 @@
         null,
         null,
         null,
-        -15.27
+        -25.73
+      ],
+      "source": "poe.ninja",
+      "signal": "Watch"
+    },
+    {
+      "id": "greater-orb-of-transmutation",
+      "name": "Greater Orb of Transmutation",
+      "category": "currency",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetomagic.webp",
+      "valueExalted": 0.4617,
+      "valueDivine": 0.0099236041222518,
+      "valueChaos": 0.20268534866066587,
+      "volumeExalted": 49.17,
+      "sparklineChange7d": -25.51,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        -25.51
+      ],
+      "source": "poe.ninja",
+      "signal": "Watch"
+    },
+    {
+      "id": "essence-of-enhancement",
+      "name": "Essence of Enhancement",
+      "category": "essences",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/defencesessence.webp",
+      "valueExalted": 2.33,
+      "valueDivine": 0.050080133430467175,
+      "valueChaos": 1.0228651990022775,
+      "volumeExalted": 256.2,
+      "sparklineChange7d": -24.52,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        -24.52
+      ],
+      "source": "poe.ninja",
+      "signal": "Dip"
+    },
+    {
+      "id": "lesser-jewellers-orb",
+      "name": "Lesser Jeweller's Orb",
+      "category": "currency",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollsocketnumbers01.webp",
+      "valueExalted": 0.4397,
+      "valueDivine": 0.009450744493294598,
+      "valueChaos": 0.19302739399197485,
+      "volumeExalted": 1132,
+      "sparklineChange7d": -24.03,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        -24.03
+      ],
+      "source": "poe.ninja",
+      "signal": "Dip"
+    },
+    {
+      "id": "regal",
+      "name": "Regal Orb",
+      "category": "currency",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgrademagictorare.webp",
+      "valueExalted": 0.2758,
+      "valueDivine": 0.005927940257563453,
+      "valueChaos": 0.12107563171022666,
+      "volumeExalted": 877.2,
+      "sparklineChange7d": -23.67,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        -23.67
+      ],
+      "source": "poe.ninja",
+      "signal": "Dip"
+    },
+    {
+      "id": "transmute",
+      "name": "Orb of Transmutation",
+      "category": "currency",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetomagic.webp",
+      "valueExalted": 0.03523,
+      "valueDivine": 0.0007572202149164628,
+      "valueChaos": 0.01546589740809023,
+      "volumeExalted": 71.83,
+      "sparklineChange7d": -21.76,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        -21.76
+      ],
+      "source": "poe.ninja",
+      "signal": "Watch"
+    },
+    {
+      "id": "greater-essence-of-ice",
+      "name": "Greater Essence of Ice",
+      "category": "essences",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/greatercoldessence.webp",
+      "valueExalted": 2.15,
+      "valueDivine": 0.046211281920817346,
+      "valueChaos": 0.9438455698948054,
+      "volumeExalted": 166.7,
+      "sparklineChange7d": -21.67,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        -21.67
+      ],
+      "source": "poe.ninja",
+      "signal": "Watch"
+    },
+    {
+      "id": "greater-essence-of-the-body",
+      "name": "Greater Essence of the Body",
+      "category": "essences",
+      "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/greaterlifeessence.webp",
+      "valueExalted": 1.3,
+      "valueDivine": 0.027941705347470955,
+      "valueChaos": 0.5706973213317428,
+      "volumeExalted": 73.67,
+      "sparklineChange7d": -21.21,
+      "sparklineData": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        -21.21
       ],
       "source": "poe.ninja",
       "signal": "Watch"
