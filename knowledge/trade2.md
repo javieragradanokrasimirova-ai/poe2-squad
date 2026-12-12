@@ -82,7 +82,12 @@ Los «pseudo» suman las fuentes del objeto, **runas engarzadas incluidas**: son
 | Niveles de una gema concreta | `explicit.stat_448592698|139` (Drenar esencia) |
 | Espíritu por notable en el radio (Contra la oscuridad) | `explicit.stat_3991877392` |
 
-La lista completa sale de `/api/trade2/data/stats` (también `filters`, `items`, `leagues`, `static`). El prefijo 1.0 de «más daño de hechizos» **aún no está** en la lista (comprobado a las 20:45 CET del 11-dic, con la liga abierta; tampoco el Decaimiento de varita): volver a mirarlo en unos días y añadirlo a varita y foco. Mientras tanto no filtramos «daño aumentado» en armas: en 1.0 ya no es ese modificador (en joyas sí).
+La lista completa sale de `/api/trade2/data/stats` (también `filters`, `items`, `leagues`, `static`). El prefijo 1.0 de «más daño de hechizos» ya se puede filtrar (visto el 12-dic): báculo `explicit.stat_2886964002`, varita `explicit.stat_586295982`, foco `explicit.stat_3217704906`. No filtres «daño aumentado» en armas: en 1.0 ya no es ese modificador (en joyas sí).
+
+## Elegir varias piezas a la vez
+1. Por hueco, varias búsquedas `weight2`: ordenadas por precio con distintos mínimos de puntuación, y por puntuación con tope de precio.
+2. Combinar los candidatos con un cálculo que respete el tope del 75 % por elemento, las runas (+18 % cada runa superior en armadura), el precio y la comisión en Oro.
+3. Lo barato se vende en minutos: entregar búsquedas con mínimos, no anuncios concretos, y comprobar que devuelven resultados.
 
 ## Búsquedas ponderadas del proyecto
 En piezas defensivas la búsqueda principal pide «puntos de defensa»: resistencia elemental 1, caos 1,5, vida 0,3, Inteligencia 0,2 (en joyería, además, escudo y Espíritu 0,5). El enlace «si no sale nada» no pondera y funciona sin sesión.
