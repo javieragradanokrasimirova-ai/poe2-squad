@@ -2,6 +2,7 @@
 import hashlib
 import json
 import math
+import os
 import re
 import time
 from datetime import datetime
@@ -16,7 +17,7 @@ from local_character import iso
 API = "https://www.pathofexile.com/api/trade2/"
 SEARCH = API + "search/poe2/" + quote(TARGET_LEAGUE, safe="")
 CYCLE = 20 * 60
-MAX_SEARCHES = 10
+MAX_SEARCHES = 15
 SPACING = 65
 FRESH = 40 * 60
 UNITS = ("exalted", "chaos", "divine")
@@ -98,11 +99,25 @@ class Quota:
                    self.hits[0] + CYCLE + 1 if len(self.hits) >= MAX_SEARCHES else 0)
 
     def start(self):
-        now = time.time()
-        if self.next_time(now) > now:
-            raise TimeoutError("quota")
-        self.hits.append(now)
-        self.save()
+        # A validator and a running panel can wake up at the same instant.
+        # Reload before charging the request and lock only this short section.
+        # Closing the file releases the lock, including on process exit.
+        with self.path.with_suffix(".lock").open("a+b") as lock:
+            if os.name == "nt":
+                import msvcrt
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock, fcntl.LOCK_EX)
+            latest = Quota(self.path)
+            self.hits = sorted(set(self.hits + latest.hits))
+            self.hold = max(self.hold, latest.hold)
+            now = time.time()
+            if self.next_time(now) > now:
+                raise TimeoutError("quota")
+            self.hits.append(now)
+            self.save()
 
     def update(self, headers, status):
         now = time.time()

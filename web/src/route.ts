@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import type { LocalState, Route, Stage, TradeQuery } from "./types";
-import { stale } from "./market";
+import type { LocalState, Route, Stage, TradeGroup, TradeQuery } from "./types";
+import { stale, tradePayload } from "./market";
 
 export const LOCAL_URL = "http://127.0.0.1:47811/";
 export const local = location.hostname === "127.0.0.1" && document.querySelector('meta[name="panel-local"]') !== null;
@@ -69,7 +69,7 @@ function stageByArea(stages: Stage[], code: string, level: number) {
 }
 
 export function useRoute(route: Route) {
-  const [manualLevel, setManualLevel] = useState(route.stages.find(s => s.area === "Map")?.levels[0] ?? 1);
+  const [manualLevel, setManualLevel] = useState(route.gem?.levels.find(([gem]) => gem === 18)?.[1] ?? 65);
   const [snapshot, setSnapshot] = useState<LocalState | null>(null);
   const [lang, setLang] = useSynced<TradeLang>("trade-lang", "en", snapshot);
   const [lost, setLost] = useState(false);
@@ -123,11 +123,8 @@ export function useRoute(route: Route) {
 export type RouteState = ReturnType<typeof useRoute>;
 
 /** trade2 link with the character's level as the highest requirement the item may have. */
-export function tradeUrl(league: string, lang: TradeLang, query: TradeQuery, maxLevel?: number) {
+export function tradeUrl(league: string, lang: TradeLang, query: TradeQuery, maxLevel?: number, ranking?: TradeGroup) {
   const host = lang === "es" ? "https://es.pathofexile.com" : "https://www.pathofexile.com";
-  const finalQuery = maxLevel
-    ? { ...query, filters: { ...query.filters, req_filters: { filters: { lvl: { max: maxLevel } } } } }
-    : query;
-  const q = encodeURIComponent(JSON.stringify({ query: finalQuery, sort: { price: "asc" } }));
+  const q = encodeURIComponent(JSON.stringify(tradePayload(query, maxLevel, ranking)));
   return `${host}/trade2/search/poe2/${encodeURIComponent(league)}?q=${q}`;
 }

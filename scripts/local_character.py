@@ -196,6 +196,8 @@ def parse_item(slot, raw, active=True):
         "attrs": {k[:3].lower(): total(r"\+(\d+) to (?:" + k + "|all Attributes)")
                   for k in ("Strength", "Dexterity", "Intelligence")},
         "runes": runes, "sockets": len(re.findall(r"\bS\b", props.get("Sockets", ""))),
+        "corrupted": "Corrupted" in lines, "sanctified": "Sanctified" in lines,
+        "cast": total(r"(\d+)% increased Cast Speed"), "charms": number("Charm Slots"),
         "mods": mods,
     }
     return item
@@ -210,7 +212,23 @@ def parse_export(code):
     spec = selected(root.find("Tree"), "Spec")
     if not 1 <= level <= 100 or not re.fullmatch(r"1_0(?:_\d+)?", spec.get("treeVersion", "")):
         raise ValueError("version")
-    nodes = sorted(set(n for n in spec.get("nodes", "").split(",") if re.fullmatch(r"\d{1,8}", n)))
+    items = root.find("Items")
+    active_set = selected(items, "ItemSet")
+    weapon_set = active_set.get("weaponSet", items.get("weaponSet", "1"))
+    suffix = {"1": "", "2": " Swap", "3": " Set 3"}.get(weapon_set)
+    if suffix is None:
+        raise ValueError("weapon set")
+
+    # Spec.nodes includes the allocations of *all* weapon sets. A socket or
+    # spell only available on swap isn't part of the current mapping setup.
+    allocated = {n for n in spec.get("nodes", "").split(",") if re.fullmatch(r"\d{1,8}", n)}
+    by_set = {n: set(spec.find("WeaponSet" + n).get("nodes", "").split(","))
+              for n in ("1", "2", "3") if spec.find("WeaponSet" + n) is not None}
+    inactive = set().union(*by_set.values()) - by_set.get(weapon_set, set())
+    nodes = sorted(allocated - inactive)
+    attributes = spec.find("Overrides/AttributeOverride")
+    intellect = set(attributes.get("intNodes", "").split(",")) if attributes is not None else set()
+    weapon_int = sorted(intellect.intersection(nodes, by_set.get(weapon_set, set())))
     stats = {n.get("stat"): float(n.get("value")) for n in build.findall("PlayerStat")}
     if not nodes or len(nodes) > 400:
         raise ValueError("incomplete")
@@ -227,7 +245,7 @@ def parse_export(code):
         gems = [{"name": gem.get("nameSpec")[:80], "level": int(gem.get("level", "1")),
                  "quality": int(gem.get("quality", "0"))}
                 for gem in group.findall("Gem") if gem.get("nameSpec") and gem.get("enabled") != "false"]
-        if not gems or group.get("enabled") == "false":
+        if not gems or group.get("enabled") == "false" or group.get("set" + weapon_set) == "false":
             continue
         skills.append({**gems[0], "supports": gems[1:], "granted": bool(group.get("source")), "main": i == main})
     if not any(s["name"] == "Essence Drain" for s in skills):
@@ -236,12 +254,6 @@ def parse_export(code):
     metrics["dps"] = (round(stats["CombinedDPS"])
                       if "CombinedDPS" in stats and any(s["main"] and s["name"] == "Essence Drain" for s in skills)
                       else None)
-    items = root.find("Items")
-    active_set = selected(items, "ItemSet")
-    weapon_set = active_set.get("weaponSet", items.get("weaponSet", "1"))
-    suffix = {"1": "", "2": " Swap", "3": " Set 3"}.get(weapon_set)
-    if suffix is None:
-        raise ValueError("weapon set")
     active_slots = {k: v for k, v in SLOTS.items() if not k.startswith("Weapon ")}
     active_slots.update({"Weapon 1" + suffix: "main", "Weapon 2" + suffix: "off"})
     texts = {item.get("id"): item.text for item in items.findall("Item")}
@@ -269,5 +281,5 @@ def parse_export(code):
         if not -300 <= metrics[key] <= 1000:
             raise ValueError("resistance")
     return {"level": level, "metrics": metrics, "buffs": buffs, "items": gear,
-            "nodes": nodes, "skills": skills, "ascended": build.get("ascendClassName") == "Lich"}
+            "nodes": nodes, "weaponInt": weapon_int, "skills": skills, "ascended": build.get("ascendClassName") == "Lich"}
 

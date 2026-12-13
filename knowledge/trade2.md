@@ -1,5 +1,13 @@
 # Mercado trade2: cómo funciona y cómo filtramos
 
+## Limpieza de mapas · 13 de diciembre de 2026
+
+El panel y el validador comparten un máximo de 15 búsquedas cada 20 minutos, separadas al menos 65 segundos. Se respetan las pausas de las cabeceras y los demás clientes del PC. El límite es un máximo, sin obligación de consumirlo.
+
+El mercado anónimo aceptó las consultas de compra instantánea de joyas, cinturones y anillos de la liga y devolvió ofertas. En las joyas se exige velocidad y se usa un grupo `count` para daño y escudo. El cinturón excluye con `not` el implícito de un solo espacio de vial. Revisa el número final en el anuncio. El anillo conserva velocidad y usa resistencias totales con el implícito. El panel descuenta las piezas que salen antes de repartir los mínimos entre ambas compras. Una redistribución manual invalida las cotizaciones originales.
+
+«Mejor calidad» añade la suma ponderada al final de los grupos. «Menor precio» conserva los mínimos y quita la ponderación. Las búsquedas nuevas con sesión siguen sin comprobar. Las muestras por moneda pueden solaparse y caducan por separado a los 40 minutos.
+
 ## Observación en mapas · 13-dic-2026, 09:33–09:37 CET
 
 Se comprobaron en el mercado inglés con sesión los filtros de compra instantánea a nivel máximo 71 para las seis piezas de «Objetivo» y el anillo «Flexible». Se abrieron las tres monedas por separado y se revisaron las restricciones visibles. El anillo personalizado de prueba también rellenó cuatro mínimos, tope de 48,1 orbes de caos (Chaos Orbs) y 60.000 de Oro. Las demás variantes e idiomas requieren comprobación.
@@ -133,12 +141,11 @@ Nivel requerido aproximado (80 % del nivel de objeto del modificador; fórmula *
 | Espíritu en amuleto | +30 (12) hasta +50 (43) |
 
 ## En el proyecto
-- Etapas y mínimos: `reports/liche-etapas.json`. Consultas: `scripts/stage_searches.py` (`--validar` prueba las no ponderadas; tarda ~10 min). Las ponderadas se prueban en el navegador con sesión.
+- `reports/liche-etapas.json` define las etapas y los mínimos. `python scripts/stage_searches.py --validar` prueba las consultas compatibles con la API anónima. Añade `--solo-limpieza` para las cuatro de mapas T12. El tiempo depende de la cuota compartida.
 - Búsquedas de la vista Comercio: `scripts/trade2_links.py`.
 
 ## Sin verificar
-- Todo lo de ofertas y precios: 45 minutos después del estreno no había ni un anuncio de compra instantánea de varita, bota o casco, ni oferta de gema sin tallar en el Mercado de Divisas (la API la acepta, devuelve 0). Repetir cuando haya mercado.
-- Que las búsquedas ponderadas devuelvan ofertas sensatas: antes de abrir la liga el mercado está vacío (también Standard). Ajustar los mínimos con ofertas reales.
+- El orden que devuelve el mercado con las ponderaciones de T12 en una sesión iniciada.
 - Que `pseudo_total_energy_shield` no sume el escudo local de las armaduras.
 - Que la velocidad de lanzamiento no suba el daño sostenido de Drenar esencia (por eso ya no se exige, pero tampoco se descarta).
 - Desde qué punto de la campaña deja el juego comprar con compra instantánea.

@@ -1,28 +1,13 @@
 import { useState } from "react";
-import { ArrowRight, Check, Copy, ExternalLink, Gem, SlidersHorizontal, ShoppingBag } from "lucide-react";
+import { ArrowRight, ExternalLink, Gem, SlidersHorizontal, ShoppingBag } from "lucide-react";
 import { tradeUrl } from "../route";
 import { bestListing, bestVariant, convert, currencies, elementName, elements, findItem, isCurrent, liveQuote, stale, suggest, toMapBuy, upper } from "../market";
 import type { MapBuy, Upgrade } from "../types";
 import { ItemName } from "./Loadout";
 import { Bilingual, fmt, GameIcon } from "./ui";
-import { BuyLinks, Coin, MarketIcon, QuoteNote } from "./MarketUI";
+import { BuyLinks, Coin, CopyName, MarketIcon, QuoteNote } from "./MarketUI";
 import type { PlayerPage } from "./Today";
-
-function CopyName({ name }: { name: string }) {
-  const [copied, show] = useState(false);
-  const [failed, fallback] = useState(false);
-  return failed ? <input className="copy-fallback" aria-label="Nombre en inglés" readOnly value={name} onFocus={e => e.target.select()} autoFocus /> :
-    <button className="icon-btn" type="button" aria-label={"Copiar " + name} title={copied ? "Nombre copiado" : "Copiar nombre en inglés"}
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(name);
-          show(true);
-          window.setTimeout(() => show(false),2000);
-        } catch { fallback(true); }
-      }}>
-      {copied ? <Check size={16}/> : <Copy size={15}/>}
-    </button>;
-}
+import MappingShop from "./MappingShop";
 
 function Supplies({ data, state }: PlayerPage) {
   const plan = state.snapshot?.plan;
@@ -128,15 +113,21 @@ export default function Shop(props: PlayerPage) {
   const live = plan?.buys.length ? plan : null;
   const choices = live ? live.buys.map(toMapBuy) : mapBuys;
   const key = hash === "ring" ? "ring1" : hash;
+  const mapping = data.route!.mapping?.length && (live ? live.mapping : state.level >= 72);
+  if (mapping && (!hash || hash === "comprar" || hash.startsWith("t12-"))) {
+    return <MappingShop key={state.snapshot?.profile?.checkedAt ?? state.level} {...props}/>;
+  }
   const suggested = live ? suggest(live,data.market)?.buy.slot : null;
   const buy = choices.find(b => b.slot === key || b.slot === hash) ?? choices.find(b => b.slot === suggested) ?? choices[0];
   const upgrade = live?.buys.find(b => b.slot === buy.slot);
   return <div className="columns shop">
     <section className="plate">
       <div className="plate-head">
-        <h2><SlidersHorizontal />{live ? "Mejoras para tu equipo" : "Filtros de referencia"}</h2>
+        <h2><SlidersHorizontal />{live ? "Comparar piezas" : "Filtros de referencia"}</h2>
         <a className="link" href="?vista=liche#etapa">Nivel {state.level}</a>
       </div>
+      {mapping && <p className="subtext"><a className="link" href="#comprar">Volver a las compras para T12 <ArrowRight size={14}/></a>
+        {upgrade?.mapping && " Usa Objetivo para mantener los mínimos de la lista. Flexible compara esta pieza por separado."}</p>}
       {state.snapshot?.stale && live && <p className="subtext warn">Foto antigua. Comprueba que sigues llevando el mismo equipo.</p>}
       <nav className="buy-slots" aria-label="Pieza a buscar">
         {choices.map(item => {

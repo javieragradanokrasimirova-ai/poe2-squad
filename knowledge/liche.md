@@ -2,6 +2,21 @@
 
 Revisión de mapas del 13-dic-2026. La guía que se ve en la web es `reports/starter-1.0-verdict.json`. La sección de campaña conserva el razonamiento del 11-dic.
 
+## Mapas de grado 12 · 13 de diciembre
+
+**Confirmado en 1.0.** Las [notas oficiales](https://poe2-notas.pages.dev/llms.txt) prevalecen sobre los valores antiguos que puede mostrar una exportación. El [árbol de GGG](https://github.com/grindinggear/poe2-skilltree-export/blob/73854d1d/data.json) incluye sustituciones de cada clase. Para Bruja (Witch) hay que aplicar `overridePairs` conservando los identificadores de posición.
+
+- [N, caps. 5, 7 y 8] [Contagio (Contagion)](https://poe2db.tw/sp/Contagion) conserva la propagación de Drenar esencia (Essence Drain). La calidad ordinaria 20 añade dos blancos. El 20 % más de área de las notas corresponde a Taumaturgia avanzada (Advanced Thaumaturgy) del Legionario gemita (Gemling Legionnaire). La [calidad ordinaria de Drenar esencia](https://poe2db.tw/sp/Essence_Drain) mejora la duración. [Encadenamiento III (Chain III)](https://poe2db.tw/sp/Chain_III) añade dos saltos y penaliza los impactos posteriores. [Lanzamiento rápido II (Rapid Casting II)](https://poe2db.tw/sp/Rapid_Casting_II) da 20 % de velocidad aumentada. En mapas se conserva la cobertura. [Enloquecer (Derange)](https://poe2db.tw/sp/Derange) queda para un jefe aislado si se puede pagar el coste adicional de escudo.
+- [A, N cap. 12] La salida usa Destrucción pura (Raw Destruction, 51184). Entropía (Entropy, 64046) aporta 20 % de daño de caos y 18 % de duración para esta clase. Efervescente (Effervescent, 33093) da 4 % de velocidad por hechizo distinto en los últimos 8 s. GGG corrigió su funcionamiento. La ruta de báculo llega al engarce 47055 y a Efervescente en la cuarta etapa. Se retira el desvío de foco por Atrapasueños (Dreamcatcher). El bono de Caos puro (Pure Chaos, 55149) es daño [ganado como extra](https://poe2db.tw/sp/Damage_Gained_as_extra_X) y no amplifica el daño degenerativo.
+- [A] Para limpieza, elegir Rotura del alma (Rupture the Soul, 23352) en la cuarta prueba **si los enemigos mueren malditos**. Tiene una probabilidad del 33 % de hacerlos explotar por un cuarto de su vida máxima. Potenciación sobrenatural (Eldritch Empowerment, 58932) sigue como alternativa para jefes. No sumar ambas a las tres primeras elecciones.
+- [N, caps. 3 y 9] Ocupación de Doedre (Doedre's Tenure) añade 0,1 s al tiempo de lanzamiento total en las versiones nuevas. La Runa de hierro (Iron Rune) normal en un báculo da 40 % de daño de hechizos aumentado, la mayor 50 %. [DB] Una [Runa de sabiduría de Assandra, la bruja herbolaria (Hedgewitch Assandra's Rune of Wisdom)](https://poe2db.tw/sp/Hedgewitch_Assandras_Rune_of_Wisdom) da +1 a todos los hechizos. Límite de una. [A, 44293] Si conservas un amuleto sin ungir, [Barrera aceleradora (Hastening Barrier)](https://poe2db.tw/sp/Hastening_Barrier) da 5 % de velocidad y 10 % adicional con vida llena. La vida congelada por Vida eterna (Eternal Life) puede estar por debajo del máximo.
+
+**Observado, sin tiempos de mapa.** El 13-dic entre las 15:03 y las 15:14 CET se leyeron 413 filas de [Liches (Lich) con las dos gemas](https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Lich&skills=Essence+Drain%2CContagion&sort=dps). Se separó cada nivel entre 75–79 y 85–89, con 90–100 en un solo grupo. Se inspeccionaron 20 y 21 exportaciones de la parte alta por daño estimado de Drenar esencia. En Contagio se vio Descarga (Unleash) en 20/20 y 19/21 y Lanzamiento rápido II en 11/20 y 15/21. La runa de Assandra aparecía en 12/20 y 17/21. La mayoría llevaba Contagio alto. La mediana de nivel base era 16 y 19. Mantenerlo bajo para ahorrar maná es una opción, no una exigencia de la build.
+
+**Refutado.** Más nivel de Contagio por sí solo no aumenta el radio base de 1,7 m [DB]. Las [fichas de Área magnificada II (Magnified Area II)](https://poe2db.tw/sp/Magnified_Area_II) en español ya reflejan su compatibilidad con habilidades de área. Se elimina la corrección antigua de las fichas emergentes.
+
+**Sin verificar.** El tiempo ganado en T12, la cobertura de las maldiciones y la sostenibilidad de maná y escudo requieren una prueba en el juego. Comparar mapas parecidos, separando tiempo de jefe, segundas aplicaciones y paradas por maná. No basar el plan en sobrescribir mejoras de una pieza corrupta ni dar por cobrada una venta.
+
 ## Primeros mapas · 13 de diciembre
 
 - Perfil anónimo comunicado por el jugador. Báculo y amuleto ya equipados. Se pospone la pareja varita y foco hasta poder comparar ambas manos y el escudo. Revisar también las pasivas específicas de foco si se mantiene el báculo. La prioridad son las resistencias permanentes. Falta medir la contribución del anillo que sale, incluido el implícito. La [Runa glacial mayor (Greater Glacial Rune)](https://poe2db.tw/sp/Greater_Glacial_Rune) figura con +18 % de frío en armadura [DB]. Verificar en juego antes de reemplazar otra mejora.
@@ -16,7 +31,7 @@ Fuentes entre corchetes: **[N]** notas oficiales 1.0, **[A]** árbol oficial de 
 - Contagio (Contagion) sigue propagando Drenar esencia; solo el veneno pasa de uno en uno [N].
 - Marchitamiento (Withered): 5 % de daño **degenerativo** recibido aumentado por acumulación, hasta 10. No amplifica los golpes de la Efigie [N].
 - Lanzamiento calculado (Considered Casting) **no** vale en Efigie oscura (Dark Effigy): sus hechizos los lanza el tótem [DB].
-- Área magnificada I/II (Magnified Area) sí vale en Contagio. La ficha española de PoE2DB ("embates") está mal [DB].
+- Área magnificada I/II (Magnified Area) sí vale en Contagio [DB].
 - Espíritu (Spirit): Blasfemia + Desesperación 60; con Maldición mejorada (Heightened Curse) 84; con Presencia marchitante (Withering Presence) 90 o 114. Calculado, sin calidad ni eficiencia [DB].
 - Vida eterna (Eternal Life): la vida no cambia **mientras quede escudo**; no protege una vez roto [A].
 - Retirados en 1.0: Tótems urgentes III (Urgent Totems III), Veneno I–III (Poison). Muchas guías "1.0" aún los llevan [N].
@@ -28,12 +43,12 @@ Fuentes entre corchetes: **[N]** notas oficiales 1.0, **[A]** árbol oficial de 
 | Decisión | Por qué | Qué la cambiaría |
 | --- | --- | --- |
 | Escudo + Vida eterna | 88 % en [L], ambos autores [G] | Escudo que no aguante en mapas |
-| Ascendencia: Forma sin alma → Vida eterna → Filacteria → Potenciación | [L] 93/88/72/36 %; Potenciación cuesta 5 % de escudo por lanzamiento [A]. DEADRABB1T la toma tercera [G] | Recarga que sostenga el coste antes de la 3.ª prueba |
-| Varita + foco | 86–88 % en [L]; el foco da escudo | Un báculo claramente mejor al mismo precio |
+| Forma sin alma → Vida eterna → Filacteria → Rotura del alma | [A] Explosiones en grupos malditos, sin otro botón | Poca cobertura de maldición o prioridad de jefe con recarga suficiente para Potenciación |
+| Báculo en mapas | [N, A, DB] Mantiene los niveles y evita comprar dos manos | Varita y foco que ganen tras comparar niveles, velocidad, maná, escudo y coste conjunto |
 | Un aura (Desesperación) y 3 botones de combate | Límite de botones del jugador. Los autores usan Cadenas temporales en aura y Desesperación a mano [G] | Querer más defensa a cambio de un botón |
 | Efigie: Sobreabundancia II (Overabundance II) | 89 % en [L]; +1 tótem, 40 % menos de duración [DB] | Que reponer tótems moleste |
 | Contagio: Descarga (Unleash) + Congelamiento caótico (Chaotic Freeze) | 82 % y 76 % en [L], compatibles [DB] | Maná insuficiente |
-| Drenar esencia: Acritud y Enloquecer | Mejorados en 1.0 [N], por eso el ladder antiguo no los refleja | Maná o escudo insuficientes |
+| Drenar esencia con Acritud y Encadenamiento III en mapas | [N, DB] Cobertura y daño degenerativo estable | Jefe aislado y escudo suficiente para probar Enloquecer |
 | Pecado original (Original Sin) **no** es prioridad | Fija en 0 [N]; probablemente anula Desesperación y Vacío | La prueba 2 de abajo |
 
 ## Descartado

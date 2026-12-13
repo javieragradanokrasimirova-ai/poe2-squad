@@ -1,5 +1,35 @@
 {
   "reviewedOn": "2026-12-13",
+  "mapping": [
+    {
+      "slot": "jewel", "title": "Zafiro (Sapphire)",
+      "why": "En un engarce libre, prioriza velocidad y dos mejoras útiles. Para Filacteria cristalina (Crystalline Phylactery) elige una joya básica no única y pasa la anterior al árbol.",
+      "must": {"castSpeed": 4}, "any": {"chaosDmg": 9, "spellDmg": 9, "esPct": 12}, "count": 2,
+      "weights": {"castSpeed": 5, "chaosDmg": 1, "spellDmg": 1, "esPct": 0.6},
+      "score": "Cada punto de velocidad vale 5, el daño de caos y hechizos vale 1 y el escudo máximo 0,6.",
+      "fee": 18000, "maxDiv": 0.55,
+      "alternative": {
+        "must": {"castSpeed": 3, "esPct": 12}, "any": {"chaosDmg": 8, "spellDmg": 8}, "count": 1,
+        "fee": 14000, "maxDiv": 0.3
+      }
+    },
+    {
+      "slot": "belt", "title": "Cinturón (Belt)",
+      "why": "Calcula el cambio junto al anillo. Conserva los espacios para viales y revisa la recarga de frascos. La vida también alimenta Forma sin alma (Soulless Form).",
+      "must": {"fire": 30, "cold": 30, "lightning": 10, "chaosRes": 15, "life": 70}, "charms": 2,
+      "weights": {"chaosRes": 2, "life": 0.25, "flaskCharges": 30, "mana": 0.1},
+      "score": "Cada punto de resistencia al caos vale 2, cada 4 de vida y cada 10 de maná valen 1. Media carga de frasco por segundo suma 15. El exceso elemental no puntúa.",
+      "fee": 28000, "maxDiv": 2.25
+    },
+    {
+      "slot": "ring", "title": "Anillo de zafiro (Sapphire Ring)",
+      "why": "Sustituye solo el anillo de frío. El filtro suma el implícito y admite otras bases si cumplen los mínimos. Conserva el anillo que aporta el rayo.",
+      "must": {"fire": 30, "cold": 55, "castSpeed": 18},
+      "weights": {"castSpeed": 6, "chaosDmg": 1, "chaosRes": 1.5, "life": 0.15, "mana": 0.12, "esFlat": 0.4},
+      "score": "Cada punto de velocidad vale 6, el daño de caos 1, la resistencia al caos 1,5, la vida 0,15, el maná 0,12 y el escudo plano 0,4.",
+      "fee": 30000, "maxDiv": 1.5
+    }
+  ],
   "mapBuys": [
     {
       "slot": "ring", "title": "Anillo (Ring)",
@@ -164,19 +194,19 @@
     },
     {
       "id": "m1",
-      "label": "Primeros mapas",
+      "label": "Mapas · limpieza",
       "area": "Map",
       "levels": [65, 79],
       "gems": "g4",
       "tree": "s4",
-      "goal": "Completa las resistencias y estabiliza el escudo antes de subir de grado",
+      "goal": "Limpia en dos lanzamientos y conserva la velocidad al cerrar las resistencias",
       "steps": [
-        "Tercera ascensión: Filacteria cristalina (Crystalline Phylactery).",
-        "Tres mapas ordinarios del mismo grado sin morir antes de subir de grado.",
-        "Núcleo de alma de Tacati (Soul Core of Tacati) en las armaduras para la resistencia al caos.",
-        "Unge el amuleto con Peligro creciente (Growing Peril) cuando puedas."
+        "Empieza con Contagio (Contagion) y Drenar esencia (Essence Drain) sobre el mismo enemigo débil. Muévete en cuanto salgan.",
+        "Aprovecha Filacteria cristalina (Crystalline Phylactery) y el engarce de joya. Busca Efervescente (Effervescent) para lanzar más rápido.",
+        "Con nivel 78 y 137 de Inteligencia, sube Drenar esencia (Essence Drain) a nivel base 18. Revisa antes el coste de maná.",
+        "Comprueba las resistencias sin viales. Descuenta las dos piezas antiguas antes de comprar un cinturón y un anillo."
       ],
-      "market": "Alternativas de equipo. Si usas báculo (Staff), prioriza las resistencias antes de cambiar de arma. Valora la varita junto con el foco y compara las dos piezas a la vez.",
+      "market": "En Comercio tienes la lista de limpieza T12. Con báculo (Staff), compara las dos manos antes de pasar a varita y foco (Wand + Focus).",
       "buy": [
         { "slot": "focus", "title": "Foco +1 con escudo alto", "why": "Solo para la alternativa de varita y foco.", "must": {"allSpells": 1}, "es": 90, "any": {"eleRes": 20, "chaosRes": 10} },
         { "slot": "wand", "title": "Varita de +3", "why": "Si cambias el báculo, compárala junto al foco. Entre las baratas, elige la que traiga «más daño de hechizos».", "must": {"levels": 3}, "any": {"castSpeed": 19, "withered": 19, "curse": 19, "dot": 60} },
@@ -191,17 +221,17 @@
       "levels": [80, 100],
       "gems": "g4",
       "tree": "s5",
-      "goal": "Subir niveles de gema, escudo y Espíritu",
+      "goal": "Mejora la primera baja, el coste de maná y el daño a jefes",
       "steps": [
-        "Cuarta ascensión: Potenciación sobrenatural (Eldritch Empowerment) cuando tu recarga lo aguante.",
-        "Gema de Drenar esencia (Essence Drain) de nivel 21 o más y Orbe de joyero perfecto (Perfect Jeweller's Orb).",
+        "En la cuarta prueba, elige Rotura del alma (Rupture the Soul) si matas grupos malditos o Potenciación sobrenatural (Eldritch Empowerment) si te frenan los jefes y sostienes el sacrificio.",
+        "Sube el nivel base de Drenar esencia (Essence Drain) en cuanto cumplas los requisitos. Si ya llevas cinco asistencias, el hueco está resuelto.",
         "Los mapas que fallan al morir, solo con escudo estable y resistencias al máximo."
       ],
       "market": "Mejoras una a una. Compara siempre el escudo que pierdes con el daño que ganas.",
       "buy": [
         { "slot": "wand", "title": "Varita de +4", "why": "El tope barato de daño. Entre las baratas, elige la que traiga «más daño de hechizos».", "must": {"levels": 4}, "any": {"castSpeed": 19, "withered": 25, "curse": 19, "dot": 70} },
         { "slot": "amulet", "title": "Amuleto con Espíritu", "why": "Para Presencia marchitante (Withering Presence).", "must": {"spirit": 30}, "any": {"allSpells": 1, "eleRes": 30, "esFlat": 40, "chaosRes": 12}, "total": "spirit" },
-        { "slot": "boots", "title": "Botas de 30 %", "why": "Más mapas por hora.", "must": {"ms": 30}, "es": 100, "any": {"eleRes": 25, "chaosRes": 12, "life": 50}, "defence": 30 },
+        { "slot": "boots", "title": "Botas de 30 %", "why": "Solo si ganas velocidad sumando las runas de las dos piezas.", "must": {"ms": 30}, "es": 100, "any": {"eleRes": 25, "chaosRes": 12, "life": 50}, "defence": 30 },
         { "slot": "helmet", "title": "Casco de escudo alto", "why": "Compáralo con Desdén de Atziri (Atziri's Disdain).", "es": 170, "any": {"eleRes": 30, "chaosRes": 15, "life": 60}, "defence": 45 }
       ]
     }

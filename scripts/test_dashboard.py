@@ -82,6 +82,49 @@ class DashboardTests(unittest.TestCase):
                 self.assertEqual({"median"}, set(group[key]))
                 self.assertGreater(group[key]["median"], 0)
 
+    def test_map_route_matches_witch_overrides_and_ascendancy(self):
+        guide = read_json(ROOT / "reports" / "starter-1.0-verdict.json")
+        tree = read_json(ROOT / "web/public/data/tree-1.0.json")
+        actual = {node: stage["id"] for stage in tree["route"] for node in stage["targets"]}
+        self.assertEqual(actual, {n["id"]: n["stage"] for n in guide["tree"]["notables"]})
+        self.assertEqual("Raw Destruction", tree["nodes"]["51184"][4])
+        self.assertEqual("Entropy", tree["nodes"]["64046"][4])
+        self.assertIn("20% increased Chaos Damage", tree["nodes"]["64046"][5])
+        self.assertEqual("s4", actual["33093"])
+        self.assertEqual("s4", actual["47055"])
+        self.assertNotIn("11838", actual)
+        self.assertEqual([28, 52, 74, 99, 118], [s["points"] for s in tree["route"]])
+        asc = tree["ascendancy"]
+        self.assertEqual([s["nodes"][-1] for s in asc["route"]],
+                         [s["nodeId"] for s in guide["ascendancy"]["steps"]])
+        for network, start in ((tree, tree["start"]), (asc, "23710")):
+            nodes = {start}
+            for stage in network["route"]:
+                nodes.update(stage["nodes"])
+                reached = {start}
+                while True:
+                    old = len(reached)
+                    for a, b, *_ in network["edges"]:
+                        if a in nodes and b in nodes and (a in reached or b in reached):
+                            reached.update((a, b))
+                    if len(reached) == old:
+                        break
+                self.assertEqual(nodes, reached)
+
+    def test_mapping_equipment_and_gem_icons(self):
+        route = build_stages(None)
+        self.assertEqual(["jewel", "belt", "ring"], [b["slot"] for b in route["mapping"]])
+        for b in route["mapping"]:
+            self.assertEqual("weight2", b["ranking"]["type"])
+            self.assertNotIn("weight2", [g["type"] for g in b["query"]["stats"]])
+            self.assertEqual(b["fee"], b["query"]["filters"]["trade_filters"]["filters"]["fee"]["max"])
+            self.assertGreater(b["maxDiv"], 0)
+        gear = read_json(ROOT / "reports" / "starter-1.0-verdict.json")
+        setups = gear["gems"]["stages"][-1]["setups"]
+        for setup in setups:
+            for support in setup["supports"]:
+                self.assertTrue((ROOT / "web/public/icons" / (support["icon"] + ".webp")).is_file(), support["en"])
+
 
 if __name__ == "__main__":
     unittest.main()

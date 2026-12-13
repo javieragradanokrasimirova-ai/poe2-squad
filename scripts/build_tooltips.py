@@ -37,14 +37,13 @@ EXTRA = ["Withered Wand", "Magus Tiara", "Havoc Raiment", "Sapphire", "Lapis Amu
          "Rupture the Soul", "Incessant Cacophony", "Legacy of Lifesprig", "Soul Core of Tacati",
          "Soul Core of Citaqualotl", "Soul Core of Vizoma", "Iron Rune", "Diamond",
          "Greater Glacial Rune", "Whispers of Doom", "Soul Extraction", "Temporal Chains",
-         "Omen of Light", "Omen of Abyssal Echoes", "Perfect Jeweller's Orb"]
-
-
-# PoE2DB en español dice "Asiste embates"; la ficha inglesa admite cualquier habilidad de área.
-DESCRIPTION_FIXES = {
-    name: "Asiste cualquier habilidad con área de efecto para hacerla más grande."
-    for name in ("magnified area i", "magnified area ii")
-}
+         "Omen of Light", "Omen of Abyssal Echoes", "Perfect Jeweller's Orb",
+         "Eldritch Empowerment", "Dreamcatcher", "Entropy", "Greater Iron Rune", "Derange",
+         "Hedgewitch Assandra's Rune of Wisdom", "Hastening Barrier", "Doedre's Tenure", "Rapid Casting II",
+         "Chain III", "Greater Jeweller's Orb", "Liquid Paranoia", "Diluted Liquid Greed", "Growing Peril",
+         "Roil", "Ether Flow", "Zenith II", "Efficiency II", "Pure Chaos", "Fenumus' Rune of Draining",
+         "Greater Desert Rune", "Greater Storm Rune",
+         "Gemcutter's Prism", "Topaz Ring", "Uncut Skill Gem", "Uncut Support Gem", "Utility Belt"]
 
 
 def guide_names(guide):
@@ -201,9 +200,6 @@ def main():
                 cards[name.lower()] = card
             else:
                 missing.append(name)
-    for key, text in DESCRIPTION_FIXES.items():
-        if key in cards:
-            cards[key]["description"] = text
     for key, lines in patch_changes(cards).items():
         cards[key]["changes"] = lines
     OUTPUT.write_text(json.dumps(cards, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

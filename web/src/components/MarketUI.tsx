@@ -1,8 +1,25 @@
-import { ArrowDownRight, ArrowUpRight, ExternalLink, Minus } from "lucide-react";
-import { bestListing, change, liveQuote, coinNames, currencies, mapQuery, units, type Options } from "../market";
-import type { Currency, MapBuy, MarketItem, Quote, Rates } from "../types";
+import { useState } from "react";
+import { ArrowDownRight, ArrowUpRight, Check, Copy, ExternalLink, Minus } from "lucide-react";
+import { bestObserved, change, liveQuote, coinNames, currencies, mapQuery, units, type Options } from "../market";
+import type { Currency, MapBuy, MarketItem, Quote, Rates, TradeGroup } from "../types";
 import { tradeUrl, type RouteState } from "../route";
 import { ago, fmt, fmtDate, GameIcon } from "./ui";
+
+export function CopyName({ name }: { name: string }) {
+  const [copied, show] = useState(false);
+  const [failed, fallback] = useState(false);
+  return failed ? <input className="copy-fallback" aria-label="Nombre en inglés" readOnly value={name} onFocus={e => e.target.select()} autoFocus /> :
+    <button className="icon-btn" type="button" aria-label={"Copiar " + name} title={copied ? "Nombre copiado" : "Copiar nombre en inglés"}
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(name);
+          show(true);
+          window.setTimeout(() => show(false),2000);
+        } catch { fallback(true); }
+      }}>
+      {copied ? <Check size={16}/> : <Copy size={15}/>}
+    </button>;
+}
 
 export function Coin({ unit, value, size = 22, label = true }: {
   unit: Currency; value?: number | null; size?: number; label?: boolean;
@@ -23,9 +40,10 @@ export function itemIcon(id: string) {
 }
 export function MarketIcon({ item, size = 38 }: { item: MarketItem; size?: number }) {
   const icon = itemIcon(item.id);
-  if (icon || !item.iconUrl) return <GameIcon slug={icon} size={size} />;
+  const [unavailable, setUnavailable] = useState<string>();
+  if (icon || !item.iconUrl || unavailable === item.iconUrl) return <GameIcon slug={icon} size={size} />;
   return <img loading="lazy" decoding="async" width={size} height={size} src={item.iconUrl}
-    onError={e => { e.currentTarget.style.visibility = "hidden"; }} alt="" />;
+    onError={() => setUnavailable(item.iconUrl ?? undefined)} alt="" />;
 }
 
 export function Delta({ value }: { value: number | null }) {
@@ -60,22 +78,23 @@ export function Spark({ values, large = false }: { values: (number | null)[]; la
   </svg>;
 }
 
-export function BuyLinks({ buy, state, league, options, quote, caps, rates }: {
-  buy: MapBuy; state: RouteState; league: string; options: Options; quote?: Quote | null; rates: Rates; caps?: (number | null)[];
+export function BuyLinks({ buy, state, league, options, quote, caps, rates, ranking, samples }: {
+  buy: MapBuy; state: RouteState; league: string; options: Options; quote?: Quote | null; rates: Rates; caps?: (number | null)[]; ranking?: TradeGroup;
+  samples?: Quote[];
 }) {
   return <div className="buy-links">
     {currencies.map((unit, i) => {
       const max = caps?.[i];
       const query = mapQuery(buy, unit, { ...options, price: max ?? undefined });
       const disabled = max === 0;
-      const listing = bestListing(quote ?? null, rates, unit);
+      const listing = bestObserved(samples ?? (quote ? [quote] : []), rates, unit);
       const title = buy.title + " · " + coinNames[unit] + " · trade2";
       return <a key={unit} className="buy-link" title={disabled ? "El tope es demasiado bajo" : title}
-        href={!disabled ? tradeUrl(league, state.lang, query, state.level) : undefined}
+        href={!disabled ? tradeUrl(league, state.lang, query, state.level, ranking) : undefined}
         aria-disabled={disabled || undefined} target="_blank" rel="noreferrer">
         <span><GameIcon slug={unit} size={24} />{["Exaltados","Caos","Divinos"][i]}<ExternalLink size={12} /></span>
         {listing && <>
-          <small>Visto a {fmt(listing.price,2)} {units[unit]}</small>
+          <small>{max && listing.price > max ? "Supera el tope · " : "Visto a "}{fmt(listing.price,2)} {units[unit]}</small>
           {listing.gold != null && <small>+ {fmt(listing.gold,0)} Oro</small>}
         </>}
         {max != null && <small>Hasta {fmt(max, 2)} {units[unit]}</small>}

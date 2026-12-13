@@ -30,23 +30,23 @@ ASCENDANCY = "Witch3"  # Lich
 
 # Route stages: notable targets in priority order. Numeric strings are node ids.
 STAGES = (
-    ("s1", "Actos 1–2", "Nivel 1–24",
-     ("Raw Power", "Spiral into Insanity", "Spiral into Mania", "Lingering Horror")),
-    ("s2", "Actos 3–4", "Nivel 25–45",
-     ("Pure Energy", "Potent Incantation", "Heavy Buffer", "Void", "Melding")),
-    ("s3", "Actos 5–6", "Nivel 46–62",
-     ("Insightfulness", "Dark Entries", "Wither Away", "Dampening Shield")),
-    ("s4", "Mapas · grados 1–10", "Nivel 63–80",
-     ("Enhanced Barrier", "Eldritch Will", "Dreamcatcher", "Dependable Ward", "Essence Infusion")),
-    ("s5", "Mapas · grados 11+", "Nivel 81–95+",
-     ("Crypt Acolyte", "Arcane Intensity", "47055", "Event Horizon")),
+    ("s1", "Actos 1–2", "Nivel 1–29",
+     ("Raw Destruction", "Spiral into Insanity", "Spiral into Mania", "Lingering Horror")),
+    ("s2", "Actos 3–4", "Nivel 30–49",
+     ("Pure Energy", "Potent Incantation", "Heavy Buffer", "Void", "Melding", "Dampening Shield")),
+    ("s3", "Actos 5–6", "Nivel 50–64",
+     ("Insightfulness", "Dark Entries", "Wither Away")),
+    ("s4", "Mapas · limpieza", "Nivel 65–79",
+     ("Enhanced Barrier", "Effervescent", "47055", "Eldritch Will", "Dependable Ward", "Essence Infusion")),
+    ("s5", "Mapas · ajustes", "Nivel 80–95+",
+     ("Crypt Acolyte", "Arcane Intensity", "Event Horizon")),
 )
 # Ascendancy order (8 points): node ids in allocation order.
 ASCENDANCY_ROUTE = (
     ("a1", "Prueba 1 · Acto 2", ("33141", "33570")),          # Life → Soulless Form
     ("a2", "Prueba 2 · Acto 3", ("36696", "28431")),          # Life → Eternal Life
     ("a3", "Prueba 3 · Inicio de mapas", ("58751", "17788")), # ES → Crystalline Phylactery
-    ("a4", "Prueba 4 · Mapas", ("39241", "58932")),           # ES → Eldritch Empowerment
+    ("a4", "Prueba 4 · Mapas", ("62797", "23352")),           # Curse Area → Rupture the Soul
 )
 
 KIND = {"small": 0, "notable": 1, "keystone": 2, "jewel": 3, "mastery": 4, "start": 5, "attribute": 6, "ascStart": 7}
@@ -61,6 +61,16 @@ def fetch(name):
     request = Request(f"{RAW}/{name}", headers={"User-Agent": USER_AGENT})
     with urlopen(request, timeout=60) as response:
         return response.read()
+
+
+def witch_nodes(data):
+    """Keep the original graph and allocation IDs, but show the Witch's stats and art."""
+    witch = next(c for c in data["classes"] if c["name"] == "Witch")
+    nodes = data["nodes"].copy()
+    for node_id, override_id in witch["overridePairs"].items():
+        override = data["skillOverrides"][str(override_id)]
+        nodes[node_id] = {**nodes[node_id], **{k: override[k] for k in ("name", "stats", "icon")}}
+    return nodes
 
 
 def kind_of(node_id, node):
@@ -168,7 +178,7 @@ def main():
 
     raw = args.export.read_bytes() if args.export else fetch("data.json")
     data = json.loads(raw)
-    nodes = data["nodes"]
+    nodes = witch_nodes(data)
     sprite = json.loads(fetch("assets/skills.json"))
 
     planner = Planner(nodes)
@@ -215,7 +225,7 @@ def main():
 
     def edges_for(pool):
         edges, seen = [], set()
-        for node_id in pool:
+        for node_id in sorted(pool):
             node = nodes[node_id]
             for other in node.get("out", []) + node.get("in", []):
                 if other not in pool or (other, node_id) in seen or (node_id, other) in seen:

@@ -13,13 +13,12 @@ import json
 import os
 from pathlib import Path
 import sys
+import tempfile
 import time
 import urllib.error
-import urllib.request
-from urllib.parse import quote
 
-from collect_market import ROOT, read_json, utf8_console, write_json
-from local_trade import retry_delay
+from collect_market import ROOT, TARGET_LEAGUE, read_json, utf8_console, write_json
+from local_trade import SEARCH, Quota, read
 
 PLAN = ROOT / "reports" / "liche-etapas.json"
 
@@ -34,6 +33,8 @@ STATS = {
     "withered": ("magnitud de Marchitamiento", " %", ("explicit.stat_3973629633",)),
     "esPct": ("escudo máximo aumentado", " %", ("explicit.stat_2482852589",)),
     "life": ("vida", "", ("pseudo.pseudo_total_life",)),
+    "mana": ("maná máximo", "", ("explicit.stat_1050105434",)),
+    "flaskCharges": ("cargas de frasco por segundo", "", ("explicit.stat_731781020",)),
     "esFlat": ("escudo de energía", "", ("pseudo.pseudo_total_energy_shield",)),
     "eleRes": ("resistencias elementales sumadas", " %", ("pseudo.pseudo_total_elemental_resistance",)),
     "cold": ("resistencia al frío", " %", ("pseudo.pseudo_total_cold_resistance",)),
@@ -149,8 +150,8 @@ def describe(spec):
         parts.append(f"{spec['defence']} puntos de defensa o más")
     elif spec.get("any"):
         count = spec.get("count", 1)
-        options = "; ".join(part(a, v) for a, v in spec["any"].items())
-        parts.append(f"al menos {count} de estas: {options}" if len(spec["any"]) > 1 else options)
+        options = " · ".join(part(a, v) for a, v in spec["any"].items())
+        parts.append(f"al menos {count} entre {options}" if len(spec["any"]) > 1 else options)
     return parts
 
 
@@ -172,6 +173,27 @@ def map_search(spec):
         "query": build_query(spec),
         "wide": build_query(relaxed),
     }
+
+
+def mapping_search(spec):
+    """Keep hard minima, maximum fee and an independent score for the browser.
+    The anonymous quote always uses the same minima, with no weight2 group.
+    """
+    spec = spec.copy()
+    alternative = spec.pop("alternative", None)
+    query = build_query(spec)
+    asks = describe(spec)
+    if spec.get("charms"):
+        query["stats"].append({"type": "not", "filters": [
+            {"id": "implicit.stat_1416292992", "value": {"max": spec["charms"] - 1}}
+        ]})
+        asks.append(f"comprueba que haya al menos {spec['charms']} espacios para viales")
+    query["filters"]["trade_filters"] = {"filters": {"fee": {"max": spec["fee"]}}}
+    search = {**spec, "icon": SLOTS[spec["slot"]][1], "asks": asks, "query": query,
+              "ranking": weighted(spec["weights"], 1)}
+    if alternative:
+        search["alternative"] = mapping_search({**spec, **alternative})
+    return search
 
 
 def build_stages(guide):
@@ -209,6 +231,7 @@ def build_stages(guide):
         "reviewedOn": plan["reviewedOn"],
         "gem": plan.get("gem"),
         "mapBuys": [map_search(spec) for spec in plan.get("mapBuys", [])],
+        "mapping": [mapping_search(spec) for spec in plan.get("mapping", [])],
         "defenceNote": DEFENCE_NOTE,
         "stages": stages,
         "uniques": uniques,
@@ -217,9 +240,17 @@ def build_stages(guide):
 
 def validate(stages_data, league):
     """POST every query to the official search API; it rejects unknown stats and filters."""
-    url = f"https://www.pathofexile.com/api/trade2/search/poe2/{quote(league, safe='')}"
+    if league != TARGET_LEAGUE:
+        raise ValueError("Liga inesperada")
     queries = []
     skipped = 0
+    for buy in stages_data["mapping"]:
+        for variant in (buy, buy.get("alternative")):
+            if variant:
+                query = variant["query"]
+                filters = {**query["filters"], "req_filters": {"filters": {"lvl": {"max": 78}}}}
+                queries.append((f"limpieza {buy['slot']} · {variant['fee']} Oro", {**query, "filters": filters}))
+                skipped += 1
     for buy in stages_data["mapBuys"]:
         queries.extend([(f"mapas {buy['slot']} {key}", buy[key]) for key in ("query", "wide")])
     for stage in stages_data["stages"]:
@@ -231,35 +262,31 @@ def validate(stages_data, league):
             queries.append((f"{stage['id']} {buy['title']} (amplia)", buy["wide"]))
     queries += [(f"único {u['nameEn']}", u["query"]) for u in stages_data["uniques"]]
     unique_queries = {json.dumps(q, sort_keys=True): (label, q) for label, q in queries}
+    path = Path(os.environ.get("LOCALAPPDATA", tempfile.gettempdir())) / "poe2-squad"
+    path.mkdir(parents=True, exist_ok=True)
     failures = []
-    # Validation shares the player's IP. Space out even successful calls, respect
-    # the active panel's backoff and never retry an access challenge.
-    state = Path(os.environ.get("LOCALAPPDATA", ".")) / "poe2-squad" / "ritmo.json"
-    delay = 0
     for index, (label, query) in enumerate(unique_queries.values(), start=1):
-        body = json.dumps({"query": query, "sort": {"price": "asc"}}).encode()
-        request = urllib.request.Request(url, data=body, headers={"User-Agent": "poe2-squad/1.0", "Content-Type": "application/json"})
         for attempt in range(3):
-            if delay:
-                time.sleep(delay)
-            if state.is_file():
-                active = read_json(state)
-                recent = active.get("hits") or [0]
-                time.sleep(max(0, max(active.get("hold", 0), recent[-1] + 15) - time.time()))
-            delay = 65
+            # Share the local panel's rolling budget and its backoff, even
+            # when validation starts in the middle of a pricing cycle.
+            while True:
+                quota = ValidationQuota(path / "ritmo.json")
+                now = time.time()
+                delay = quota.next_time(now) - now
+                if delay > 0:
+                    time.sleep(delay)
+                    continue
+                try:
+                    quota.start()
+                    break
+                except TimeoutError:
+                    continue
             try:
-                with urllib.request.urlopen(request, timeout=30) as response:
-                    extra = retry_delay(response.headers, time.time())
-                    if extra and state.parent.is_dir():
-                        write_json(state.with_name("validacion.json"), {"hold": time.time() + extra})
-                    delay = max(delay, extra)
-                    result = json.load(response)
-                    print(f"[{index}/{len(unique_queries)}] OK {label}: {result.get('total', 0)} ofertas", flush=True)
+                result = read(SEARCH, quota, query)
+                print(f"[{index}/{len(unique_queries)}] OK {label}: {result.get('total', 0)} ofertas", flush=True)
                 break
             except urllib.error.HTTPError as error:
-                delay = max(delay, retry_delay(error.headers, time.time()))
-                if state.parent.is_dir():
-                    write_json(state.with_name("validacion.json"), {"hold": time.time() + max(delay, 300)})
+                delay = max(0, int(quota.hold - time.time()) + 1)
                 if error.code in (401, 403, 429):
                     print(f"  validación detenida por HTTP {error.code}, espera mínima {delay} s", flush=True)
                     return failures + [label]
@@ -269,11 +296,20 @@ def validate(stages_data, league):
                 print(f"[{index}/{len(unique_queries)}] FALLO {label}: HTTP {error.code}", flush=True)
                 failures.append(label)
                 break
+            except OSError:
+                print("  no se pudo leer el mercado, se respeta la pausa del panel", flush=True)
         else:
             failures.append(label)
     if skipped:
         print(f"{skipped} búsquedas ponderadas sin probar: pruébalas en el navegador con sesión.")
     return failures
+
+
+class ValidationQuota(Quota):
+    def save(self):
+        super().save()
+        # Older installations cache hits but read this guard before every query.
+        write_json(self.path.with_name("validacion.json"), {"hold": self.next_time(time.time())})
 
 
 def main():
@@ -285,6 +321,9 @@ def main():
             print(stage["id"], stage["label"], [buy["title"] for buy in stage["buy"]])
         return 0
     league = read_json(ROOT / "data" / "market_latest.json")["targetLaunchLeague"]
+    if "--solo-limpieza" in sys.argv:
+        # Validate just the independent T12 templates when the rest is unchanged.
+        data = {**data, "mapBuys": [], "stages": [], "uniques": []}
     failures = validate(data, league)
     print(f"{len(failures)} consultas rechazadas." if failures else "Todas las consultas son válidas.")
     return 1 if failures else 0

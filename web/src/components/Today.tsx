@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowRight, Check, ChevronDown, ClipboardList, ExternalLink, Scale, UsersRound } from "lucide-react";
 import type { Dashboard, Guide, Route, Step } from "../types";
 import { local, tradeUrl, type RouteState } from "../route";
-import { bestListing, bestVariant, change, findItem, isCurrent, liveQuote, stale, suggest, summaryGains } from "../market";
+import { bestObserved, bestVariant, change, findItem, isCurrent, liveQuote, recentSearches, stale, suggest, summaryGains } from "../market";
 import { metricHint, metricName, metrics } from "./Character";
 import { Coin, Delta, MarketIcon, QuoteNote, Spark } from "./MarketUI";
 import { Bilingual, fmt, fmtDate, GameIcon } from "./ui";
@@ -75,6 +75,7 @@ function Reference({ state, guide }: TodayProps) {
       <h3>{state.viewed.label}</h3>
       <p><Bilingual text={state.viewed.goal}/></p>
       <ul className="list">{state.viewed.steps.map(step => <li key={step}><Bilingual text={step}/></li>)}</ul>
+      {state.viewed.area === "Map" && state.level >= 72 && <a className="btn primary" href="?vista=comercio#comprar">Ver compras para T12 <ArrowRight size={14}/></a>}
       <a className="link" href="#etapa">Ver las etapas de la guía <ArrowRight size={15}/></a>
       <p className="muted small"><Bilingual text={guide.summary}/></p>
     </div>
@@ -87,17 +88,21 @@ function PlanView({ state, data }: TodayProps) {
   const lead = suggest(plan, data.market);
   const actionable = !state.lost && !s.stale;
   const tasks: Step[] = [...plan.steps];
-  if (lead && Object.values(plan.gaps).some(n => n > 0) && lead.variant.gain > 0) {
+  const needsGear = Object.entries(plan.gaps).some(([k, n]) => n > 0 && (!plan.mapping || k !== "chaos"));
+  if (!plan.mapping?.after && lead && needsGear && lead.variant.gain > 0) {
     const { buy, variant } = lead;
     const gain = summaryGains(variant,profile.metrics).join(" · ");
-    tasks.unshift({ title: "Mejora tus resistencias", note: buy.title + " · " + gain,
-      icon: buy.icon, slot: buy.slot, link: "?vista=comercio#" + buy.slot });
+    const review = { title: "Mejora tus resistencias", note: buy.title + " · " + gain,
+      icon: buy.icon, slot: buy.slot, link: "?vista=comercio#" + buy.slot };
+    if (plan.mapping) tasks.push(review);
+    else tasks.unshift(review);
   }
   const expanded = open === "" || tasks.some(t => t.title === open) ? open : tasks[0]?.title;
   return <section className="plate checklist">
     <div className="plate-head"><h2><ClipboardList/>Próximos pasos</h2>
       <span className="muted small">{tasks.length} por revisar</span>
     </div>
+    {plan.mapping && <div className="subtext"><a className="link" href="?vista=comercio#comprar">Compras para T12 · orden, límites y búsquedas <ArrowRight size={14}/></a></div>}
     {!actionable && <p className="subtext warn">Último plan guardado. Confirma la ficha antes de comprar.</p>}
     {state.level > profile.level && <p className="subtext warn">Subiste de nivel. El equipo de la foto aún es de nivel {profile.level}.</p>}
     {!tasks.length && <div className="all-done"><Check/>Sin mejoras pendientes que podamos confirmar con esta foto.</div>}
@@ -106,10 +111,10 @@ function PlanView({ state, data }: TodayProps) {
       const buy = plan.buys.find(b => b.slot === task.slot);
       const variant = buy && bestVariant(buy);
       const quote = actionable ? liveQuote(variant?.quote ?? null) : null;
-      const best = isCurrent(data.market) && !stale(data.market.generatedAt) ? bestListing(quote, data.market.rates) : undefined;
+      const best = actionable && isCurrent(data.market) && !stale(data.market.generatedAt) ? bestObserved(recentSearches(variant), data.market.rates) : undefined;
       const supply = task.supply && actionable && !stale(data.market.generatedAt) ? findItem(data,task.supply) : undefined;
       const total = supply ? plan.supplies[supply.id] * supply.valueExalted : null;
-      const text = buy ? task.slot === "jewel" ? "Escudo máximo y daño de caos o hechizos" : task.note
+      const text = buy ? task.slot === "jewel" ? (buy.mapping ? "Velocidad de lanzamiento y dos mejoras útiles" : "Escudo máximo y daño de caos o hechizos") : task.note
         : task.supply?.startsWith("uncut-skill") ? "Nivel base de las gemas según tu equipo" : task.note.split(". ")[0];
       return <article className={"task" + (active ? " expanded" : "")} key={task.title}>
         <div className="task-title">
@@ -123,16 +128,20 @@ function PlanView({ state, data }: TodayProps) {
         </div>
         {active && <div className="task-content">
           {(!buy || task.slot === "jewel") && <p><Bilingual text={task.note}/></p>}
+          {!!task.refund?.length && <div className="task-links">
+            <span>Rama que puedes revisar, desde la punta</span>
+            {task.refund.map((id,i) => <a key={id} className="link" href={"#pasiva-" + id}>{i+1}. Inteligencia (+5)</a>)}
+          </div>}
           {buy && variant && <>
             <p>{variant.asks.join(" · ")}.</p>
             {task.slot !== "jewel" && <p className="muted small">Estimación tras retirar tu pieza. {best && "Prioridad por coste en divinos por punto útil de resistencia entre las ofertas consultadas."}</p>}
-            {actionable && <div className="offer-action">
+            {actionable && !buy.mapping && <div className="offer-action">
               <a className="btn primary" href={tradeUrl(data.market.targetLaunchLeague,state.lang,variant.query)} target="_blank" rel="noreferrer">Buscar en trade2 <ExternalLink size={14}/></a>
               <span>{best && best.gold != null && <strong>+ {fmt(best.gold,0)} Oro</strong>}<QuoteNote quote={quote}/></span>
             </div>}
           </>}
           <div className="task-links">
-            <a className="link" href={task.link}>{buy ? "Ver el cambio y las alternativas" : task.link === "#gemas" ? "Ver mis gemas" :
+            <a className="link" href={task.link}>{task.link === "?vista=comercio#comprar" ? "Ver topes y búsquedas" : buy ? "Ver el cambio y las alternativas" : task.link === "#gemas" ? "Ver mis gemas" :
               task.link === "#ascendencia" ? "Ver ascendencia" : task.link === "#susurros" || task.path ? "Ver el árbol" : "Ver equipo"} <ArrowRight size={14}/></a>
             {supply && <a className="link" href={"?vista=comercio#precio-" + supply.id}>Precio de {plan.supplies[supply.id]} ud.</a>}
           </div>

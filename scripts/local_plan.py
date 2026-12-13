@@ -3,8 +3,8 @@ from collections import Counter, defaultdict, deque
 import math
 
 from local_character import ELEMENTS
-from local_trade import fresh, signature
-from stage_searches import SLOTS, build_query, describe
+from local_trade import UNITS, fresh, signature
+from stage_searches import SLOTS, build_query, describe, mapping_search
 
 LABEL = {"ring1": "Anillo 1 (Ring)", "ring2": "Anillo 2 (Ring)", "ring3": "Anillo 3 (Ring)",
          "helmet": "Casco (Helmet)", "chest": "Pechera (Body Armour)", "boots": "Botas (Boots)",
@@ -13,6 +13,8 @@ ARMOUR = {"boots", "chest", "helmet", "gloves"}
 RES = {"fire": "fuego", "cold": "frío", "lightning": "rayo", "chaos": "caos"}
 GEMS = {"Essence Drain": "Drenar esencia", "Dark Effigy": "Efigie oscura"}
 TARGET = 75
+WISDOM = "Hedgewitch Assandra's Rune of Wisdom"
+WISDOM_ID = "hedgewitch-assandras-rune-of-wisdom"
 
 
 def category(slot):
@@ -28,6 +30,8 @@ def base_spec(item):
         must["allSpells"] = item["spells"]
     if item["life"] and slot == "belt":
         must["life"] = item["life"]
+    if slot == "ring" and item.get("cast"):
+        must["castSpeed"] = item["cast"]
     return {"slot": slot, "must": must, "es": item["es"] if slot in ARMOUR else 0}
 
 
@@ -42,6 +46,74 @@ def add_resists(spec, rolls):
     for k, n in rolls.items():
         if n > 0:
             spec["must"]["chaosRes" if k == "chaos" else k] = n
+
+
+def mapping_replacements(model, level, templates):
+    """Solve the elemental gaps after removing the old belt and/or cold ring.
+
+    Try one slot first. If two are needed let the belt take the lightning/chaos
+    hybrid so the ring still has room for cast speed. Never assume a swap that
+    breaks attributes, drops a unique, or depends on an unparsed modifier.
+    """
+    stats = model["metrics"]
+    if all(stats[k] >= TARGET for k in ELEMENTS[:3]):
+        return []
+    eligible = [i for i in model["items"] if not i["unique"] and not i["uncertain"]
+                and "cast" in i and not i["spells"]]
+    belt = next((i for i in eligible if i["slot"] == "belt"), None)
+    cold = max((i for i in eligible if category(i["slot"]) == "ring" and
+                i["resists"]["cold"] >= 30 and i["resists"]["cold"] > i["resists"]["lightning"]),
+               key=lambda i: i["resists"]["cold"], default=None)
+
+    def candidate(old):
+        if not all(old):
+            return []
+        for attr in ("str", "dex", "int"):
+            lost = sum(i["attrs"][attr] for i in old)
+            req = stats.get("req" + attr.title())
+            if lost and (stats.get(attr) is None or req is None or stats[attr] - lost < req):
+                return []
+        without = {k: stats[k] - sum(i["resists"][k] for i in old) for k in ELEMENTS}
+        fire, ice, lightning = (max(0, TARGET - without[k]) for k in ELEMENTS[:3])
+        chaos = max(0, min(TARGET, stats["chaos"]) - without["chaos"])
+        targets = {}
+        if belt in old:
+            # Keep life for Soulless Form and each charm slot in use. In a pair
+            # leave at most 35 fire and 60 cold (including implicit) to the ring.
+            f = max(30, fire - 35) if cold in old else fire
+            c = max(30, ice - 60) if cold in old else ice
+            if f > 45 or c > 45 or lightning > 25 or chaos > 25:
+                return []
+            targets["belt"] = dict(fire=f, cold=c, lightning=lightning, chaos=max(15, chaos))
+            fire, ice, lightning, chaos = max(0, fire - f), max(0, ice - c), 0, 0
+        if cold in old:
+            if fire > 45 or ice > 80 or lightning or chaos > 25 or (chaos and fire and ice > 35):
+                return []
+            targets[cold["slot"]] = dict(fire=fire, cold=ice, lightning=0, chaos=chaos)
+
+        options = []
+        for item in old:
+            slot = item["slot"]
+            template = templates[category(slot)]
+            spec = {"slot": category(slot), "must": {}, "weights": template["weights"], "fee": template["fee"]}
+            rolls = targets[slot]
+            add_resists(spec, rolls)
+            if slot == "belt":
+                spec["must"]["life"] = max(65, item["life"])
+                spec["charms"] = max(2, item.get("charms", 0))
+            else:
+                spec["must"]["castSpeed"] = max(18, item["cast"] - 2)
+            search = mapping_search(spec)
+            after = {k: stats[k] - item["resists"][k] + rolls[k] for k in ELEMENTS}
+            gain = sum(min(TARGET, after[k]) - min(TARGET, stats[k]) for k in ELEMENTS[:3])
+            goal = {"asks": search["asks"], "query": requirements(search["query"], level),
+                    "rolls": rolls, "after": after, "gain": gain}
+            options.append({"slot": slot, "title": LABEL[slot], "icon": template["icon"],
+                            "base": item["base"], "removed": item["resists"], "mapping": True,
+                            "goal": goal, "wide": replacement(item, stats, level, True)})
+        return options
+
+    return candidate([cold]) or candidate([belt]) or candidate([belt, cold])
 
 
 def replacement(item, metrics, level, wide):
@@ -89,7 +161,7 @@ def replacement(item, metrics, level, wide):
     return {"asks": describe(spec), "query": query, "after": after, "rolls": rolls, "gain": round(score, 1)}
 
 
-def trade_options(model, level, route, empty_jewels):
+def trade_options(model, level, route, empty_jewels, mapping=False):
     options = []
     for item in model["items"]:
         slot = item["slot"]
@@ -104,6 +176,18 @@ def trade_options(model, level, route, empty_jewels):
         penalty = {"chest": 25, "amulet": 24, "helmet": 10, "boots": 12}.get(option["slot"], 0)
         return penalty - option["goal"]["gain"], option["slot"]
     options.sort(key=priority)
+    if mapping:
+        templates = {s["slot"]: s for s in route["mapping"]}
+        picks = mapping_replacements(model, level, templates)
+        if empty_jewels:
+            jewel = templates["jewel"]
+            basic = jewel["alternative"]
+            picks.insert(0, {"slot": "jewel", "title": jewel["title"], "icon": jewel["icon"],
+                             "base": None, "removed": None, "mapping": True,
+                             "goal": {"asks": jewel["asks"], "query": requirements(jewel["query"], level), "gain": 0},
+                             "wide": {"asks": basic["asks"], "query": requirements(basic["query"], level), "gain": 0}})
+        selected = {i["slot"] for i in picks}
+        return picks + [i for i in options if i["slot"] not in selected]
     if empty_jewels:
         jewel = next(b for b in route["mapBuys"] if b["slot"] == "jewel")
         options.insert(1, {"slot": "jewel", "title": jewel["title"], "icon": jewel["icon"],
@@ -185,7 +269,39 @@ def next_passive(model, level, guide, route, tree):
     if not candidates:
         return None
     nearest = min(candidates, key=lambda i: len(paths[i]))
+    if "33093" in candidates and "63074" in own and len(paths["33093"]) <= 3:
+        nearest = "33093"  # speed after Dark Entries, without assuming free points
     return notes[nearest], paths[nearest]
+
+
+def spare_intelligence(model, tree, path):
+    """Only point out a terminal +Int branch on this weapon set. Never take
+    a connector, a quest reward, an unidentified attribute or the new path."""
+    stats = model["metrics"]
+    if not path or path[-1] != "33093" or not stats.get("int") or not stats.get("reqInt"):
+        return []
+    own = set(model["nodes"]) & tree["nodes"].keys()
+    candidates = {n for n in model.get("weaponInt", []) if n in own and
+                  tree["nodes"][n][2] == tree["kinds"]["attribute"]}
+    # Leave room for level 18, one more support and integer rounding. The
+    # actual total can also depend on equipment. Confirm it in the game.
+    if not candidates or stats["int"] - 6 * len(path) < max(137, stats["reqInt"]) + 5:
+        return []
+    graph = defaultdict(set)
+    for a, b, *_ in tree["edges"]:
+        graph[a].add(b)
+        graph[b].add(a)
+    for end in sorted(candidates):
+        cursor, removed = end, []
+        while cursor in candidates and len(removed) < len(path):
+            attached = (graph[cursor] & own) - set(removed)
+            if len(attached) != 1 or cursor in graph[path[0]]:
+                break
+            removed.append(cursor)
+            cursor = next(iter(attached))
+        if len(removed) == len(path):
+            return removed
+    return []
 
 
 def milestones(model, level, dashboard, tree):
@@ -195,8 +311,13 @@ def milestones(model, level, dashboard, tree):
     gems = set(skills) | {g["name"] for s in skills.values() for g in s["supports"]}
     steps, done, supplies = [], [], Counter()
     route, guide = dashboard["route"], dashboard["guide"]
+    ed = skills.get("Essence Drain")
+    ct = skills.get("Contagion")
+    mapping = bool(route.get("mapping") and level >= 72 and ed and ed["level"] >= 16 and ct)
     nodes = set(model["nodes"])
     sockets = {n for n in nodes if n in tree["nodes"] and tree["nodes"][n][2] == tree["kinds"]["jewel"]}
+    if "17788" in nodes:
+        sockets.add("17788")
     filled = {i["slot"][6:] for i in model["items"] if i["slot"].startswith("jewel-")}
     free = len(sockets - filled)
     gaps = {k: max(0, TARGET - stats[k]) for k in ELEMENTS}
@@ -236,13 +357,14 @@ def milestones(model, level, dashboard, tree):
                  "Se compara el nivel base, sin las bonificaciones del equipo.", "#gemas", supply=key)
     if free:
         step("sapphire", f"Equipa una joya (Jewel) · {free} " + ("hueco libre" if free == 1 else "huecos libres"),
-             "La exportación muestra un engarce asignado y vacío. La guía prioriza escudo máximo y daño de caos o hechizos.",
-             "?vista=comercio#jewel", slot="jewel")
+             ("Busca 4 % de velocidad y dos mejoras entre daño de caos, daño de hechizos y escudo máximo. "
+              "Pon la mejor joya básica no única en Filacteria cristalina (Crystalline Phylactery) si la tienes."
+              if mapping else "La exportación muestra un engarce asignado y vacío. Busca escudo y daño de caos o hechizos."),
+             "?vista=comercio#comprar" if mapping else "?vista=comercio#jewel", slot="jewel")
     if sockets & filled:
         done.append(f"Joyas engarzadas en el árbol · {len(sockets & filled)}")
     if "Contagion" in skills and {"Unleash", "Chaotic Freeze"} <= {g["name"] for g in skills["Contagion"]["supports"]}:
         done.append("Contagio (Contagion) con Descarga (Unleash) y Congelamiento caótico (Chaotic Freeze)")
-    ed = skills.get("Essence Drain")
     if ed and len(ed["supports"]) >= 5:
         done.append("Cinco asistencias en Drenar esencia (Essence Drain)")
     elif ed and level >= 65:
@@ -260,23 +382,31 @@ def milestones(model, level, dashboard, tree):
     if passive:
         notable, path = passive
         distance = "1 punto" if len(path) == 1 else f"{len(path)} puntos"
+        refund = spare_intelligence(model, tree, path)
+        advice = (f"Si te faltan puntos, revisa la rama final del set activo con +{5 * len(refund)} "
+                  "de Inteligencia. Abajo puedes localizar los nodos en orden. Comprueba los requisitos, "
+                  "el maná y el Oro del reembolso antes de confirmar." if refund else
+                  "Distancia estimada en el árbol 1.0 de GGG. Comprueba los puntos disponibles.")
         step("chaos-attunement", f"{notable['nameEs']} ({notable['nameEn']})",
-             f"A {distance} por la ruta de la guía desde tus pasivas. {notable['why']} "
-             "Distancia estimada en el árbol 1.0 de GGG. Comprueba los puntos disponibles.",
-             "#pasiva-" + notable["id"], path=path)
+             f"A {distance} por la ruta de la guía desde tus pasivas. {notable['why']} {advice}",
+             "#pasiva-" + notable["id"], path=path, refund=refund)
     next_asc = None
     for asc in guide["ascendancy"]["steps"]:
         if asc["nodeId"] in nodes:
             done.append(f"{asc['nameEs']} ({asc['nameEn']})")
         elif not next_asc:
             next_asc = asc
-    if next_asc:
+    if next_asc and next_asc["nodeId"] == "23352" and "58932" in nodes:
+        done.append("Potenciación sobrenatural (Eldritch Empowerment) como cuarta elección")
+        next_asc = None
+    allotted = nodes.intersection(tree.get("ascendancy", {}).get("nodes", {})) - {"23710"}
+    if next_asc and len(allotted) < 8:
         label = f"{next_asc['nameEs']} ({next_asc['nameEn']})"
         step("lich", "Ascendencia · " + label, next_asc["when"] + ". " + next_asc["effect"] +
              " La foto muestra los puntos asignados, sin confirmar las pruebas completadas.", "#ascendencia")
     if "Soul Extraction" in gems:
         done.append("Extracción de almas (Soul Extraction) equipada")
-    eligible = [i for i in model["items"] if i["slot"] in ARMOUR]
+    eligible = [i for i in model["items"] if i["slot"] in ARMOUR and not i.get("corrupted") and not i.get("sanctified")]
     openings = sum(max(0, item["sockets"] - len(item["runes"])) for item in eligible)
     if openings and gaps["cold"]:
         n = min(openings, math.ceil(gaps["cold"] / 18))
@@ -284,19 +414,86 @@ def milestones(model, level, dashboard, tree):
         step("greater-glacial-rune", "Revisa los huecos de armadura",
              "La Runa glacial mayor (Greater Glacial Rune) da un 18 % al frío según PoE2DB. "
              "Confirma que el hueco sigue vacío antes de usarla.", "#equipo", supply="greater-glacial-rune")
+    if mapping:
+        assists = {s["name"] for s in ct["supports"]}
+        if {"Magnified Area II", "Unleash"} - assists:
+            step("contagion", "Revisa la propagación de Contagio (Contagion)",
+                 "Conserva Área magnificada II (Magnified Area II) y Descarga (Unleash). "
+                 "Después añade velocidad si hay hueco.", "#gemas")
+        elif not assists.intersection({"Rapid Casting I", "Rapid Casting II"}) and len(assists) < 5:
+            supplies["uncut-support-gem-4"] = 1
+            step("rapid-casting-ii", "Acelera Contagio (Contagion)",
+                 "Lanzamiento rápido II (Rapid Casting II) aporta un 20 % de velocidad aumentada. "
+                 "Si ya lo tienes, reutilízalo. Comprueba los huecos antes de pagar por uno más.",
+                 "?vista=comercio#comprar", supply="uncut-support-gem-4")
+        elif "Rapid Casting II" in assists:
+            done.append("Lanzamiento rápido II (Rapid Casting II) en Contagio (Contagion)")
+        weapon = next((i for i in model["items"] if i["slot"] == "main"), None)
+        if (weapon and weapon["base"].endswith("Staff") and weapon["spells"] >= 4
+                and weapon.get("corrupted") is False and not weapon.get("sanctified")):
+            stones = weapon["runes"]
+            replaceable = max(0, weapon["sockets"] - len(stones)) + stones.count("Iron Rune")
+            if WISDOM in stones:
+                done.append("Runa de sabiduría de Assandra, la bruja herbolaria (" + WISDOM + ")")
+            elif replaceable:
+                supplies[WISDOM_ID] = 1
+                replaceable -= 1
+                step("staff", "Gana un nivel de hechizos en el báculo (Staff)",
+                     "Usa una Runa de sabiduría de Assandra, la bruja herbolaria (" + WISDOM + "). "
+                     "Elige un hueco libre o sustituye una Runa de hierro (Iron Rune) normal. "
+                     "Revisa el coste de maná y la vista previa antes de confirmar.",
+                     "?vista=comercio#comprar", supply=WISDOM_ID)
+            if replaceable and (WISDOM in stones or WISDOM_ID in supplies):
+                supplies["greater-iron-rune"] = 1
+        amulet = next((i for i in model["items"] if i["slot"] == "amulet"), None)
+        if (amulet and amulet["spells"] >= 2 and "28431" in nodes and "44293" not in nodes
+                and amulet.get("corrupted") is False and not amulet.get("sanctified")
+                and not any("Allocates " in line for line in amulet["mods"])):
+            supplies.update({"liquid-paranoia": 2, "diluted-liquid-greed": 1})
+            step("amulet", "Opcional · Barrera aceleradora (Hastening Barrier)",
+                 "Solo si conservas el amuleto sin ungir. Suma un 5 % de velocidad de lanzamiento "
+                 "y otro 10 % con la vida llena. Comprueba la vista previa antes de gastar.",
+                 "?vista=comercio#comprar")
     reserve = set(supplies)
+    if mapping and "uncut-support-gem-4" in supplies:
+        reserve.add("greater-jewellers-orb")
+    if mapping and level < 78 and ed["level"] == 17:
+        reserve.add("uncut-skill-gem-18")
     if ed and len(ed["supports"]) < 5:
         reserve.update(("uncut-support-gem-5", "perfect-jewellers-orb"))
     for k, rune in (("cold", "glacial"), ("fire", "desert"), ("lightning", "storm")):
         if gaps[k]:
             reserve.add(f"greater-{rune}-rune")
     return {"steps": steps, "done": done, "supplies": dict(supplies), "reserve": sorted(reserve),
-            "free": free, "gaps": gaps}
+            "free": free, "gaps": gaps, "mapping": mapping}
 
 
 def make_plan(model, level, dashboard, tree, previous):
     progress = milestones(model, level, dashboard, tree)
-    buys = trade_options(model, level, dashboard["route"], progress.pop("free"))
+    mapping = progress.pop("mapping")
+    buys = trade_options(model, level, dashboard["route"], progress.pop("free"), mapping)
+    if mapping:
+        parts = [b for b in buys if b.get("mapping") and b["removed"]]
+        after = {k: model["metrics"][k] + sum(b["goal"]["rolls"][k] - b["removed"][k] for b in parts)
+                 for k in ELEMENTS} if parts else None
+        progress["mapping"] = {"after": after}
+        steps = progress["steps"]
+        if parts:
+            title = "Cierra las resistencias " + ("con dos piezas" if len(parts) == 2 else "con una pieza")
+            steps.append({"icon": parts[0]["icon"], "title": title,
+                          "note": " + ".join(b["title"] for b in parts) +
+                                  ". Comprueba en el juego los valores sin viales y los requisitos antes de gastar.",
+                          "link": "?vista=comercio#comprar"})
+
+        def priority(s):
+            if s["link"] == "#pasiva-33093" or s["icon"] == "contagion":
+                return 0
+            if s["icon"] in ("uncut-skill-gem-17", "rapid-casting-ii"):
+                return 1
+            if s.get("supply") == WISDOM_ID or s.get("slot") == "jewel":
+                return 2
+            return 3 if s["link"] == "?vista=comercio#comprar" else 4
+        steps.sort(key=priority)
     sales = [resale(entry["item"], True) for entry in previous]
     if buys and buys[0]["slot"] != "jewel":
         candidate = next(i for i in model["items"] if i["slot"] == buys[0]["slot"])
@@ -304,11 +501,31 @@ def make_plan(model, level, dashboard, tree, previous):
     return {**progress, "buys": buys, "sales": [s for s in sales if s]}
 
 
+def currency_queries(option, variant="goal"):
+    """Same minima, level and fee in each currency, one turn per search."""
+    if not option.get("mapping") or (variant == "wide" and option["slot"] != "jewel"):
+        return
+    query = option[variant]["query"]
+    filters = query["filters"]
+    trade = filters["trade_filters"]["filters"]
+    for unit in UNITS:
+        limits = {**trade, "price": {"option": unit}}
+        yield unit, {**query, "filters": {**filters, "trade_filters": {"filters": limits}}}
+
+
 def targets(plan):
     """Limit background searches. Prioritise the first upgrades and any displaced piece."""
     buys, sales = plan["buys"], plan["sales"]
     for option in buys[:3]:
         yield option["goal"]
+    for option in buys:
+        for _, query in currency_queries(option):
+            yield {"query": query}
+    for option in buys:
+        if option.get("mapping") and option["slot"] == "jewel":
+            yield option["wide"]
+            for _, query in currency_queries(option, "wide"):
+                yield {"query": query}
     if sales:
         yield sales[0]
     for option in buys[3:]:
@@ -330,9 +547,21 @@ def quote_queue(plan, quotes):
 
 
 def attach_prices(plan, quotes, now):
+    def price(query):
+        sample = quotes.get(signature(query))
+        return sample if fresh(sample, now) else None
+
     def attach(entry):
-        sample = quotes.get(signature(entry["query"]))
-        return {**entry, "quote": sample if fresh(sample, now) else None}
-    return {**plan, "sales": [attach(sale) for sale in plan["sales"]],
-            "buys": [{**b, "goal": attach(b["goal"]), "wide": attach(b["wide"])} for b in plan["buys"]]}
+        return {**entry, "quote": price(entry["query"])}
+
+    def offer(buy):
+        result = dict(buy)
+        for variant in ("goal", "wide"):
+            result[variant] = attach(buy[variant])
+            quotes = {unit: price(q) for unit, q in currency_queries(buy, variant)}
+            if quotes:
+                result[variant]["byCurrency"] = quotes
+        return result
+
+    return {**plan, "sales": [attach(sale) for sale in plan["sales"]], "buys": [offer(b) for b in plan["buys"]]}
 

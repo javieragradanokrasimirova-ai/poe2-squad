@@ -1,4 +1,4 @@
-import type { Alert, Currency, Dashboard, ElementKey, Listing, MapBuy, MarketItem, Plan, Quote, Rates, TradeQuery, Upgrade, Variant } from "./types";
+import type { Alert, Currency, Dashboard, ElementKey, Listing, MapBuy, MarketItem, Plan, Quote, Rates, TradeGroup, TradeQuery, Upgrade, Variant } from "./types";
 
 export const currencies = ["exalted", "chaos", "divine"] as const;
 export const units = { exalted: "ex", chaos: "caos", divine: "div" };
@@ -71,14 +71,31 @@ export function bestListing(quote: Quote | null, rates: Rates, unit?: Currency) 
 }
 
 export function bestVariant(item: Upgrade) {
+  if (item.mapping) return item.goal;
   const goal = liveQuote(item.goal.quote), wide = liveQuote(item.wide.quote);
   return (!goal || goal.total === 0) && wide?.sample.length ? item.wide : item.goal;
 }
 
+/** Comparisons use each sample's own expiry. The same offer can appear in
+ * multiple searches, so we count searches, never sum listing counts. */
+export function recentSearches(variant?: Variant) {
+  const samples = [variant?.quote, ...Object.values(variant?.byCurrency ?? {})];
+  return samples.filter((q): q is Quote => !!q && !q.error && !!liveQuote(q));
+}
+
+export function bestObserved(samples: Quote[], rates: Rates, unit?: Currency) {
+  const matches = samples.flatMap(q => {
+    const price = bestListing(q, rates, unit);
+    return price ? [price] : [];
+  });
+  return matches.sort((a,b) => a.amount - b.amount || (a.gold ?? Infinity) - (b.gold ?? Infinity))[0];
+}
+
 export function suggest(plan: Plan, market: Dashboard["market"]) {
-  const offers = plan.buys.filter(b => b.slot !== "jewel").map(buy => {
+  const pair = plan.buys.filter(b => b.mapping && b.slot !== "jewel");
+  const offers = (pair.length ? pair : plan.buys.filter(b => b.slot !== "jewel")).map(buy => {
     const variant = bestVariant(buy);
-    const price = isCurrent(market) && !stale(market.generatedAt) ? bestListing(variant.quote, market.rates) : undefined;
+    const price = isCurrent(market) && !stale(market.generatedAt) ? bestObserved(recentSearches(variant), market.rates) : undefined;
     return { buy, variant, price };
   });
   const pending = offers.filter(v => !liveQuote(v.variant.quote));
@@ -122,5 +139,27 @@ export function mapQuery(buy: MapBuy, unit: Currency, options: Options): TradeQu
   const base = options.wide ? buy.wide : buy.query;
   const price = { option: unit, ...(options.price && options.price > 0 ? { max: options.price } : {}) };
   const fee = options.fee && options.fee > 0 ? { fee: { max: options.fee } } : {};
-  return { ...base, filters: { ...base.filters, trade_filters: { filters: { price, ...fee } } } };
+  return { ...base, filters: { ...base.filters, trade_filters: {
+    filters: { ...base.filters?.trade_filters?.filters, price, ...fee },
+  } } };
+}
+
+/** Unfiltered by currency keeps the same fee and level. Only the browser gets the ranking group. */
+export function tradePayload(query: TradeQuery, maxLevel?: number, ranking?: TradeGroup) {
+  const filters = query.filters;
+  const stats = query.stats ?? [];
+  const limited = maxLevel ? { ...query, filters: { ...filters, req_filters: {
+    filters: { ...filters?.req_filters?.filters, lvl: { max: maxLevel } },
+  } } } : query;
+  return ranking
+    ? { query: { ...limited, stats: [...stats, ranking] }, sort: { ["statgroup." + stats.length]: "desc" } }
+    : { query: limited, sort: { price: "asc" } };
+}
+
+export function priceCaps(maxDiv: number, market: Dashboard["market"]) {
+  const current = isCurrent(market) && !stale(market.generatedAt);
+  return currencies.map(unit => {
+    const n = unit === "divine" ? maxDiv : current ? convert(maxDiv, market.rates, "divine", unit) : null;
+    return n && n > 0 ? Math.floor(n * 100 + 1e-8) / 100 : 0;
+  });
 }

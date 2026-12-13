@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   activeAlerts, bestListing, bestVariant, change, comparable, convert, currencies, goldReturns, liveQuote,
-  mapQuery, opportunities, suggest, summaryGains, toMapBuy, trend,
+  bestObserved, mapQuery, opportunities, priceCaps, recentSearches, suggest, summaryGains, toMapBuy, tradePayload, trend,
 } from "../src/market.ts";
+import { materials, minima, splitOffers } from "../src/mapping.ts";
 
 const rates = { divineToExalted: 80, divineToChaos: 20 };
 const dashboard = JSON.parse(readFileSync(new URL("../public/data/dashboard.json", import.meta.url), "utf8"));
@@ -17,6 +18,80 @@ const sample = (...rows) => ({ sample: rows, total: rows.length, observedAt: now
 const item = (slot, cost, gain) => ({
   slot, title: slot, icon: slot, goal: { gain, quote: sample(listing(cost)), query: ring.query, asks: ["goal"] },
   wide: { gain: gain / 2, quote: null, query: ring.wide, asks: ["wide"] },
+});
+
+test("ranking is last, preserves level, gold, count/not and each currency cap, with an anonymous fallback", () => {
+  for (const row of dashboard.route.mapping) {
+    for (const buy of [row, row.alternative].filter(Boolean)) {
+      const saved = structuredClone(buy);
+      const caps = priceCaps(buy.maxDiv, market);
+      const q = buy.query;
+      assert.equal(q.filters.trade_filters.filters.fee.max, buy.fee);
+      assert.equal(q.stats.some(s => s.type === "weight2"), false);
+      if (buy.slot === "jewel") assert.equal(q.stats[1].type, "count");
+      if (buy.slot === "belt") assert.equal(q.stats[1].type, "not");
+      for (const [i, unit] of currencies.entries()) {
+        const withPrice = mapQuery(buy, unit, { wide: false, price: caps[i] });
+        const payload = tradePayload(withPrice, 80, buy.ranking);
+        const t = payload.query.filters.trade_filters.filters;
+        assert.deepEqual(t.price, { option: unit, max: caps[i] });
+        assert.equal(t.fee.max, buy.fee);
+        assert.equal(payload.query.filters.req_filters.filters.lvl.max, 80);
+        assert.equal(payload.query.stats.at(-1).type, "weight2");
+        assert.deepEqual(payload.query.stats.slice(0,-1), q.stats);
+        assert.deepEqual(payload.sort, { ["statgroup." + q.stats.length]: "desc" });
+        assert.deepEqual(tradePayload(withPrice, 80).sort, { price: "asc" });
+      }
+      assert.equal(tradePayload(q, 80, buy.ranking).query.filters.trade_filters.filters.price, undefined);
+      assert.deepEqual(buy, saved);
+    }
+  }
+  assert.deepEqual(priceCaps(1.25, { ...market, generatedAt: old }), [0, 0, 1.25]);
+  assert.deepEqual(priceCaps(1.25, market), [100, 25, 1.25]);
+});
+
+test("redistribute two offers in either direction without changing gold, charm slots or casting", () => {
+  const pair = dashboard.route.mapping.filter(g => g.slot !== "jewel").map(template => ({ template }));
+  const saved = structuredClone(pair);
+  const [belt, ring] = ["belt", "ring"].map(s => pair.find(g => g.template.slot === s));
+  const a = minima(belt), b = minima(ring);
+  const result = splitOffers(pair, { slot: "belt", fire: String(a.fire+4), cold: String(a.cold+8) });
+  assert.deepEqual(result.other, { fire: b.fire-4, cold: b.cold-8 });
+  const adjusted = result.changes.get("ring");
+  assert.deepEqual(minima({ template: adjusted }), result.other);
+  assert.match(adjusted.asks.join(" "), new RegExp("frío " + result.other.cold + " %"));
+  for (const {template} of pair) {
+    const changed = result.changes.get(template.slot).query;
+    assert.deepEqual(changed.filters, template.query.filters);
+    assert.deepEqual(changed.stats.slice(1), template.query.stats.slice(1));
+    assert.deepEqual(changed.stats[0].filters.slice(2), template.query.stats[0].filters.slice(2));
+  }
+  const fromRing = splitOffers(pair, { slot: "ring", fire: String(b.fire+7), cold: "" });
+  assert.deepEqual(fromRing.other, { fire: a.fire-7, cold: a.cold });
+  assert.equal(splitOffers(pair, { slot: "ring", fire: "", cold: "" }).changes.size, 0);
+  for (const fire of ["-1", "3.5", "bad", String(a.fire+b.fire)]) {
+    assert.equal(splitOffers(pair, { slot: "belt", fire, cold: "" }), null);
+  }
+  assert.equal(splitOffers([belt], { slot:"belt", fire:"25", cold:"" }), null);
+  assert.deepEqual(pair, saved);
+});
+
+test("the shopping list distinguishes future gems, optional sockets and already equipped upgrades", () => {
+  const plan = { supplies: { "uncut-support-gem-4": 1 } };
+  const character = { metrics: { int: 141 }, skills: [
+    { name:"Essence Drain", level:17 }, { name:"Contagion", supports:[{},{},{}] },
+  ] };
+  const parts = materials(dashboard.route, 76, character, plan);
+  assert.equal(parts[1].items[0][0], "greater-jewellers-orb");
+  assert.equal(parts[1].optional, true);
+  assert.match(parts[2].title, /Al cumplir/);
+  assert.equal(parts[2].items[0][0], "uncut-skill-gem-18");
+  character.skills[0].level = 18;
+  assert.deepEqual(materials(dashboard.route, 80, character, { supplies:{} }), []);
+  const mapped = { ...item("ring2", 30, 20), mapping: true };
+  mapped.goal.quote = sample();
+  mapped.wide.quote = sample(listing(1));
+  assert.equal(bestVariant(mapped), mapped.goal);
 });
 
 test("the three independent links preserve item, availability and roll constraints", () => {
@@ -64,6 +139,17 @@ test("convert mixed currency samples and use gold as a tiebreaker", () => {
   assert.equal(bestListing(sample(), rates), undefined);
   assert.equal(bestListing({ ...q, error: "an error" }, rates), undefined);
   assert.equal(bestListing({ ...q, observedAt: old }, rates), undefined);
+});
+
+test("combine fresh currencies without summing duplicate listings or reviving stale deals", () => {
+  const rows = recentSearches({ quote: sample(listing(1,"divine")), byCurrency: {
+    divine: sample(listing(1,"divine")), chaos: sample(listing(16,"chaos")),
+    exalted: { ...sample(listing(1)), observedAt: old },
+  } });
+  assert.equal(rows.length, 3);
+  assert.equal(bestObserved(rows, rates).unit, "chaos");
+  assert.equal(bestObserved(rows, rates, "divine").price, 1);
+  assert.equal(bestObserved(rows, rates, "exalted"), undefined);
 });
 
 test("24h changes use rates at both ends and keep missing hours empty", () => {

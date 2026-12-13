@@ -8,7 +8,7 @@ from urllib.request import Request, build_opener
 
 from collect_market import ROOT, TARGET_LEAGUE, USER_AGENT, read_json, write_json
 from local_character import character_page, iso, parse_export, profile_config, read_ladder
-from local_plan import attach_prices, make_plan, previous_gear, quote_queue
+from local_plan import attach_prices, currency_queries, make_plan, previous_gear, quote_queue
 from local_trade import CYCLE, NoRedirect, Quota, lookup, signature
 
 DASHBOARD = "https://javieragradanokrasimirova-ai.github.io/poe2-squad/data/dashboard.json"
@@ -185,6 +185,9 @@ class Panel:
             if timestamp(entry.get("next")) > now + PROFILE_INTERVAL + 300:
                 continue
             self.status[key] = {k: v for k, v in entry.items() if k != "busy"}
+        if self.profile and any("cast" not in i for i in self.profile["items"]):
+            # Re-read older snapshots that combined the weapon sets.
+            self.status.pop("profile", None)
         self.prior = [item for item in cache["prior"] if now - 48 * 3600 < item["at"] <= now]
         self.quotes = {k: v for k, v in cache["quotes"].items()
                        if 0 < timestamp(v["observedAt"]) <= now + 60 and isinstance(v["sample"], list)}
@@ -305,8 +308,11 @@ class Panel:
         # filters and displaced pieces even when many goals returned zero.
         primary = {signature(b["goal"]["query"]) for b in self.plan["buys"]}
         eligible = primary | {signature(s["query"]) for s in self.plan["sales"]}
+        eligible.update(signature(q) for b in self.plan["buys"] for v in ("goal", "wide")
+                        for _, q in currency_queries(b, v))
         eligible.update(signature(b["wide"]["query"]) for b in self.plan["buys"]
-                        if self.quotes.get(signature(b["goal"]["query"]), {}).get("total") == 0)
+                        if (b.get("mapping") and b["slot"] == "jewel") or
+                        self.quotes.get(signature(b["goal"]["query"]), {}).get("total") == 0)
         due = []
         for key, query, sample in quote_queue(self.plan, self.quotes):
             at = timestamp(sample["observedAt"]) if sample else 0

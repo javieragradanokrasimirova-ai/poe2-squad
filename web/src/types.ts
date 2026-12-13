@@ -89,7 +89,11 @@ export type Guide = {
   sources: { label: string; url: string }[];
 };
 
-export type TradeQuery = { filters?: Record<string, unknown>; [key: string]: unknown };
+export type TradeGroup = { type: string; filters: { id: string; value?: Record<string, number> }[]; value?: Record<string, number> };
+export type TradeQuery = {
+  filters?: Record<string, { filters: Record<string, unknown> }>;
+  stats?: TradeGroup[]; [key: string]: unknown;
+};
 export type Currency = "exalted" | "chaos" | "divine";
 export type ElementKey = "fire" | "cold" | "lightning" | "chaos";
 export type Metric = "es" | "ehp" | "dps";
@@ -110,15 +114,18 @@ export type Listing = { unit: Currency; price: number; gold: number | null };
 export type Quote = { observedAt: string; total: number | null; sample: Listing[]; error?: string };
 export type Variant = {
   asks: string[]; query: TradeQuery; quote: Quote | null; gain: number; after?: Resistances; rolls?: Resistances;
+  byCurrency?: Partial<Record<Currency, Quote | null>>;
 };
 export type Upgrade = {
   slot: string; title: string; icon: string; base: string | null; removed: Resistances | null; goal: Variant; wide: Variant;
+  mapping?: boolean;
 };
 export type Sale = { title: string; base: string; replaced: boolean; asks: string[]; query: TradeQuery; quote: Quote | null };
-export type Step = { title: string; icon: string; note: string; link: string; slot?: string; supply?: string; path?: string[] };
+export type Step = { title: string; icon: string; note: string; link: string; slot?: string; supply?: string; path?: string[]; refund?: string[] };
 export type Plan = {
   steps: Step[]; done: string[]; supplies: Record<string, number>; reserve: string[]; gaps: Resistances;
   buys: Upgrade[]; sales: Sale[];
+  mapping?: { after: Resistances | null };
 };
 export type Cohort = { min: number; max: number; count: number } & Record<Metric, { median: number }>;
 export type Ladder = { league: string; observedAt: string; source: string; groups: Cohort[] };
@@ -131,6 +138,10 @@ export type LocalState = {
   hold: string | null; stale: boolean; cacheError: boolean; syncError?: string | null; settings?: Record<string, unknown>;
 };
 export type MapBuy = Pick<StageBuy, "slot" | "icon" | "title" | "why" | "asks" | "query" | "wide"> & { wideAsks: string[] };
+export type MappingBuy = Omit<MapBuy, "wide" | "wideAsks"> & {
+  ranking: TradeGroup; score: string; maxDiv: number; fee: number;
+  alternative?: MappingBuy;
+};
 
 export type StageBuy = {
   slot: string; icon: string; title: string; why: string; optional: boolean;
@@ -149,6 +160,7 @@ export type RouteUnique = {
 
 export type Route = {
   mapBuys: MapBuy[];
+  mapping: MappingBuy[];
   reviewedOn: string;
   /** [gem level, character level, Intelligence] for Essence Drain */
   gem: { source: string; levels: [number, number, number][] } | null;

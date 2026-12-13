@@ -23,7 +23,8 @@ from local_character import (SLUG, iso, parse_export, parse_item, read_ladder,
 from local_panel import Panel, public_feed, valid_setting, MAX_AGE
 from local_sync import sync_once
 from local_update import fingerprint
-from local_plan import make_plan, next_passive, previous_gear, replacement, quote_queue
+from local_plan import (attach_prices, currency_queries, make_plan, next_passive, previous_gear,
+                        replacement, quote_queue, spare_intelligence)
 from local_trade import (CYCLE, MAX_SEARCHES, SPACING, Quota, SEARCH, API, fresh,
                          lookup, prices, read, retry_delay, signature)
 
@@ -131,6 +132,20 @@ class ReaderTests(unittest.TestCase):
         self.assertTrue(resistance_rolls(["+2% to maximum Cold Resistance"])[1])
         self.assertEqual(-9, resistance_rolls(["-9% to Chaos Resistance"])[0]["chaos"])
 
+    def test_only_active_weapon_nodes_skills_and_sockets(self):
+        xml = example().replace("<Sockets>", '<WeaponSet1 nodes="47055,33570"/><WeaponSet2 nodes="33570"/><Sockets>')
+        xml = xml.replace('<Skill><Gem nameSpec="Dark Effigy"', '<Skill set1="true" set2="false"><Gem nameSpec="Dark Effigy"')
+        data = parse_export(code(xml.replace("20% increased Movement Speed", "20% increased Movement Speed\nCorrupted")))
+        self.assertEqual(["33570", "51184"], data["nodes"])
+        self.assertNotIn("Dark Effigy", [s["name"] for s in data["skills"]])
+        self.assertTrue(data["items"][2]["corrupted"])
+        self.assertEqual("Staff", data["items"][-1]["base"])
+
+    def test_only_intelligence_allocated_on_the_current_weapon(self):
+        xml = example().replace("<Sockets>", '<WeaponSet1 nodes="33570"/><WeaponSet2 nodes="51184"/>'
+                                '<Overrides><AttributeOverride intNodes="33570,51184,47055"/></Overrides><Sockets>')
+        self.assertEqual(["51184"], parse_export(code(xml))["weaponInt"])
+
     def test_reject_other_games_bad_inputs_trailing_data_or_zip_bombs(self):
         xml = example()
         for bad in [xml.replace("PathOfBuilding2", "Other"), xml.replace("1_0", "0_4"),
@@ -174,6 +189,116 @@ class PlanTests(unittest.TestCase):
     def setUpClass(cls):
         cls.base = read_json(ROOT / "web/public/data/dashboard.json")
         cls.tree = read_json(ROOT / "web/public/data/tree-1.0.json")
+
+    @staticmethod
+    def mapping_player():
+        data = player()
+        data["metrics"].update(fire=49, cold=44, lightning=67, chaos=9, int=155)
+        data["nodes"] += ["63074", "10131", "28431", "17788"]
+        data["skills"][0]["level"] = 17
+        data["skills"][2]["supports"] = [{"name": s} for s in ("Unleash", "Magnified Area II", "Chaotic Freeze")]
+        data["items"] = [
+            parse_item("ring2", "Rarity: Normal\nSapphire Ring\nImplicits: 1\n+31% to Cold Resistance\n"
+                       "+20% to Cold Resistance\n19% increased Cast Speed"),
+            parse_item("ring1", "Rarity: Normal\nTopaz Ring\nImplicits: 1\n+32% to Lightning Resistance"),
+            parse_item("belt", "Rarity: Normal\nBelt\nCharm Slots: 2\nImplicits: 0\n+28% to Fire Resistance\n"
+                       "+13% to Chaos Resistance\n+74 to maximum Life"),
+            parse_item("main", "Rarity: Normal\nStaff\nSockets: S S\nRune: Iron Rune\nRune: Iron Rune\n"
+                       "Implicits: 0\n+4 to Level of all Chaos Spell Skills"),
+            parse_item("amulet", "Rarity: Normal\nGold Amulet\nImplicits: 0\n+2 to Level of all Spell Skills"),
+            parse_item("jewel-17788", "Rarity: Normal\nSapphire\nImplicits: 0"),
+        ]
+        return data
+
+    def test_mapping_preserves_ring_order_and_recomputes_each_purchase(self):
+        d = self.mapping_player()
+        def replan():
+            return make_plan(d, 76, self.base, self.tree, [])
+        before = deepcopy(d)
+        plan = replan()
+        self.assertEqual(before, d)
+        self.assertEqual(["jewel", "belt", "ring2"], [b["slot"] for b in plan["buys"] if b.get("mapping")])
+        self.assertEqual({"fire": 75, "cold": 75, "lightning": 75, "chaos": 11}, plan["mapping"]["after"])
+        self.assertEqual(["37876", "25729", "33093"], plan["steps"][0]["path"])
+        self.assertIn("uncut-support-gem-4", plan["supplies"])
+        self.assertIn("greater-jewellers-orb", plan["reserve"])
+        self.assertNotIn("greater-jewellers-orb", plan["supplies"])
+        for b in plan["buys"][:3]:
+            q = b["goal"]["query"]
+            self.assertTrue(q["filters"]["trade_filters"]["filters"]["fee"]["max"])
+            self.assertNotIn("weight2", [s["type"] for s in q["stats"]])
+        self.assertEqual("not", plan["buys"][1]["goal"]["query"]["stats"][-1]["type"])
+        d["items"][2] = parse_item("belt", "Rarity: Normal\nBelt\nCharm Slots: 2\nImplicits: 0\n"
+                                   "+34% to Fire Resistance\n+32% to Cold Resistance\n+16% to Lightning and Chaos Resistances")
+        d["metrics"].update(fire=55, cold=76, lightning=83, chaos=12)
+        d["items"].append(parse_item("jewel-47055", "Rarity: Normal\nSapphire\nImplicits: 0"))
+        later = replan()
+        self.assertEqual(["ring2"], [b["slot"] for b in later["buys"] if b.get("mapping")])
+        self.assertEqual(50, later["buys"][0]["goal"]["rolls"]["cold"])
+        d["metrics"]["fire"] = 79
+        self.assertIsNone(replan()["mapping"]["after"])
+        self.assertFalse(any(b.get("mapping") for b in replan()["buys"]))
+
+    def test_mapping_does_not_spend_twice_or_break_requirements(self):
+        d = self.mapping_player()
+        d["items"][0]["attrs"]["int"] = 45
+        d["items"][3]["corrupted"] = True
+        d["items"][4]["mods"].append("Allocates Hastening Barrier")
+        d["skills"][2]["supports"].append({"name": "Rapid Casting II"})
+        d["nodes"].append("58932")
+        plan = make_plan(d, 76, self.base, self.tree, [])
+        self.assertIsNone(plan["mapping"]["after"])
+        self.assertFalse(plan["supplies"])
+        self.assertFalse(any(s["link"] == "#ascendencia" for s in plan["steps"]))
+        d["items"][3].update(corrupted=False, runes=["Hedgewitch Assandra's Rune of Wisdom", "Greater Iron Rune"])
+        self.assertFalse(make_plan(d, 76, self.base, self.tree, [])["supplies"])
+
+    def test_mapping_prices_are_separate_and_expire_per_search(self):
+        d = self.mapping_player()
+        plan = make_plan(d, 76, self.base, self.tree, [])
+        now = time.time()
+        quotes = {}
+        queries = {k for k, _, _ in quote_queue(plan, quotes)}
+        for b in plan["buys"][:3]:
+            base = b["goal"]["query"]
+            parts = dict(currency_queries(b))
+            self.assertEqual({"exalted", "chaos", "divine"}, set(parts))
+            self.assertIn(signature(base), queries)
+            for unit, q in parts.items():
+                self.assertIn(signature(q), queries)
+                self.assertEqual(q["stats"], base["stats"])
+                trade = q["filters"]["trade_filters"]["filters"]
+                self.assertEqual({"option": unit}, trade["price"])
+                self.assertEqual(trade["fee"], base["filters"]["trade_filters"]["filters"]["fee"])
+                age = 2600 if unit == "divine" else 60
+                quotes[signature(q)] = {"total": 0, "observedAt": iso(now - age), "sample": []}
+            self.assertNotIn("price", base["filters"]["trade_filters"]["filters"])
+        view = attach_prices(plan, quotes, now)
+        for b in view["buys"][:3]:
+            self.assertIsNone(b["goal"]["quote"])
+            self.assertIsNone(b["goal"]["byCurrency"]["divine"])
+            self.assertEqual(0, b["goal"]["byCurrency"]["chaos"]["total"])
+        jewel = plan["buys"][0]
+        cheaper = dict(currency_queries(jewel, "wide"))
+        self.assertEqual({"exalted", "chaos", "divine"}, set(cheaper))
+        self.assertTrue(all(signature(q) in queries for q in cheaper.values()))
+        self.assertNotEqual(cheaper, dict(currency_queries(jewel)))
+        self.assertEqual({"exalted": None, "chaos": None, "divine": None},
+                         view["buys"][0]["wide"]["byCurrency"])
+        self.assertNotIn("byCurrency", view["buys"][1]["wide"])
+        self.assertNotIn("byCurrency", plan["buys"][0]["goal"])
+
+    def test_only_refund_a_spare_terminal_branch_with_enough_intelligence(self):
+        tree = {"nodes": {n: [0, 0, 6] for n in "1234567"}, "kinds": {"attribute": 6},
+                "edges": [["1","2"], ["2","3"], ["3","4"], ["4","5"], ["5","6"], ["3","7"]]}
+        d = {"metrics": {"int": 170, "reqInt": 125}, "nodes": list("1234"), "weaponInt": list("123")}
+        path = ["5", "6", "33093"]
+        self.assertEqual(list("123"), spare_intelligence(d, tree, path))
+        d["nodes"].append("7")
+        self.assertFalse(spare_intelligence(d, tree, path))
+        d["nodes"].remove("7")
+        d["metrics"]["int"] = 150
+        self.assertFalse(spare_intelligence(d, tree, path))
 
     def test_goal_replaces_useful_rolls_not_already_overcapped_values(self):
         data = player()
@@ -257,6 +382,21 @@ class TradeTests(unittest.TestCase):
         self.assertEqual(122, retry_delay({"Retry-After": stamp}, 60))
         self.assertGreaterEqual(retry_delay({"Retry-After": "bad"}, 0), 1800)
         self.assertGreaterEqual(retry_delay(limits, 0), 1800)
+
+    @patch("local_trade.time.time")
+    def test_two_running_clients_respect_the_same_budget(self, now):
+        from stage_searches import ValidationQuota
+        validator = ValidationQuota(self.path)
+        for n in range(MAX_SEARCHES):
+            now.return_value = 120000 + n * SPACING
+            client, second = (validator, self.quota) if n % 2 else (self.quota, validator)
+            client.start()
+            with self.assertRaises(TimeoutError):
+                second.start()
+        self.assertEqual(MAX_SEARCHES, len(Quota(self.path).hits))
+        now.return_value += SPACING
+        with self.assertRaises(TimeoutError):
+            self.quota.start()
 
     @patch("local_trade.time.time")
     def test_persistent_rate_budget_survives_restarts(self, now):
