@@ -26,16 +26,15 @@ Orden de autoridad. Una fuente de abajo nunca contradice a una de arriba:
 ## 3. Quién hace qué
 - **Chat gestor (Claude Sonnet 5.5):** el único que edita la guía, la web y las reglas, y el único que hace commit de ellas. Decide los desacuerdos según la sección 2.
 - **Ayudantes:** investigan o revisan y escriben su informe en `work/research/` (sin versionar). No editan nada más ni hacen commit.
-- **Barrido programado (cada 3 h, `freshSession: true`):** solo `data/` y `reports/community-radar-launch.*`.
+- **Barrido programado (cada 3 h, `freshSession: true`):** solo `reports/community-radar-launch.*` y sus avisos (`id` con prefijo `radar-`) en `data/alerts.json`. No ejecuta recolectores: de eso se encarga el workflow cada 20 min.
 - La memoria vive en el repo (`knowledge/`, `reports/`, `data/`), no en historiales de chat.
 
 ## 4. Modelos (reglas del usuario)
 - **PROHIBIDO `gpt-6.2-astra`.**
-- Codex: `gpt-6-astra` (`reasoningEffort: "medium"`) para tareas rápidas, radar y síntesis; `gpt-6.2-sol` (o `gpt-6.1-sol`) para análisis profundo de builds, mercado y crafteo.
+- **Automatizaciones (tareas programadas): Gemini (`antigravity`), nunca GPT.** Radar: `gemini-4-hydrogen` con `thought_level: "high"`.
+- Codex: `gpt-6-astra` (`reasoningEffort: "medium"`) para tareas rápidas y síntesis; `gpt-6.2-sol` (o `gpt-6.1-sol`) para análisis profundo de builds, mercado y crafteo; `gpt-6.3-astra` en `persistent` para encargos grandes cuando el usuario lo pida.
 - Opcional: `opencode/deepseek-v4.1-flash-free` (`agent: "build"`) para limpiar ruido.
 - Claude: el gestor es `claude-sonnet-5-5`; `claude-opus-5-5` solo para arquitectura o diseño pesados.
-- No usar Antigravity/Gemini.
-
 ## 5. El jugador
 - Estándar con comercio. Viernes de estreno largo; entre semana, sesiones cortas.
 - **Solo el Liche de Drenar esencia y Contagio**, con 4–5 botones activos como máximo.
