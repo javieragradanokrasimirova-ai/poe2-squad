@@ -1,23 +1,13 @@
 import { useState } from "react";
 import { ChevronRight, ExternalLink, Minus, Plus } from "lucide-react";
 import type { Route, RouteUnique } from "../types";
-import { tradeUrl, type RouteState } from "../route";
+import { tradeUrl, useSynced, type RouteState } from "../route";
 import { Bilingual, GameIcon, SectionHead } from "./ui";
 import { Hover } from "./ItemTooltip";
 
-const DISMISSED_KEY = "poe2-squad-uniques-seen";
-
-function readDismissed(): string[] {
-  try {
-    return JSON.parse(window.localStorage.getItem(DISMISSED_KEY) ?? "[]");
-  } catch {
-    return [];
-  }
-}
-
 export default function StageRoute({ route, state, league }: { route: Route; state: RouteState; league: string }) {
   const { level, current, viewed, lang } = state;
-  const [dismissed, setDismissed] = useState(readDismissed);
+  const [dismissed, setDismissed] = useSynced<string[]>("uniques-seen", [], state.snapshot);
   const [draft, setDraft] = useState<string | null>(null); // lets the level field be emptied while typing
   const indexOf = (id: string) => route.stages.findIndex((s) => s.id === id);
   const currentIndex = indexOf(current.id);
@@ -31,9 +21,7 @@ export default function StageRoute({ route, state, league }: { route: Route; sta
 
   const unlocked = route.uniques.filter((u) => current.area !== "Map" && u.buy && u.level !== null && u.level >= 10 && level >= u.level && !dismissed.includes(u.nameEn));
   const dismiss = () => {
-    const next = [...dismissed, ...unlocked.map((u) => u.nameEn)];
-    setDismissed(next);
-    window.localStorage.setItem(DISMISSED_KEY, JSON.stringify(next));
+    setDismissed([...dismissed, ...unlocked.map((u) => u.nameEn)]);
   };
 
   // "Puente" uniques stop mattering after act 4.

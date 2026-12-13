@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { BookOpen, ChartNoAxesCombined, CircleAlert, Coins, Compass, Gem, Map, Network, RefreshCw, Scale, Shield, ShoppingBag, Skull, Swords, TrendingUp } from "lucide-react";
 import type { Dashboard, Guide, Route } from "./types";
-import { local, useRoute, useStored } from "./route";
+import { local, useRoute, useSynced } from "./route";
 import { activeAlerts, isCurrent, stale } from "./market";
 import { CharacterPage } from "./components/LichGuide";
 import { TradeBanner, TradeView } from "./components/TradeView";
@@ -38,7 +38,7 @@ function Workspace({ data, loading, error, refresh }: {
   const [{trade, hash, tab, tabs}, navigate] = useState(locationState);
   const { market, guide, route } = data;
   const state = useRoute(route);
-  const [seen, setSeen] = useStored<string[]>("hidden-alerts", []);
+  const [seen, setSeen] = useSynced<string[]>("hidden-alerts", [], state.snapshot);
   const [editing, edit] = useState(false);
   const [now, setNow] = useState(Date.now);
   const alerts = activeAlerts(data.alerts, now);

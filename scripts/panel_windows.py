@@ -15,7 +15,8 @@ from level_server import PORT, local_dir
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 VALUE = "PoE2 Squad"
 URL = f"http://127.0.0.1:{PORT}/"
-MODULES = ("level_server", "local_panel", "local_character", "local_plan", "local_trade", "collect_market", "stage_searches")
+MODULES = ("level_server", "local_panel", "local_character", "local_plan", "local_trade", "local_sync",
+           "local_update", "collect_market", "stage_searches")
 READER = Path("scripts/lector/bin/Release/net8.0-windows")
 PYTHONW = Path(sys.executable).with_name("pythonw.exe")
 
@@ -96,12 +97,17 @@ def main():
     parser.add_argument("action", choices=("activar", "apagar", "abrir"))
     parser.add_argument("--compilado", action="store_true", help="Usar la compilación ya probada")
     parser.add_argument("--abrir", action="store_true")
+    parser.add_argument("--siempre", action="store_true",
+                        help="PC siempre encendido: actualiza precios aunque no haya pestaña abierta")
     args = parser.parse_args()
     if args.action == "apagar":
         register(None)
         stop()
         print("Panel detenido. Inicio automático desactivado para este usuario.")
         return
+    if args.siempre:
+        local_dir().mkdir(parents=True, exist_ok=True)
+        (local_dir() / "siempre-activo").touch()
     if args.action == "activar":
         if not args.compilado:
             build()

@@ -24,10 +24,11 @@ npm --prefix web run dev              # web en local
 Doble clic en `activar-panel.cmd` una vez: instala el panel en `%LOCALAPPDATA%\poe2-squad`, lo arranca y lo deja iniciándose con la sesión de Windows. Se abre en http://127.0.0.1:47811/. `apagar-panel.cmd` lo detiene y quita el inicio automático.
 
 - Necesita `%LOCALAPPDATA%\poe2-squad\perfil.json` con `poeNinjaAccount`, `character`, `leagueSlug` y `tradeLeague` (no va al repo).
-- Solo consulta mientras la página está abierta: datos de mercado cada 5 min, personaje y comparación cada 30 min, búsquedas de `trade2` de una en una.
+- Consulta mientras la página está abierta (en un PC siempre encendido, `python scripts/panel_windows.py activar --siempre`, también sin ella): datos de mercado cada 5 min, personaje y comparación cada 30 min, búsquedas de `trade2` de una en una.
 - El personaje se lee de su página pública de poe.ninja, que lo actualiza cada varias horas. Del registro del juego solo lee subidas de nivel y zona.
 - La web pública no lleva ningún dato personal.
-- Tras cambiar el código, vuelve a ejecutar `activar-panel.cmd`.
+- **Se actualiza solo:** cada 30 min trae `main` a `%LOCALAPPDATA%\poe2-squad\fuente`, y si cambió el panel lo compila, pasa las pruebas e instala. Si algo falla, sigue la versión anterior y queda en `actualizacion.log`.
+- **Dos PCs:** los avisos ocultos, los únicos vistos, el idioma del mercado y los precios recientes se comparten por el repositorio privado `poe2-squad-estado`. Nada del personaje sale del PC. Necesita `gh auth login` con la cuenta del repositorio.
 
 ## Automatización
 - **Datos:** `.github/workflows/update-and-deploy.yml` recoge, valida, guarda los snapshots en `main` y publica en GitHub Pages. Lo dispara el Worker (el horario propio de GitHub se salta casi todas las ejecuciones) y cada push a `main`.

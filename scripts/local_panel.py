@@ -17,6 +17,14 @@ LADDER_INTERVAL = 30 * 60
 FEED_INTERVAL = 5 * 60
 IDLE = 180
 MAX_AGE = 24 * 3600
+MAX_SETTINGS = 20_000
+
+
+def valid_setting(key, value):
+    if key == "trade-lang":
+        return value in ("en", "es")
+    return (key in ("hidden-alerts", "uniques-seen") and isinstance(value, list) and len(value) <= 300
+            and all(isinstance(item, str) and len(item) <= 120 for item in value))
 
 
 def timestamp(value):
@@ -75,6 +83,11 @@ class Panel:
         self.until = 0
         self.started = iso(time.time())
         self.cache_error = False
+        self.always = (directory / "siempre-activo").exists()
+        self.changed = threading.Event()
+        self.sync_error = None
+        self.settings_path = directory / "ajustes.json"
+        self.settings = self.clean_settings(load_cache(self.settings_path, {}))
         self.status = {}
         self.config = None
         try:
@@ -105,6 +118,53 @@ class Panel:
                 self.level = None
         if not self.config:
             self.status["profile"] = {"error": "Falta la configuración privada de este PC"}
+
+    @staticmethod
+    def clean_settings(data):
+        if not isinstance(data, dict):
+            return {}
+        return {k: {"v": e["v"], "at": float(e["at"])} for k, e in data.items()
+                if isinstance(e, dict) and isinstance(e.get("at"), (int, float)) and valid_setting(k, e.get("v"))}
+
+    def set_setting(self, key, value):
+        if not valid_setting(key, value):
+            raise ValueError("setting")
+        with self.lock:
+            self.settings[key] = {"v": value, "at": time.time()}
+            write_json(self.settings_path, self.settings)
+        self.changed.set()
+
+    def shared(self):
+        """What may travel to the player's other PC: marks and market prices, nothing personal."""
+        with self.lock:
+            return {"settings": dict(self.settings),
+                    "quotes": {k: v for k, v in self.quotes.items() if "error" not in v}}
+
+    def merge_shared(self, remote):
+        now = time.time()
+        with self.lock:
+            before = (dict(self.settings), dict(self.quotes))
+            for key, entry in self.clean_settings(remote.get("settings")).items():
+                if key not in self.settings or entry["at"] > self.settings[key]["at"]:
+                    self.settings[key] = entry
+            # Only quotes for searches this character still has a use for.
+            allowed = {key for key, _, _ in quote_queue(self.plan, self.quotes)} if self.plan else set()
+            for key, quote in (remote.get("quotes") or {}).items():
+                try:
+                    observed = timestamp(quote["observedAt"])
+                    if (key in allowed and isinstance(quote["sample"], list) and 0 < observed <= now + 60
+                            and observed > timestamp(self.quotes.get(key, {}).get("observedAt"))):
+                        self.quotes[key] = quote
+                except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+                    continue
+            if self.settings != before[0]:
+                write_json(self.settings_path, self.settings)
+            if self.quotes != before[1]:
+                self.persist()
+
+    def note_sync(self, error):
+        with self.lock:
+            self.sync_error = error
 
     def restore(self, cache):
         now = time.time()
@@ -200,7 +260,8 @@ class Panel:
                     "plan": attach_prices(self.plan, self.quotes, now) if self.plan else None,
                     "stale": not self.usable(now), "status": self.status.copy(),
                     "hold": iso(self.quota.hold) if self.quota.hold > now else None,
-                    "cacheError": self.cache_error}
+                    "cacheError": self.cache_error, "syncError": self.sync_error,
+                    "settings": {k: e["v"] for k, e in self.settings.items()}}
 
     def refresh(self, name, interval, operation, apply, level=None):
         now = time.time()
@@ -279,7 +340,7 @@ class Panel:
 
     def run(self, action):
         while not self.stop.is_set():
-            if time.time() < self.until:
+            if self.always or time.time() < self.until:
                 try:
                     action()
                 except Exception:

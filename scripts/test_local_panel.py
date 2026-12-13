@@ -20,7 +20,9 @@ from collect_market import ROOT, TARGET_LEAGUE, read_json, write_json
 from level_server import State, Server, follow, make_handler
 from local_character import (SLUG, iso, parse_export, parse_item, read_ladder,
                              profile_config, resistance_rolls, MAX_CODE, MAX_XML)
-from local_panel import Panel, public_feed, MAX_AGE
+from local_panel import Panel, public_feed, valid_setting, MAX_AGE
+from local_sync import sync_once
+from local_update import fingerprint
 from local_plan import make_plan, next_passive, previous_gear, replacement, quote_queue
 from local_trade import (CYCLE, MAX_SEARCHES, SPACING, Quota, SEARCH, API, fresh,
                          lookup, prices, read, retry_delay, signature)
@@ -462,6 +464,48 @@ class PanelTests(unittest.TestCase):
         call("/importar", 204, post, "POST", code(example()))
         self.assertEqual("manual", json.loads(call("/estado", 200, private))["profile"]["source"])
         self.assertNotIn("profile", json.loads(call("/data/dashboard.json", 200)))
+
+
+class SharingTests(unittest.TestCase):
+    def test_marks_travel_newest_wins_and_nothing_personal_is_shared(self):
+        remote = {"settings": {"trade-lang": {"v": "es", "at": 10.0},
+                               "hidden-alerts": {"v": ["vieja"], "at": 1.0},
+                               "inventada": {"v": "x", "at": 99.0}}, "quotes": {}}
+        sent = []
+
+        def request(method, body=None):
+            if method == "GET":
+                return deepcopy(remote), "abc"
+            sent.append(json.loads(base64.b64decode(body["content"])))
+            self.assertEqual(body["sha"], "abc")
+            return None, None
+
+        class Fake:
+            settings = {"hidden-alerts": {"v": ["nueva"], "at": 5.0}}
+
+            def merge_shared(self, data):
+                self.seen = data
+
+            def shared(self):
+                return {"settings": self.settings, "quotes": {}}
+
+        self.assertTrue(sync_once(Fake(), request))
+        self.assertEqual(sent[0]["settings"]["hidden-alerts"]["v"], ["nueva"])
+        self.assertEqual(sent[0]["settings"]["trade-lang"]["v"], "es")
+        self.assertEqual(set(sent[0]), {"version", "settings", "quotes"})
+        remote.update(sent[0])
+        self.assertFalse(sync_once(Fake(), request))
+
+    def test_only_known_preferences_are_accepted(self):
+        self.assertTrue(valid_setting("trade-lang", "es"))
+        self.assertTrue(valid_setting("uniques-seen", ["The Burden of Shadows"]))
+        for key, value in (("trade-lang", "fr"), ("perfil", []), ("hidden-alerts", "x"), ("hidden-alerts", [1])):
+            self.assertFalse(valid_setting(key, value))
+
+    def test_price_commits_do_not_trigger_a_reinstall(self):
+        base = b"100644 blob aaa\tscripts/x.py\n100644 blob bbb\tweb/public/data/dashboard.json\n"
+        self.assertEqual(fingerprint(base), fingerprint(base.replace(b"bbb", b"ccc")))
+        self.assertNotEqual(fingerprint(base), fingerprint(base.replace(b"aaa", b"ddd")))
 
 
 class DetectorTests(unittest.TestCase):

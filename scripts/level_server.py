@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from local_character import MAX_CODE
-from local_panel import Panel
+from local_panel import MAX_SETTINGS, Panel
 
 PORT = 47811
 LEAGUE_START = "2026/12/11 20:00:00"
@@ -205,13 +205,22 @@ def make_handler(panel):
         def do_POST(self):
             if not self.permitted(True) or not self.headers.get("Origin"):
                 return self.reply(403)
-            if self.path != "/importar":
+            accepted = {"/importar": ("text/plain", MAX_CODE), "/ajustes": ("application/json", MAX_SETTINGS)}
+            if self.path not in accepted:
                 return self.reply(404)
+            content_type, limit = accepted[self.path]
             try:
                 length = int(self.headers.get("Content-Length", "0"))
-                if not 0 < length <= MAX_CODE or self.headers.get_content_type() != "text/plain":
+                if not 0 < length <= limit or self.headers.get_content_type() != content_type:
+                    # Closing with unread data resets the connection before the answer arrives.
+                    self.rfile.read(min(max(length, 0), 2 * limit))
                     return self.reply(400)
-                panel.import_code(self.rfile.read(length).decode("ascii"))
+                body = self.rfile.read(length)
+                if self.path == "/importar":
+                    panel.import_code(body.decode("ascii"))
+                else:
+                    change = json.loads(body)
+                    panel.set_setting(change["key"], change["value"])
             except Exception:
                 return self.reply(400)
             self.reply(204)
@@ -241,6 +250,12 @@ def main():
     paths = [args.log] if args.log else log_paths()
     threading.Thread(target=follow, args=(paths, state, stop), daemon=True).start()
     panel.start()
+    # Imported here: both modules import this one.
+    from local_sync import follow_shared
+    from local_update import follow_updates
+    if args.puerto == PORT:
+        threading.Thread(target=follow_shared, args=(panel, stop), daemon=True).start()
+        threading.Thread(target=follow_updates, args=(stop,), daemon=True).start()
     server.timeout = .5
     with server:
         try:

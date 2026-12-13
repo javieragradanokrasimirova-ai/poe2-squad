@@ -125,10 +125,10 @@ export type Ladder = { league: string; observedAt: string; source: string; group
 export type LiveLadder = { source: string; observedAt: string; level: number; count: number; total: number }
   & Record<Metric, { median: number | null; count: number }>;
 export type LocalState = {
-  app: string; level: number | null; profile: Character | null; plan: Plan | null; ladder: LiveLadder | null;
+  app: string; startedAt: string; level: number | null; profile: Character | null; plan: Plan | null; ladder: LiveLadder | null;
   detector: { available: boolean; level: number | null; at: string | null; area: { code: string; at: string; level: number } | null };
   status: Record<string, { busy?: boolean; error?: string; ok?: string; next?: string }>;
-  hold: string | null; stale: boolean; cacheError: boolean;
+  hold: string | null; stale: boolean; cacheError: boolean; syncError?: string | null; settings?: Record<string, unknown>;
 };
 export type MapBuy = Pick<StageBuy, "slot" | "icon" | "title" | "why" | "asks" | "query" | "wide"> & { wideAsks: string[] };
 
