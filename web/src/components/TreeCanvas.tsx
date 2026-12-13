@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef } from "react";
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef } from "react";
 import type { TreeData, TreeEdge, TreeNode } from "../types";
 
 export const KIND = { small: 0, notable: 1, keystone: 2, jewel: 3, mastery: 4, start: 5, attribute: 6, ascStart: 7 } as const;
@@ -164,7 +164,7 @@ const TreeCanvas = forwardRef<TreeCanvasHandle, Props>(function TreeCanvas(
     }
 
     if (labels && scale > 0.11) {
-      ctx.font = `600 ${Math.min(15, Math.max(11, 120 * scale))}px "Alegreya Sans", sans-serif`;
+      ctx.font = `600 ${Math.min(15, Math.max(11, 120 * scale))}px "Source Sans 3 Variable", sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       for (const id in labels) {
@@ -214,28 +214,36 @@ const TreeCanvas = forwardRef<TreeCanvasHandle, Props>(function TreeCanvas(
     },
   }), [fit, maxScale, minScale, schedule]);
 
-  // Size & first fit
-  useEffect(() => {
+  // Fit before the parent can focus a specific passive on a direct link.
+  useLayoutEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     let first = true;
-    const ro = new ResizeObserver(() => {
+    const resize = () => {
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (!rect.width || !rect.height) return;
+      if (!first && view.current.w === rect.width && view.current.h === rect.height && view.current.dpr === dpr) return;
       view.current.w = rect.width;
       view.current.h = rect.height;
       view.current.dpr = dpr;
       canvas.width = Math.round(rect.width * dpr);
       canvas.height = Math.round(rect.height * dpr);
-      if (first && rect.width > 0) { first = false; fit(); }
+      if (first) { first = false; fit(); }
       schedule();
-    });
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     return () => ro.disconnect();
   }, [fit, schedule]);
 
   useEffect(() => { schedule(); }, [nodes, edges, sprite, allocated, fresh, planned, labels, schedule]);
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  useEffect(() => () => {
+    cancelAnimationFrame(frame.current);
+    // StrictMode reuses refs after cleanup. Let the next mount schedule a draw.
+    frame.current = 0;
+  }, []);
 
   const pick = useCallback((clientX: number, clientY: number) => {
     const canvas = canvasRef.current;
@@ -311,6 +319,11 @@ const TreeCanvas = forwardRef<TreeCanvasHandle, Props>(function TreeCanvas(
           const hit = pick(event.clientX, event.clientY);
           if (hit?.id) onSelect?.(hit.id);
         }
+      }}
+      onPointerCancel={() => {
+        drag.current = null;
+        canvasRef.current?.classList.remove("dragging");
+        onHover?.(null, 0, 0);
       }}
       onPointerLeave={() => {
         if (!drag.current) { hoverId.current = null; schedule(); onHover?.(null, 0, 0); }

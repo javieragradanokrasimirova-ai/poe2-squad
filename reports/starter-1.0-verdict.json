@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-11T11:06:05+01:00",
+  "generatedAt": "2026-12-13T09:10:00+01:00",
   "patch": "1.0.0",
-  "reviewedOn": "2026-12-11",
+  "reviewedOn": "2026-12-13",
   "league": "Conquistadores de Wraeclast (Conquerors of Wraeclast) · Estándar con comercio",
   "launch": "Viernes 11 de diciembre de 2026 · 20:00 España peninsular (19:00 UTC)",
   "build": {
@@ -22,7 +22,7 @@
     "La Efigie oscura (Dark Effigy) cuesta un 70 % menos de maná en 1.0 y ya no pierde objetivos lejanos."
   ],
   "weaknesses": [
-    "El daño a jefes en 1.0 está por demostrar: la comunidad discute cuánto aportará la Efigie oscura (Dark Effigy) y nadie la ha jugado todavía.",
+    "El daño estimado de poe.ninja sirve para comparar personajes. Mide los tiempos contra el mismo jefe para saber cuánto aporta la Efigie oscura (Dark Effigy).",
     "El daño de caos recibido elimina el doble de escudo: sin resistencia al caos el escudo se rompe rápido.",
     "Con Vida eterna (Eternal Life), la vida tampoco se cura mientras quede escudo: si te bajan la vida, sigue baja hasta que el escudo vuelva a romperse.",
     "Los mapas que fallan al morir castigan más que a otras configuraciones mientras el escudo sea pequeño."
@@ -657,9 +657,9 @@
   },
   "gear": {
     "weaponChoice": {
-      "pick": "Varita + foco (Wand + Focus)",
-      "why": "En 1.0 los prefijos de daño de las armas de hechizos dan «más daño». Un báculo rúnico (Runic) llega a 88–99 % más, y una varita rúnica (52–57 %) más un foco del ocultista (Occultist's, 20–21 %) multiplican casi lo mismo (≈90 %). El foco aporta además mucho escudo de energía, que la ruta del árbol amplía con Atrapasueños (Dreamcatcher) y nodos de foco.",
-      "alternative": "Báculo (Staff) +4/+5 a hechizos con un prefijo rúnico: mejor opción si encuentras uno antes que la pareja de varita y foco, sobre todo en campaña."
+      "pick": "Báculo (Staff) en los primeros mapas",
+      "why": "Con el báculo y el amuleto ya equipados, reserva el presupuesto para resistencias y gemas. Revisa el escudo y el daño antes de cambiar las dos manos a la vez.",
+      "alternative": "Alternativa para ganar escudo con Varita y foco (Wand + Focus). La varita rúnica da 52–57 % más daño y el foco del ocultista, 20–21 %. El báculo rúnico llega al 88–99 %. Compara también los niveles de hechizo y las pasivas del foco."
     },
     "slots": [
       {
@@ -841,7 +841,12 @@
       "when": "Mapas",
       "verdict": "Objetivo",
       "why": "Diamante corrupto con +1 a +3 niveles a una gema al azar. Para Drenar esencia (Essence Drain) puede superar a una joya rara, según la tirada y el escudo que pierdas. No entra en la Filacteria cristalina (Crystalline Phylactery). La búsqueda ya filtra los que suben Drenar esencia.",
-      "stats": [{ "id": "explicit.stat_448592698|139", "min": 1 }],
+      "stats": [
+        {
+          "id": "explicit.stat_448592698|139",
+          "min": 1
+        }
+      ],
       "level": null,
       "from": "m1"
     },
@@ -908,7 +913,12 @@
       "when": "Si te falta Espíritu",
       "verdict": "Situacional",
       "why": "Solo si la joya trae el modificador de Espíritu: cada notable asignada en su radio da +6–8 de Espíritu (Spirit) (antes +8–12) y el radio bajó un 30 % en 1.0. Solo compensa si te falta Espíritu para Presencia marchitante (Withering Presence): cuenta las notables del radio antes de comprarla.",
-      "stats": [{ "id": "explicit.stat_3991877392", "min": 6 }],
+      "stats": [
+        {
+          "id": "explicit.stat_3991877392",
+          "min": 6
+        }
+      ],
       "level": null,
       "from": "m2"
     }
@@ -921,33 +931,28 @@
     ],
     "bossing": [
       "Drenar esencia con Marchitamiento (Withered) más las Efigies es tu daño de jefe; cuánto aporta cada parte en 1.0 está por medir.",
-      "Extracción de alma (Soul Extraction) consume el Decaimiento (Decay) que ya aplican Contagio y Drenar esencia, pero añade un botón: pruébalo como experimento."
+      "Prueba Extracción de almas (Soul Extraction) como cuarto botón. Canalízala cuando puedas pararte y el jefe tenga Decaimiento (Decay). Lo consume, así que vuelve a aplicarlo. Compara tus tiempos en el mismo jefe."
     ],
     "upgrades": [
       {
         "order": 1,
-        "item": "Foco +1 con escudo alto",
-        "why": "Daño y defensa en una pieza."
+        "item": "Resistencias permanentes",
+        "why": "Revisa el anillo sin protección temporal y comprueba cuánto perderías al cambiarlo. Cubre lo que falte con runas en armadura."
       },
       {
         "order": 2,
-        "item": "Varita con niveles de caos y prefijo rúnico",
-        "why": "El mayor salto de daño."
+        "item": "Engarce de joya",
+        "why": "Busca escudo máximo y daño de caos o de hechizos."
       },
       {
         "order": 3,
-        "item": "Pechera con mucho escudo",
-        "why": "La base de la defensa con Vida eterna."
+        "item": "Gemas de nivel 17",
+        "why": "Drenar esencia (Essence Drain) y Efigie oscura (Dark Effigy) piden nivel 72 y 126 de Inteligencia según PoE2DB. Confírmalo al tallar."
       },
       {
         "order": 4,
-        "item": "Desdén de Atziri (Atziri's Disdain)",
-        "why": "Con Vida eterna activa; era el casco más usado en 0.5.5."
-      },
-      {
-        "order": 5,
-        "item": "Gema de Drenar esencia de nivel 21+ y Orbe de joyero perfecto",
-        "why": "La progresión de 1.0 premia los niveles altos de gema."
+        "item": "Quinta asistencia",
+        "why": "Si necesitas un hueco para Maestría de caos (Chaos Mastery), compara el precio del Orbe de joyero perfecto (Perfect Jeweller's Orb) con tu saldo."
       }
     ]
   },
@@ -1033,7 +1038,7 @@
     },
     {
       "q": "¿Varita y foco o báculo?",
-      "a": "Varita y foco para el final: casi el mismo multiplicador de daño y mucho más escudo. Un báculo con niveles altos es perfecto si cae antes."
+      "a": "Conserva el báculo (Staff) mientras completas las resistencias. Si te falta escudo, compara el coste conjunto de varita y foco (Wand + Focus) con el daño y los niveles de hechizo que perderías."
     },
     {
       "q": "¿Desesperación (Despair) sigue sirviendo con Pecado original (Original Sin)?",
@@ -1041,6 +1046,26 @@
     }
   ],
   "sources": [
+    {
+      "label": "Liches con Drenar esencia en la liga 1.0 · poe.ninja",
+      "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Lich&skills=Essence+Drain"
+    },
+    {
+      "label": "Drenar esencia (Essence Drain) · requisitos",
+      "url": "https://poe2db.tw/sp/Essence_Drain"
+    },
+    {
+      "label": "Efigie oscura (Dark Effigy) · requisitos",
+      "url": "https://poe2db.tw/sp/Dark_Effigy"
+    },
+    {
+      "label": "Runa glacial mayor (Greater Glacial Rune) · armadura",
+      "url": "https://poe2db.tw/sp/Greater_Glacial_Rune"
+    },
+    {
+      "label": "Extracción de almas (Soul Extraction) · canalización",
+      "url": "https://poe2db.tw/sp/Soul_Extraction"
+    },
     {
       "label": "Exportación oficial del árbol 1.0.0",
       "url": "https://github.com/grindinggear/poe2-skilltree-export/releases/tag/1.0.0"

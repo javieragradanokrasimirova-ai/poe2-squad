@@ -1,0 +1,92 @@
+import { ArrowDownRight, ArrowUpRight, ExternalLink, Minus } from "lucide-react";
+import { change, coinNames, currencies, elementName, elements, mapQuery, ringRolls, units, type Options } from "../market";
+import type { Currency, MapBuy, MarketItem, PriceSample } from "../types";
+import { tradeUrl, type RouteState } from "../route";
+import { fmt, GameIcon } from "./ui";
+
+export function Coin({ unit, value, size = 22, label = true }: {
+  unit: Currency; value?: number | null; size?: number; label?: boolean;
+}) {
+  return <span className="coin num" title={coinNames[unit]}>
+    <GameIcon slug={unit} size={size} alt={label ? "" : coinNames[unit]} />
+    {value !== undefined && fmt(value, 2)}{label && <span>{units[unit]}</span>}
+  </span>;
+}
+
+const local = new Set(["divine", "chaos", "exalted", "greater-glacial-rune", "greater-iron-rune", "iron-rune",
+  "greater-desert-rune", "greater-storm-rune", "perfect-jewellers-orb", "omen-of-light", "omen-of-abyssal-echoes"]);
+export function itemIcon(id: string) {
+  if (id.startsWith("uncut-skill-gem-")) return "uncut-skill-gem-17";
+  if (id.startsWith("uncut-support-gem-")) return "uncut-support-gem-5";
+  if (id === "soul-core-of-tacati") return "soul-core-tacati";
+  if (local.has(id)) return id;
+}
+export function MarketIcon({ item, size = 38 }: { item: MarketItem; size?: number }) {
+  const icon = itemIcon(item.id);
+  if (icon || !item.iconUrl) return <GameIcon slug={icon} size={size} />;
+  return <img loading="lazy" decoding="async" width={size} height={size} src={item.iconUrl}
+    onError={e => { e.currentTarget.style.visibility = "hidden"; }} alt="" />;
+}
+
+export function Delta({ value }: { value: number | null }) {
+  if (value == null) return <span className="muted" title="No hay una lectura comparable">—</span>;
+  const direction = Math.abs(value) < .05 ? 0 : Math.sign(value);
+  const Icon = direction > 0 ? ArrowUpRight : direction < 0 ? ArrowDownRight : Minus;
+  return <span className={"delta num " + (direction > 0 ? "up" : direction < 0 ? "down" : "muted")}>
+    <Icon size={16} aria-hidden />{direction > 0 ? "+" : ""}{fmt(direction ? value : 0, 1)} %
+  </span>;
+}
+
+export function Spark({ values, large = false }: { values: (number | null)[]; large?: boolean }) {
+  const numbers = values.filter((x): x is number => x !== null && Number.isFinite(x));
+  if (numbers.length < 2) return null;
+  const min = Math.min(...numbers), max = Math.max(...numbers);
+  const w = large ? 340 : 100, h = large ? 74 : 32;
+  const at = (i: number) => i * (w - 6) / (values.length - 1) + 3;
+  const scale = (v: number) => max === min ? h / 2 : h - 4 - ((v - min) / (max - min)) * (h - 8);
+  const paths: string[] = [];
+  values.forEach((v, i) => {
+    if (v == null) return;
+    if (values[i - 1] == null) paths.push("");
+    paths[paths.length - 1] += at(i).toFixed(1) + "," + scale(v).toFixed(1) + " ";
+  });
+  const last = values.at(-1), diff = change(values);
+  return <svg className={"spark " + (large ? "large" : diff === null || diff === 0 ? "" : diff > 0 ? "up" : "down")}
+    viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true">
+    {large && [1,2,3].map(i => <line key={i} x1={0} x2={w} y1={i*h/4} y2={i*h/4} stroke="currentColor" opacity=".18" strokeDasharray="3 4" />)}
+    {paths.map((path,i) => <polyline key={i} points={path} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke"
+      strokeWidth={large ? 2 : 1.6} strokeLinejoin="round" strokeLinecap="round" />)}
+    {last != null && <circle cx={w - 3} cy={scale(last)} r={large ? 3 : 2.2} fill="currentColor" />}
+  </svg>;
+}
+
+export function BuyLinks({ buy, state, league, options, prices, caps }: {
+  buy: MapBuy; state: RouteState; league: string; options: Options; prices?: PriceSample; caps?: (number | null)[];
+}) {
+  return <div className="buy-links">
+    {currencies.map((unit, i) => {
+      const max = caps?.[i];
+      const query = mapQuery(buy, unit, { ...options, price: max ?? undefined });
+      const empty = buy.slot === "ring" && elements.every(k => !ringRolls(query)[k]);
+      const disabled = empty || max === 0;
+      const listing = prices?.[i];
+      const title = buy.title + " · " + coinNames[unit] + " · trade2";
+      return <a key={unit} className="buy-link" title={disabled ? empty ? "Añade una resistencia mínima" : "El tope es demasiado bajo" : title}
+        href={!disabled ? tradeUrl(league, state.lang, query, state.level) : undefined}
+        aria-disabled={disabled || undefined} target="_blank" rel="noreferrer">
+        <span><GameIcon slug={unit} size={24} />{["Exaltados","Caos","Divinos"][i]}<ExternalLink size={12} /></span>
+        {prices && (listing ? <>
+          <small>Desde {fmt(listing.price)} {units[unit]}</small>
+          <small>+ {fmt(listing.gold,0)} Oro</small>
+        </> : <small>Sin ofertas</small>)}
+        {max != null && <small>Hasta {fmt(max, 2)} {units[unit]}</small>}
+      </a>;
+    })}
+  </div>;
+}
+
+export function RingSummary({ buy, wide }: { buy: MapBuy; wide: boolean }) {
+  const values = ringRolls(wide ? buy.wide : buy.query);
+  return <span className="rolls">{(["cold","fire","chaos"] as const).map(k =>
+    <span key={k} className={k}>+{values[k]} % {elementName[k].toLowerCase()}</span>)}</span>;
+}

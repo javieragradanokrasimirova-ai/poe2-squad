@@ -1,254 +1,224 @@
-import { ArrowDownRight, ArrowUpRight, ExternalLink, Minus } from "lucide-react";
-import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import type { Alert, Dashboard, MarketItem, TradeSearch } from "../types";
-import { Bilingual, SectionHead, ago, fmt, fmtDate } from "./ui";
+import { useState } from "react";
+import { ArrowDownUp, ArrowRight, Bell, Calculator, ChevronDown, CircleAlert, Coins, ExternalLink, Search, TrendingDown, TrendingUp, X } from "lucide-react";
+import type { Alert, Currency, Dashboard, MarketItem, Profile } from "../types";
+import { change, coinNames, convert, currencies, goldReturns, isCurrent, opportunities, rate, stale, supplies, trend, units } from "../market";
+import { Bilingual, fmt, fmtDate, GameIcon } from "./ui";
+import { Budget } from "./Character";
+import { Coin, Delta, MarketIcon, Spark } from "./MarketUI";
+import type { PlayerPage } from "./Today";
+import Shop from "./Shop";
 
-export const TRADE_SECTIONS = [
-  ["avisos", "Avisos"],
-  ["tasas", "Tasas"],
-  ["partido", "Comprar y vender"],
-  ["piezas", "Piezas del Liche"],
-  ["precios", "Precios"],
-  ["movimientos", "Movimientos"],
-] as const;
+type AlertsProps = { alerts: Alert[]; seen: string[]; setSeen: (ids: string[]) => void };
+type TradeProps = PlayerPage & AlertsProps;
 
-export default function TradeView({ data }: { data: Dashboard }) {
+export function TradeBanner({ data, profile, edit }: { data: Dashboard; profile: Profile; edit: () => void }) {
   const { market } = data;
-  return (
-    <>
-      <div style={{ paddingTop: 32 }}>
-        {market.isPreLaunchFallback && (
-          <p className="notice">
-            Todavía no hay precios de <Bilingual text="Conquistadores de Wraeclast (Conquerors of Wraeclast)" />: las cifras son de la liga {market.league} y no valen para comprar. Cambian solas en cuanto haya mercado.
-          </p>
-        )}
-      </div>
-      <Alerts alerts={data.alerts} />
-      <Rates data={data} />
-      <Tactics />
-      <Searches items={data.searches.items} league={data.searches.league} />
-      <Watch items={data.watch} divine={market.rates.divineToExalted} />
-      <Movers items={data.movers} />
-    </>
-  );
-}
-
-function Alerts({ alerts }: { alerts: Alert[] }) {
-  return (
-    <section className="section" id="avisos">
-      <SectionHead kicker="Ahora mismo" title="Qué puedes aprovechar">Avisos de los chats de T3 Code. Los caducados desaparecen solos.</SectionHead>
-      <div className="panel framed">
-        {alerts.length === 0 && <p className="panel-body muted">Sin avisos activos.</p>}
-        {alerts.map((a, i) => (
-          <article key={a.id} className={`alert ${a.urgency}`} style={{ borderTop: i ? "1px solid var(--line)" : 0 }}>
-            <span className="bar" aria-hidden="true" />
-            <div>
-              <div className="meta">
-                <span className={`tag ${a.urgency}`}>Prioridad {a.urgency}</span>
-                <span className="tag">{a.category}</span>
-                {a.createdAt && <span className="tag" title={fmtDate(a.createdAt)}>{ago(a.createdAt)}</span>}
-                {a.expiresAt && <span className="tag">Vale hasta {fmtDate(a.expiresAt)}</span>}
-              </div>
-              <h3><Bilingual text={a.title} /></h3>
-              <p className="why"><Bilingual text={a.why} /></p>
-              <p className="action"><Bilingual text={a.action} /></p>
-            </div>
-            <div className="alert-actions">
-              {a.tradeUrl && <a className="btn" href={a.tradeUrl} target="_blank" rel="noreferrer">Abrir en trade2 <ExternalLink size={13} /></a>}
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Rates({ data }: { data: Dashboard }) {
-  const { rates } = data.market;
-  const divine = data.watch.find((w) => w.id === "divine");
-  const series = (divine?.sparklineData ?? []).map((v, i, arr) => ({ day: i === arr.length - 1 ? "hoy" : `-${arr.length - 1 - i} d`, v }));
-  return (
-    <section className="section" id="tasas">
-      <SectionHead kicker="Divisas" title="Tasas de cambio">Actualizado {ago(data.market.generatedAt)} · liga {data.market.league}</SectionHead>
-      <div className="grid g3">
-        <div className="panel framed rate-card">
-          <p className="kicker">1 Orbe divino (Divine Orb)</p>
-          <div className="big num"><img src="./icons/divine.webp" alt="" />{fmt(rates.divineToExalted)}<img src="./icons/exalted.webp" alt="Exaltados" /></div>
-          <Change value={divine?.sparklineChange7d} />
-          {series.length > 1 && (
-            <div style={{ height: 90, marginTop: 6 }} aria-label="Variación del Orbe divino en los últimos 7 días">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={series} margin={{ top: 6, right: 4, bottom: 0, left: 4 }}>
-                  <defs>
-                    <linearGradient id="divFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#c9a35d" stopOpacity={0.35} />
-                      <stop offset="100%" stopColor="#c9a35d" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <XAxis dataKey="day" hide />
-                  <YAxis hide domain={["dataMin", "dataMax"]} />
-                  <Tooltip
-                    cursor={{ stroke: "#4c3d2c" }}
-                    contentStyle={{ background: "#0c0a08", border: "1px solid #7d6240", borderRadius: 3, color: "#ddd3c2", fontSize: 13 }}
-                    labelStyle={{ color: "#a1957f" }}
-                    formatter={(v) => [`${fmt(Number(v))} %`, "Variación"]}
-                  />
-                  <Area type="monotone" dataKey="v" stroke="#efd593" strokeWidth={2} fill="url(#divFill)" activeDot={{ r: 4, stroke: "#0a0806", strokeWidth: 2 }} />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          )}
-        </div>
-        <div className="panel rate-card">
-          <p className="kicker">1 Orbe divino (Divine Orb)</p>
-          <div className="big num"><img src="./icons/divine.webp" alt="" />{fmt(rates.divineToChaos)}<img src="./icons/chaos.webp" alt="Caos" /></div>
-          <p className="muted" style={{ fontSize: "0.9rem" }}>Orbes de caos (Chaos Orb) por divino.</p>
-        </div>
-        <div className="panel rate-card">
-          <p className="kicker">1 Orbe de caos (Chaos Orb)</p>
-          <div className="big num"><img src="./icons/chaos.webp" alt="" />{fmt(rates.chaosToExalted)}<img src="./icons/exalted.webp" alt="Exaltados" /></div>
-          <p className="muted" style={{ fontSize: "0.9rem" }}>Exaltados (Exalted Orb) por caos. Útil para pagar los objetos del Liche sin gastar divinos.</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Change({ value }: { value: number | null | undefined }) {
-  if (value === null || value === undefined) return <span className="delta faint">Sin histórico</span>;
-  const Icon = value > 0.5 ? ArrowUpRight : value < -0.5 ? ArrowDownRight : Minus;
-  return (
-    <span className={`delta num ${value > 0.5 ? "up" : value < -0.5 ? "down" : ""}`} style={{ display: "inline-flex", alignItems: "center", gap: 2 }}>
-      <Icon size={14} />{value > 0 ? "+" : ""}{fmt(value)} % en 7 días
-    </span>
-  );
-}
-
-const BUYING = [
-  "Paga las mejoras de campaña con Orbes exaltados (Exalted Orb) y guarda los divinos: en ligas anteriores subieron los primeros días.",
-  "En compra instantánea el precio es fijo, pero cada anuncio cobra además su Oro (Gold). Míralo antes de pagar.",
-  "Gemas sin tallar, runas y esencias se compran en el Mercado de Divisas (Currency Exchange), no en trade2.",
-];
-
-const SELLING = [
-  "Busca objetos como el tuyo y ponlo al precio del tercero al quinto, no por debajo del primero. Si en la siguiente sesión sigue ahí, bájalo un 10–15 %.",
-  "Deja las ventas puestas antes de salir: con una pestaña de mercader se vende aunque estés desconectado.",
-  "Suele interesar a otros: niveles a hechizos de otros elementos, botas de 25 % o más con resistencias y joyería con resistencias, vida o Espíritu (Spirit).",
-];
-
-function Tactics() {
-  return (
-    <section className="section" id="partido">
-      <SectionHead kicker="Sacarle partido" title="Comprar y vender">Criterios de partida; ajústalos con lo que veas en la liga.</SectionHead>
-      <div className="grid g2" style={{ alignItems: "start" }}>
-        {([["Al comprar", BUYING], ["Para financiarte", SELLING]] as const).map(([title, items]) => (
-          <div className="panel panel-body" key={title}>
-            <p className="kicker" style={{ marginBottom: 8 }}>{title}</p>
-            <ul className="list">{items.map((t) => <li key={t}><Bilingual text={t} /></li>)}</ul>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Searches({ items, league }: { items: TradeSearch[]; league: string }) {
-  const rares = items.filter((s) => s.pillar === "L");
-  const uniques = items.filter((s) => s.pillar === "U");
-  const Row = ({ s, unique }: { s: TradeSearch; unique?: boolean }) => (
-    <div className={`search-row${unique ? " unique" : ""}`}>
-      <div>
-        <strong><Bilingual text={s.name} /></strong>
-        <p>{s.filtersSummary}{s.targetMaxPrice ? ` · tope ${s.targetMaxPrice}` : ""}</p>
-        <p className="faint" style={{ fontSize: "0.84rem" }}><Bilingual text={s.why} /></p>
-      </div>
-      {s.availableInSelectedLeague === false
-        ? <span className="tag" title="Solo los ejemplares de la liga nueva tienen el cambio de 1.0">Desde el lanzamiento</span>
-        : <a className="btn ghost" href={s.url} target="_blank" rel="noreferrer">Buscar <ExternalLink size={13} /></a>}
+  const [unit, setUnit] = useState<"exalted" | "chaos">("exalted");
+  const values = market.history.map(row => rate(row,unit));
+  const live = isCurrent(market);
+  return <section className="banner trade-banner" aria-label="Resumen de comercio">
+    <img className="banner-art" src="./comercio.webp" width="1200" height="480" alt="" fetchPriority="high"/>
+    <div className="banner-info">
+      <h1>Comercio</h1>
+      <div className="purse"><span>Presupuesto</span><Budget budget={profile.budget} edit={edit} /></div>
+      {live && <div className="equiv">
+        <Coin value={convert(profile.budget,market.rates,"divine","exalted")} unit="exalted" />
+        <span>≈</span><Coin value={convert(profile.budget,market.rates,"divine","chaos")} unit="chaos" />
+      </div>}
+      <a className="link" href="#tasas">Convertir divisas <ArrowRight size={14} /></a>
     </div>
-  );
-  return (
-    <section className="section" id="piezas">
-      <SectionHead kicker="trade2" title="Búsquedas del Liche">Abren pathofexile.com/trade2 con los filtros ya puestos en la liga {league}.</SectionHead>
-      <div className="grid g2" style={{ alignItems: "start" }}>
-        <div className="panel framed">
-          <p className="kicker" style={{ padding: "16px 16px 4px" }}>Raros</p>
-          {rares.map((s) => <Row key={s.id} s={s} />)}
-        </div>
-        <div className="panel framed">
-          <p className="kicker" style={{ padding: "16px 16px 4px" }}>Únicos</p>
-          {uniques.map((s) => <Row key={s.id} s={s} unique />)}
+    <div className="rate-graph">
+      <div className="res-head"><h2>Orbe divino</h2>
+        <div className="segmented" role="group" aria-label="Moneda del gráfico">
+          {(["exalted","chaos"] as const).map(key => <button key={key} type="button" aria-pressed={unit === key} onClick={() => setUnit(key)}>{units[key]}</button>)}
         </div>
       </div>
-    </section>
-  );
+      {live ? <>
+        <div className="chart-value"><Coin unit={unit} value={rate(market.rates,unit)} size={28}/><Delta value={change(values)}/><small>24 h</small></div>
+        {values.filter(Boolean).length > 1 ? <Spark values={values} large/> : <span className="muted small">Aún no hay historial suficiente.</span>}
+        <div className="chart-time"><span>Hace 24 h · {fmt(values[0])} {units[unit]}</span><span>{fmtDate(market.generatedAt)}</span></div>
+      </> : <p className="muted">Sin datos de la liga actual</p>}
+    </div>
+  </section>;
 }
 
-function Spark({ data }: { data?: number[] | null }) {
-  if (!data || data.length < 2) return null;
-  const min = Math.min(...data), max = Math.max(...data);
-  const range = max - min || 1;
-  const pts = data.map((v, i) => `${(i / (data.length - 1)) * 70 + 1},${20 - ((v - min) / range) * 18}`).join(" ");
-  const up = data[data.length - 1] >= data[0];
-  return (
-    <svg width="72" height="22" viewBox="0 0 72 22" aria-hidden="true">
-      <polyline points={pts} fill="none" stroke={up ? "#93c06f" : "#db6b5c"} strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
-    </svg>
-  );
+export function TradeView(props: TradeProps) {
+  const { tab, data, hash } = props;
+  if (tab === "avisos") return <Alerts {...props} />;
+  if (tab === "comprar") return <Shop {...props}/>;
+  if (!isCurrent(data.market)) return <div className="plate panel-body">Precios pendientes de {data.market.targetLaunchLeague}. Puedes seguir consultando los filtros de compra.</div>;
+  if (tab === "tasas") return <Converter data={data}/>;
+  if (tab === "precios") return <Prices data={data} pinned={hash.replace(/^precio-/, "")} key={hash}/>;
+  return <Sell {...props}/>;
 }
 
-function Price({ item, divine }: { item: MarketItem; divine: number }) {
-  if (item.valueExalted >= divine * 0.5 && item.valueDivine) return <><span className="num">{fmt(item.valueDivine, 2)}</span> <span className="faint">div</span></>;
-  return <><span className="num">{fmt(item.valueExalted)}</span> <span className="faint">ex</span></>;
+function Alerts({alerts, seen, setSeen}: AlertsProps) {
+  const visible = alerts.filter(a => !seen.includes(a.id));
+  const hidden = alerts.length-visible.length;
+  return <section className="plate">
+    <div className="plate-head"><h2><Bell />Avisos de liga</h2>
+      {hidden > 0 && <button className="link" onClick={()=>setSeen([])}>Recuperar {hidden} ocultos</button>}
+    </div>
+    {!visible.length && <p className="panel-body muted">No hay avisos pendientes.</p>}
+    {visible.map(a => <article key={a.id} className={"alert " + a.urgency}>
+      <span className="bar" aria-hidden/>
+      <div>
+        <div className="meta"><span className={"tag " + a.urgency}>Prioridad {a.urgency}</span>
+          <span>{a.category === "crafting" ? "Fabricación" : a.category === "build" ? "Liche" : a.category}</span>
+          {a.expiresAt && <span>Hasta {fmtDate(a.expiresAt)}</span>}
+        </div>
+        <h3><Bilingual text={a.title}/></h3>
+        <p className="action"><Bilingual text={a.action}/></p>
+        <p className="why"><Bilingual text={a.why}/></p>
+        {a.tradeUrl && /^https:\/\/(www|es)\.pathofexile\.com\/trade2\//.test(a.tradeUrl) &&
+          <a className="link" href={a.tradeUrl} target="_blank" rel="noreferrer">Comprobar en trade2 <ExternalLink size={13}/></a>}
+      </div>
+      <button className="icon-btn" type="button" aria-label={"Ocultar " + a.title} onClick={()=>setSeen([...seen,a.id])}><X size={15}/></button>
+    </article>)}
+  </section>;
 }
 
-const CATEGORY: Record<string, string> = { currency: "Divisa", runes: "Runa", delirium: "Delirio", uncutgems: "Gema", ritual: "Ritual", fragments: "Fragmento", essences: "Esencia", breach: "Grieta", expedition: "Expedición", abyss: "Abismo", soulcores: "Núcleo de alma", idols: "Ídolo" };
+function CurrencySwitch({ unit, setUnit }: { unit: Currency; setUnit: (u: Currency) => void }) {
+  return <div className="segmented" role="group" aria-label="Moneda">
+    {currencies.map(k => <button type="button" key={k} title={coinNames[k]} aria-pressed={unit === k} onClick={()=>setUnit(k)}>
+      <GameIcon slug={k} size={19}/>{units[k]}
+    </button>)}
+  </div>;
+}
 
-function Watch({ items, divine }: { items: MarketItem[]; divine: number }) {
-  return (
-    <section className="section" id="precios">
-      <SectionHead kicker="Lo que usa tu build" title="Precios a vigilar">Divisas, runas, emociones para la unción y gemas sin tallar.</SectionHead>
-      <div className="panel framed" style={{ overflowX: "auto" }}>
-        <table className="table">
-          <thead><tr><th>Objeto</th><th>Tipo</th><th className="r">Precio</th><th className="r">7 días</th><th className="r" aria-label="Tendencia" /></tr></thead>
-          <tbody>
-            {items.map((item) => (
-              <tr key={item.id}>
-                <td><span className="item-cell">{item.iconUrl ? <img src={item.iconUrl} alt="" loading="lazy" /> : <span style={{ width: 30 }} />}<span>{item.nameEs ?? item.name} {item.nameEs && <span className="en">({item.name})</span>}</span></span></td>
-                <td className="muted">{CATEGORY[item.category] ?? item.category}</td>
-                <td className="r"><Price item={item} divine={divine} /></td>
-                <td className="r"><Change value={item.sparklineChange7d} /></td>
-                <td className="r"><Spark data={item.sparklineData} /></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+function Numbers({ title, value, set, placeholder }: { title: string; value: string; set: (s: string) => void; placeholder?: string }) {
+  return <label>{title}<input type="text" inputMode="decimal" maxLength={14} placeholder={placeholder ?? "0"} value={value}
+    onChange={e => { if (/^\d*([.,]\d*)?$/.test(e.target.value)) set(e.target.value); }} /></label>;
+}
+const number = (raw: string) => Number(raw.replace(",", ".")) || 0;
+
+function Converter({ data }: { data: Dashboard }) {
+  const [amount, setAmount] = useState("1");
+  const [unit, setUnit] = useState<Currency>("divine");
+  const { rates } = data.market;
+  return <div className="columns">
+    <section className="plate">
+      <div className="plate-head"><h2><ArrowDownUp/>Conversor</h2><CurrencySwitch unit={unit} setUnit={setUnit}/></div>
+      <div className="panel-body converter">
+        <Numbers title={"Cantidad en " + units[unit]} value={amount} set={setAmount}/>
+        <div className="conversions" aria-live="polite">
+          {currencies.filter(k=>k!==unit).map(k=><div key={k}>
+            <Coin unit={k} value={convert(number(amount),rates,unit,k)} size={34} />
+            <span className="muted">{coinNames[k]}</span>
+          </div>)}
+        </div>
+        <p className="muted small">1 caos ≈ {fmt(rates.chaosToExalted,2)} exaltados. Referencia del {fmtDate(data.market.generatedAt)}. Confirma la orden y el Oro en el juego.</p>
       </div>
     </section>
-  );
+    <Gold />
+  </div>;
+}
+function Gold() {
+  const [revenue, setRevenue] = useState("");
+  const [cost, setCost] = useState("");
+  const [gold, setGold] = useState("");
+  const [mins, setMins] = useState("");
+  const net = number(revenue)-number(cost);
+  const {perHour,perGold} = goldReturns(net,number(gold),number(mins));
+  return <section className="plate gold-calc">
+    <div className="plate-head"><h2><Calculator/>Rentabilidad</h2></div>
+    <div className="panel-body">
+      <div className="fields">
+        <Numbers title="Venta total (div)" value={revenue} set={setRevenue}/>
+        <Numbers title="Coste total (div)" value={cost} set={setCost}/>
+        <Numbers title="Oro gastado" value={gold} set={setGold}/>
+        <Numbers title="Minutos" value={mins} set={setMins}/>
+      </div>
+      <dl className="net" aria-live="polite">
+        <div><dt>Beneficio en divinos</dt><dd>{revenue ? fmt(net,2) : "—"}</dd></div>
+        <div><dt>Divinos por 10.000 de Oro</dt><dd>{revenue ? fmt(perGold,2) : "—"}</dd></div>
+        <div><dt>Divinos por hora</dt><dd>{revenue ? fmt(perHour,2) : "—"}</dd></div>
+      </dl>
+      <p className="small muted">Suma el Oro que muestra el juego para todas las órdenes. El precio de mercado no incluye esas comisiones.</p>
+    </div>
+  </section>;
 }
 
-function Movers({ items }: { items: MarketItem[] }) {
-  return (
-    <section className="section" id="movimientos">
-      <SectionHead kicker="Mercado" title="Subidas y caídas">Lo que más se mueve en 7 días. Un pico sin volumen suele ser ruido: confirma en trade2 antes de vender.</SectionHead>
-      <div className="panel framed" style={{ overflowX: "auto" }}>
-        <table className="table">
-          <thead><tr><th>Objeto</th><th>Tipo</th><th>Señal</th><th className="r">Precio</th><th className="r">7 días</th><th className="r" aria-label="Tendencia" /></tr></thead>
-          <tbody>
-            {items.map((item) => (
-              <tr key={item.id}>
-                <td><span className="item-cell">{item.iconUrl ? <img src={item.iconUrl} alt="" loading="lazy" /> : <span style={{ width: 30 }} />}{item.nameEs ?? item.name}</span></td>
-                <td className="muted">{CATEGORY[item.category] ?? item.category}</td>
-                <td><span className={`tag ${item.signal === "Spike" ? "media" : item.signal === "Dip" ? "alta" : ""}`}>{item.signal === "Spike" ? "Subida" : item.signal === "Dip" ? "Caída" : "Vigilar"}</span></td>
-                <td className="r">{item.valueDivine && item.valueDivine >= 1 ? <><span className="num">{fmt(item.valueDivine, 2)}</span> <span className="faint">div</span></> : <><span className="num">{fmt(item.valueExalted)}</span> <span className="faint">ex</span></>}</td>
-                <td className="r"><Change value={item.sparklineChange7d} /></td>
-                <td className="r"><Spark data={item.sparklineData} /></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  );
+function Sell({ data, profile, done }: PlayerPage) {
+  const reserve = new Set(supplies(data.route!,profile,done).map(([id]) => id));
+  const items = opportunities(data).filter(i => !reserve.has(i.id));
+  const delta = (item: MarketItem) => change(item.history)!;
+  const pools = [
+    { title:"Si te sobran", Icon:TrendingDown, why:"Han perdido valor en divinos. Aparta primero lo que necesitas para tu equipo.",
+      rows:items.filter(i => delta(i) <= -10).sort((a,b) => delta(a)-delta(b)).slice(0,5) },
+    { title:"Para tasar", Icon:TrendingUp, why:"Han ganado valor en divinos. Comprueba las órdenes de compra antes de poner precio.",
+      rows:items.filter(i=>delta(i) >= 10).sort((a,b)=>(b.valueDivine ?? 0)-(a.valueDivine ?? 0)).slice(0,5) },
+  ];
+  return <div className="columns sell">
+    <div className="side">
+      {pools.map(({title, Icon, why, rows}) => <section key={title} className="plate">
+        <div className="plate-head"><h2><Icon/>{title}</h2><span className="small muted">En divinos · 24 h</span></div>
+        <p className="subtext">{why}</p>
+        {rows.map(item=><QuoteRow key={item.id} data={data} item={item} unit="divine" link />)}
+        {!rows.length && <p className="panel-body muted">{stale(data.market.generatedAt) ? "Lectura antigua. Esperando nuevos precios." : "Sin cambios relevantes con volumen suficiente."}</p>}
+      </section>)}
+    </div>
+    <aside className="side">
+      <Gold/>
+      <section className="plate">
+        <div className="plate-head"><h2><CircleAlert/>Antes de vender</h2></div>
+        <ul className="panel-body list">
+          <li>Se muestran cambios de al menos el 10 % en 24 h, con precio a partir de 0,01 div y volumen de referencia desde 10 div. Es una selección de los objetos vigilados.</li>
+          <li>Se reservan los materiales que aún necesitas en <a href="?vista=liche#hoy">Mi Liche</a>. Comprueba cuántas unidades acepta el Mercado de Divisas (Currency Exchange) y cuánto Oro cobra.</li>
+          <li>Para equipo, compara los anuncios del tercero al quinto con afijos y requisitos parecidos. Revisa el precio al volver a jugar.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>;
+}
+
+function QuoteRow({ item, unit, data, link }: { item: MarketItem; unit: Currency; data: Dashboard; link?: boolean }) {
+  const values = trend(item,data.market,unit);
+  const value = convert(item.valueDivine,data.market.rates,"divine",unit);
+  const content = <>
+    <MarketIcon item={item}/>
+    <span className="price-name"><strong>{item.nameEs ?? item.name}</strong><span className="en">({item.name})</span></span>
+    <Coin value={value} unit={unit} size={20}/>
+    <span className="spark-cell"><Spark values={values}/></span>
+    <Delta value={change(values)}/>
+  </>;
+  if (link) return <a className="quote-row" href={"#precio-" + item.id}>{content}</a>;
+  return <details className="price-detail">
+    <summary className="quote-row">{content}<ChevronDown size={16}/></summary>
+    <div className="quote-extra">
+      {currencies.map(u => <Coin key={u} unit={u} value={convert(item.valueDivine,data.market.rates,"divine",u)} />)}
+      <span>Hace 24 h · {fmt(values[0],2)} {units[unit]}</span>
+      <span>Fuente · {item.source}</span>
+    </div>
+  </details>;
+}
+const simplify = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+function Prices({ data, pinned }: { data: Dashboard; pinned: string }) {
+  const pin = data.watch.find(i => i.id === pinned);
+  const [query, setQuery] = useState(pin?.nameEs ?? "");
+  const [unit, setUnit] = useState<Currency>("divine");
+  const [sort,setSort] = useState("watch");
+  const rows = data.watch.filter(item => simplify(item.nameEs + " " + item.name).includes(simplify(query)));
+  if (sort === "high") rows.sort((a,b)=>b.valueExalted-a.valueExalted);
+  if (sort === "up" || sort === "down") {
+    const dir = sort === "up" ? -1 : 1;
+    rows.sort((a,b) => {
+      const va = change(trend(a,data.market,unit)), vb = change(trend(b,data.market,unit));
+      return va == null ? vb == null ? 0 : 1 : vb == null ? -1 : dir * (va-vb);
+    });
+  }
+  return <section className="plate prices">
+    <div className="plate-head"><h2><Coins/>Precios</h2><CurrencySwitch unit={unit} setUnit={setUnit}/></div>
+    <div className="price-search">
+      <label className="query"><Search size={16}/><input aria-label="Buscar por nombre" placeholder="Busca en español o inglés" type="search" value={query} onChange={e=>setQuery(e.target.value)} /></label>
+      {query && <button className="link" onClick={()=>setQuery("")}>Ver todos</button>}
+      <select className="select" aria-label="Ordenar precios" value={sort} onChange={e=>setSort(e.target.value)}>
+        <option value="watch">Orden de la lista</option><option value="up">Mayores subidas</option><option value="down">Mayores caídas</option><option value="high">Mayor precio</option>
+      </select>
+    </div>
+    <div className="table-label"><span>{rows.length} objetos · precio por unidad</span><span>Variación en {units[unit]} · 24 h</span></div>
+    {rows.map(item=><QuoteRow key={item.id} data={data} item={item} unit={unit} />)}
+    {!rows.length && <p className="panel-body muted">Sin coincidencias en los objetos vigilados.</p>}
+    <p className="subtext">Pulsa un objeto para comparar las tres divisas. La variación usa la misma moneda en ambas fechas. Un guion indica que falta una lectura.</p>
+  </section>;
 }

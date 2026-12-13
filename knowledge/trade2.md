@@ -1,5 +1,15 @@
 # Mercado trade2: cómo funciona y cómo filtramos
 
+## Observación en mapas · 13-dic-2026, 09:33–09:37 CET
+
+Se comprobaron en el mercado inglés con sesión los filtros de compra instantánea a nivel máximo 71 para las seis piezas de «Objetivo» y el anillo «Flexible». Se abrieron las tres monedas por separado y se revisaron las restricciones visibles. El anillo personalizado de prueba también rellenó cuatro mínimos, tope de 48,1 orbes de caos (Chaos Orbs) y 60.000 de Oro. Las demás variantes e idiomas requieren comprobación.
+
+Los precios en `reports/liche-liga.json` siguen el orden exaltado, caos y divino. Cada pareja recoge el precio y el Oro del primer anuncio de esa búsqueda en esa lectura. Un valor nulo indica cero ofertas. La hora por pieza es la del cierre de la consulta, con precisión de minutos. Las referencias caducan a las 24 horas y se ocultan si cambia el nivel o los filtros. No se conserva ningún anuncio ni identidad.
+
+Los filtros `pseudo.pseudo_total_cold_resistance`, `pseudo.pseudo_total_fire_resistance` y `pseudo.pseudo_total_chaos_resistance` suman el implícito. Restar el anillo antiguo antes de calcular el cambio. Las búsquedas modificadas por el usuario requieren comprobar los valores en pantalla.
+
+## Referencia de la API
+
 Comprobado el 11-dic-2026, antes de abrir la liga, contra `https://www.pathofexile.com/api/trade2/`. Lo que no se pudo comprobar está marcado **sin verificar**.
 
 ## Dónde está

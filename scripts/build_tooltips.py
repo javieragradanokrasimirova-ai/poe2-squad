@@ -35,7 +35,9 @@ SKIP = {"Move", "Life Flask", "Dodge Roll", "Jewel Socket"}
 EXTRA = ["Withered Wand", "Magus Tiara", "Havoc Raiment", "Sapphire", "Lapis Amulet", "Sapphire Ring",
          "Amethyst Ring", "Chaos Bolt", "Withering Disintegration", "Swift Affliction II", "Eldritch Battery", "Chaos Inoculation",
          "Rupture the Soul", "Incessant Cacophony", "Legacy of Lifesprig", "Soul Core of Tacati",
-         "Soul Core of Citaqualotl", "Soul Core of Vizoma", "Iron Rune", "Diamond"]
+         "Soul Core of Citaqualotl", "Soul Core of Vizoma", "Iron Rune", "Diamond",
+         "Greater Glacial Rune", "Whispers of Doom", "Soul Extraction", "Temporal Chains",
+         "Omen of Light", "Omen of Abyssal Echoes", "Perfect Jeweller's Orb"]
 
 
 # PoE2DB en español dice "Asiste embates"; la ficha inglesa admite cualquier habilidad de área.

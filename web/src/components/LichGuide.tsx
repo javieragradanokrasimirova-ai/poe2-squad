@@ -1,77 +1,29 @@
 import { useEffect, useState } from "react";
-import { ChevronRight, ExternalLink, FlaskConical, Footprints, MousePointer2, Shield, ShieldOff, Swords, Skull } from "lucide-react";
+import { ExternalLink, FlaskConical, Footprints, MousePointer2, Shield, ShieldOff, Swords, Skull } from "lucide-react";
 import type { Guide, Route } from "../types";
-import { useRoute } from "../route";
+import Today, { type PlayerPage } from "./Today";
 import StageRoute from "./StageRoute";
 import PassiveTree, { AscendancyTree, useTree } from "./PassiveTree";
 import { Bilingual, GameIcon, SectionHead, fmt } from "./ui";
 import { Hover } from "./ItemTooltip";
 
-export const GUIDE_SECTIONS = [
-  ["resumen", "Resumen"],
-  ["etapa", "Tu etapa"],
-  ["defensa", "Defensa"],
-  ["arbol", "Árbol"],
-  ["ascendencia", "Ascendencia"],
-  ["gemas", "Gemas"],
-  ["equipo", "Equipo"],
-  ["unicos", "Únicos"],
-  ["mapas", "Mapas"],
-  ["cambios", "Cambios 1.0"],
-  ["faq", "Preguntas"],
-] as const;
-
-export default function LichGuide({ guide, route, league }: { guide: Guide; route: Route; league: string }) {
-  const state = useRoute(route);
-  return (
-    <>
-      <Hero guide={guide} />
-      <StageRoute route={route} state={state} league={league} />
-      <Overview guide={guide} />
-      <Defense guide={guide} />
-      <TreeSection guide={guide} stageId={state.viewed.tree} />
-      <Gems guide={guide} stageId={state.viewed.gems} />
-      <Gear guide={guide} />
-      <Uniques guide={guide} />
-      <Endgame guide={guide} />
-      <PatchChanges guide={guide} />
-      <Faq guide={guide} />
-    </>
-  );
-}
-
-function Hero({ guide }: { guide: Guide }) {
-  const { build } = guide;
-  return (
-    <section className="hero" id="resumen" aria-labelledby="build-title">
-      <div className="hero-main">
-        <div className="hero-title">
-          <div className="portrait"><img src="./icons/lich.webp" alt="" /></div>
-          <div>
-            <p className="kicker">{build.classEs} · {build.ascendancyEs}</p>
-            <h1 id="build-title" style={{ marginTop: 6 }}>{build.nameEs}</h1>
-            <p className="en" style={{ marginTop: 4, fontSize: "0.95rem" }}>{build.nameEn}</p>
-          </div>
-        </div>
-        <p className="lead">{build.tagline}</p>
-        <p className="muted" style={{ maxWidth: "72ch" }}><Bilingual text={guide.summary} /></p>
-        <div className="hero-tags">
-          <span className="tag gold">Parche {guide.patch}</span>
-          <span className="tag">Revisado {guide.reviewedOn.split("-").reverse().join("/")}</span>
-          <span className="tag">Daño de caos en el tiempo</span>
-          <span className="tag">Escudo de energía</span>
-        </div>
+export function CharacterPage(props: PlayerPage & { guide: Guide; route: Route }) {
+  const { data, tab, hash, guide, route, state } = props;
+  switch (tab) {
+    case "combate": return <><Overview guide={guide} /><Endgame guide={guide} /></>;
+    case "arbol": return <TreeSection guide={guide} stageId={state.viewed.tree} whispers={hash === "susurros"} />;
+    case "gemas": return <Gems guide={guide} stageId={state.viewed.gems} />;
+    case "equipo": return <><Gear guide={guide} /><Defense guide={guide} /><Uniques guide={guide} /></>;
+    case "etapa": return <StageRoute route={route} state={state} league={data.market.targetLaunchLeague} />;
+    case "faq": return <>
+      <div className="panel panel-body">
+        <h2>{guide.build.nameEs}</h2><p className="muted">{guide.build.nameEn} · {guide.league}</p>
+        <p style={{marginTop:10}}><Bilingual text={guide.summary} /></p>
       </div>
-      <div className="panel framed" style={{ alignSelf: "start" }}>
-        <dl className="facts" style={{ gridTemplateColumns: "1fr", margin: 0, border: 0 }}>
-          <div><dt>Liga</dt><dd><Bilingual text={guide.league} /></dd></div>
-          <div><dt>Lanzamiento</dt><dd>{guide.launch}</dd></div>
-          <div><dt>Dificultad</dt><dd>{build.difficulty}</dd></div>
-          <div><dt>Presupuesto</dt><dd>{build.budget}</dd></div>
-        </dl>
-      </div>
-    </section>
-  );
+      <Faq guide={guide} /><PatchChanges guide={guide} />
+    </>;
+    default: return <Today {...props} />;
+  }
 }
 
 const KEY_ICON: Record<string, typeof MousePointer2> = { "Clic izq.": MousePointer2, "Espacio": Footprints, "1": FlaskConical };
@@ -96,6 +48,11 @@ function Overview({ guide }: { guide: Guide }) {
                 </Hover>
               );
             })}
+          </div>
+          <div className="divider" />
+          <div className="gem">
+            <GameIcon slug="soul-extraction" size={36}/>
+            <div><strong>4.º botón opcional</strong><p className="muted"><Bilingual text="Extracción de almas (Soul Extraction) consume Decaimiento (Decay). Canaliza en una ventana segura contra jefes." /></p></div>
           </div>
           <div className="divider" />
           <p className="kicker" style={{ marginBottom: 10 }}>Siempre activas</p>
@@ -171,16 +128,16 @@ function Defense({ guide }: { guide: Guide }) {
   );
 }
 
-function TreeSection({ guide, stageId }: { guide: Guide; stageId: string }) {
+function TreeSection({ guide, stageId, whispers }: { guide: Guide; stageId: string; whispers: boolean }) {
   const { tree, img, error } = useTree();
   const t = guide.tree;
   return (
     <>
       <section className="section" id="arbol">
         <SectionHead kicker="Árbol de pasivas 1.0" title="Tu ruta por etapas">
-          Datos oficiales de GGG. Elige una etapa: en dorado brillante lo que asignas en ella, en dorado apagado lo que ya llevas y en discontinuo lo que viene después. Arrastra para moverte y usa la rueda para acercar.
+          Ruta orientativa sobre el árbol oficial de GGG. El detector no lee tus pasivas. Arrastra para moverte y usa la rueda para acercar.
         </SectionHead>
-        {tree ? <PassiveTree guide={guide} tree={tree} img={img} stageId={stageId} /> : <div className="panel loading">{error ? `No se pudo cargar el árbol (${error}).` : "Cargando el árbol 1.0…"}</div>}
+        {tree ? <PassiveTree whispers={whispers} guide={guide} tree={tree} img={img} stageId={stageId} /> : <div className="panel loading">{error ? `No se pudo cargar el árbol (${error}).` : "Cargando el árbol 1.0…"}</div>}
         <div className="grid g3" style={{ marginTop: 16 }}>
           <div className="panel panel-body">
             <p className="kicker" style={{ marginBottom: 10 }}>Cómo se reparte</p>
@@ -273,11 +230,10 @@ function Gear({ guide }: { guide: Guide }) {
   const g = guide.gear;
   return (
     <section className="section" id="equipo">
-      <SectionHead kicker="Equipo" title="Qué buscar en cada pieza" />
+      <SectionHead kicker="Equipo" title="Qué buscar en cada pieza"><a href="?vista=comercio#comprar" className="btn">Comprar equipo</a></SectionHead>
       <div className="panel framed panel-body" style={{ marginBottom: 16, display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)", gap: 20, alignItems: "center" }}>
         <div className="weapon-pair">
-          <span className="item-frame"><GameIcon slug="wand" alt="Varita" /></span>
-          <span className="item-frame"><GameIcon slug="focus" alt="Foco" /></span>
+          <span className="item-frame"><GameIcon slug="staff" alt="Báculo" /></span>
         </div>
         <div>
           <p className="kicker">Arma recomendada</p>
@@ -394,7 +350,7 @@ function PatchChanges({ guide }: { guide: Guide }) {
       </div>
       <div className="panel framed">
         {guide.patchFacts.changes.map((c, i) => (
-          <div key={c.title} style={{ display: "grid", gridTemplateColumns: "110px minmax(0, 1fr)", gap: 16, padding: "14px 20px", borderTop: i ? "1px solid var(--line)" : 0 }}>
+          <div key={c.title} className="patch-change" style={{borderTop: i ? "1px solid var(--line)" : 0}}>
             <span className="tag" style={{ justifySelf: "start", alignSelf: "start" }}>{c.date}</span>
             <div>
               <strong style={{ color: "var(--gold-bright)" }}><Bilingual text={c.title} /></strong>

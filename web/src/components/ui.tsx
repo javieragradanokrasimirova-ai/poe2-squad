@@ -1,13 +1,20 @@
 import { Hover, useTooltipCards } from "./ItemTooltip";
 import type { ReactNode } from "react";
 
-const nf = (digits: number) => new Intl.NumberFormat("es-ES", { maximumFractionDigits: digits, minimumFractionDigits: 0 });
+const formats = new Map<number, Intl.NumberFormat>();
+function nf(digits: number) {
+  if (!formats.has(digits)) formats.set(digits, new Intl.NumberFormat("es-ES", {
+    maximumFractionDigits: digits, minimumFractionDigits: 0, useGrouping: true,
+  }));
+  return formats.get(digits)!;
+}
 
 export function fmt(value: number | null | undefined, digits = 1) {
-  if (value === null || value === undefined || Number.isNaN(value)) return "—";
-  if (Math.abs(value) >= 100) return nf(0).format(value);
+  if (value == null || !Number.isFinite(value)) return "—";
+  if (digits === 0) return nf(0).format(value);
+  if (Math.abs(value) >= 1000) return nf(0).format(value);
   if (Math.abs(value) >= 1) return nf(digits).format(value);
-  return nf(3).format(value);
+  return nf(Math.abs(value) < .01 ? 4 : 3).format(value);
 }
 
 export function fmtDate(iso: string | undefined, withTime = true) {

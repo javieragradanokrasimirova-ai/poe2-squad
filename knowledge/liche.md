@@ -1,6 +1,13 @@
 # Liche de Drenar esencia y Contagio: lo decidido
 
-Fecha: 11-dic-2026, antes de abrir la liga. Nadie ha jugado la 1.0: no hay ninguna medición de rendimiento. La guía que se ve en la web es `reports/starter-1.0-verdict.json`; aquí queda **por qué**.
+Revisión de mapas del 13-dic-2026. La guía que se ve en la web es `reports/starter-1.0-verdict.json`. La sección de campaña conserva el razonamiento del 11-dic.
+
+## Primeros mapas · 13 de diciembre
+
+- Perfil anónimo comunicado por el jugador. Báculo y amuleto ya equipados. Se pospone la pareja varita y foco hasta poder comparar ambas manos y el escudo. Revisar también las pasivas específicas de foco si se mantiene el báculo. La prioridad son las resistencias permanentes. Falta medir la contribución del anillo que sale, incluido el implícito. La [Runa glacial mayor (Greater Glacial Rune)](https://poe2db.tw/sp/Greater_Glacial_Rune) figura con +18 % de frío en armadura [DB]. Verificar en juego antes de reemplazar otra mejora.
+- [Árbol oficial](https://github.com/grindinggear/poe2-skilltree-export/tree/73854d1d) [A]. Susurros de condenación (Whispers of Doom, 47759) está a un punto desde 62677, incluido desde la etapa 3. Permite otra maldición y dobla la demora. Mantener la ruta base de una maldición. Solo considerar ese punto si se usan dos. Probar [Extracción de almas (Soul Extraction)](https://poe2db.tw/sp/Soul_Extraction) como cuarto botón en una ventana segura, consume Decaimiento (Decay) según [N, cap. 7]. La mejora de daño neta sigue sin medir.
+- La gema 17 requiere nivel 72 y 126 de Inteligencia según [Drenar esencia (Essence Drain)](https://poe2db.tw/sp/Essence_Drain) y [Efigie oscura (Dark Effigy)](https://poe2db.tw/sp/Dark_Effigy) [DB]. Confirmar en juego. No se cuenta el nivel añadido por el equipo.
+- [Liches de la liga 1.0 con Drenar esencia](https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Lich&skills=Essence+Drain) [L1]. El 13-dic a las 09:10 CET, 195 personajes de nivel 70–73, 66 % con Extracción de almas y 79 % con Susurros de condenación. Popularidad observada, sin inferir su efecto. Se leyeron los niveles 65 a 69 por separado, 70–71, 72–73, 74–75, 76–77, 78–79, 80–81, 82–84, 85–87 y 88+ para evitar truncar la tabla a 100. Solo se guardan las medianas de los valores visibles redondeados y los recuentos estrictamente inferiores al perfil inicial en `reports/liche-liga.json`. Las ediciones locales del perfil no se envían a terceros.
 
 Fuentes entre corchetes: **[N]** notas oficiales 1.0, **[A]** árbol oficial de GGG, **[DB]** PoE2DB, **[L]** ladder 0.5.5 en poe.ninja (689 Liches con Drenar esencia y Contagio; 664 con además la Efigie), **[G]** guías y comunidad.
 

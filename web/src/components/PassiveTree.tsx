@@ -29,7 +29,7 @@ export function useTree() {
 
 type Hover = { id: string; x: number; y: number } | null;
 
-export default function PassiveTree({ guide, tree, img, stageId }: { guide: Guide; tree: TreeData; img: HTMLImageElement | null; stageId: string }) {
+export default function PassiveTree({ guide, tree, img, stageId, whispers }: { guide: Guide; tree: TreeData; img: HTMLImageElement | null; stageId: string; whispers: boolean }) {
   const wanted = Math.max(0, tree.route.findIndex((s) => s.id === stageId));
   const [stageIndex, setStageIndex] = useState(wanted);
   useEffect(() => setStageIndex(wanted), [wanted]);
@@ -38,7 +38,17 @@ export default function PassiveTree({ guide, tree, img, stageId }: { guide: Guid
   const canvas = useRef<TreeCanvasHandle>(null);
 
   const notes = useMemo(() => Object.fromEntries(guide.tree.notables.map((n) => [n.id, n])), [guide]);
-  const labels = useMemo(() => Object.fromEntries(guide.tree.notables.map((n) => [n.id, n.nameEs])), [guide]);
+  const labels = useMemo(() => ({
+    ...Object.fromEntries(guide.tree.notables.map((n) => [n.id, n.nameEs])),
+    "47759": "Susurros de condenación",
+  }), [guide]);
+  const showCurse = () => {
+    setSelected("47759");
+    canvas.current?.focus("47759", 0.41);
+  };
+  useEffect(() => {
+    if (whispers) showCurse();
+  }, [whispers]);
   const sprite: Sprite = useMemo(() => ({ img, frames: tree.sprite.frames }), [img, tree]);
 
   const { allocated, fresh, planned } = useMemo(() => {
@@ -138,6 +148,8 @@ export default function PassiveTree({ guide, tree, img, stageId }: { guide: Guid
             <span className="num" style={{ color: "var(--gold-bright)" }}>{stage.points}</span> puntos en total ·{" "}
             <span className="num">+{stage.points - previous}</span> en esta etapa
           </p>
+          <button type="button" className="link" style={{marginTop: 10}} onClick={showCurse}>Localizar Susurros de condenación</button>
+          {selected === "47759" && <p className="small">Susurros de condenación (Whispers of Doom) · Opcional, a un punto desde el atributo de la etapa 3. Permite otra maldición y duplica la demora de activación.</p>}
         </header>
         <div className="scroll">
           {stageNotables.map((id) => {

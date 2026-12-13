@@ -9,7 +9,7 @@ type Snapshot = { app: string; characters: Character[]; area: { code: string; le
 export type Link = "off" | "waiting" | "on" | "lost";
 export type TradeLang = "en" | "es";
 
-function useStored<T>(key: string, initial: T) {
+export function useStored<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(() => {
     try {
       const raw = window.localStorage.getItem(`poe2-squad-${key}`);
@@ -19,7 +19,8 @@ function useStored<T>(key: string, initial: T) {
     }
   });
   useEffect(() => {
-    window.localStorage.setItem(`poe2-squad-${key}`, JSON.stringify(value));
+    try { window.localStorage.setItem(`poe2-squad-${key}`, JSON.stringify(value)); }
+    catch { /* Private browsing can limit storage. Keep this session usable. */ }
   }, [key, value]);
   return [value, setValue] as const;
 }
@@ -38,8 +39,8 @@ function stageByArea(stages: Stage[], code: string, level: number) {
   return undefined;
 }
 
-export function useRoute(route: Route) {
-  const [manualLevel, setManualLevel] = useStored("level", 1);
+export function useRoute(route: Route, defaultLevel: number) {
+  const [manualLevel, setManualLevel] = useStored("map-level", initialLevel(defaultLevel));
   const [auto, setAuto] = useStored("auto", false);
   const [preferred, setPreferred] = useStored("character", "");
   const [lang, setLang] = useStored<TradeLang>("trade-lang", "en");
@@ -102,7 +103,10 @@ export function useRoute(route: Route) {
     link,
     character,
     characters,
-    setPreferred,
+    selectedCharacter: characters.indexOf(character),
+    selectCharacter: (index: number) => {
+      if (characters[index]) setPreferred(characters[index].name);
+    },
     lang,
     setLang,
     current,
@@ -112,6 +116,13 @@ export function useRoute(route: Route) {
 }
 
 export type RouteState = ReturnType<typeof useRoute>;
+
+function initialLevel(base: number) {
+  try {
+    const level = Number(window.localStorage.getItem("poe2-squad-level"));
+    return Number.isInteger(level) && level > base && level <= 100 ? level : base;
+  } catch { return base; }
+}
 
 /** trade2 link with the character's level as the highest requirement the item may have. */
 export function tradeUrl(league: string, lang: TradeLang, query: TradeQuery, maxLevel?: number) {

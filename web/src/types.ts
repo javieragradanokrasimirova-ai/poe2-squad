@@ -9,9 +9,9 @@ export type MarketItem = {
   valueExalted: number;
   valueDivine?: number | null;
   valueChaos?: number | null;
-  sparklineChange7d?: number | null;
-  sparklineData?: number[] | null;
-  signal?: string | null;
+  volumeExalted: number;
+  /** Hourly values in divines, oldest first. Null means no quote. */
+  history: (number | null)[];
   source?: string;
 };
 
@@ -90,6 +90,18 @@ export type Guide = {
 };
 
 export type TradeQuery = { filters?: Record<string, unknown>; [key: string]: unknown };
+export type Currency = "exalted" | "chaos" | "divine";
+export type ElementKey = "fire" | "cold" | "lightning" | "chaos";
+export type Metric = "es" | "ehp" | "dps";
+export type Profile = Record<Metric | ElementKey | "coldBuff" | "budget" | "level", number>;
+export type Cohort = { min: number; max: number; count: number } & Record<Metric, { median: number; below: number }>;
+type Listing = { price: number; gold: number } | null;
+export type PriceSample = [Listing, Listing, Listing];
+export type Ladder = {
+  league: string; observedAt: string; source: string; profile: Profile; groups: Cohort[];
+  prices: Record<string, { observedAt: string; query?: PriceSample; wide?: PriceSample }>;
+};
+export type MapBuy = Pick<StageBuy, "slot" | "icon" | "title" | "why" | "asks" | "query" | "wide"> & { wideAsks: string[] };
 
 export type StageBuy = {
   slot: string; icon: string; title: string; why: string; optional: boolean;
@@ -107,6 +119,7 @@ export type RouteUnique = {
 };
 
 export type Route = {
+  mapBuys: MapBuy[];
   reviewedOn: string;
   /** [gem level, character level, Intelligence] for Essence Drain */
   gem: { source: string; levels: [number, number, number][] } | null;
@@ -116,9 +129,9 @@ export type Route = {
 
 export type Dashboard = {
   generatedAt: string;
-  market: { generatedAt: string; league: string; targetLaunchLeague: string; isPreLaunchFallback: boolean; rates: Rates };
+  market: { generatedAt: string; league: string; targetLaunchLeague: string; isPreLaunchFallback: boolean; rates: Rates; history: ((Rates & { at: string }) | null)[] };
   watch: MarketItem[];
-  movers: MarketItem[];
+  ladder: Ladder;
   searches: { league: string; items: TradeSearch[] };
   alerts: Alert[];
   guide: Guide | null;

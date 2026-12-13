@@ -33,6 +33,9 @@ STATS = {
     "life": ("vida", "", ("pseudo.pseudo_total_life",)),
     "esFlat": ("escudo de energía", "", ("pseudo.pseudo_total_energy_shield",)),
     "eleRes": ("resistencias elementales sumadas", " %", ("pseudo.pseudo_total_elemental_resistance",)),
+    "cold": ("resistencia al frío", " %", ("pseudo.pseudo_total_cold_resistance",)),
+    "fire": ("resistencia al fuego", " %", ("pseudo.pseudo_total_fire_resistance",)),
+    "lightning": ("resistencia al rayo", " %", ("pseudo.pseudo_total_lightning_resistance",)),
     "chaosRes": ("resistencia al caos", " %", ("pseudo.pseudo_total_chaos_resistance",)),
     "int": ("Inteligencia", "", ("pseudo.pseudo_total_intelligence",)),
     "ms": ("velocidad de movimiento", " %", ("pseudo.pseudo_increased_movement_speed",)),
@@ -153,6 +156,21 @@ def unique_query(name, stats=()):
     return {"status": {"option": "securable"}, "name": name, "stats": [{"type": "and", "filters": filters}]}
 
 
+def map_search(spec):
+    """Keep the wider option explicit so it still covers the missing resistances."""
+    relaxed = {**spec, **spec["wide"]}
+    return {
+        "slot": spec["slot"],
+        "icon": SLOTS[spec["slot"]][1],
+        "title": spec["title"],
+        "why": spec["why"],
+        "asks": describe(spec),
+        "wideAsks": describe(relaxed),
+        "query": build_query(spec),
+        "wide": build_query(relaxed),
+    }
+
+
 def build_stages(guide):
     if not PLAN.is_file():
         return None
@@ -187,6 +205,7 @@ def build_stages(guide):
     return {
         "reviewedOn": plan["reviewedOn"],
         "gem": plan.get("gem"),
+        "mapBuys": [map_search(spec) for spec in plan.get("mapBuys", [])],
         "defenceNote": DEFENCE_NOTE,
         "stages": stages,
         "uniques": uniques,
@@ -198,6 +217,8 @@ def validate(stages_data, league):
     url = f"https://www.pathofexile.com/api/trade2/search/poe2/{quote(league, safe='')}"
     queries = []
     skipped = 0
+    for buy in stages_data["mapBuys"]:
+        queries.extend([(f"mapas {buy['slot']} {key}", buy[key]) for key in ("query", "wide")])
     for stage in stages_data["stages"]:
         for buy in stage["buy"]:
             if buy["weighted"]:  # anonymous requests are always "too complex"

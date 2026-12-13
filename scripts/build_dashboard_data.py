@@ -4,6 +4,7 @@ from datetime import datetime
 
 from collect_market import DATA, ROOT, read_json, timestamp, utf8_console, write_json
 from stage_searches import build_stages
+from market_history import build_history, previous_snapshots
 
 DASHBOARD = ROOT / "web" / "public" / "data" / "dashboard.json"
 
@@ -12,6 +13,27 @@ WATCHLIST = (
     ("Divine Orb", "Orbe divino"),
     ("Exalted Orb", "Orbe exaltado"),
     ("Chaos Orb", "Orbe de caos"),
+    ("Omen of Light", "Augurio de la luz"),
+    ("Omen of Abyssal Echoes", "Augurio de ecos abisales"),
+    ("Greater Glacial Rune", "Runa glacial mayor"),
+    ("Greater Desert Rune", "Runa del desierto mayor"),
+    ("Greater Storm Rune", "Runa de tormenta mayor"),
+    ("Soul Core of Tacati", "Núcleo de alma de Tacati"),
+    ("Uncut Skill Gem (Level 16)", "Gema de habilidad sin tallar (nivel 16)"),
+    ("Uncut Skill Gem (Level 17)", "Gema de habilidad sin tallar (nivel 17)"),
+    ("Uncut Skill Gem (Level 18)", "Gema de habilidad sin tallar (nivel 18)"),
+    ("Uncut Skill Gem (Level 19)", "Gema de habilidad sin tallar (nivel 19)"),
+    ("Uncut Support Gem (Level 4)", "Gema de asistencia sin tallar (nivel 4)"),
+    ("Greater Chaos Orb", "Orbe de caos mayor"),
+    ("Perfect Exalted Orb", "Orbe exaltado perfecto"),
+    ("Perfect Chaos Orb", "Orbe de caos perfecto"),
+    ("Orb of Annulment", "Orbe de anulación"),
+    ("Artificer's Orb", "Orbe de artificiero"),
+    ("Vaal Orb", "Orbe vaal"),
+    ("Regal Orb", "Orbe regio"),
+    ("Orb of Alchemy", "Orbe de alquimia"),
+    ("Gemcutter's Prism", "Prisma de tallador de gemas"),
+    ("Orb of Chance", "Orbe de azar"),
     ("Greater Exalted Orb", "Orbe exaltado mayor"),
     ("Lesser Jeweller's Orb", "Orbe de joyero menor"),
     ("Greater Jeweller's Orb", "Orbe de joyero mayor"),
@@ -38,10 +60,10 @@ def active_alerts(feed, now):
     for alert in (feed or {}).get("alerts", []):
         expires = alert.get("expiresAt")
         try:
-            if expires and datetime.fromisoformat(expires) < now:
+            if expires and datetime.fromisoformat(expires) <= now:
                 continue
-        except ValueError:
-            pass
+        except (TypeError, ValueError):
+            continue
         alerts.append(alert)
     rank = {"alta": 0, "media": 1, "baja": 2}
     alerts.sort(key=lambda a: a.get("createdAt") or "", reverse=True)
@@ -54,21 +76,23 @@ def main():
     if not audit["passed"]:
         raise RuntimeError("La auditoría Cero-PoE1 bloqueó la actualización del dashboard.")
     market = read_json(DATA / "market_latest.json")
-    opportunities = read_json(DATA / "opportunities.json")
     searches = read_json(DATA / "live_searches.json")
     alerts_path = DATA / "alerts.json"
     feed = read_json(alerts_path) if alerts_path.is_file() else {}
     now = datetime.now().astimezone()
 
+    history, prices = build_history(market, previous_snapshots(market))
     by_name = {item["name"]: item for item in market["items"]}
+
+    def quote(item, label):
+        keys = ("id", "name", "category", "iconUrl", "valueExalted", "valueDivine",
+                "valueChaos", "volumeExalted", "source")
+        return {**{key: item.get(key) for key in keys}, "nameEs": label,
+                "history": prices.get(item["id"], [])}
+
     watch = [
-        {**by_name[name], "nameEs": name_es}
+        quote(by_name[name], name_es)
         for name, name_es in WATCHLIST if name in by_name
-    ]
-    movers = [
-        {key: item.get(key) for key in ("id", "name", "category", "iconUrl", "valueExalted", "valueDivine",
-                                        "sparklineChange7d", "sparklineData", "signal", "source")}
-        for item in (opportunities.get("momentumMovers") or [])[:24]
     ]
 
     guide = optional_report("starter-1.0-verdict.json")
@@ -76,11 +100,12 @@ def main():
     dashboard = {
         "generatedAt": timestamp(),
         "market": {
-            key: market.get(key)
-            for key in ("generatedAt", "league", "targetLaunchLeague", "isPreLaunchFallback", "rates")
+            **{key: market.get(key)
+               for key in ("generatedAt", "league", "targetLaunchLeague", "isPreLaunchFallback", "rates")},
+            "history": history,
         },
         "watch": watch,
-        "movers": movers,
+        "ladder": optional_report("liche-liga.json"),
         "searches": {
             "league": searches.get("league"),
             "items": [row for row in searches.get("searches", []) if row.get("pillar") in LICH_PILLARS],

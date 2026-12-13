@@ -29,7 +29,7 @@ export default function StageRoute({ route, state, league }: { route: Route; sta
   // Highest Essence Drain gem the character can use; worth a line from act 3 on.
   const gem = viewedIndex >= 2 ? route.gem?.levels.filter(([, needs]) => needs <= cap).pop() : undefined;
 
-  const unlocked = route.uniques.filter((u) => u.buy && u.level !== null && u.level >= 10 && level >= u.level && !dismissed.includes(u.nameEn));
+  const unlocked = route.uniques.filter((u) => current.area !== "Map" && u.buy && u.level !== null && u.level >= 10 && level >= u.level && !dismissed.includes(u.nameEn));
   const dismiss = () => {
     const next = [...dismissed, ...unlocked.map((u) => u.nameEn)];
     setDismissed(next);
@@ -49,7 +49,7 @@ export default function StageRoute({ route, state, league }: { route: Route; sta
   return (
     <section className="section" id="etapa">
       <SectionHead kicker="Tu ruta" title="Qué hacer y qué comprar ahora">
-        Solo compra instantánea, de la más barata a la más cara.
+        Ruta general de campaña y alternativas para mapas. <a href="?vista=comercio#comprar">Ver compras ajustadas a tu ficha</a>.
       </SectionHead>
 
       <div className="panel framed route-bar">
@@ -69,8 +69,8 @@ export default function StageRoute({ route, state, league }: { route: Route; sta
         </div>
         <div className="route-actions">
           {state.characters.length > 1 && (
-            <select className="select" aria-label="Personaje" value={state.character?.name} onChange={(e) => state.setPreferred(e.target.value)}>
-              {state.characters.map((c) => <option key={c.name} value={c.name}>{c.name} · {c.level}</option>)}
+            <select className="select" aria-label="Personaje" value={state.selectedCharacter} onChange={(e) => state.selectCharacter(+e.target.value)}>
+              {state.characters.map((c,i) => <option key={i} value={i}>{i+1} · {c.class} · Nivel {c.level}</option>)}
             </select>
           )}
           <button type="button" className={`btn${state.auto ? " ghost" : ""}`} onClick={() => state.setAuto(!state.auto)}>
@@ -109,7 +109,7 @@ export default function StageRoute({ route, state, league }: { route: Route; sta
           <ul className="list">{viewed.steps.map((s) => <li key={s}><Bilingual text={s} /></li>)}</ul>
           {gem && (
             <p className="gem-tip">
-              <Bilingual text={`A nivel ${cap}, Drenar esencia (Essence Drain) admite la gema de nivel ${gem[0]} (pide ${gem[2]} de Inteligencia). Si la tuya va por detrás, súbela con una Gema de habilidad sin tallar (Uncut Skill Gem) de nivel ${gem[0]}: se compra en el Mercado de Divisas (Currency Exchange).`} />
+              <Bilingual text={`A nivel ${cap}, Drenar esencia (Essence Drain) admite la gema de nivel ${gem[0]} (pide ${gem[2]} de Inteligencia). Si la tuya va por detrás, súbela con una Gema de habilidad sin tallar (Uncut Skill Gem) de nivel ${gem[0]}: consulta su precio en el Mercado de Divisas (Currency Exchange).`} />
             </p>
           )}
           <div className="route-links">
@@ -122,7 +122,7 @@ export default function StageRoute({ route, state, league }: { route: Route; sta
           <div className="panel-body" style={{ paddingBottom: 12 }}>
             <p className="kicker" style={{ marginBottom: 8 }}>Qué comprar</p>
             <p><Bilingual text={viewed.market} /></p>
-            {viewed.buy.length > 0 && <p className="faint small">Las búsquedas solo muestran objetos que se pueden equipar a nivel {cap}. Inicia sesión en el mercado antes de pulsar «Buscar»; si lo haces después, vuelve a pulsarlo.</p>}
+            {viewed.buy.length > 0 && <p className="faint small">Comprueba el filtro de nivel máximo {cap} y los atributos de la pieza. Inicia sesión en el mercado antes de pulsar «Buscar»; si lo haces después, vuelve a pulsarlo.</p>}
             {viewed.buy.some((b) => b.asks.some((a) => a.includes("puntos de defensa"))) && <p className="faint small">{route.defenceNote}</p>}
           </div>
           {viewed.buy.map((b) => (
@@ -173,5 +173,5 @@ function DetectorStatus({ state }: { state: RouteState }) {
   if (state.link === "waiting") return <>Buscando el detector…</>;
   if (state.link === "lost") return <>No encuentro el detector. Abre <code>detector-nivel.cmd</code> y, si el navegador pide permiso para acceder a este equipo, acéptalo.</>;
   if (!state.character) return <>Detector conectado. Todavía no ha visto subir de nivel a tu Bruja.</>;
-  return <>Detectado en el juego: {state.character.name}, nivel {state.character.level}.</>;
+  return <>Nivel {state.character.level} detectado en el juego.</>;
 }
