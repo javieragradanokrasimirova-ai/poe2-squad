@@ -1,8 +1,8 @@
 import { ArrowDownRight, ArrowUpRight, ExternalLink, Minus } from "lucide-react";
-import { change, coinNames, currencies, elementName, elements, mapQuery, ringRolls, units, type Options } from "../market";
-import type { Currency, MapBuy, MarketItem, PriceSample } from "../types";
+import { bestListing, change, liveQuote, coinNames, currencies, mapQuery, units, type Options } from "../market";
+import type { Currency, MapBuy, MarketItem, Quote, Rates } from "../types";
 import { tradeUrl, type RouteState } from "../route";
-import { fmt, GameIcon } from "./ui";
+import { ago, fmt, fmtDate, GameIcon } from "./ui";
 
 export function Coin({ unit, value, size = 22, label = true }: {
   unit: Currency; value?: number | null; size?: number; label?: boolean;
@@ -60,33 +60,34 @@ export function Spark({ values, large = false }: { values: (number | null)[]; la
   </svg>;
 }
 
-export function BuyLinks({ buy, state, league, options, prices, caps }: {
-  buy: MapBuy; state: RouteState; league: string; options: Options; prices?: PriceSample; caps?: (number | null)[];
+export function BuyLinks({ buy, state, league, options, quote, caps, rates }: {
+  buy: MapBuy; state: RouteState; league: string; options: Options; quote?: Quote | null; rates: Rates; caps?: (number | null)[];
 }) {
   return <div className="buy-links">
     {currencies.map((unit, i) => {
       const max = caps?.[i];
       const query = mapQuery(buy, unit, { ...options, price: max ?? undefined });
-      const empty = buy.slot === "ring" && elements.every(k => !ringRolls(query)[k]);
-      const disabled = empty || max === 0;
-      const listing = prices?.[i];
+      const disabled = max === 0;
+      const listing = bestListing(quote ?? null, rates, unit);
       const title = buy.title + " · " + coinNames[unit] + " · trade2";
-      return <a key={unit} className="buy-link" title={disabled ? empty ? "Añade una resistencia mínima" : "El tope es demasiado bajo" : title}
+      return <a key={unit} className="buy-link" title={disabled ? "El tope es demasiado bajo" : title}
         href={!disabled ? tradeUrl(league, state.lang, query, state.level) : undefined}
         aria-disabled={disabled || undefined} target="_blank" rel="noreferrer">
         <span><GameIcon slug={unit} size={24} />{["Exaltados","Caos","Divinos"][i]}<ExternalLink size={12} /></span>
-        {prices && (listing ? <>
-          <small>Desde {fmt(listing.price)} {units[unit]}</small>
-          <small>+ {fmt(listing.gold,0)} Oro</small>
-        </> : <small>Sin ofertas</small>)}
+        {listing && <>
+          <small>Visto a {fmt(listing.price,2)} {units[unit]}</small>
+          {listing.gold != null && <small>+ {fmt(listing.gold,0)} Oro</small>}
+        </>}
         {max != null && <small>Hasta {fmt(max, 2)} {units[unit]}</small>}
       </a>;
     })}
   </div>;
 }
 
-export function RingSummary({ buy, wide }: { buy: MapBuy; wide: boolean }) {
-  const values = ringRolls(wide ? buy.wide : buy.query);
-  return <span className="rolls">{(["cold","fire","chaos"] as const).map(k =>
-    <span key={k} className={k}>+{values[k]} % {elementName[k].toLowerCase()}</span>)}</span>;
+export function QuoteNote({ quote }: { quote: Quote | null }) {
+  const valid = liveQuote(quote);
+  if (!valid) return <small className="muted">Sin lectura reciente para estos filtros.</small>;
+  const message = valid.error || (valid.total === 0 ? "Sin ofertas" : !valid.sample.length
+    ? "Sin precios comparables en la muestra" : "Muestra de " + valid.sample.length + " de " + fmt(valid.total,0) + " anuncios");
+  return <small className="muted" title={fmtDate(valid.observedAt)}>{message} · {ago(valid.observedAt)}</small>;
 }

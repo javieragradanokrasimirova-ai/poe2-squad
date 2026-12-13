@@ -1,12 +1,17 @@
-/** Which stage the character is in: from the local detector when connected, otherwise by hand. */
 import { useEffect, useState } from "react";
-import type { Route, Stage, TradeQuery } from "./types";
+import type { LocalState, Route, Stage, TradeQuery } from "./types";
+import { stale } from "./market";
 
-export const DETECTOR_URL = "http://127.0.0.1:47811/estado";
+export const LOCAL_URL = "http://127.0.0.1:47811/";
+export const local = location.hostname === "127.0.0.1" && document.querySelector('meta[name="panel-local"]') !== null;
+const headers = { "X-Panel-Local": "1" };
 
-export type Character = { name: string; class: string; level: number; at: string };
-type Snapshot = { app: string; characters: Character[]; area: { code: string; level: number } | null };
-export type Link = "off" | "waiting" | "on" | "lost";
+export async function importCode(code: string) {
+  if (!local) return false;
+  const response = await fetch("/importar", { method: "POST", headers, body: code.trim(), credentials: "omit" });
+  return response.ok;
+}
+
 export type TradeLang = "en" | "es";
 
 export function useStored<T>(key: string, initial: T) {
@@ -39,90 +44,55 @@ function stageByArea(stages: Stage[], code: string, level: number) {
   return undefined;
 }
 
-export function useRoute(route: Route, defaultLevel: number) {
-  const [manualLevel, setManualLevel] = useStored("map-level", initialLevel(defaultLevel));
-  const [auto, setAuto] = useStored("auto", false);
-  const [preferred, setPreferred] = useStored("character", "");
+export function useRoute(route: Route) {
+  const [manualLevel, setManualLevel] = useState(route.stages.find(s => s.area === "Map")?.levels[0] ?? 1);
   const [lang, setLang] = useStored<TradeLang>("trade-lang", "en");
-  const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
-  const [link, setLink] = useState<Link>("off");
+  const [snapshot, setSnapshot] = useState<LocalState | null>(null);
+  const [lost, setLost] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!auto) {
-      setLink("off");
-      setSnapshot(null);
-      return;
-    }
+    if (!local) return;
     let alive = true;
     let timer = 0;
-    setLink("waiting");
-    const poll = () => {
-      fetch(DETECTOR_URL, { cache: "no-store" })
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-        .then((data: Snapshot) => {
-          if (!alive) return;
-          setSnapshot(data);
-          setLink("on");
-        })
-        .catch(() => alive && setLink("lost"))
-        .finally(() => {
-          if (alive) timer = window.setTimeout(poll, 4000);
-        });
-    };
+    let previous = "";
+    async function poll() {
+      try {
+        const response = await fetch("/estado", { headers, cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(6000) });
+        if (!response.ok) throw new Error();
+        const raw = await response.text();
+        if (!alive) return;
+        if (previous !== raw) {
+          const value: LocalState = JSON.parse(raw);
+          if (value.app !== "poe2-squad") throw new Error();
+          setSnapshot(value);
+          previous = raw;
+        }
+        setLost(false);
+      } catch {
+        if (alive) setLost(true);
+      } finally {
+        if (alive) timer = window.setTimeout(poll, 4000);
+      }
+    }
     poll();
-    return () => {
-      alive = false;
-      window.clearTimeout(timer);
-    };
-  }, [auto]);
+    return () => { alive = false; window.clearTimeout(timer); };
+  }, []);
 
-  const characters = snapshot?.characters ?? [];
-  const character = characters.find((c) => c.name === preferred) ?? characters[0];
-
-  // Remember the detected level so it survives closing the detector.
-  useEffect(() => {
-    if (character) setManualLevel(character.level);
-  }, [character?.name, character?.level]);
-
-  const level = character?.level ?? manualLevel;
-  const area = snapshot?.area;
-  const current = (area ? stageByArea(route.stages, area.code, level) : undefined) ?? stageByLevel(route.stages, level);
-  const viewed = route.stages.find((s) => s.id === picked) ?? current;
-
-  // Moving to a new stage brings the view back to it.
-  useEffect(() => {
-    setPicked(null);
-  }, [current.id]);
-
+  const level = snapshot?.level ?? manualLevel;
+  const area = snapshot?.detector.area;
+  const current = (area && !stale(area.at, 90) ? stageByArea(route.stages, area.code, level) : undefined)
+    ?? stageByLevel(route.stages, level);
+  const viewed = route.stages.find(s => s.id === picked) ?? current;
+  useEffect(() => { setPicked(null); }, [current.id]);
   return {
-    level,
+    level, snapshot, lost, automatic: !!snapshot?.level,
     setLevel: (value: number) => setManualLevel(Math.min(100, Math.max(1, Math.round(value) || 1))),
-    auto,
-    setAuto,
-    link,
-    character,
-    characters,
-    selectedCharacter: characters.indexOf(character),
-    selectCharacter: (index: number) => {
-      if (characters[index]) setPreferred(characters[index].name);
-    },
-    lang,
-    setLang,
-    current,
-    viewed,
-    view: setPicked,
+    lang, setLang, current, viewed, view: setPicked,
   };
 }
 
 export type RouteState = ReturnType<typeof useRoute>;
-
-function initialLevel(base: number) {
-  try {
-    const level = Number(window.localStorage.getItem("poe2-squad-level"));
-    return Number.isInteger(level) && level > base && level <= 100 ? level : base;
-  } catch { return base; }
-}
 
 /** trade2 link with the character's level as the highest requirement the item may have. */
 export function tradeUrl(league: string, lang: TradeLang, query: TradeQuery, maxLevel?: number) {

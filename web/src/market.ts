@@ -1,4 +1,4 @@
-import type { Alert, Currency, Dashboard, ElementKey, MapBuy, MarketItem, PriceSample, Profile, Rates, Route, TradeQuery } from "./types";
+import type { Alert, Currency, Dashboard, ElementKey, Listing, MapBuy, MarketItem, Plan, Quote, Rates, TradeQuery, Upgrade, Variant } from "./types";
 
 export const currencies = ["exalted", "chaos", "divine"] as const;
 export const units = { exalted: "ex", chaos: "caos", divine: "div" };
@@ -54,73 +54,73 @@ export function opportunities(data: Dashboard) {
       && (item.valueDivine ?? 0) >= .01;
   });
 }
-export function observedPrices(data: Dashboard, slot: string, wide: boolean, level: number) {
-  const sample = data.ladder;
-  const quotes = sample.prices[slot];
-  if (!quotes || level !== sample.profile.level || sample.league !== data.market.targetLaunchLeague || stale(quotes.observedAt, 24 * 60)) return;
-  return quotes[wide ? "wide" : "query"];
+/** A search returns at most ten prices across all currencies. Missing prices in
+ * one currency are not proof that there are no listings in that currency. */
+export function liveQuote(quote: Quote | null) {
+  return quote && !stale(quote.observedAt, 40) ? quote : null;
 }
-export function cheapest(prices: PriceSample | undefined, rates: Rates) {
-  if (!prices) return;
-  return currencies.flatMap((unit, i) => {
-    const price = prices[i]?.price, div = convert(price, rates, unit, "divine");
-    return price && div ? [{ price, unit, div }] : [];
-  }).sort((a,b) => a.div - b.div)[0];
+
+export function bestListing(quote: Quote | null, rates: Rates, unit?: Currency) {
+  const valid = liveQuote(quote);
+  if (!valid || valid.error) return;
+  return valid.sample.flatMap(item => {
+    if (unit && item.unit !== unit) return [];
+    const amount = unit ? item.price : convert(item.price, rates, item.unit, "divine");
+    return amount && amount > 0 ? [{ ...item, amount }] : [];
+  }).sort((a,b) => a.amount - b.amount || (a.gold ?? Infinity) - (b.gold ?? Infinity))[0];
+}
+
+export function bestVariant(item: Upgrade) {
+  const goal = liveQuote(item.goal.quote), wide = liveQuote(item.wide.quote);
+  return (!goal || goal.total === 0) && wide?.sample.length ? item.wide : item.goal;
+}
+
+export function suggest(plan: Plan, market: Dashboard["market"]) {
+  const offers = plan.buys.filter(b => b.slot !== "jewel").map(buy => {
+    const variant = bestVariant(buy);
+    const price = isCurrent(market) && !stale(market.generatedAt) ? bestListing(variant.quote, market.rates) : undefined;
+    return { buy, variant, price };
+  });
+  const pending = offers.filter(v => !liveQuote(v.variant.quote));
+  const priced = offers.filter(v => v.price && v.variant.gain > 0);
+  // Only rank resistance improvements. Never infer currency balances or a sale from a listing.
+  return priced.sort((a,b) => a.price!.amount / a.variant.gain - b.price!.amount / b.variant.gain
+    || (a.price!.gold ?? Infinity) - (b.price!.gold ?? Infinity))[0] ?? pending[0] ?? offers[0];
+}
+
+export function comparable(quote: Quote | null): Listing[] {
+  const sample = liveQuote(quote)?.sample;
+  return sample && sample.length >= 5 ? sample.slice(2, 5) : [];
+}
+
+export function toMapBuy(buy: Upgrade): MapBuy {
+  return { slot: buy.slot, icon: buy.icon, title: buy.title, why: "",
+    asks: buy.goal.asks, wideAsks: buy.wide.asks, query: buy.goal.query, wide: buy.wide.query };
+}
+
+export function summaryGains(variant: Variant, current: Resists) {
+  if (!variant.after) return [];
+  return elements.flatMap(key => {
+    const delta = Math.min(upper, variant.after![key]) - Math.min(upper, current[key]);
+    return delta > 0 ? [elementName[key] + " +" + delta + " %"] : [];
+  });
 }
 
 export type Resists = Record<ElementKey, number>;
-export function replacement(profile: Profile, removed: Resists, next: Resists, runes: number) {
-  return Object.fromEntries(elements.map(k => [k, profile[k] - removed[k] + next[k] + (k === "cold" ? 18 * runes : 0)])) as Resists;
-}
-export function elementalMinimums(profile: Profile, removed: Resists, runes: number, chaos: number): Resists {
-  const withoutRing = replacement(profile, removed, { fire: 0, cold: 0, lightning: 0, chaos: 0 }, runes);
-  return { fire: missing(withoutRing.fire), cold: missing(withoutRing.cold), lightning: missing(withoutRing.lightning), chaos };
-}
-export function runesNeeded(cold: number) {
-  return Math.ceil(missing(cold) / 18);
-}
-export function mapGem(route: Route, level: number) {
-  // Show the next milestone at the start of maps, including its level requirement.
-  return route.gem!.levels.filter(([n,req]) => n === 17 || (n > 17 && req <= level)).at(-1)!;
-}
-export function supplies(route: Route, profile: Profile, done: string[]) {
-  const [gem] = mapGem(route,profile.level);
-  const items: [string,number,string][] = [
-    ["greater-glacial-rune", runesNeeded(profile.cold), "runes"],
-    ["uncut-skill-gem-" + gem, 2, "gems-" + gem],
-    ["uncut-support-gem-5", 1, "perfect"],
-    ["perfect-jewellers-orb", 1, "perfect"],
-  ];
-  return items.filter(([,n,key]) => n > 0 && !done.includes(key));
-}
+
 export function goldReturns(net: number, gold: number, minutes: number) {
   return { perHour: minutes > 0 ? net * 60 / minutes : null, perGold: gold > 0 ? net * 10000 / gold : null };
 }
 
-type Stat = { id: string; value: { min: number } };
-type Group = { type: string; filters: Stat[]; value?: { min: number } };
-const resistanceId = (e: ElementKey) => "pseudo.pseudo_total_" + e + "_resistance";
-export function ringRolls(query: TradeQuery) {
-  const stats = (query.stats as Group[]).find(g => g.type === "and")?.filters;
-  return Object.fromEntries(elements.map(e => [e, stats?.find(s => s.id === resistanceId(e))?.value.min ?? 0])) as Resists;
-}
-
 export type Options = {
   wide: boolean;
-  ring?: Resists;
   fee?: number;
   price?: number;
 };
 
 export function mapQuery(buy: MapBuy, unit: Currency, options: Options): TradeQuery {
   const base = options.wide ? buy.wide : buy.query;
-  const stats = buy.slot === "ring" && options.ring
-    ? [{ type: "and", filters: elements.flatMap(e => {
-      const min = options.ring![e];
-      return min > 0 ? [{ id: resistanceId(e), value: { min } }] : [];
-    }) }]
-    : base.stats;
   const price = { option: unit, ...(options.price && options.price > 0 ? { max: options.price } : {}) };
   const fee = options.fee && options.fee > 0 ? { fee: { max: options.fee } } : {};
-  return { ...base, stats, filters: { ...base.filters, trade_filters: { filters: { price, ...fee } } } };
+  return { ...base, filters: { ...base.filters, trade_filters: { filters: { price, ...fee } } } };
 }

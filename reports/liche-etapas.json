@@ -3,13 +3,13 @@
   "mapBuys": [
     {
       "slot": "ring", "title": "Anillo (Ring)",
-      "why": "Sustituye el Anillo de zafiro (Sapphire Ring) solo si mejoras al descontar lo que pierdes, incluido el implícito. Compara el frío sin la protección temporal.",
+      "why": "Descuenta las resistencias del anillo que sale, incluido el implícito. Compara sin protecciones temporales.",
       "must": {"cold": 45, "fire": 34, "chaosRes": 16},
       "wide": {"must": {"cold": 40, "fire": 28, "chaosRes": 12}}
     },
     {
       "slot": "jewel", "title": "Joya (Jewel)",
-      "why": "Para el engarce libre. Pide escudo y al menos una fuente de daño. Comprueba los requisitos de la joya si va en la Filacteria cristalina (Crystalline Phylactery).",
+      "why": "Si hay un engarce libre, pide escudo y al menos una fuente de daño. Comprueba los requisitos de la joya si va en la Filacteria cristalina (Crystalline Phylactery).",
       "must": {"esPct": 12}, "any": {"chaosDmg": 8, "spellDmg": 8},
       "wide": {"must": {"esPct": 10}, "any": {"chaosDmg": 6, "spellDmg": 6}}
     },
@@ -176,7 +176,7 @@
         "Núcleo de alma de Tacati (Soul Core of Tacati) en las armaduras para la resistencia al caos.",
         "Unge el amuleto con Peligro creciente (Growing Peril) cuando puedas."
       ],
-      "market": "Alternativas de equipo. Conserva el báculo y el amuleto mientras corriges las resistencias. Valora la varita junto con el foco y compara las dos piezas a la vez.",
+      "market": "Alternativas de equipo. Si usas báculo (Staff), prioriza las resistencias antes de cambiar de arma. Valora la varita junto con el foco y compara las dos piezas a la vez.",
       "buy": [
         { "slot": "focus", "title": "Foco +1 con escudo alto", "why": "Solo para la alternativa de varita y foco.", "must": {"allSpells": 1}, "es": 90, "any": {"eleRes": 20, "chaosRes": 10} },
         { "slot": "wand", "title": "Varita de +3", "why": "Si cambias el báculo, compárala junto al foco. Entre las baratas, elige la que traiga «más daño de hechizos».", "must": {"levels": 3}, "any": {"castSpeed": 19, "withered": 19, "curse": 19, "dot": 60} },

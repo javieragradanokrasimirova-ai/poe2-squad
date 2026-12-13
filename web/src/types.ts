@@ -93,13 +93,42 @@ export type TradeQuery = { filters?: Record<string, unknown>; [key: string]: unk
 export type Currency = "exalted" | "chaos" | "divine";
 export type ElementKey = "fire" | "cold" | "lightning" | "chaos";
 export type Metric = "es" | "ehp" | "dps";
-export type Profile = Record<Metric | ElementKey | "coldBuff" | "budget" | "level", number>;
-export type Cohort = { min: number; max: number; count: number } & Record<Metric, { median: number; below: number }>;
-type Listing = { price: number; gold: number } | null;
-export type PriceSample = [Listing, Listing, Listing];
-export type Ladder = {
-  league: string; observedAt: string; source: string; profile: Profile; groups: Cohort[];
-  prices: Record<string, { observedAt: string; query?: PriceSample; wide?: PriceSample }>;
+export type Resistances = Record<ElementKey, number>;
+export type GearItem = {
+  slot: string; base: string; unique: string | null; es: number; level: number; speed: number;
+  uncertain: boolean; resists: Resistances; rarity: string; mods: string[]; runes: string[];
+  sockets: number; spells: number; attrs: Record<"str" | "dex" | "int", number>;
+};
+export type Gem = { name: string; level: number; quality: number };
+export type Character = {
+  level: number; source: "manual" | "poe.ninja"; snapshotAt: string | null; checkedAt: string; ascended: boolean;
+  metrics: Resistances & Record<Metric | "int" | "dex" | "str" | "life", number | null>;
+  buffs: Resistances; items: GearItem[]; nodes: string[];
+  skills: (Gem & { granted: boolean; main: boolean; supports: Gem[] })[];
+};
+export type Listing = { unit: Currency; price: number; gold: number | null };
+export type Quote = { observedAt: string; total: number | null; sample: Listing[]; error?: string };
+export type Variant = {
+  asks: string[]; query: TradeQuery; quote: Quote | null; gain: number; after?: Resistances; rolls?: Resistances;
+};
+export type Upgrade = {
+  slot: string; title: string; icon: string; base: string | null; removed: Resistances | null; goal: Variant; wide: Variant;
+};
+export type Sale = { title: string; base: string; replaced: boolean; asks: string[]; query: TradeQuery; quote: Quote | null };
+export type Step = { title: string; icon: string; note: string; link: string; slot?: string; supply?: string; path?: string[] };
+export type Plan = {
+  steps: Step[]; done: string[]; supplies: Record<string, number>; reserve: string[]; gaps: Resistances;
+  buys: Upgrade[]; sales: Sale[];
+};
+export type Cohort = { min: number; max: number; count: number } & Record<Metric, { median: number }>;
+export type Ladder = { league: string; observedAt: string; source: string; groups: Cohort[] };
+export type LiveLadder = { source: string; observedAt: string; level: number; count: number; total: number }
+  & Record<Metric, { median: number | null; count: number }>;
+export type LocalState = {
+  app: string; level: number | null; profile: Character | null; plan: Plan | null; ladder: LiveLadder | null;
+  detector: { available: boolean; level: number | null; at: string | null; area: { code: string; at: string; level: number } | null };
+  status: Record<string, { busy?: boolean; error?: string; ok?: string; next?: string }>;
+  hold: string | null; stale: boolean; cacheError: boolean;
 };
 export type MapBuy = Pick<StageBuy, "slot" | "icon" | "title" | "why" | "asks" | "query" | "wide"> & { wideAsks: string[] };
 

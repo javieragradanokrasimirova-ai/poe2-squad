@@ -2,8 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  activeAlerts, change, cheapest, convert, currencies, elementalMinimums, goldReturns, mapQuery,
-  observedPrices, opportunities, replacement, ringRolls, runesNeeded, supplies, trend,
+  activeAlerts, bestListing, bestVariant, change, comparable, convert, currencies, goldReturns, liveQuote,
+  mapQuery, opportunities, suggest, summaryGains, toMapBuy, trend,
 } from "../src/market.ts";
 
 const rates = { divineToExalted: 80, divineToChaos: 20 };
@@ -12,7 +12,12 @@ const ring = dashboard.route.mapBuys.find(b => b.slot === "ring");
 const now = new Date().toISOString();
 const old = new Date(Date.now() - 86401000).toISOString();
 const market = { league: "test", targetLaunchLeague: "test", generatedAt: now, rates };
-const listing = price => ({ price, gold: 10000 });
+const listing = (price, unit = "exalted", gold = 10000) => ({ price, unit, gold });
+const sample = (...rows) => ({ sample: rows, total: rows.length, observedAt: now });
+const item = (slot, cost, gain) => ({
+  slot, title: slot, icon: slot, goal: { gain, quote: sample(listing(cost)), query: ring.query, asks: ["goal"] },
+  wide: { gain: gain / 2, quote: null, query: ring.wide, asks: ["wide"] },
+});
 
 test("the three independent links preserve item, availability and roll constraints", () => {
   for (const buy of dashboard.route.mapBuys) {
@@ -30,33 +35,35 @@ test("the three independent links preserve item, availability and roll constrain
   }
 });
 
-test("ring calculations distinguish lost rolls, empty slots and temporary protection", () => {
-  const profile = { fire: 47, cold: 45, lightning: 68, chaos: 18, coldBuff: 25 };
-  const removed = { fire: 0, cold: 30, lightning: 0, chaos: 0 };
-  const target = ringRolls(ring.query);
-  assert.deepEqual(target, { fire: 34, cold: 45, lightning: 0, chaos: 16 });
-  const result = replacement(profile, removed, target, 0);
-  assert.deepEqual(result, { fire: 81, cold: 60, lightning: 68, chaos: 34 });
-  assert.equal(runesNeeded(profile.cold), 2);
-  assert.equal(runesNeeded(result.cold), 1);
-  assert.equal(runesNeeded(replacement(profile, removed, target, 1).cold), 0);
-  assert.deepEqual(elementalMinimums(profile, removed, 1, 16), { fire: 28, cold: 42, lightning: 7, chaos: 16 });
-  assert.equal(elementalMinimums(profile, removed, 4, 12).cold, 0);
-  const custom = { fire: 0, cold: 50, lightning: 7, chaos: 15 };
-  const query = mapQuery(ring, "chaos", { wide: false, ring: custom });
-  assert.deepEqual(ringRolls(query), custom);
-  assert.equal(query.stats[0].filters.length, 3);
-  assert.deepEqual(query.filters.trade_filters.filters, { price: { option: "chaos" } });
+test("two rings retain their own computed minima, level and optional caps", () => {
+  const first = item("ring1", 10, 4), second = item("ring2", 6, 2);
+  second.goal.query = structuredClone(first.goal.query);
+  second.goal.query.stats[0].filters[0].value.min += 10;
+  second.goal.query.filters.req_filters = { filters: { lvl: { max: 80 } } };
+  const expected = structuredClone(second.goal.query);
+  const query = mapQuery(toMapBuy(second), "chaos", { wide: false, price: 2, fee: 3000 });
+  assert.deepEqual(query.stats, expected.stats);
+  assert.notDeepEqual(query.stats, first.goal.query.stats);
+  assert.deepEqual(query.filters.req_filters, expected.filters.req_filters);
+  assert.deepEqual(query.filters.trade_filters.filters, { price: { option: "chaos", max: 2 }, fee: { max: 3000 } });
+  assert.deepEqual(second.goal.query, expected);
+  assert.deepEqual(toMapBuy(first).wideAsks, ["wide"]);
+  assert.deepEqual(summaryGains({ after: { fire: 90, cold: 88, lightning: 37, chaos: 28 } },
+    { fire: 85, cold: 71, lightning: 37, chaos: 25 }), ["Frío +4 %", "Caos +3 %"]);
 });
 
-test("conversion respects missing rates and quotes in the seller's currency", () => {
+test("convert mixed currency samples and use gold as a tiebreaker", () => {
   assert.equal(convert(30, rates, "chaos", "exalted"), 120);
   assert.equal(convert(0, rates, "divine", "chaos"), 0);
   assert.equal(convert(1, {}, "divine", "chaos"), null);
   assert.equal(convert(null, rates, "divine", "divine"), null);
-  assert.deepEqual(cheapest([3, 1, 1].map(listing), rates), { price: 3, unit: "exalted", div: 3/80 });
-  assert.equal(cheapest([null, listing(30), listing(1)], rates).unit, "divine");
-  assert.equal(cheapest([null, null, null], rates), undefined);
+  const q = sample(listing(4), listing(1, "divine"), listing(1, "chaos", 120), listing(1, "chaos", 400));
+  assert.deepEqual(bestListing(q, rates), { ...listing(1, "chaos", 120), amount: 1/20 });
+  assert.equal(bestListing(q, rates, "divine").price, 1);
+  assert.equal(bestListing(sample(listing(3)), rates, "chaos"), undefined);
+  assert.equal(bestListing(sample(), rates), undefined);
+  assert.equal(bestListing({ ...q, error: "an error" }, rates), undefined);
+  assert.equal(bestListing({ ...q, observedAt: old }, rates), undefined);
 });
 
 test("24h changes use rates at both ends and keep missing hours empty", () => {
@@ -79,14 +86,22 @@ test("stale, fallback and low-volume data cannot become sale signals", () => {
   }
 });
 
-test("manual samples expire or disappear on a different level or league", () => {
-  const wide = [null, listing(30), listing(1)];
-  const ladder = { league: "test", profile: { level: 71 }, prices: { ring: { observedAt: now, wide } } };
-  const read = (sample, level = 71) => observedPrices({ market, ladder: sample }, "ring", true, level);
-  assert.deepEqual(read(ladder), wide);
-  assert.equal(read(ladder, 72), undefined);
-  assert.equal(read({ ...ladder, prices: { ring: { ...ladder.prices.ring, observedAt: old } } }), undefined);
-  assert.equal(read({ ...ladder, league: "other" }), undefined);
+test("only rank helpful, recent offers from the correct league, including a wider fallback", () => {
+  const empty = item("belt", 15, 20), ring = item("ring2", 10, 6), jewel = item("jewel", 1, 200);
+  const plan = { buys: [jewel, empty, ring] };
+  assert.equal(suggest(plan, market).buy, empty);
+  empty.goal.quote = sample();
+  assert.equal(suggest(plan, market).buy, ring);
+  empty.wide.quote = sample(listing(6));
+  assert.equal(bestVariant(empty), empty.wide);
+  assert.equal(suggest(plan, market).variant, empty.wide);
+  empty.goal.quote = sample(listing(12));
+  assert.equal(bestVariant(empty), empty.goal);
+  empty.goal.quote.observedAt = old;
+  assert.equal(bestVariant(empty), empty.wide);
+  assert.equal(suggest(plan, { ...market, league: "other" }).price, undefined);
+  assert.equal(suggest(plan, { ...market, generatedAt: old }).price, undefined);
+  assert.equal(suggest({buys: [jewel]}, market), undefined);
 });
 
 test("profit measures include costs and never divide by zero", () => {
@@ -95,12 +110,20 @@ test("profit measures include costs and never divide by zero", () => {
   assert.deepEqual(goldReturns(1, 0, 0), { perGold: null, perHour: null });
 });
 
-test("the shopping and sales lists follow progress and level together", () => {
-  const player = { level: 71, cold: 45 };
-  const done = ["runes", "gems-17", "perfect"];
-  assert.equal(supplies(dashboard.route, player, []).length, 4);
-  assert.deepEqual(supplies(dashboard.route, player, done), []);
-  assert.deepEqual(supplies(dashboard.route, { ...player, level: 78 }, done), [["uncut-skill-gem-18", 2, "gems-18"]]);
+test("a sale band needs five recent listings and skips the cheapest two", () => {
+  const q = sample(...[1, 2, 4, 7, 9].map(n => listing(n)));
+  assert.deepEqual(comparable(q).map(v => v.price), [4, 7, 9]);
+  assert.deepEqual(comparable(sample(...q.sample.slice(0, 4))), []);
+  assert.deepEqual(comparable({ ...q, observedAt: old }), []);
+  assert.equal(liveQuote({ ...q, observedAt: "invalid date" }), null);
+  assert.equal(liveQuote({ ...q, observedAt: new Date(Date.now() - 41 * 60000).toISOString() }), null);
+});
+
+test("public assets contain only aggregate comparisons", () => {
+  assert.deepEqual(Object.keys(dashboard.ladder).sort(), ["groups","league","observedAt","source"].sort());
+  assert.equal(dashboard.profile, undefined);
+  assert.equal(dashboard.plan, undefined);
+  assert.equal(dashboard.ladder.prices, undefined);
 });
 
 test("alerts cross date boundaries even while the page is left open", () => {

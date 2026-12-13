@@ -10,13 +10,16 @@ builds the final link. Check every query against the live market with:
 """
 
 import json
+import os
+from pathlib import Path
 import sys
 import time
 import urllib.error
 import urllib.request
 from urllib.parse import quote
 
-from collect_market import ROOT, read_json, utf8_console
+from collect_market import ROOT, read_json, utf8_console, write_json
+from local_trade import retry_delay
 
 PLAN = ROOT / "reports" / "liche-etapas.json"
 
@@ -229,28 +232,45 @@ def validate(stages_data, league):
     queries += [(f"único {u['nameEn']}", u["query"]) for u in stages_data["uniques"]]
     unique_queries = {json.dumps(q, sort_keys=True): (label, q) for label, q in queries}
     failures = []
+    # Validation shares the player's IP. Space out even successful calls, respect
+    # the active panel's backoff and never retry an access challenge.
+    state = Path(os.environ.get("LOCALAPPDATA", ".")) / "poe2-squad" / "ritmo.json"
+    delay = 0
     for index, (label, query) in enumerate(unique_queries.values(), start=1):
         body = json.dumps({"query": query, "sort": {"price": "asc"}}).encode()
         request = urllib.request.Request(url, data=body, headers={"User-Agent": "poe2-squad/1.0", "Content-Type": "application/json"})
         for attempt in range(3):
+            if delay:
+                time.sleep(delay)
+            if state.is_file():
+                active = read_json(state)
+                recent = active.get("hits") or [0]
+                time.sleep(max(0, max(active.get("hold", 0), recent[-1] + 15) - time.time()))
+            delay = 65
             try:
                 with urllib.request.urlopen(request, timeout=30) as response:
+                    extra = retry_delay(response.headers, time.time())
+                    if extra and state.parent.is_dir():
+                        write_json(state.with_name("validacion.json"), {"hold": time.time() + extra})
+                    delay = max(delay, extra)
                     result = json.load(response)
                     print(f"[{index}/{len(unique_queries)}] OK {label}: {result.get('total', 0)} ofertas", flush=True)
                 break
             except urllib.error.HTTPError as error:
-                if error.code == 429 or error.code >= 500:
-                    wait = int(error.headers.get("Retry-After") or 30)
-                    print(f"  el mercado pide esperar {wait} s", flush=True)
-                    time.sleep(wait)
+                delay = max(delay, retry_delay(error.headers, time.time()))
+                if state.parent.is_dir():
+                    write_json(state.with_name("validacion.json"), {"hold": time.time() + max(delay, 300)})
+                if error.code in (401, 403, 429):
+                    print(f"  validación detenida por HTTP {error.code}, espera mínima {delay} s", flush=True)
+                    return failures + [label]
+                if error.code >= 500:
+                    print(f"  el mercado pide esperar {delay} s", flush=True)
                     continue
-                message = error.read().decode("utf-8", "replace")[:200]
-                print(f"[{index}/{len(unique_queries)}] FALLO {label}: {message}", flush=True)
+                print(f"[{index}/{len(unique_queries)}] FALLO {label}: HTTP {error.code}", flush=True)
                 failures.append(label)
                 break
         else:
             failures.append(label)
-        time.sleep(11)  # 30 requests per 5 minutes is the tightest window
     if skipped:
         print(f"{skipped} búsquedas ponderadas sin probar: pruébalas en el navegador con sesión.")
     return failures

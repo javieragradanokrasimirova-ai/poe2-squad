@@ -1,78 +1,88 @@
-"""Tell the web which level and zone your character is in, reading the game's own log.
-
-Only two kinds of lines are used: the system message "Nombre (Bruja) es ahora nivel N"
-and the technical line "Generating level N area CODE". Everything else (chat included)
-is discarded as it is read. The data is served on 127.0.0.1 only: nothing leaves this PC.
-
-    python scripts/level_server.py                 # leave it open while you play
-    python scripts/level_server.py --log <ruta>    # if the game lives somewhere else
-"""
-
+"""PoE2 Squad. Private, same-origin panel. Only level and area events from Client.txt."""
 import argparse
 import json
+import mimetypes
+import os
 import re
 import sys
 import threading
-import time
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from local_character import MAX_CODE
+from local_panel import Panel
+
 PORT = 47811
-LEAGUE_START = "2026/12/11 20:00:00"  # local time (CET), same format as the log
-ALLOWED_ORIGINS = {
-    "https://javieragradanokrasimirova-ai.github.io",
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "http://localhost:4173",
-    "http://127.0.0.1:4173",
-}
+LEAGUE_START = "2026/12/11 20:00:00"
 DEFAULT_LOGS = (
     r"C:\Program Files (x86)\Steam\steamapps\common\Path of Exile 2\logs\Client.txt",
     r"C:\Program Files (x86)\Grinding Gear Games\Path of Exile 2\logs\Client.txt",
     r"C:\Program Files\Steam\steamapps\common\Path of Exile 2\logs\Client.txt",
+    r"C:\Program Files\Grinding Gear Games\Path of Exile 2\logs\Client.txt",
 )
 STAMP = r"^(\d{4}/\d\d/\d\d \d\d:\d\d:\d\d) \d+ [0-9a-f]+ "
-# Story zones (G1_..G6_) and maps only: hideouts are visited when buying and say nothing.
-# Anchored to "[INFO Client n] : " so a chat message cannot imitate the system line.
 LEVEL_LINE = re.compile(
-    STAMP + r"\[INFO Client \d+\] : (\S+) \((Bruja|Liche|Liche abisal|Witch|Lich|Abyssal Lich)\) "
+    STAMP + r"\[INFO Client \d+\] : (\S+) \((?:Bruja|Liche|Liche abisal|Witch|Lich|Abyssal Lich)\) "
     r"(?:es ahora nivel|is now level) (\d+)\s*$"
 )
 AREA_LINE = re.compile(STAMP + r'\[DEBUG Client \d+\] Generating level (\d+) area "((?:G[1-6]_|G_Endgame|Map)[A-Za-z0-9_]*)" with seed')
 
 
+def local_dir():
+    return Path(os.environ["LOCALAPPDATA"]) / "poe2-squad"
+
+
+def log_paths():
+    paths = [Path(p) for p in DEFAULT_LOGS]
+    if os.name == "nt":
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam") as key:
+                steam = Path(winreg.QueryValueEx(key, "SteamPath")[0])
+            locations = (steam / "steamapps/libraryfolders.vdf").read_text(encoding="utf-8")
+            for path in re.findall(r'"path"\s+"([^"]+)"', locations):
+                paths.append(Path(path) / "steamapps/common/Path of Exile 2/logs/Client.txt")
+        except OSError:
+            pass
+    return list(dict.fromkeys(paths))
+
+
+def game_time(stamp):
+    return datetime.strptime(stamp, "%Y/%m/%d %H:%M:%S").astimezone().isoformat()
+
+
 class State:
     def __init__(self, since):
         self.since = since
-        self.characters = {}
-        self.area = None
+        self.name = None
+        self.level = self.at = self.area = None
+        self.available = False
         self.lock = threading.Lock()
 
-    def feed(self, line, announce=False):
+    def select(self, name):
+        self.name = name.casefold() if name else None
+
+    def feed(self, line):
         match = LEVEL_LINE.match(line)
-        if match and match[1] >= self.since:
-            at, name, cls, level = match[1], match[2], match[3], int(match[4])
-            with self.lock:
-                self.characters[name] = {"name": name, "class": cls, "level": level, "at": at}
-            if announce:
-                print(f"  {name}: nivel {level}", flush=True)
+        if match and match[1] >= self.since and match[2].casefold() == self.name:
+            level = int(match[3])
+            if 1 <= level <= 100:
+                with self.lock:
+                    if not self.level or self.level <= level:
+                        self.level, self.at = level, game_time(match[1])
             return
         match = AREA_LINE.match(line)
         if match and match[1] >= self.since:
             with self.lock:
-                changed = not self.area or self.area["code"] != match[3]
-                self.area = {"code": match[3], "level": int(match[2]), "at": match[1]}
-            if announce and changed:
-                print(f"  zona {match[3]} (nivel {match[2]})", flush=True)
+                self.area = {"code": match[3], "level": int(match[2]), "at": game_time(match[1])}
 
     def snapshot(self):
         with self.lock:
-            characters = sorted(self.characters.values(), key=lambda c: c["at"], reverse=True)
-            return {"app": "poe2-squad-detector", "since": self.since, "characters": characters, "area": self.area}
+            return {"available": self.available, "level": self.level, "at": self.at, "area": self.area}
 
 
 def tail_start(path, since):
-    """Byte offset from which every line newer than `since` is included."""
     size = path.stat().st_size
     window = 4 * 1024 * 1024
     stamp = re.compile(rb"\n(\d{4}/\d\d/\d\d \d\d:\d\d:\d\d) ")
@@ -86,64 +96,125 @@ def tail_start(path, since):
     return 0
 
 
-def follow(path, state, interval=2.0):
-    position = tail_start(path, state.since)
-    pending = b""
-    announce = False
-    while True:
+def follow(paths, state, stop, interval=2.0):
+    # Re-detect if Steam creates the file after the panel or rotates it.
+    identity, position, pending = None, 0, b""
+    while not stop.is_set():
         try:
-            size = path.stat().st_size
-            if size < position:  # the game rotated or cleared the log
-                position, pending = 0, b""
-            if size > position:
-                with path.open("rb") as handle:
+            current = max((path for path in paths if path.is_file()), key=lambda path: path.stat().st_mtime, default=None)
+            if current is None:
+                raise FileNotFoundError()
+            info = current.stat()
+            if identity != (current, info.st_ino) or info.st_size < position:
+                position, pending = tail_start(current, state.since), b""
+                identity = current, info.st_ino
+            if info.st_size > position:
+                with current.open("rb") as handle:
                     handle.seek(position)
-                    while chunk := handle.read(1024 * 1024):
+                    while chunk := handle.read(512 * 1024):
                         lines = (pending + chunk).split(b"\n")
-                        pending = lines.pop()
+                        pending = lines.pop()[:1024]
                         for raw in lines:
-                            state.feed(raw.decode("utf-8", "replace").rstrip("\r"), announce)
+                            if b"Generating level " in raw or b"es ahora nivel " in raw or b"is now level " in raw:
+                                state.feed(raw.decode("utf-8", "replace").rstrip("\r"))
                     position = handle.tell()
-        except OSError as error:
-            print(f"No se puede leer el registro: {error}", flush=True)
-        announce = True
-        time.sleep(interval)
+            state.available = True
+        except (OSError, ValueError):
+            state.available = False
+        stop.wait(interval)
 
 
-def make_handler(state, port):
-    hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = False
+
+    def handle_error(self, request, client_address):
+        pass  # A tab can close in the middle of a response. Never log client data.
+
+
+def make_handler(panel):
+    # Enumerate built assets once. There is no filesystem path derived from the URL.
+    allowed = {".html", ".js", ".css", ".svg", ".png", ".webp", ".woff2", ".json"}
+    files = {"/" + p.relative_to(panel.dist).as_posix(): p for p in panel.dist.rglob("*")
+             if p.is_file() and p.suffix in allowed and p.resolve().is_relative_to(panel.dist.resolve())}
+    files["/"] = files["/index.html"]
 
     class Handler(BaseHTTPRequestHandler):
-        def _headers(self, status):
+        def setup(self):
+            super().setup()
+            self.connection.settimeout(8)
+
+        def reply(self, status, body=b"", content_type="text/plain"):
             self.send_response(status)
-            origin = self.headers.get("Origin")
-            if origin in ALLOWED_ORIGINS:
-                self.send_header("Access-Control-Allow-Origin", origin)
-                self.send_header("Access-Control-Allow-Private-Network", "true")
-                self.send_header("Vary", "Origin")
-            self.send_header("Cache-Control", "no-store")
-
-        def do_OPTIONS(self):
-            self._headers(204)
-            self.send_header("Access-Control-Allow-Methods", "GET")
-            self.end_headers()
-
-        def do_GET(self):
-            origin = self.headers.get("Origin")
-            if self.headers.get("Host") not in hosts or (origin and origin not in ALLOWED_ORIGINS):
-                self._headers(403)
-                self.end_headers()
-                return
-            if self.path.split("?")[0] != "/estado":
-                self._headers(404)
-                self.end_headers()
-                return
-            body = json.dumps(state.snapshot(), ensure_ascii=False).encode("utf-8")
-            self._headers(200)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+            self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header("Content-Security-Policy",
+                             "default-src 'self'; connect-src 'self'; frame-ancestors 'none'; "
+                             "base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; "
+                             "img-src 'self' data: https://assets.poe.ninja https://cdn.poe2db.tw")
             self.end_headers()
             self.wfile.write(body)
+
+        def permitted(self, private=False):
+            host = f"127.0.0.1:{self.server.server_port}"
+            if self.headers.get_all("Host") != [host]:
+                return False
+            if self.headers.get_all("Origin", []) not in ([], ["http://" + host]):
+                return False
+            if private:
+                # A cross-origin script cannot add the header without preflight.
+                # No OPTIONS, no CORS, no cross-site embeds or navigating to JSON.
+                return (self.headers.get("X-Panel-Local") == "1"
+                        and self.headers.get("Sec-Fetch-Site", "same-origin") == "same-origin")
+            return True
+
+        def do_OPTIONS(self):
+            self.reply(403)
+
+        def send_json(self, data):
+            self.reply(200, json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode(),
+                       "application/json; charset=utf-8")
+
+        def do_GET(self):
+            path = self.path.partition("?")[0]
+            if not self.permitted(path == "/estado"):
+                return self.reply(403)
+            if path == "/estado":
+                return self.send_json(panel.snapshot())
+            if path == "/data/dashboard.json":
+                return self.send_json(panel.dashboard())
+            file = files.get(path)
+            if not file:
+                return self.reply(404)
+            try:
+                body = file.read_bytes()
+            except OSError:
+                return self.reply(404)
+            if file == files["/"]:
+                body = body.replace(b"<head>", b'<head><meta name="panel-local" content="1">', 1)
+            kind = {".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2",
+                    ".webp": "image/webp", ".svg": "image/svg+xml"}.get(file.suffix)
+            self.reply(200, body, kind or mimetypes.guess_type(file.name)[0] or "application/octet-stream")
+
+        def do_POST(self):
+            if not self.permitted(True) or not self.headers.get("Origin"):
+                return self.reply(403)
+            if self.path != "/importar":
+                return self.reply(404)
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= MAX_CODE or self.headers.get_content_type() != "text/plain":
+                    return self.reply(400)
+                panel.import_code(self.rfile.read(length).decode("ascii"))
+            except Exception:
+                return self.reply(400)
+            self.reply(204)
 
         def log_message(self, *args):
             pass
@@ -152,35 +223,36 @@ def make_handler(state, port):
 
 
 def main():
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--log", help="Ruta de Client.txt")
-    parser.add_argument("--desde", default=LEAGUE_START, help="Ignorar líneas anteriores (AAAA/MM/DD HH:MM:SS)")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--log", type=Path)
+    parser.add_argument("--desde", default=LEAGUE_START)
     parser.add_argument("--puerto", type=int, default=PORT)
     args = parser.parse_args()
-
-    candidates = [args.log] if args.log else DEFAULT_LOGS
-    path = next((Path(p) for p in candidates if Path(p).is_file()), None)
-    if path is None:
-        print("No encuentro Client.txt. Indícalo con --log <ruta>.")
-        return 1
-
+    directory = local_dir()
+    stop = threading.Event()
     state = State(args.desde)
+    panel = Panel(directory, state, stop)
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", args.puerto), make_handler(state, args.puerto))
+        server = Server(("127.0.0.1", args.puerto), make_handler(panel))
     except OSError:
-        print(f"El puerto {args.puerto} está ocupado: seguramente el detector ya está abierto.")
         return 1
-    threading.Thread(target=follow, args=(path, state), daemon=True).start()
-    print("Detector de nivel en marcha. Déjalo abierto mientras juegas y pulsa «Conectar con el juego» en la web.")
-    print("Solo lee tus subidas de nivel y la zona en la que entras; nada sale de este PC. Ctrl+C para cerrar.")
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        pass
+    marker = directory / f"parar-{args.puerto}"
+    marker.unlink(missing_ok=True)
+    paths = [args.log] if args.log else log_paths()
+    threading.Thread(target=follow, args=(paths, state, stop), daemon=True).start()
+    panel.start()
+    server.timeout = .5
+    with server:
+        try:
+            while not marker.exists():
+                server.handle_request()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            stop.set()
+            marker.unlink(missing_ok=True)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

@@ -20,8 +20,14 @@ python scripts/validate_poe2_only.py  # solo la auditoría
 npm --prefix web run dev              # web en local
 ```
 
-## Detector de nivel (opcional)
-Doble clic en `detector-nivel.cmd` mientras juegas y pulsa «Conectar con el juego» en la web. Lee del registro del juego solo tus subidas de nivel y la zona, y las sirve únicamente a este PC.
+## Panel local (automático)
+Doble clic en `activar-panel.cmd` una vez: instala el panel en `%LOCALAPPDATA%\poe2-squad`, lo arranca y lo deja iniciándose con la sesión de Windows. Se abre en http://127.0.0.1:47811/. `apagar-panel.cmd` lo detiene y quita el inicio automático.
+
+- Necesita `%LOCALAPPDATA%\poe2-squad\perfil.json` con `poeNinjaAccount`, `character`, `leagueSlug` y `tradeLeague` (no va al repo).
+- Solo consulta mientras la página está abierta: datos de mercado cada 5 min, personaje y comparación cada 30 min, búsquedas de `trade2` de una en una.
+- El personaje se lee de su página pública de poe.ninja, que lo actualiza cada varias horas. Del registro del juego solo lee subidas de nivel y zona.
+- La web pública no lleva ningún dato personal.
+- Tras cambiar el código, vuelve a ejecutar `activar-panel.cmd`.
 
 ## Automatización
 - **Datos:** `.github/workflows/update-and-deploy.yml` recoge, valida, guarda los snapshots en `main` y publica en GitHub Pages. Lo dispara el Worker (el horario propio de GitHub se salta casi todas las ejecuciones) y cada push a `main`.

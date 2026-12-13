@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Activity, CircleDot, Flame, Pencil, Shield, Snowflake, Swords, X, Zap } from "lucide-react";
-import type { ElementKey, Metric, Profile } from "../types";
-import type { RouteState } from "../route";
-import { elementName, elements, missing, upper } from "../market";
-import { fmt, fmtDate, GameIcon } from "./ui";
+import { Activity, CircleDot, Flame, ChevronDown, Clock3, LockKeyhole, Monitor, Shield, Snowflake, Swords, X, Zap } from "lucide-react";
+import type { ElementKey, Metric } from "../types";
+import { importCode, LOCAL_URL, local, type RouteState } from "../route";
+import { elementName, elements, missing, stale, upper } from "../market";
+import { ago, fmt, fmtDate, GameIcon } from "./ui";
 import { Hover } from "./ItemTooltip";
-import { Coin } from "./MarketUI";
+
 
 const elementalIcons = { fire: Flame, cold: Snowflake, lightning: Zap, chaos: CircleDot };
 export const metrics: Metric[] = ["es", "ehp", "dps"];
@@ -20,126 +20,122 @@ export function Resistance({ kind, value }: { kind: ElementKey; value: number })
     <span>{elementName[kind]}</span>
     <div className="track"><i style={{ width: Math.min(100, Math.max(0, value * 100 / upper)) + "%" }} /></div>
     <strong className="num">{value} %</strong>
-    <span className={"gap num" + (need ? "" : " up")}>{need ? "−" + need : "Tope"}</span>
+    <span className={"gap num" + (need ? "" : " up")}>{need ? "−" + need : "Listo"}</span>
   </div>;
 }
 
-export function ProfileBanner({ state, profile, edit, date }: {
-  state: RouteState; profile: Profile; edit: () => void; date: string;
-}) {
+export function ProfileBanner({ state }: { state: RouteState }) {
+  const profile = state.snapshot?.profile;
   const [charm, setCharm] = useState(false);
-  const buff = charm && profile.coldBuff > 0;
+  const buffs = elements.filter(k => profile?.buffs[k]);
   return <section className="banner character-banner" aria-label="Ficha del Liche">
     <img className="banner-art" src="./liche.webp" fetchPriority="high" width="1400" height="560" alt="" />
     <div className="banner-info">
-      <div className="identity"><h1>Liche</h1>
-        <button type="button" className="level" onClick={edit} title="Editar nivel o conectar el detector">
-          Nivel {state.level} <Pencil size={12} />
-        </button>
-        <span className="stage">{state.current.label}</span>
+      <div className="identity"><h1>{profile && !profile.ascended ? "Bruja" : "Liche"}</h1>
+        {state.automatic && <><span className="level">Nivel {state.level}</span><span className="stage">{state.current.label}</span></>}
       </div>
       <p className="skills">
         <Hover en="Essence Drain"><GameIcon slug="essence-drain" />Drenar esencia</Hover>
         <span className="cross">+</span>
         <Hover en="Contagion"><GameIcon slug="contagion" />Contagio</Hover>
       </p>
-      <div className="stat-list">
-        {metrics.map(key => {
-          const Icon = metricIcon[key];
-          return <div className={"stat " + key} key={key} title={metricHint[key]}>
-            <span><Icon size={16} />{metricName[key]}</span>
-            <strong className="num">{fmt(profile[key],0)}</strong>
-          </div>;
-        })}
-      </div>
-      <div className="profile-foot">
-        <button className="link" onClick={edit}><Pencil size={13} /> Editar ficha</button>
-        <span title="La ficha se actualiza a mano. El detector solo cambia el nivel y la zona.">
-          {fmtDate(date)}{state.link === "on" ? " · Nivel conectado" : ""}
-        </span>
-      </div>
+      {profile ? <>
+        <div className="stat-list">
+          {metrics.map(key => {
+            const Icon = metricIcon[key];
+            return <div className={"stat " + key} key={key} title={metricHint[key]}>
+              <span><Icon size={16} />{metricName[key]}</span>
+              <strong className="num">{fmt(profile.metrics[key],0)}</strong>
+            </div>;
+          })}
+        </div>
+        <div className="profile-foot">Estimaciones de Path of Building · Nivel {profile.level}</div>
+      </> : <p className="profile-foot">{local ? "Panel privado de este PC" : "Guía de campaña y mapas · Parche 1.0"}</p>}
     </div>
-    <div className="resists">
+    {profile ? <div className="resists">
       <div className="res-head"><h2>Resistencias</h2><span>Objetivo {upper} %</span></div>
       {elements.map(k => <Resistance key={k} kind={k}
-        value={k === "cold" && buff ? Math.min(upper, profile.cold + profile.coldBuff) : profile[k]} />)}
-      {profile.coldBuff > 0 && <button className="charm" type="button" aria-pressed={buff} onClick={() => setCharm(!charm)}>
-        <span className="switch" aria-hidden /><span>{buff ? "Con protección" : "Simular protección"} · +{profile.coldBuff} % frío</span>
+        value={profile.metrics[k] + (charm ? profile.buffs[k] : 0)} />)}
+      {buffs.length > 0 && <button className="charm" type="button" aria-pressed={charm} onClick={() => setCharm(!charm)}>
+        <span className="switch" aria-hidden /><span>{charm ? "Con vial" : "Sin vial · estimación"} · {buffs.map(k =>
+          "+" + profile.buffs[k] + " % " + elementName[k].toLowerCase()).join(", ")}</span>
       </button>}
-    </div>
+    </div> : <div className="resists intro-call">
+      <h2>{local ? state.snapshot?.status.profile?.error ? "Ficha pendiente" : "Leyendo tu personaje…" : "Tu partida en este PC"}</h2>
+      <p>{local ? "La guía y el mercado siguen disponibles mientras llega la foto del personaje." :
+        "El equipo, las pasivas y tus próximos pasos solo se muestran en el panel privado."}</p>
+      {!local && <a className="btn primary" href={LOCAL_URL} target="_blank" rel="noreferrer"><Monitor size={16}/>Abrir panel local</a>}
+    </div>}
   </section>;
 }
 
-export function Editor({ profile, state, onSave, onClose, initial }: {
-  profile: Profile; state: RouteState; onSave: (p: Profile) => void; onClose: () => void; initial: Profile;
-}) {
+export function SyncStrip({state, show}: {state: RouteState; show: () => void}) {
+  const s = state.snapshot, p = s?.profile;
+  const problem = state.lost || !!s?.hold || !!s?.cacheError || (p && s?.stale)
+    || Object.values(s?.status ?? {}).some(value => !!value.error);
+  const age = p?.snapshotAt ? "Foto de " + ago(p.snapshotAt) : p?.source === "manual"
+    ? "Importada " + ago(p.checkedAt) : p ? "Fecha de foto desconocida" : "Esperando foto";
+  return <button className={"sync-strip" + (problem ? " problem" : "")} onClick={show} type="button">
+    <span><LockKeyhole size={14}/>{state.lost ? "Panel desconectado" : problem ? "Revisar actualización" : "Solo en este PC"}</span>
+    <span className={p?.snapshotAt && stale(p.snapshotAt, 720) ? "warn" : ""}><Clock3 size={14}/>{age}</span>
+    <span>{s?.detector.at && s.detector.level === state.level ? "Nivel del juego · " + ago(s.detector.at) :
+      s?.detector.available ? "Sin subida reciente en el registro" : "Registro no disponible"}</span>
+    <span className="sync-open">Estado y fuentes <ChevronDown size={15}/></span>
+  </button>;
+}
+
+export function SyncDetails({state, close}: {state: RouteState; close: () => void}) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [draft, setDraft] = useState(profile);
-  const [formKey, setFormKey] = useState(0);
+  const [message, setMessage] = useState("");
   useEffect(() => {
     const dialog = ref.current!;
     dialog.showModal();
     return () => dialog.close();
   }, []);
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const s = state.snapshot, p = s?.profile, log = s?.detector;
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const next = { ...draft };
-    (Object.keys(draft) as (keyof Profile)[]).forEach(key => {
-      if (form.has(key)) next[key] = Number(String(form.get(key)).replace(",", "."));
-    });
-    next.level = state.character?.level ?? next.level;
-    if (!state.character) state.setLevel(next.level);
-    state.setLang(form.get("lang") === "es" ? "es" : "en");
-    onSave(next);
-    onClose();
-  };
-  const field = (key: keyof Profile, label: string, min=0, max=99999999) =>
-    <label key={key}>{label}
-      {key === "budget"
-        ? <input required name={key} type="text" inputMode="decimal" maxLength={10} pattern="[0-9]+([.,][0-9]+)?" defaultValue={draft[key]} />
-        : <input required name={key} type="number" inputMode={min < 0 ? undefined : "numeric"} min={min} max={max}
-          disabled={key === "level" && !!state.character}
-          key={key === "level" ? state.character?.level : key}
-          defaultValue={key === "level" && state.character ? state.character.level : draft[key]} />}
-    </label>;
-  return <dialog ref={ref} className="editor" aria-labelledby="editor-heading" onCancel={onClose}
-    onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-    <form onSubmit={submit} key={formKey}>
-      <header><h2 id="editor-heading">Editar ficha</h2><button type="button" aria-label="Cerrar" className="icon-btn" onClick={onClose}><X size={18}/></button></header>
-      <p className="muted small">Los cambios se guardan en este navegador. Solo el nivel y la zona pueden venir del juego.</p>
-      <div className="fields">{field("level", "Nivel", 1, 100)}{field("budget", "Presupuesto en divinos")}</div>
-      <div className="fields thirds">{metrics.map(k => field(k, metricName[k]))}</div>
-      <fieldset><legend>Resistencias sin protección (%)</legend>
-        <div className="fields fourths">{elements.map(k => field(k, elementName[k], -200, 300))}</div>
-        <div className="fields">{field("coldBuff", "Frío temporal adicional",0,200)}</div>
-      </fieldset>
-      <div className="setting">
-        <label htmlFor="market-lang">Idioma de trade2</label>
-        <select id="market-lang" className="select" name="lang" defaultValue={state.lang}>
-          <option value="en">Inglés</option><option value="es">Español</option>
-        </select>
+    const form = event.currentTarget;
+    const code = String(new FormData(form).get("code") || "");
+    try {
+      if (await importCode(code)) { form.reset(); setMessage("Importación lista. La ficha cambiará en unos segundos."); }
+      else setMessage("Revisa el código de Path of Building 2 y la versión 1.0. Se conserva la última ficha.");
+    } catch { setMessage("No se pudo contactar con el panel local."); }
+  }
+  return <dialog ref={ref} className="editor" aria-labelledby="sync-heading" onCancel={close}
+    onClick={e => { if (e.target === e.currentTarget) close(); }}>
+    <div className="sync-detail">
+      <header><h2 id="sync-heading">Estado y fuentes</h2><button className="icon-btn" type="button" onClick={close} aria-label="Cerrar"><X size={18}/></button></header>
+      {state.lost && <p className="warn">Se perdió la conexión con este PC. Se muestra la última lectura.</p>}
+      <p className="muted small">El panel consulta las fuentes mientras lo tienes abierto. Los avisos y los precios se actualizan por separado.</p>
+      <div className="sync-row"><b>Nivel y zona · cada 2 s</b>
+        <span>{!log?.available ? "No se encuentra el registro del juego." : log.at ? "Nivel " + log.level + " · " + fmtDate(log.at) :
+          "Sin subidas registradas de este personaje en la liga."}</span>
+        {log?.area && <span>Última zona del cliente · {log.area.code} · {fmtDate(log.area.at)}</span>}
       </div>
-      <div className="setting detector">
-        <div><strong>Detector de nivel</strong>
-        <p className="muted small" role="status">{state.link === "on" ? state.character ? "Conectado · Nivel " + state.level : "Conectado. Esperando una subida de nivel."
-          : state.link === "waiting" ? "Buscando el detector…" : <>{state.link === "lost" && "Sin conexión. "}Abre <code>detector-nivel.cmd</code> en este PC.</>}</p>
-        </div>
-        <button className="btn ghost" type="button" onClick={() => state.setAuto(!state.auto)}>{state.auto ? "Desconectar" : "Conectar"}</button>
-      </div>
-      {state.characters.length > 1 && <select className="select" aria-label="Personaje local" value={state.selectedCharacter} onChange={e => state.selectCharacter(+e.target.value)}>
-        {state.characters.map((c,i) => <option key={i} value={i}>{i+1} · {c.class} · Nivel {c.level}</option>)}
-      </select>}
-      <div className="editor-actions">
-        <button className="link" type="button" onClick={() => {setDraft(initial); setFormKey(v => v+1);}}>Restaurar ficha inicial</button>
-        <button type="submit" className="btn primary">Guardar ficha</button>
-      </div>
-    </form>
+      {([["profile","Personaje · cada 30 min"],["ladder","Liches del mismo nivel · cada 30 min"],
+        ["trade","Anuncios de trade2 · por turnos de 20 min"],["feed","Precios de liga · consulta cada 5 min"]] as const).map(([key,title]) => {
+        const status = s?.status[key];
+        return <div className="sync-row" key={key}>
+          <b>{title}</b>
+          {key === "profile" && p && <span>{p.snapshotAt ? "Foto de poe.ninja · " + ago(p.snapshotAt) + " (aprox.)" :
+            p.source === "manual" ? "Código importado · " + fmtDate(p.checkedAt) : "Foto sin fecha indicada"}</span>}
+          <span>{status?.busy ? "Consultando…" : status?.ok ? "Última consulta correcta · " + fmtDate(status.ok) : "Pendiente de lectura"}</span>
+          {status?.error && <span className="warn">{status.error}{status.next ? " · Reintento " + fmtDate(status.next) : ""}</span>}
+          {key === "trade" && s?.hold && <span className="warn">En pausa hasta {fmtDate(s.hold)} para respetar el límite compartido.</span>}
+        </div>;
+      })}
+      {s?.cacheError && <p className="warn">No se ha podido guardar la última lectura en este PC.</p>}
+      <p className="muted small">poe.ninja puede tardar horas en reflejar un cambio. El daño y el aguante son estimaciones. Para las resistencias descontamos el efecto base de los viales activos según PoE2DB. Confirma los valores en el juego.</p>
+      <details className="faq">
+        <summary>Importar una foto si falla la lectura</summary>
+        <form onSubmit={submit}>
+          <label htmlFor="pob">Pega el código de Path of Building 2 del Liche de Drenar esencia (Essence Drain) de esta liga. Solo se procesa en este PC.</label>
+          <textarea id="pob" name="code" rows={3} maxLength={200000} spellCheck={false} required autoComplete="off"/>
+          <button type="submit" className="btn">Importar en este PC</button>
+          <p role="status">{message}</p>
+        </form>
+      </details>
+    </div>
   </dialog>;
-}
-
-export function Budget({ budget, edit }: { budget: number; edit: () => void }) {
-  return <button type="button" className="budget" onClick={edit} title="Editar presupuesto">
-    <Coin value={budget} unit="divine" /><Pencil size={12} />
-  </button>;
 }

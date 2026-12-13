@@ -54,28 +54,20 @@ export default function StageRoute({ route, state, league }: { route: Route; sta
 
       <div className="panel framed route-bar">
         <div>
-          <label className="kicker" htmlFor="nivel">Tu nivel</label>
+          <label className="kicker" htmlFor="nivel">{state.automatic ? "Tu nivel" : "Nivel de ejemplo"}</label>
           <div className="stepper">
-            <button type="button" className="icon-btn" aria-label="Bajar un nivel" disabled={!!state.character} onClick={() => { setDraft(null); state.setLevel(level - 1); }}><Minus size={15} /></button>
-            <input id="nivel" type="number" min={1} max={100} value={draft ?? level} readOnly={!!state.character}
+            <button type="button" className="icon-btn" aria-label="Bajar un nivel" disabled={state.automatic} onClick={() => { setDraft(null); state.setLevel(level - 1); }}><Minus size={15} /></button>
+            <input id="nivel" type="number" min={1} max={100} value={draft ?? level} readOnly={state.automatic}
               onFocus={(e) => e.target.select()} onBlur={() => setDraft(null)}
               onChange={(e) => { setDraft(e.target.value); if (Number(e.target.value) >= 1) state.setLevel(Number(e.target.value)); }} />
-            <button type="button" className="icon-btn" aria-label="Subir un nivel" disabled={!!state.character} onClick={() => { setDraft(null); state.setLevel(level + 1); }}><Plus size={15} /></button>
+            <button type="button" className="icon-btn" aria-label="Subir un nivel" disabled={state.automatic} onClick={() => { setDraft(null); state.setLevel(level + 1); }}><Plus size={15} /></button>
           </div>
         </div>
         <div className="route-here" aria-live="polite">
-          <strong>Estás en: {current.label}</strong>
+          <strong>{state.automatic ? "Estás en" : "Referencia"} · {current.label}</strong>
           <p className="muted"><DetectorStatus state={state} /></p>
         </div>
         <div className="route-actions">
-          {state.characters.length > 1 && (
-            <select className="select" aria-label="Personaje" value={state.selectedCharacter} onChange={(e) => state.selectCharacter(+e.target.value)}>
-              {state.characters.map((c,i) => <option key={i} value={i}>{i+1} · {c.class} · Nivel {c.level}</option>)}
-            </select>
-          )}
-          <button type="button" className={`btn${state.auto ? " ghost" : ""}`} onClick={() => state.setAuto(!state.auto)}>
-            {state.auto ? "Desconectar" : "Conectar con el juego"}
-          </button>
           <div className="segmented" role="group" aria-label="Idioma del mercado">
             <span className="faint">Mercado en</span>
             <button type="button" aria-pressed={lang === "en"} onClick={() => state.setLang("en")}>inglés</button>
@@ -169,9 +161,8 @@ export default function StageRoute({ route, state, league }: { route: Route; sta
 }
 
 function DetectorStatus({ state }: { state: RouteState }) {
-  if (state.link === "off") return <>Pon tu nivel a mano, o abre <code>detector-nivel.cmd</code> en este PC y pulsa «Conectar con el juego».</>;
-  if (state.link === "waiting") return <>Buscando el detector…</>;
-  if (state.link === "lost") return <>No encuentro el detector. Abre <code>detector-nivel.cmd</code> y, si el navegador pide permiso para acceder a este equipo, acéptalo.</>;
-  if (!state.character) return <>Detector conectado. Todavía no ha visto subir de nivel a tu Bruja.</>;
-  return <>Nivel {state.character.level} detectado en el juego.</>;
+  if (state.lost) return <>Se perdió la conexión con el panel local.</>;
+  if (state.snapshot?.detector.level === state.level) return <>Nivel observado en el juego.</>;
+  if (state.snapshot?.profile) return <>Nivel de la última foto del personaje.</>;
+  return <>Elige un nivel para consultar la guía general.</>;
 }

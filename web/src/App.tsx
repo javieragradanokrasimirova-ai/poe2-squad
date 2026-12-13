@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { BookOpen, ChartNoAxesCombined, CircleAlert, Coins, Compass, Gem, Map, Network, RefreshCw, Scale, Shield, ShoppingBag, Skull, Swords, TrendingUp } from "lucide-react";
-import type { Dashboard, Guide, Profile, Route } from "./types";
-import { useRoute, useStored } from "./route";
+import type { Dashboard, Guide, Route } from "./types";
+import { local, useRoute, useStored } from "./route";
 import { activeAlerts, isCurrent, stale } from "./market";
 import { CharacterPage } from "./components/LichGuide";
 import { TradeBanner, TradeView } from "./components/TradeView";
-import { Editor, ProfileBanner } from "./components/Character";
+import { ProfileBanner, SyncDetails, SyncStrip } from "./components/Character";
 import { Coin } from "./components/MarketUI";
 import { ago, fmtDate } from "./components/ui";
 
@@ -26,7 +26,7 @@ function locationState() {
   const trade = url.searchParams.get("vista") === "comercio";
   const hash = url.hash.slice(1);
   const tabs = trade ? tradeTabs : guideTabs;
-  const section = hash.startsWith("precio-") ? "precios" : aliases[hash] ?? hash;
+  const section = hash.startsWith("precio-") ? "precios" : /^pasiva-\d+$/.test(hash) ? "arbol" : aliases[hash] ?? hash;
   const tab = tabs.find(([key]) => key === section)?.[0] ?? tabs[0][0];
   return { trade, hash, tabs, tab };
 }
@@ -36,14 +36,11 @@ function Workspace({ data, loading, error, refresh }: {
   data: Ready; loading: boolean; error: string; refresh: () => void;
 }) {
   const [{trade, hash, tab, tabs}, navigate] = useState(locationState);
-  const { market, ladder, guide, route } = data;
-  const state = useRoute(route, ladder.profile.level);
-  const [saved, save] = useStored<{profile: Profile; date: string} | null>("map-profile", null);
-  const [done, setDone] = useStored<string[]>("maps-done", []);
+  const { market, guide, route } = data;
+  const state = useRoute(route);
   const [seen, setSeen] = useStored<string[]>("hidden-alerts", []);
   const [editing, edit] = useState(false);
   const [now, setNow] = useState(Date.now);
-  const profile = { ...ladder.profile, ...saved?.profile, level: state.level };
   const alerts = activeAlerts(data.alerts, now);
   const unread = alerts.filter(a => !seen.includes(a.id));
   const live = isCurrent(market) && !stale(market.generatedAt);
@@ -66,7 +63,7 @@ function Workspace({ data, loading, error, refresh }: {
     }
   }, [trade, tab, hash]);
 
-  // Keep the game connection and local edits when crossing between both pages.
+  // Keep the same snapshot when switching views.
   const followLink = (event: MouseEvent<HTMLDivElement>) => {
     if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     const link = (event.target as Element).closest("a");
@@ -76,7 +73,7 @@ function Workspace({ data, loading, error, refresh }: {
     else window.scrollTo({ top: 0, behavior: "instant" });
     navigate(locationState());
   };
-  const showEditor = () => edit(true);
+  const showStatus = () => edit(true);
   const href = (key: string) => "?vista=" + (trade ? "comercio" : "liche") + "#" + key;
 
   return <div onClick={followLink}>
@@ -111,8 +108,8 @@ function Workspace({ data, loading, error, refresh }: {
       {(!live || error) && <p className="notice feed-warning" role="status">{!latest
         ? "No hay cotizaciones de la liga actual. Se han ocultado los precios de otras ligas."
         : (error ? "No se pudo actualizar. " : "") + "Última lectura de precios del " + fmtDate(market.generatedAt) + ". Confirma los importes antes de operar."}</p>}
-      {trade ? <TradeBanner data={data} profile={profile} edit={showEditor} /> :
-        <ProfileBanner profile={profile} date={saved?.date ?? ladder.observedAt} edit={showEditor} state={state} />}
+      {trade ? <TradeBanner data={data} state={state} /> : <ProfileBanner state={state} />}
+      {local && <SyncStrip state={state} show={showStatus} />}
       <div className="tab-dock">
         <nav className="subnav" aria-label={trade ? "Secciones de Comercio" : "Secciones de Mi Liche"}>
           {tabs.map(([key, title, Icon]) => <a key={key} href={href(key)} aria-current={key === tab ? "location" : undefined}
@@ -126,16 +123,15 @@ function Workspace({ data, loading, error, refresh }: {
         </nav>
       </div>
       <div className="workspace" ref={top}>
-        {trade ? <TradeView {...{data, state, profile, tab, hash, alerts, seen, setSeen, done, setDone}} edit={showEditor} /> :
-          <CharacterPage {...{data, guide, route, state, profile, tab, hash, done, setDone}} edit={showEditor} />}
+        {trade ? <TradeView {...{data, state, tab, hash, alerts, seen, setSeen}} /> :
+          <CharacterPage {...{data, guide, route, state, tab, hash}} />}
       </div>
     </main>
     <footer className="site-footer"><div className="wrap">
-      <span>PoE2 Squad · Path of Exile 2 es de Grinding Gear Games.</span>
+      <span>PoE2 Squad · Proyecto independiente, sin afiliación ni respaldo de Grinding Gear Games.</span>
       <span>Precios de <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency" target="_blank" rel="noreferrer">poe.ninja</a> y <a href="https://poe2scout.com/" target="_blank" rel="noreferrer">poe2scout</a> · {fmtDate(market.generatedAt)}</span>
     </div></footer>
-    {editing && <Editor profile={profile} state={state} initial={ladder.profile}
-      onSave={p => save({profile:p,date:new Date().toISOString()})} onClose={() => edit(false)} />}
+    {editing && <SyncDetails state={state} close={() => edit(false)} />}
   </div>;
 }
 
@@ -165,7 +161,7 @@ export default function App() {
   }, []);
   useEffect(() => {
     load();
-    const timer = window.setInterval(load, 10 * 60 * 1000);
+    const timer = window.setInterval(load, (local ? 1 : 5) * 60 * 1000);
     return () => { window.clearInterval(timer); request.current?.abort(); request.current = null; };
   }, [load]);
   if (data) return <Workspace data={data} loading={loading} error={error} refresh={load} />;

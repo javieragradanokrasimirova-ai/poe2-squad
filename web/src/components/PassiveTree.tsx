@@ -29,7 +29,7 @@ export function useTree() {
 
 type Hover = { id: string; x: number; y: number } | null;
 
-export default function PassiveTree({ guide, tree, img, stageId, whispers }: { guide: Guide; tree: TreeData; img: HTMLImageElement | null; stageId: string; whispers: boolean }) {
+export default function PassiveTree({ guide, tree, img, stageId, focus, path, actual }: { actual?: string[]; guide: Guide; tree: TreeData; img: HTMLImageElement | null; stageId: string; focus?: string; path?: string[] }) {
   const wanted = Math.max(0, tree.route.findIndex((s) => s.id === stageId));
   const [stageIndex, setStageIndex] = useState(wanted);
   useEffect(() => setStageIndex(wanted), [wanted]);
@@ -47,10 +47,19 @@ export default function PassiveTree({ guide, tree, img, stageId, whispers }: { g
     canvas.current?.focus("47759", 0.41);
   };
   useEffect(() => {
-    if (whispers) showCurse();
-  }, [whispers]);
+    if (!focus || !tree.nodes[focus]) return;
+    const index = tree.route.findIndex(stage => stage.nodes.includes(focus));
+    if (index >= 0) setStageIndex(index);
+    setSelected(focus);
+    canvas.current?.focus(focus, 0.41);
+  }, [focus, tree]);
   const sprite: Sprite = useMemo(() => ({ img, frames: tree.sprite.frames }), [img, tree]);
 
+  const [routeOnly, setRouteOnly] = useState(false);
+  // Keep the viewport still when only quotes, sources or the clock change.
+  const nodeIds = actual?.join(",");
+  const own = useMemo(() => new Set(nodeIds?.split(",").filter(id => id in tree.nodes)), [tree, nodeIds]);
+  const compare = !!own.size && !routeOnly;
   const { allocated, fresh, planned } = useMemo(() => {
     const allocated = new Set<string>([tree.start]);
     const planned = new Set<string>();
@@ -60,10 +69,16 @@ export default function PassiveTree({ guide, tree, img, stageId, whispers }: { g
       else stage.nodes.forEach((id) => planned.add(id));
       if (index === stageIndex) fresh = new Set(stage.nodes);
     });
+    if (compare) {
+      return {
+        allocated: own, fresh: new Set([...own].filter(id => fresh.has(id))),
+        planned: new Set([...allocated].filter(id => !own.has(id))),
+      };
+    }
     return { allocated, fresh, planned };
-  }, [tree, stageIndex]);
+  }, [tree, stageIndex, compare, own]);
 
-  const allRoute = useMemo(() => [tree.start, ...tree.route.flatMap((s) => s.nodes)], [tree]);
+  const allRoute = useMemo(() => [tree.start, ...tree.route.flatMap((s) => s.nodes), ...own], [tree, own]);
   const stage = tree.route[stageIndex];
   const previous = stageIndex > 0 ? tree.route[stageIndex - 1].points : 0;
   const stageNotables = stage.nodes.filter((id) => [KIND.notable, KIND.keystone, KIND.jewel].includes(tree.nodes[id][2] as 1 | 2 | 3));
@@ -97,7 +112,7 @@ export default function PassiveTree({ guide, tree, img, stageId, whispers }: { g
           planned={planned}
           fitIds={allRoute}
           labels={labels}
-          ariaLabel={`Árbol de pasivas 1.0 con la ruta del Liche hasta ${stage.points} puntos. La lista lateral describe cada notable.`}
+          ariaLabel={compare ? "Pasivas observadas en tu Liche y ruta de la guía." : `Árbol de pasivas 1.0 con la ruta del Liche hasta ${stage.points} puntos. La lista lateral describe cada notable.`}
           onHover={(id, x, y) => setHover(id ? { id, x, y } : null)}
           onSelect={(id) => setSelected(id)}
         />
@@ -118,9 +133,9 @@ export default function PassiveTree({ guide, tree, img, stageId, whispers }: { g
           <button className="icon-btn" type="button" title="Ver árbol completo" aria-label="Ver árbol completo" onClick={() => canvas.current?.fit(Object.keys(tree.nodes))}><Maximize2 size={16} /></button>
         </div>
         <div className="tree-legend" aria-hidden="true">
-          <span><i style={{ background: "#f3d996" }} />Esta etapa</span>
-          <span><i style={{ background: "#b9924f" }} />Ya asignado</span>
-          <span><i style={{ background: "repeating-linear-gradient(90deg, rgba(201,163,93,.5) 0 5px, transparent 5px 10px)" }} />Más adelante</span>
+          <span><i style={{ background: "#f3d996" }} />{compare ? "Coinciden en esta etapa" : "Esta etapa"}</span>
+          <span><i style={{ background: "#b9924f" }} />{compare ? "Tu árbol" : "Ruta anterior"}</span>
+          <span><i style={{ background: "repeating-linear-gradient(90deg, rgba(201,163,93,.5) 0 5px, transparent 5px 10px)" }} />{compare ? "Pendiente en la guía" : "Más adelante"}</span>
         </div>
         {hover && hovered && (
           <div
@@ -130,7 +145,7 @@ export default function PassiveTree({ guide, tree, img, stageId, whispers }: { g
           >
             <div className="tooltip-head">
               <strong>{hoverNote ? hoverNote.nameEs : hovered[4] || KIND_LABEL[hovered[2]]}</strong>
-              <span>{hoverNote ? `${hovered[4]} · ` : ""}{KIND_LABEL[hovered[2]] ?? "Pasiva"}{allocated.has(hover.id) ? " · asignado" : planned.has(hover.id) ? ` · ${tree.route[stageOf(hover.id)]?.label}` : ""}</span>
+              <span>{hoverNote ? `${hovered[4]} · ` : ""}{KIND_LABEL[hovered[2]] ?? "Pasiva"}{own.has(hover.id) ? " · en tu foto" : allocated.has(hover.id) ? " · en la guía" : planned.has(hover.id) ? ` · ${tree.route[stageOf(hover.id)]?.label}` : ""}</span>
             </div>
             <div className="tooltip-body">
               {hovered[5].length ? hovered[5].map((s, i) => <span key={i}>{s}</span>) : <span className="faint">Sin estadísticas</span>}
@@ -142,12 +157,25 @@ export default function PassiveTree({ guide, tree, img, stageId, whispers }: { g
       </div>
       <aside className="tree-side" aria-label="Notables de la etapa">
         <header>
+          {actual && <div className="segmented tree-choice" aria-label="Árbol mostrado" role="group">
+            <button type="button" aria-pressed={compare} onClick={() => setRouteOnly(false)}>Mi árbol</button>
+            <button type="button" aria-pressed={!compare} onClick={() => setRouteOnly(true)}>Ruta de guía</button>
+          </div>}
           <p className="kicker">{stage.levels}</p>
           <h3 style={{ fontSize: "1.15rem", margin: "4px 0 6px" }}>{stage.label}</h3>
           <p className="muted">
-            <span className="num" style={{ color: "var(--gold-bright)" }}>{stage.points}</span> puntos en total ·{" "}
+            <span className="num" style={{ color: "var(--gold-bright)" }}>{stage.points}</span> puntos de guía ·{" "}
             <span className="num">+{stage.points - previous}</span> en esta etapa
           </p>
+          {actual && <p className="small">{own.size - Number(own.has(tree.start))} puntos en tu foto · {stage.nodes.filter(id => own.has(id)).length} de {stage.nodes.length} coinciden en esta etapa.</p>}
+          {compare && path?.length && notes[path[path.length - 1]] && <div className="tree-next">
+            <p className="kicker">Siguiente tramo sugerido</p>
+            {path.map((id,i) => <button key={id} type="button" className="link" aria-pressed={selected === id}
+              onClick={() => { setSelected(id); canvas.current?.focus(id, 0.41); }}>
+              {i+1}. {notes[id]?.nameEs ?? (tree.nodes[id]?.[2] === KIND.attribute ? "Atributo" : "Pasiva de camino")}
+              {tree.nodes[id]?.[4] && " (" + tree.nodes[id][4] + ")"}
+            </button>)}
+          </div>}
           <button type="button" className="link" style={{marginTop: 10}} onClick={showCurse}>Localizar Susurros de condenación</button>
           {selected === "47759" && <p className="small">Susurros de condenación (Whispers of Doom) · Opcional, a un punto desde el atributo de la etapa 3. Permite otra maldición y duplica la demora de activación.</p>}
         </header>
@@ -165,6 +193,7 @@ export default function PassiveTree({ guide, tree, img, stageId, whispers }: { g
                 {node[3] >= 0 ? <SpriteIcon sprite={tree.sprite} frame={node[3]} size={36} className="sprite" /> : <span className="sprite" />}
                 <span>
                   <strong>{note ? note.nameEs : node[4]} <span className="en">({node[4] === "[Jewel] Socket" ? "Jewel Socket" : node[4]})</span></strong>
+                  {actual && <p className={own.has(id) ? "up" : "muted"}>{own.has(id) ? "Asignada en tu foto" : "Sin asignar"}</p>}
                   <p style={{ color: "var(--mod)" }}>{node[5].join(" · ")}</p>
                   {note && <p>{note.why}</p>}
                 </span>
@@ -188,17 +217,18 @@ export default function PassiveTree({ guide, tree, img, stageId, whispers }: { g
   );
 }
 
-export function AscendancyTree({ guide, tree, img }: { guide: Guide; tree: TreeData; img: HTMLImageElement | null }) {
+export function AscendancyTree({ guide, tree, img, actual }: { actual?: string[]; guide: Guide; tree: TreeData; img: HTMLImageElement | null }) {
   const asc = tree.ascendancy;
   const [active, setActive] = useState<string | null>(null);
   const sprite: Sprite = useMemo(() => ({ img, frames: tree.sprite.frames }), [img, tree]);
   const start = Object.keys(asc.nodes).find((id) => asc.nodes[id][2] === KIND.ascStart) ?? "";
-  const allocated = useMemo(() => new Set([start, ...asc.route.flatMap((r) => r.nodes)]), [asc, start]);
+  const guideNodes = useMemo(() => [start, ...asc.route.flatMap((r) => r.nodes)], [asc, start]);
+  const allocated = useMemo(() => new Set(actual ? actual.filter(id => id in asc.nodes) : guideNodes), [asc, actual, guideNodes]);
   const fresh = useMemo(() => {
     const step = asc.route.find((r) => r.nodes.includes(active ?? ""));
     return new Set(step ? step.nodes : []);
   }, [asc, active]);
-  const empty = useMemo(() => new Set<string>(), []);
+  const pending = useMemo(() => new Set(guideNodes.filter(id => !allocated.has(id))), [guideNodes, allocated]);
   const labels = useMemo(() => Object.fromEntries(guide.ascendancy.steps.map((s) => [s.nodeId, s.nameEs])), [guide]);
   const ids = useMemo(() => Object.keys(asc.nodes), [asc]);
 
@@ -211,14 +241,14 @@ export function AscendancyTree({ guide, tree, img }: { guide: Guide; tree: TreeD
           sprite={sprite}
           allocated={allocated}
           fresh={fresh}
-          planned={empty}
+          planned={pending}
           fitIds={ids}
           labels={labels}
           minScale={0.05}
           maxScale={1.2}
           padding={60}
           interactive={false}
-          ariaLabel="Ascendencia de Liche con los ocho puntos recomendados resaltados."
+          ariaLabel={actual ? "Ascendencia de la foto con la ruta recomendada en línea discontinua." : "Ascendencia recomendada de Liche."}
           onSelect={(id) => setActive(id)}
         />
       </div>
@@ -237,7 +267,7 @@ export function AscendancyTree({ guide, tree, img }: { guide: Guide; tree: TreeD
                 <span className="pts">{step.points}</span>
               </div>
               <div>
-                <p className="kicker">{step.when}</p>
+                <p className="kicker">{actual && (allocated.has(step.nodeId) ? "Asignada · " : "Sin asignar · ")}{step.when}</p>
                 <h3><Hover en={step.nameEn}>{step.nameEs} <span className="en">({step.nameEn})</span></Hover></h3>
                 <p className="effect">{step.effect}</p>
                 <p className="muted">{step.why}</p>

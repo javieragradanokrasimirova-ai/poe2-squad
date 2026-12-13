@@ -1,0 +1,516 @@
+"""Offline checks for the Windows panel. All player and trade inputs are synthetic."""
+from copy import deepcopy
+from datetime import datetime, timezone
+from email.utils import format_datetime
+from http.client import HTTPConnection
+from pathlib import Path
+import base64
+import json
+import secrets
+import tempfile
+import threading
+import time
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+import zlib
+
+from build_dashboard_data import public_ladder
+from collect_market import ROOT, TARGET_LEAGUE, read_json, write_json
+from level_server import State, Server, follow, make_handler
+from local_character import (SLUG, iso, parse_export, parse_item, read_ladder,
+                             profile_config, resistance_rolls, MAX_CODE, MAX_XML)
+from local_panel import Panel, public_feed, MAX_AGE
+from local_plan import make_plan, next_passive, previous_gear, replacement, quote_queue
+from local_trade import (CYCLE, MAX_SEARCHES, SPACING, Quota, SEARCH, API, fresh,
+                         lookup, prices, read, retry_delay, signature)
+
+
+def code(xml):
+    return base64.urlsafe_b64encode(zlib.compress(xml.encode())).decode().rstrip("=")
+
+
+def example():
+    return """<PathOfBuilding2>
+    <Build level="76" className="Witch" ascendClassName="Lich" mainSocketGroup="1">
+      <PlayerStat stat="EnergyShield" value="2300"/>
+      <PlayerStat stat="CombinedDPS" value="10500"/>
+      <PlayerStat stat="Int" value="129"/>
+      <PlayerStat stat="ReqInt" value="125"/>
+      <PlayerStat stat="FireResist" value="75"/>
+      <PlayerStat stat="FireResistOverCap" value="19"/>
+      <PlayerStat stat="ColdResist" value="65"/>
+      <PlayerStat stat="LightningResist" value="51"/>
+      <PlayerStat stat="ChaosResist" value="-8"/>
+    </Build>
+    <Tree activeSpec="2">
+      <Spec id="1" nodes="8" treeVersion="1_0"/>
+      <Spec id="2" nodes="51184,47055,33570" treeVersion="1_0">
+        <Sockets><Socket nodeId="47055" itemId="0"/></Sockets>
+      </Spec>
+    </Tree>
+    <Skills activeSkillSet="1"><SkillSet id="1">
+      <Skill><Gem nameSpec="Essence Drain" level="14" quality="12"/>
+        <Gem nameSpec="Chain III" level="1"/><Gem nameSpec="Unleash" enabled="false"/></Skill>
+      <Skill><Gem nameSpec="Dark Effigy" level="17"/></Skill>
+      <Skill><Gem nameSpec="Contagion" level="16"/></Skill>
+    </SkillSet></Skills>
+    <Items activeItemSet="1" weaponSet="2">
+      <ItemSet id="1"><Slot name="Ring 1" itemId="1"/><Slot name="Charm 1" itemId="2" active="true"/>
+        <Slot name="Boots" itemId="3"/><Slot name="Weapon 1" itemId="4"/>
+        <Slot name="Weapon 1 Swap" itemId="5"/></ItemSet>
+      <Item id="1">Rarity: Rare
+      [unused]
+      Ruby Ring
+      Unique ID: [discard]
+      Note: [discard]
+      Implicits: 1
+      {implicit}+24% to Fire Resistance
+      +8% to all Elemental Resistances
+      +12 to Intelligence
+      +10% to Cold and Lightning Resistances</Item>
+      <Item id="2">Rarity: Normal
+      Sapphire Charm
+      Implicits: 0</Item>
+      <Item id="3">Rarity: Rare
+      [unused]
+      Boots
+      Energy Shield: 133
+      Sockets: S S
+      Rune: Iron Rune
+      Implicits: 0
+      {rune}+7% to Cold Resistance
+      {rune}Bonded: +7% to Cold Resistance
+      20% increased Movement Speed</Item>
+      <Item id="4">Rarity: Normal
+      Wand
+      Implicits: 0</Item>
+      <Item id="5">Rarity: Normal
+      Staff
+      Implicits: 0
+      +3 to Level of all Chaos Spell Skills</Item>
+      <Item id="6">Rarity: Normal
+      Sapphire
+      Implicits: 0</Item>
+    </Items></PathOfBuilding2>"""
+
+
+def player():
+    data = parse_export(code(example()))
+    data.update(checkedAt=iso(time.time()), snapshotAt=iso(time.time() - 600), source="poe.ninja")
+    return data
+
+
+class ReaderTests(unittest.TestCase):
+    def test_selected_sets_dps_overcap_and_charms(self):
+        data = player()
+        self.assertEqual(["33570", "47055", "51184"], data["nodes"])
+        self.assertEqual(94, data["metrics"]["fire"])
+        self.assertEqual(40, data["metrics"]["cold"])
+        self.assertEqual(10500, data["metrics"]["dps"])
+        self.assertIsNone(data["metrics"]["ehp"])
+        self.assertEqual(1, len(data["skills"][0]["supports"]))
+        self.assertEqual("Staff", data["items"][-1]["base"])
+        self.assertEqual(3, data["items"][-1]["spells"])
+        self.assertNotIn("[discard]", json.dumps(data))
+        self.assertNotIn("[unused]", json.dumps(data))
+        other = parse_export(code(example().replace('mainSocketGroup="1"', 'mainSocketGroup="2"')
+                                  .replace('active="true"', 'active="false"')))
+        self.assertIsNone(other["metrics"]["dps"])
+        self.assertEqual(65, other["metrics"]["cold"])
+
+    def test_combined_implicit_rune_and_uncertain_modifiers(self):
+        data = player()
+        self.assertEqual({"fire": 32, "cold": 18, "lightning": 18, "chaos": 0}, data["items"][0]["resists"])
+        boots = data["items"][2]
+        self.assertEqual((7, 133, 2, ["Iron Rune"]), (boots["resists"]["cold"], boots["es"],
+                                                      boots["sockets"], boots["runes"]))
+        self.assertTrue(resistance_rolls(["+22% to Fire Resistance while moving"])[1])
+        self.assertTrue(resistance_rolls(["+2% to maximum Cold Resistance"])[1])
+        self.assertEqual(-9, resistance_rolls(["-9% to Chaos Resistance"])[0]["chaos"])
+
+    def test_reject_other_games_bad_inputs_trailing_data_or_zip_bombs(self):
+        xml = example()
+        for bad in [xml.replace("PathOfBuilding2", "Other"), xml.replace("1_0", "0_4"),
+                    xml.replace("Lich", "Other"), xml.replace("Essence Drain", "Other"),
+                    xml.replace("10500", "inf"), xml.replace('level="76"', 'level="200"'),
+                    "<!DOCTYPE x>" + xml, xml[:-20], " " * (MAX_XML + 10)]:
+            with self.assertRaises(ValueError):
+                parse_export(code(bad))
+        for bad in ["!" + code(xml), "a" * (MAX_CODE + 1), code(xml) + "xyz"]:
+            with self.assertRaises((ValueError, zlib.error)):
+                parse_export(bad)
+
+    def test_private_configuration_constrains_the_url_and_separates_cache(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            data = {"character": secrets.token_hex(4), "poeNinjaAccount": secrets.token_hex(4),
+                    "leagueSlug": SLUG, "tradeLeague": TARGET_LEAGUE}
+            write_json(directory / "perfil.json", data)
+            key = profile_config(directory)[1]
+            write_json(directory / "perfil.json", {**data, "character": secrets.token_hex(4)})
+            self.assertNotEqual(key, profile_config(directory)[1])
+            for bad in [{"character": "../x"}, {"poeNinjaAccount": "https://invalid"}, {"leagueSlug": "other"}]:
+                write_json(directory / "perfil.json", {**data, **bad})
+                with self.assertRaises(ValueError):
+                    profile_config(directory)
+
+    @patch("local_character.view_page")
+    def test_ladder_keeps_only_matching_aggregate_statistics(self, page):
+        page.return_value = {"rows": [[76, 900, 8100, None], [76, 1100, 8500, 12000]], "total": 24}
+        group = read_ladder(None, 76)
+        self.assertEqual({"median": 1000, "count": 2}, group["es"])
+        self.assertEqual({"median": 12000, "count": 1}, group["dps"])
+        self.assertNotIn("rows", group)
+        self.assertIn("min-level=76&max-level=76", group["source"])
+        with self.assertRaises(ValueError):
+            read_ladder(None, 75)
+
+
+class PlanTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.base = read_json(ROOT / "web/public/data/dashboard.json")
+        cls.tree = read_json(ROOT / "web/public/data/tree-1.0.json")
+
+    def test_goal_replaces_useful_rolls_not_already_overcapped_values(self):
+        data = player()
+        ring = data["items"][0]
+        goal = replacement(ring, data["metrics"], 76, False)
+        self.assertEqual(13, goal["rolls"]["fire"])
+        self.assertEqual(75, goal["after"]["fire"])
+        self.assertEqual(38, goal["rolls"]["cold"])
+        self.assertEqual(60, goal["after"]["cold"])
+        self.assertEqual(76, goal["query"]["filters"]["req_filters"]["filters"]["lvl"]["max"])
+        filters = goal["query"]["stats"][0]["filters"]
+        self.assertIn({"id": "pseudo.pseudo_total_intelligence", "value": {"min": 8}}, filters)
+        self.assertEqual(ring, player()["items"][0])
+        wide = replacement(ring, data["metrics"], 76, True)
+        self.assertGreater(goal["gain"], wide["gain"])
+        boots = replacement(data["items"][2], data["metrics"], 76, True)
+        self.assertEqual(133, boots["query"]["filters"]["equipment_filters"]["filters"]["es"]["min"])
+        self.assertIn({"id": "pseudo.pseudo_increased_movement_speed", "value": {"min": 20}},
+                      boots["query"]["stats"][0]["filters"])
+
+    def test_observable_milestones_adapt_to_level_attributes_and_jewel(self):
+        data = player()
+        first = make_plan(data, 76, self.base, self.tree, [])
+        self.assertEqual(1, first["supplies"]["uncut-skill-gem-17"])
+        self.assertEqual(1, first["supplies"]["greater-glacial-rune"])
+        self.assertIn("jewel", [b["slot"] for b in first["buys"]])
+        data["metrics"]["int"] = 180
+        second = make_plan(data, 78, self.base, self.tree, [])
+        self.assertEqual(2, second["supplies"]["uncut-skill-gem-18"])
+        data["skills"][0]["level"] = 18
+        data["skills"][1]["level"] = 18
+        data["metrics"]["cold"] = 75
+        data["items"].append(parse_item("jewel-47055", "Rarity: Normal\nSapphire\nImplicits: 0"))
+        data["items"][0]["uncertain"] = True
+        final = make_plan(data, 78, self.base, self.tree, [])
+        self.assertFalse(final["supplies"])
+        self.assertNotIn("jewel", [b["slot"] for b in final["buys"]])
+        self.assertNotIn("ring1", [b["slot"] for b in final["buys"]])
+
+    def test_route_uses_real_edges_and_ignores_optional_sacrifice(self):
+        data = player()
+        tree = {"nodes": dict.fromkeys("1234"), "edges": [["1", "2"], ["2", "3"], ["1", "4"]],
+                "route": [{"id": "s1", "nodes": list("1234"), "targets": ["3", "4"]}]}
+        route = {"stages": [{"tree": "s1", "levels": [1, 100]}]}
+        guide = {"tree": {"notables": [{"id": "3"}, {"id": "4"}]}}
+        data["nodes"] = ["1"]
+        self.assertEqual(["4"], next_passive(data, 76, guide, route, tree)[1])
+        data["nodes"].append("4")
+        self.assertEqual(["2", "3"], next_passive(data, 76, guide, route, tree)[1])
+        data["nodes"].append("3")
+        self.assertIsNone(next_passive(data, 76, guide, route, tree))
+
+    def test_moving_a_ring_or_changing_a_rune_does_not_create_a_sale(self):
+        data = player()
+        updated = deepcopy(data)
+        ring = updated["items"][0]
+        ring.update(slot="ring2", mods=["+3% to Cold Resistance"])
+        self.assertFalse(previous_gear(data, updated, [], 500000))
+        ring["_identity"] = "different"
+        prior = previous_gear(data, updated, [], 500000)
+        self.assertEqual(1, len(prior))
+        self.assertFalse(previous_gear(None, data, prior, 500001))
+        self.assertFalse(previous_gear(None, updated, prior, 500000 + 48*3600))
+
+
+class TradeTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.path = Path(tmp.name) / "ritmo.json"
+        self.quota = Quota(self.path)
+
+    def test_ip_windows_retry_after_and_blocked_state(self):
+        limits = {"X-Rate-Limit-Rules": "Ip", "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800"}
+        for used, delay in [("1:10:0,1:60:0,2:300:0", 0), ("3:10:0,4:60:0,5:300:0", 12),
+                            ("1:10:0,9:60:0,10:300:0", 62), ("1:10:0,1:60:0,18:300:0", 302),
+                            ("1:10:600,1:60:0,1:300:0", 602)]:
+            self.assertEqual(delay, retry_delay({**limits, "x-rate-limit-ip-state": used}, 0))
+        self.assertEqual(125, retry_delay({"Retry-After": "123"}, 0))
+        stamp = format_datetime(datetime.fromtimestamp(180, timezone.utc), usegmt=True)
+        self.assertEqual(122, retry_delay({"Retry-After": stamp}, 60))
+        self.assertGreaterEqual(retry_delay({"Retry-After": "bad"}, 0), 1800)
+        self.assertGreaterEqual(retry_delay(limits, 0), 1800)
+
+    @patch("local_trade.time.time")
+    def test_persistent_rate_budget_survives_restarts(self, now):
+        for i in range(MAX_SEARCHES):
+            now.return_value = 80000 + SPACING*i
+            Quota(self.path).start()
+            with self.assertRaises(TimeoutError):
+                Quota(self.path).start()
+        now.return_value = 80000 + MAX_SEARCHES * SPACING
+        with self.assertRaises(TimeoutError):
+            Quota(self.path).start()
+        now.return_value = 80000 + CYCLE + 1
+        Quota(self.path).start()
+        Quota(self.path).update({"Retry-After": "2500"}, 429)
+        self.assertGreaterEqual(Quota(self.path).next_time(now()), now() + 2500)
+        self.path.write_text("invalid", encoding="utf-8")
+        self.assertGreaterEqual(Quota(self.path).next_time(now()), now() + CYCLE)
+
+    def test_listing_allowlist_and_no_external_target(self):
+        price = {"amount": 16, "currency": "chaos"}
+        row = {"listing": {"price": price, "fee": 231, "account": "discard", "whisper": "discard"},
+               "item": {"id": "discard", "note": "discard"}}
+        self.assertEqual([{"unit": "chaos", "price": 16, "gold": 231}],
+                         prices([None, {}, row, {"listing": {"price": {"amount": 1, "currency": "other"}}}]))
+        for url, q in [("https://invalid/", None), (API + "anything", None), (API + "fetch/test", {})]:
+            with self.assertRaises(ValueError):
+                read(url, self.quota, q)
+
+    @patch("local_trade.read")
+    def test_lookup_does_one_search_one_batch_then_discards_ids(self, send):
+        send.side_effect = [{"total": 127, "result": [str(i) for i in range(25)], "id": "unused"},
+                            {"result": [{"listing": {"price": {"amount": 1, "currency": "chaos"}}}]}]
+        stop = threading.Event()
+        with patch.object(stop, "wait", return_value=False):
+            result = lookup({"status": {"option": "securable"}}, self.quota, stop)
+        self.assertEqual(2, send.call_count)
+        self.assertEqual(SEARCH, send.call_args_list[0].args[0])
+        self.assertEqual(API + "fetch/0,1,2,3,4,5,6,7,8,9?query=unused&realm=poe2", send.call_args.args[0])
+        self.assertNotIn("unused", json.dumps(result))
+        self.assertTrue(fresh(result, time.time()))
+        self.assertFalse(fresh(result, time.time() + 2401))
+
+    @patch("local_trade.read")
+    def test_stop_before_fetch_on_rate_warning(self, send):
+        def blocked(*args):
+            self.quota.update({"Retry-After": "60"}, 200)
+            return {"total": 1, "result": ["one"], "id": "query"}
+        send.side_effect = blocked
+        with self.assertRaises(TimeoutError):
+            lookup({}, self.quota, threading.Event())
+        self.assertEqual(1, send.call_count)
+        self.assertGreater(Quota(self.path).hold, time.time())
+
+
+class PanelTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.directory = Path(tmp.name)
+        self.stop = threading.Event()
+        self.addCleanup(self.stop.set)
+        self.state = State("2026/12/11 20:00:00")
+        self.dist = ROOT / "web/public"
+        self.panel = self.new_panel()
+
+    def new_panel(self):
+        return Panel(self.directory, self.state, self.stop, self.dist)
+
+    def test_freshness_offline_recovery_and_anonymous_public_data(self):
+        self.panel.update_profile(player())
+        before = self.panel.snapshot()
+        self.assertNotIn("_identity", json.dumps(before))
+        def offline():
+            raise OSError("private URL")
+        self.panel.refresh("profile", 1800, offline, self.panel.update_profile)
+        restarted = self.new_panel()
+        after = restarted.snapshot()
+        self.assertEqual(before["profile"], after["profile"])
+        self.assertNotIn("private URL", restarted.cache_path.read_text(encoding="utf-8"))
+        self.assertFalse(restarted.usable(time.time() + MAX_AGE))
+        self.assertIsNone(restarted.next_quote(time.time() + MAX_AGE))
+        self.assertNotIn("profile", restarted.dashboard())
+        public = public_ladder({**self.panel.base["ladder"], "profile": player(), "prices": ["private"]})
+        self.assertEqual(self.panel.base["ladder"], public)
+        self.assertNotIn("profile", public_feed({**self.panel.base, "profile": player()}))
+        with self.assertRaises(ValueError):
+            public_feed({**self.panel.base, "market": {**self.panel.base["market"], "league": "other"}})
+
+    def test_unusable_cache_does_not_break_service_and_incomplete_update_is_atomic(self):
+        for bad in ["{", "null", '{"version": 1, "profile": {}}', '{"version": 1, "status": []}']:
+            self.panel.cache_path.write_text(bad, encoding="utf-8")
+            self.assertIsNone(self.new_panel().snapshot()["profile"])
+        self.panel.update_profile(player())
+        before = self.panel.snapshot()
+        damaged = player()
+        del damaged["metrics"]["fire"]
+        with self.assertRaises(KeyError):
+            self.panel.update_profile(damaged)
+        self.assertEqual(before["profile"], self.panel.snapshot()["profile"])
+        with patch("local_panel.write_json", side_effect=OSError()):
+            self.panel.persist()
+        self.assertTrue(self.panel.snapshot()["cacheError"])
+        self.panel.persist()
+        self.assertFalse(self.panel.snapshot()["cacheError"])
+
+    def test_fallback_is_retained_until_a_more_recent_export(self):
+        self.panel.import_code(code(example()))
+        self.panel.update_profile(player())
+        self.assertEqual("manual", self.panel.snapshot()["profile"]["source"])
+        self.panel.update_profile({**player(), "snapshotAt": iso(time.time() + 1)})
+        self.assertEqual("poe.ninja", self.panel.snapshot()["profile"]["source"])
+        with self.assertRaises(ValueError):
+            self.panel.update_profile({**player(), "level": 60})
+        self.assertEqual(76, self.panel.snapshot()["level"])
+
+    def test_level_invalidates_old_quotes_and_ladder(self):
+        self.panel.update_profile(player())
+        self.panel.ladder = {"level": 76}
+        first = self.panel.plan["buys"][0]["goal"]["query"]
+        self.panel.quotes[signature(first)] = {"total": 123, "observedAt": iso(time.time()), "sample": []}
+        self.assertIsNotNone(self.panel.snapshot()["plan"]["buys"][0]["goal"]["quote"])
+        self.state.level = 78
+        view = self.panel.snapshot()
+        self.assertEqual(78, view["level"])
+        self.assertIsNone(view["ladder"])
+        self.assertIsNone(view["plan"]["buys"][0]["goal"]["quote"])
+        self.assertNotIn(signature(first), self.panel.quotes)
+        self.assertEqual(78, view["plan"]["buys"][0]["goal"]["query"]["filters"]["req_filters"]["filters"]["lvl"]["max"])
+
+    def test_fair_rotation_includes_relaxed_queries_and_sales(self):
+        self.panel.update_profile(player())
+        now = time.time()
+        jobs = list(quote_queue(self.panel.plan, {}))
+        for key, query, _ in jobs:
+            next_job = self.panel.next_quote(now)
+            self.assertIsNotNone(next_job)
+            k, _ = next_job
+            self.assertNotIn(k, self.panel.quotes)
+            self.panel.quotes[k] = {"observedAt": iso(now), "total": 0, "sample": []}
+            now += 1
+        self.assertIsNone(self.panel.next_quote(now))
+        self.assertEqual(jobs[0][0], self.panel.next_quote(now + CYCLE)[0])
+
+    def test_rate_limit_keeps_last_valid_price_without_turning_it_into_zero(self):
+        self.panel.update_profile(player())
+        now = time.time()
+        for key, _, _ in quote_queue(self.panel.plan, {}):
+            self.panel.quotes[key] = {"observedAt": iso(now - CYCLE - 1), "total": 2, "sample": []}
+        with patch("local_panel.lookup", side_effect=HTTPError("", 429, "", {}, None)):
+            self.panel.update_trade()
+        self.assertEqual("HTTP 429", self.panel.snapshot()["status"]["trade"]["error"])
+        self.assertTrue(all(v["total"] == 2 for v in self.panel.quotes.values()))
+
+    def test_no_idle_requests_and_no_stuck_busy_flag_after_restart(self):
+        self.assertEqual(0, self.panel.until)
+        self.panel.status["feed"] = {"busy": True, "ok": iso(time.time())}
+        self.panel.persist()
+        restored = self.new_panel()
+        self.assertFalse(restored.status["feed"].get("busy"))
+        restored.snapshot()
+        self.assertGreater(restored.until, time.time())
+
+    def test_http_only_same_origin_no_private_path_and_reject_bad_imports(self):
+        dist = self.directory / "public"
+        dist.mkdir()
+        (dist / "index.html").write_text("<html><head></head></html>", encoding="utf-8")
+        self.panel.dist = dist
+        server = Server(("127.0.0.1", 0), make_handler(self.panel))
+        self.addCleanup(server.server_close)
+        thread = threading.Thread(target=server.serve_forever, args=(.02,), daemon=True)
+        thread.start()
+        self.addCleanup(server.shutdown)
+        host = "127.0.0.1:" + str(server.server_port)
+        private = {"X-Panel-Local": "1"}
+        post = {**private, "Origin": "http://" + host, "Content-Type": "text/plain"}
+
+        def call(path, expected, headers=None, method="GET", body=None):
+            conn = HTTPConnection(host, timeout=2)
+            try:
+                conn.request(method, path, body=body, headers=headers or {})
+                response = conn.getresponse()
+                self.assertEqual(expected, response.status)
+                self.assertIsNone(response.getheader("Access-Control-Allow-Origin"))
+                self.assertEqual("no-store", response.getheader("Cache-Control"))
+                self.assertEqual("same-origin", response.getheader("Cross-Origin-Resource-Policy"))
+                self.assertIn("frame-ancestors 'none'", response.getheader("Content-Security-Policy"))
+                return response.read()
+            finally:
+                conn.close()
+
+        self.assertIn(b"panel-local", call("/", 200))
+        for headers in [{}, {**private, "Origin": "null"}, {**private, "Origin": "https://example.invalid"},
+                        {**private, "Sec-Fetch-Site": "cross-site"}, {**private, "Host": "example.invalid"},
+                        {**private, "Sec-Fetch-Site": "same-site"}]:
+            call("/estado", 403, headers)
+        call("/estado", 403, private, "OPTIONS")
+        for path in ["/perfil.json", "/../perfil.json", "/%2e%2e/perfil.json", "/scripts/level_server.py"]:
+            call(path, 404, private)
+        call("/importar", 403, private, "POST", code(example()))
+        call("/importar", 403, {**post, "Origin": "https://example.invalid"}, "POST", code(example()))
+        call("/importar", 400, {**post, "Content-Type": "application/json"}, "POST", code(example()))
+        call("/importar", 400, post, "POST", "invalid")
+        call("/importar", 400, post, "POST", "a" * (MAX_CODE + 1))
+        self.assertIsNone(json.loads(call("/estado", 200, private))["profile"])
+        call("/importar", 204, post, "POST", code(example()))
+        self.assertEqual("manual", json.loads(call("/estado", 200, private))["profile"]["source"])
+        self.assertNotIn("profile", json.loads(call("/data/dashboard.json", 200)))
+
+
+class DetectorTests(unittest.TestCase):
+    def test_only_matching_level_and_zone_after_cutoff_even_across_rotation(self):
+        state = State("2026/12/11 20:00:00")
+        token = secrets.token_hex(4)
+        state.select(token)
+        stamp = "2026/12/12 21:37:05 10 abcd "
+        prefix = stamp + "[INFO Client 99] : "
+        level = prefix + token + " (Liche) es ahora nivel 78"
+        area = stamp + '[DEBUG Client 99] Generating level 70 area "MapTest" with seed 0'
+        for line in [level.replace(token, "other"), level.replace("12/12", "12/01"),
+                     level.replace(" : ", " : # "), prefix + "other " + level, level + " suffix"]:
+            state.feed(line)
+        self.assertIsNone(state.snapshot()["level"])
+        stop = threading.Event()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "Client.txt"
+            watcher = threading.Thread(target=follow, args=([path], state, stop, .01), daemon=True)
+            watcher.start()
+
+            def until(check):
+                for _ in range(120):
+                    if check():
+                        return
+                    stop.wait(.01)
+                self.fail("Timeout following synthetic log")
+
+            try:
+                path.write_bytes((area + "\n" + level[:-2]).encode())
+                until(lambda: state.snapshot()["area"])
+                self.assertIsNone(state.snapshot()["level"])
+                with path.open("ab") as log:
+                    log.write(b"78\r\n")
+                until(lambda: state.snapshot()["level"] == 78)
+                path.write_bytes((prefix + token.upper() + " (Lich) is now level 79\n").encode())
+                until(lambda: state.snapshot()["level"] == 79)
+                state.feed(level)
+                result = state.snapshot()
+                self.assertEqual(79, result["level"])
+                self.assertEqual("MapTest", result["area"]["code"])
+                self.assertNotIn(token, json.dumps(result))
+                self.assertEqual({"available", "at", "area", "level"}, set(result))
+            finally:
+                stop.set()
+                watcher.join(2)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+

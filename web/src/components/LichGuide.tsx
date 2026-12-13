@@ -5,15 +5,19 @@ import Today, { type PlayerPage } from "./Today";
 import StageRoute from "./StageRoute";
 import PassiveTree, { AscendancyTree, useTree } from "./PassiveTree";
 import { Bilingual, GameIcon, SectionHead, fmt } from "./ui";
+import { Equipped, EquippedGems } from "./Loadout";
 import { Hover } from "./ItemTooltip";
 
 export function CharacterPage(props: PlayerPage & { guide: Guide; route: Route }) {
   const { data, tab, hash, guide, route, state } = props;
+  const profile = state.snapshot?.profile;
   switch (tab) {
     case "combate": return <><Overview guide={guide} /><Endgame guide={guide} /></>;
-    case "arbol": return <TreeSection guide={guide} stageId={state.viewed.tree} whispers={hash === "susurros"} />;
-    case "gemas": return <Gems guide={guide} stageId={state.viewed.gems} />;
-    case "equipo": return <><Gear guide={guide} /><Defense guide={guide} /><Uniques guide={guide} /></>;
+    case "arbol": return <TreeSection actual={profile?.nodes} guide={guide} stageId={state.viewed.tree}
+      focus={hash === "susurros" ? "47759" : hash.startsWith("pasiva-") ? hash.slice(7) : undefined}
+      path={state.snapshot?.plan?.steps.find(s=>s.path)?.path}/>;
+    case "gemas": return <>{profile && <EquippedGems profile={profile} guide={guide}/>}<Gems guide={guide} stageId={state.viewed.gems} /></>;
+    case "equipo": return <>{profile && <Equipped profile={profile} plan={state.snapshot?.plan ?? null}/>}<Gear guide={guide} /><Defense guide={guide} /><Uniques guide={guide} /></>;
     case "etapa": return <StageRoute route={route} state={state} league={data.market.targetLaunchLeague} />;
     case "faq": return <>
       <div className="panel panel-body">
@@ -128,16 +132,16 @@ function Defense({ guide }: { guide: Guide }) {
   );
 }
 
-function TreeSection({ guide, stageId, whispers }: { guide: Guide; stageId: string; whispers: boolean }) {
+function TreeSection({ guide, stageId, focus, path, actual }: { guide: Guide; stageId: string; focus?: string; path?: string[]; actual?: string[] }) {
   const { tree, img, error } = useTree();
   const t = guide.tree;
   return (
     <>
       <section className="section" id="arbol">
         <SectionHead kicker="Árbol de pasivas 1.0" title="Tu ruta por etapas">
-          Ruta orientativa sobre el árbol oficial de GGG. El detector no lee tus pasivas. Arrastra para moverte y usa la rueda para acercar.
+          {actual ? "Tu foto y la ruta de la guía sobre el árbol oficial de GGG." : "Ruta orientativa sobre el árbol oficial de GGG."} Arrastra para moverte y usa la rueda para acercar.
         </SectionHead>
-        {tree ? <PassiveTree whispers={whispers} guide={guide} tree={tree} img={img} stageId={stageId} /> : <div className="panel loading">{error ? `No se pudo cargar el árbol (${error}).` : "Cargando el árbol 1.0…"}</div>}
+        {tree ? <PassiveTree actual={actual} focus={focus} path={path} guide={guide} tree={tree} img={img} stageId={stageId} /> : <div className="panel loading">{error ? `No se pudo cargar el árbol (${error}).` : "Cargando el árbol 1.0…"}</div>}
         <div className="grid g3" style={{ marginTop: 16 }}>
           <div className="panel panel-body">
             <p className="kicker" style={{ marginBottom: 10 }}>Cómo se reparte</p>
@@ -173,7 +177,7 @@ function TreeSection({ guide, stageId, whispers }: { guide: Guide; stageId: stri
         <SectionHead kicker="Ascendencia" title="Liche (Lich)">
           <Bilingual text={guide.ascendancy.why} />
         </SectionHead>
-        {tree ? <AscendancyTree guide={guide} tree={tree} img={img} /> : <div className="panel loading">Cargando la ascendencia…</div>}
+        {tree ? <AscendancyTree actual={actual} guide={guide} tree={tree} img={img} /> : <div className="panel loading">Cargando la ascendencia…</div>}
         <div className="notice" style={{ marginTop: 16 }}>
           <strong>Alternativa: {guide.ascendancy.alternative.nameEs}.</strong> {guide.ascendancy.alternative.nodes}. <Bilingual text={guide.ascendancy.alternative.why} />
         </div>

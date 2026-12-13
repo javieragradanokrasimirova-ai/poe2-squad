@@ -75,24 +75,12 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual("count", buys["jewel"]["query"]["stats"][1]["type"])
         ladder = read_json(ROOT / "reports" / "liche-liga.json")
         self.assertEqual(TARGET_LEAGUE, ladder["league"])
-        self.assertTrue(all(isinstance(n, (int, float)) for n in ladder["profile"].values()))
-        self.assertEqual(1, sum(g["min"] <= ladder["profile"]["level"] <= g["max"] for g in ladder["groups"]))
+        self.assertEqual({"league", "observedAt", "source", "groups"}, set(ladder))
+        self.assertTrue(ladder["groups"])
         for group in ladder["groups"]:
             for key in ("es", "ehp", "dps"):
-                self.assertLessEqual(group[key]["below"], group["count"])
+                self.assertEqual({"median"}, set(group[key]))
                 self.assertGreater(group[key]["median"], 0)
-        for slot, sample_prices in ladder["prices"].items():
-            self.assertIn(slot, buys)
-            self.assertIsNotNone(datetime.fromisoformat(sample_prices["observedAt"]).tzinfo)
-            for preset in ("query", "wide"):
-                if preset not in sample_prices:
-                    continue
-                self.assertEqual(len(sample_prices[preset]), 3)
-                for listing in sample_prices[preset]:
-                    if listing is not None:
-                        self.assertEqual(set(listing), {"price", "gold"})
-                        self.assertGreater(listing["price"], 0)
-                        self.assertGreaterEqual(listing["gold"], 0)
 
 
 if __name__ == "__main__":

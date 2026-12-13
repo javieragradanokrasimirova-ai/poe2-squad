@@ -55,6 +55,16 @@ def optional_report(filename):
     return read_json(path) if path.is_file() else None
 
 
+def public_ladder(report):
+    """Keep the historical reference anonymous even if a legacy report returns."""
+    return {
+        **{k: report[k] for k in ("league", "observedAt", "source")},
+        "groups": [{**{k: g[k] for k in ("min", "max", "count")},
+                    **{k: {"median": g[k]["median"]} for k in ("es", "ehp", "dps")}}
+                   for g in report["groups"]],
+    }
+
+
 def active_alerts(feed, now):
     alerts = []
     for alert in (feed or {}).get("alerts", []):
@@ -105,7 +115,7 @@ def main():
             "history": history,
         },
         "watch": watch,
-        "ladder": optional_report("liche-liga.json"),
+        "ladder": public_ladder(optional_report("liche-liga.json")),
         "searches": {
             "league": searches.get("league"),
             "items": [row for row in searches.get("searches", []) if row.get("pillar") in LICH_PILLARS],
