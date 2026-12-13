@@ -1,16 +1,16 @@
 # Radar comunitario de lanzamiento · Squad 1
 
-## Pulso actual (13 dic 14:00 UTC)
+## Pulso actual (13 dic 17:00 UTC)
 
-Corte 13 dic 2026 14:00 UTC (instantánea de mercado 12:00 UTC, 24 lecturas horarias sin huecos). 1 Orbe divino (Divine Orb) = 98,12 Orbes exaltados (Exalted Orb) (+68,9 % en 24 h) y 21,21 Orbes de caos (Chaos Orb) (4,63 exaltados por caos). El Orbe exaltado (Exalted Orb) pierde un 40,8 % frente al divino en 24 h. En consumibles del Liche: las tres runas mayores de resistencia caen ~45 % en divinos y suben Augurio de ecos abisales (Omen of Abyssal Echoes) y Augurio de la luz (Omen of Light). Sin arbitraje validado al faltar comisiones reales en Oro (Gold). Comunidad (últimas 48 h): sin parches ni Liches destacados nuevos [S36,S37,S38].
+Corte 13 dic 2026 17:00 UTC (instantánea de mercado 15:00 UTC, 24 lecturas horarias sin huecos). 1 Orbe divino (Divine Orb) = 112,89 Orbes exaltados (Exalted Orb) (+79,6 % en 24 h) y 21,20 Orbes de caos (Chaos Orb) (5,32 exaltados por caos). El Orbe exaltado (Exalted Orb) cae un 44,3 % frente al divino en 24 h. En consumibles y mejoras del Liche: bajan las tres runas mayores de resistencia (~51–52 % en divinos), Orbe de joyero superior (Greater Jeweller's Orb, -26,1 %) y Gema de habilidad sin tallar (nivel 18) (Uncut Skill Gem (Level 18), -70,9 %); suben Augurio de ecos abisales (Omen of Abyssal Echoes), Augurio de la luz (Omen of Light), Runa de sabiduría de Assandra, la bruja herbolaria (Hedgewitch Assandra's Rune of Wisdom), Gema nivel 19 y catalizadores de Fisura (Breach). Sin arbitraje validado al faltar comisiones reales en Oro (Gold). Comunidad (últimas 48 h): sin parches ni Liches destacados nuevos [S40,S41,S42].
 
 ## Tres señales confirmadas (24 h, >=5.000 ex, 3 últimas lecturas)
 
-- **Confirmada:** Orbe divino (Divine Orb) a 98,12 Orbes exaltados (Exalted Orb) (+68,9 % en 24 h; Orbe exaltado cae -40,8 % en divinos; Orbe de caos / Chaos Orb estable a 21,21 por divino, 4,63 ex). Pasar Orbes exaltados sobrantes a Orbe de caos (Chaos Orb) o Orbe divino (Divine Orb). [S36]
-- **Confirmada:** Runas mayores de resistencia caen ~45 % en divinos: Runa de tormenta mayor (Greater Storm Rune) 2,96 ex (-44,8 %, vol. 8.167 ex), Runa glacial mayor (Greater Glacial Rune) 2,59 ex (-44,9 %, vol. 6.258 ex) y Runa del desierto mayor (Greater Desert Rune) 2,30 ex (-44,9 %, vol. 5.520 ex). Comprar ahora las que falten para cerrar el 75 % elemental en mapas. [S36]
-- **Confirmada:** Augurio de ecos abisales (Omen of Abyssal Echoes) +78,0 % en divinos (1,58 div / 155,02 ex, vol. 73.862 ex) y Augurio de la luz (Omen of Light) +41,5 % en divinos (3,22 div / 315,94 ex, vol. 45.085 ex). Vender los drops de Ritual cotizando en Orbe divino (Divine Orb). [S36]
+- **Confirmada:** Orbe divino (Divine Orb) a 112,89 Orbes exaltados (Exalted Orb) (+79,6 % en 24 h; Orbe exaltado cae -44,3 % en divinos; Orbe de caos / Chaos Orb a 21,20 por divino, 5,32 ex). Pasar Orbes exaltados sobrantes a Orbe de caos (Chaos Orb) o Orbe divino (Divine Orb). [S40]
+- **Confirmada:** Rebajas en divinos en 24 h (24 lecturas, vol. >5.000 ex): Runa de tormenta mayor (Greater Storm Rune) 3,13 ex (-51,0 %), Runa glacial mayor (Greater Glacial Rune) 2,57 ex (-52,4 %), Runa desértica mayor (Greater Desert Rune) 2,30 ex (-51,2 %), Orbe de joyero superior (Greater Jeweller's Orb) 9,98 ex (-26,1 %, vol. 85.490 ex) y Gema de habilidad sin tallar (nivel 18) (Uncut Skill Gem (Level 18)) 1,84 ex (-70,9 %, vol. 5.293 ex). Comprar ahora las que falten para mapas. [S40]
+- **Confirmada:** Al alza en divinos: Augurio de ecos abisales (Omen of Abyssal Echoes) +52,3 % (1,63 div / 184,01 ex, vol. 110.743 ex), Augurio de la luz (Omen of Light) +33,3 % (3,32 div / 374,79 ex, vol. 72.835 ex), Runa de sabiduría de Assandra, la bruja herbolaria (Hedgewitch Assandra's Rune of Wisdom) +36,8 % (19,34 ex, vol. 8.067 ex), Gema de habilidad sin tallar (nivel 19) (Uncut Skill Gem (Level 19)) +36,7 % (14,61 ex, vol. 17.057 ex) y catalizadores (Catalizador de saqueador / Reaver Catalyst +91,9 % a 16,59 ex, Esh +83,4 %, Xoph +82,8 %). Vender drops cotizando en Orbe divino (Divine Orb) o Orbe de caos (Chaos Orb). [S40]
 
-Fuentes actuales: S36 `data/market_latest.json` (+ historial 24 h en git); S37 `data/opportunities.json`; S38 `data/community_latest.json`.
+Fuentes actuales: S40 `data/market_latest.json` (+ historial 24 h en git); S41 `data/opportunities.json`; S42 `data/community_latest.json`.
 
 ## Archivo histórico de investigación (11 dic; no cotizaciones actuales)
 
