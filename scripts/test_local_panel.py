@@ -288,6 +288,35 @@ class PlanTests(unittest.TestCase):
         self.assertNotIn("byCurrency", view["buys"][1]["wide"])
         self.assertNotIn("byCurrency", plan["buys"][0]["goal"])
 
+    def test_low_life_map_path_and_curse_level_are_conditional(self):
+        d = self.mapping_player()
+        d["nodes"] += ["2999", "62230", "8616", "37876", "25729", "55149", "47759"]
+        chains = {"name": "Temporal Chains", "level": 12}
+        d["skills"].append({"name": "Blasphemy", "level": 17, "supports": [chains]})
+        plan = make_plan(d, 81, self.base, self.tree, [])
+        self.assertEqual("temporal-chains", plan["steps"][0]["icon"])
+        self.assertEqual("#ascendencia", plan["steps"][1]["link"])
+        speed = next(s for s in plan["steps"] if s.get("path"))
+        self.assertEqual(["33093"], speed["path"])
+        self.assertIn("Caos puro", speed["note"])
+        self.assertEqual([], speed["refund"])
+        self.assertNotIn("liquid-paranoia", plan["supplies"])
+        d["nodes"] += ["33093", "39241", "58932"]
+        chains["level"] = 18
+        after = make_plan(d, 81, self.base, self.tree, [])
+        self.assertFalse(any(s["icon"] == "temporal-chains" or s["link"] == "#ascendencia" for s in after["steps"]))
+        self.assertEqual(["36746", "40691", "25893", "51169"], after["steps"][0]["path"])
+
+    def test_full_life_and_single_curse_skip_conditional_branches(self):
+        d = self.mapping_player()
+        d["nodes"] = [node for stage in self.tree["route"] for node in stage["nodes"]
+                      if node not in ("2999", "47759", "4931")]
+        d["metrics"]["chaos"] = 75
+        self.assertIsNone(next_passive(d, 95, self.base["guide"], self.base["route"], self.tree))
+        d["skills"].append({"name": "Blasphemy", "supports": [{"name": "Temporal Chains"}]})
+        d["skills"].append({"name": "Despair", "supports": []})
+        self.assertEqual(["47759"], next_passive(d, 95, self.base["guide"], self.base["route"], self.tree)[1])
+
     def test_only_refund_a_spare_terminal_branch_with_enough_intelligence(self):
         tree = {"nodes": {n: [0, 0, 6] for n in "1234567"}, "kinds": {"attribute": 6},
                 "edges": [["1","2"], ["2","3"], ["3","4"], ["4","5"], ["5","6"], ["3","7"]]}

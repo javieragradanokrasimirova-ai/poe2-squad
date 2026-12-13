@@ -42,6 +42,9 @@ EXTRA = ["Withered Wand", "Magus Tiara", "Havoc Raiment", "Sapphire", "Lapis Amu
          "Hedgewitch Assandra's Rune of Wisdom", "Hastening Barrier", "Doedre's Tenure", "Rapid Casting II",
          "Chain III", "Greater Jeweller's Orb", "Liquid Paranoia", "Diluted Liquid Greed", "Growing Peril",
          "Roil", "Ether Flow", "Zenith II", "Efficiency II", "Pure Chaos", "Fenumus' Rune of Draining",
+         "Betrayal of Aldur", "Pain Attunement", "Spiral into Mania", "Essence Infusion", "Chaos Attunement",
+         "Eldritch Will", "Crypt Acolyte", "Arcane Intensity", "Coward's Legacy",
+         "Convalescence", "Sigil of Power",
          "Greater Desert Rune", "Greater Storm Rune",
          "Gemcutter's Prism", "Topaz Ring", "Uncut Skill Gem", "Uncut Support Gem", "Utility Belt"]
 

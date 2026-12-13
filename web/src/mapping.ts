@@ -97,9 +97,10 @@ export function materials(route: Route, level: number, profile?: Character | nul
     why: "En un arma compatible sustituye una sola Runa de hierro (Iron Rune) normal o usa un hueco libre. +1 a todos los hechizos. Límite de una. Revisa el resultado y el maná antes de confirmar.",
     cap: .25, items: [[wisdom, 1]],
   });
-  if (wants("liquid-paranoia")) result.push({
+  if (profile && plan && wants("liquid-paranoia") && !profile.nodes.some(n => n === "2999" || n === "55048")
+      && !profile.items.some(i => i.unique === "Coward's Legacy")) result.push({
     title: "Barrera aceleradora (Hastening Barrier)",
-    why: "Si vas a conservar el amuleto sin ungir, usa Paranoia, Codicia diluida y Paranoia, en ese orden. Comprueba la vista previa. Suma un 5 % de velocidad y otro 10 % con la vida llena.",
+    why: "Solo si conservas el amuleto y sueles tener la vida llena. Usa Paranoia, Codicia diluida y Paranoia, en ese orden. Con vida baja (Low Life) solo aporta un 5 % de velocidad y pierdes el 10 % adicional.",
     cap: .42, items: [["liquid-paranoia", 2], ["diluted-liquid-greed", 1]], optional: true,
   });
   if (wants("greater-iron-rune")) result.push({

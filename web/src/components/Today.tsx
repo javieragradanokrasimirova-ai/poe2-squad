@@ -75,6 +75,7 @@ function Reference({ state, guide }: TodayProps) {
       <h3>{state.viewed.label}</h3>
       <p><Bilingual text={state.viewed.goal}/></p>
       <ul className="list">{state.viewed.steps.map(step => <li key={step}><Bilingual text={step}/></li>)}</ul>
+      {state.viewed.area === "Map" && <a className="link" href="#ascendencia">Cuarta prueba con vida baja (Low Life) <ArrowRight size={14}/></a>}
       {state.viewed.area === "Map" && state.level >= 72 && <a className="btn primary" href="?vista=comercio#comprar">Ver compras para T12 <ArrowRight size={14}/></a>}
       <a className="link" href="#etapa">Ver las etapas de la guía <ArrowRight size={15}/></a>
       <p className="muted small"><Bilingual text={guide.summary}/></p>
@@ -102,7 +103,10 @@ function PlanView({ state, data }: TodayProps) {
     <div className="plate-head"><h2><ClipboardList/>Próximos pasos</h2>
       <span className="muted small">{tasks.length} por revisar</span>
     </div>
-    {plan.mapping && <div className="subtext"><a className="link" href="?vista=comercio#comprar">Compras para T12 · orden, límites y búsquedas <ArrowRight size={14}/></a></div>}
+    {plan.mapping && <div className="subtext task-links">
+      <a className="link" href="#ascendencia">Cuarta prueba con vida baja (Low Life) <ArrowRight size={14}/></a>
+      <a className="link" href="?vista=comercio#comprar">Compras para T12 · orden, límites y búsquedas <ArrowRight size={14}/></a>
+    </div>}
     {!actionable && <p className="subtext warn">Último plan guardado. Confirma la ficha antes de comprar.</p>}
     {state.level > profile.level && <p className="subtext warn">Subiste de nivel. El equipo de la foto aún es de nivel {profile.level}.</p>}
     {!tasks.length && <div className="all-done"><Check/>Sin mejoras pendientes que podamos confirmar con esta foto.</div>}

@@ -777,3 +777,28 @@ body:has(.editor[open]) { overflow: hidden; }
 .tree-next { margin-top: 12px; display: grid; gap: 4px; }
 .tree-next .link { text-align: left; font-size: .82rem; padding: 2px 0; }
 .tree-next .link[aria-pressed=true] { color: var(--gold-bright); text-decoration: underline; }
+.map-route { margin: 14px 0; display: grid; gap: 10px; }
+.map-route details { border: 1px solid var(--line); background: var(--panel); padding: 12px var(--pad); }
+.map-route summary { cursor: pointer; color: var(--gold-bright); font-weight: 600; }
+.map-route details > :not(summary) { margin-top: 12px; }
+.fourth-choice { margin-bottom: 10px; }
+.fourth-choice .tab { flex: 1 1 17rem; text-align: left; font-size: 1rem; padding: 12px var(--pad); }
+.fourth-choice .tab small { color: var(--muted); font-size: .88rem; }
+.fourth-detail { display: grid; gap: 18px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); margin-bottom: 14px; }
+.fourth-detail > div { display: grid; align-content: start; gap: 8px; }
+.fourth-detail > div + div { border-left: 1px solid var(--line); padding-left: 18px; }
+.fourth-detail strong { color: var(--title); }
+.fourth-detail input { display: block; width: 10rem; max-width: 100%; margin-top: 6px; padding: 7px 10px; background: var(--panel); color: var(--es); border: 1px solid var(--bronze); }
+.fourth-detail input::placeholder { color: var(--muted); }
+.fourth-sample { display: grid; grid-template-columns: 7rem minmax(6rem, 1fr) minmax(0, 2fr); align-items: center; gap: 14px; }
+.fourth-sample > div { display: flex; height: 9px; overflow: hidden; border-radius: 2px; }
+.fourth-sample i { background: var(--gold); }
+.fourth-sample i:nth-child(2) { background: var(--es); }
+.fourth-sample i:nth-child(3) { background: var(--muted); }
+.fourth-sample p { font-size: .94rem; }
+.fourth-sample p span:first-child { color: var(--gold); }
+.fourth-sample p span:nth-child(2) { color: var(--es); }
+@media (max-width: 760px) {
+  .fourth-detail, .fourth-sample { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .fourth-detail > div + div { border: 0; border-top: 1px solid var(--line); padding: 12px 0 0; }
+}

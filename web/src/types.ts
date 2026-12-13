@@ -42,6 +42,7 @@ export type Alert = {
 
 export type Support = { es: string; en: string; icon: string | null };
 export type GemSetup = { skillEs: string; skillEn: string; icon: string | null; supports: Support[]; note: string };
+type AscendancyStep = { nodeId: string; points: string; nameEs: string; nameEn: string; when: string; effect: string; why: string };
 
 export type Guide = {
   generatedAt: string;
@@ -62,11 +63,14 @@ export type Guide = {
   defense: { choice: string; why: string; rules: string[]; rejected: { name: string; why: string }[] };
   ascendancy: {
     why: string;
-    steps: { nodeId: string; points: string; nameEs: string; nameEn: string; when: string; effect: string; why: string }[];
-    alternative: { nameEs: string; nodes: string; why: string };
+    steps: AscendancyStep[];
+    alternative: AscendancyStep;
+    checks: { maps: string; boss: string; test: string };
+    sample: { groups: { label: string; maps: number; boss: number; other: number }[]; note: string; lowLife: string };
   };
   tree: {
     summary: string;
+    mapSteps: { id: string; text: string }[];
     attributes: string;
     anoint: { nameEs: string; nameEn: string; effect: string; recipe: string; when: string };
     avoid: { nameEs: string; nameEn: string; why: string }[];
@@ -196,5 +200,6 @@ export type TreeData = {
     nodes: Record<string, TreeNode>;
     edges: TreeEdge[];
     route: { id: string; label: string; nodes: string[] }[];
+    boss: string[];
   };
 };

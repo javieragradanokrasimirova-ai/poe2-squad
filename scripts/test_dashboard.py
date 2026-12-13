@@ -93,14 +93,29 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual("s4", actual["33093"])
         self.assertEqual("s4", actual["47055"])
         self.assertNotIn("11838", actual)
-        self.assertEqual([28, 52, 74, 99, 118], [s["points"] for s in tree["route"]])
+        self.assertEqual([28, 52, 74, 100, 118], [s["points"] for s in tree["route"]])
+        self.assertEqual("s4", actual["62230"])
+        self.assertEqual("s4", actual["51169"])
+        self.assertEqual("s5", actual["2999"])
+        self.assertEqual("s5", actual["4931"])
+        self.assertFalse({"52191", "42077", "55048"} & actual.keys())
+        self.assertTrue(all(step["id"] in actual for step in guide["tree"]["mapSteps"]))
         asc = tree["ascendancy"]
         self.assertEqual([s["nodes"][-1] for s in asc["route"]],
                          [s["nodeId"] for s in guide["ascendancy"]["steps"]])
-        for network, start in ((tree, tree["start"]), (asc, "23710")):
+        self.assertEqual(["62797", "23352"], asc["route"][-1]["nodes"])
+        self.assertEqual(["39241", "58932"], asc["boss"])
+        self.assertEqual(asc["boss"][-1], guide["ascendancy"]["alternative"]["nodeId"])
+        boss = {**asc, "route": [*asc["route"][:3], {"nodes": asc["boss"]}]}
+        for network, start in ((tree, tree["start"]), (asc, "23710"), (boss, "23710")):
             nodes = {start}
             for stage in network["route"]:
-                nodes.update(stage["nodes"])
+                for node in stage["nodes"]:
+                    self.assertNotIn(node, nodes)
+                    self.assertTrue(any((a == node and b in nodes) or (b == node and a in nodes)
+                                        for a, b, *_ in network["edges"]), node)
+                    nodes.add(node)
+                self.assertEqual(stage.get("points", len(nodes)-1), len(nodes)-1)
                 reached = {start}
                 while True:
                     old = len(reached)
@@ -110,6 +125,9 @@ class DashboardTests(unittest.TestCase):
                     if len(reached) == old:
                         break
                 self.assertEqual(nodes, reached)
+            if network is not tree:
+                self.assertEqual(8, len(nodes) - 1)
+                self.assertEqual(1, len({"58932", "23352"} & nodes))
 
     def test_mapping_equipment_and_gem_icons(self):
         route = build_stages(None)
@@ -122,6 +140,7 @@ class DashboardTests(unittest.TestCase):
         gear = read_json(ROOT / "reports" / "starter-1.0-verdict.json")
         setups = gear["gems"]["stages"][-1]["setups"]
         for setup in setups:
+            self.assertTrue((ROOT / "web/public/icons" / (setup["icon"] + ".webp")).is_file(), setup["skillEn"])
             for support in setup["supports"]:
                 self.assertTrue((ROOT / "web/public/icons" / (support["icon"] + ".webp")).is_file(), support["en"])
 

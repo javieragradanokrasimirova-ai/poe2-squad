@@ -31,7 +31,7 @@ export function TooltipProvider({ children }: { children: ReactNode }) {
   const timer = useRef<number | null>(null);
 
   useEffect(() => {
-    fetch("./data/tooltips.json")
+    fetch("./data/tooltips.json", { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : {}))
       .then((data: Record<string, TooltipCard>) => setCards(data && typeof data === "object" ? data : {}))
       .catch(() => setCards({}));

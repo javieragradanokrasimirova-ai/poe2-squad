@@ -31,16 +31,27 @@ ASCENDANCY = "Witch3"  # Lich
 # Route stages: notable targets in priority order. Numeric strings are node ids.
 STAGES = (
     ("s1", "Actos 1–2", "Nivel 1–29",
-     ("Raw Destruction", "Spiral into Insanity", "Spiral into Mania", "Lingering Horror")),
+     ("Raw Destruction", "Spiral into Insanity", "Entropy", "Lingering Horror", "Practiced Signs")),
     ("s2", "Actos 3–4", "Nivel 30–49",
      ("Pure Energy", "Potent Incantation", "Heavy Buffer", "Void", "Melding", "Dampening Shield")),
     ("s3", "Actos 5–6", "Nivel 50–64",
      ("Insightfulness", "Dark Entries", "Wither Away")),
     ("s4", "Mapas · limpieza", "Nivel 65–79",
-     ("Enhanced Barrier", "Effervescent", "47055", "Eldritch Will", "Dependable Ward", "Essence Infusion")),
-    ("s5", "Mapas · ajustes", "Nivel 80–95+",
-     ("Crypt Acolyte", "Arcane Intensity", "Event Horizon")),
+     ("Enhanced Barrier", "Effervescent", "47055", "Illuminated Crown", "Patient Barrier",
+      "Soul Bloom", "Zone of Control", "Whispers of Doom")),
+    ("s5", "Mapas · vida baja", "Nivel 80–95+",
+     ("Final Barrage", "Turn the Clock Forward", "Dependable Ward", "Efficient Casting")),
 )
+# Keep useful stat paths when two connectors tie or a bare attribute would
+# shortcut the spell/chaos nodes. These waypoints are not extra notables.
+VIA = {
+    "Raw Destruction": "18407",   # attribute start
+    "Entropy": "22314",           # Witch spell damage override
+    "Lingering Horror": "60230",  # continue through the damage arc
+    "Heavy Buffer": "7424",       # ES next to Illuminated Crown
+    "Dampening Shield": "517",    # threshold from the central path
+    "Patient Barrier": "50816",   # Intelligence from the Dark Entries fork
+}
 # Ascendancy order (8 points): node ids in allocation order.
 ASCENDANCY_ROUTE = (
     ("a1", "Prueba 1 · Acto 2", ("33141", "33570")),          # Life → Soulless Form
@@ -48,6 +59,7 @@ ASCENDANCY_ROUTE = (
     ("a3", "Prueba 3 · Inicio de mapas", ("58751", "17788")), # ES → Crystalline Phylactery
     ("a4", "Prueba 4 · Mapas", ("62797", "23352")),           # Curse Area → Rupture the Soul
 )
+ASCENDANCY_BOSS = ("39241", "58932")  # replaces a4 only, never a fifth trial
 
 KIND = {"small": 0, "notable": 1, "keystone": 2, "jewel": 3, "mastery": 4, "start": 5, "attribute": 6, "ascStart": 7}
 TAG = re.compile(r"\[([^|\]]*\|)?([^\]]*)\]")
@@ -146,7 +158,7 @@ class Planner:
 
 
 def build_route(planner, iterations):
-    targets = [t for stage in STAGES for t in stage[3]]
+    targets = [node for stage in STAGES for t in stage[3] for node in (VIA.get(t), t) if node]
     rng = random.Random(7)
     best = None
     for index in range(iterations):
@@ -254,6 +266,7 @@ def main():
             "nodes": asc_nodes,
             "edges": edges_for(set(asc_nodes)),
             "route": [{"id": i, "label": label, "nodes": list(route)} for i, label, route in ASCENDANCY_ROUTE],
+            "boss": list(ASCENDANCY_BOSS),
         },
     }
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)

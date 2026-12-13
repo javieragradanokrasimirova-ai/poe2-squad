@@ -94,6 +94,16 @@ test("the shopping list distinguishes future gems, optional sockets and already 
   assert.equal(bestVariant(mapped), mapped.goal);
 });
 
+test("the Low Life route skips the full-life anoint even with an older panel plan", () => {
+  const plan = { supplies: { "liquid-paranoia": 2, "diluted-liquid-greed": 1 } };
+  const profile = { items: [], nodes: [], metrics: { int: 160 }, skills: [] };
+  const offered = (c, p) => materials(dashboard.route, 85, c, p).some(s => s.title.includes("Hastening Barrier"));
+  assert.equal(offered(undefined, undefined), false);
+  assert.equal(offered(profile, plan), true);
+  assert.equal(offered({ ...profile, nodes: ["2999"] }, plan), false);
+  assert.equal(offered({ ...profile, items: [{ unique: "Coward's Legacy" }] }, plan), false);
+});
+
 test("the three independent links preserve item, availability and roll constraints", () => {
   for (const buy of dashboard.route.mapBuys) {
     for (const wide of [false, true]) {

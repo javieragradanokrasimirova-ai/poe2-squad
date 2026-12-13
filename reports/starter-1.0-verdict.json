@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T15:21:00+01:00",
+  "generatedAt": "2026-12-13T23:44:28+01:00",
   "patch": "1.0.0",
   "reviewedOn": "2026-12-13",
   "league": "Conquistadores de Wraeclast (Conquerors of Wraeclast) · Estándar con comercio",
@@ -9,11 +9,11 @@
     "nameEn": "Essence Drain / Contagion Lich",
     "classEs": "Bruja (Witch)",
     "ascendancyEs": "Liche (Lich)",
-    "tagline": "Daño de caos degenerativo que se propaga solo por la pantalla, con escudo de energía y Vida eterna como defensa.",
+    "tagline": "Mapas con vida baja (Low Life), escudo de energía (Energy Shield) y dos maldiciones. Cuatro habilidades de combate.",
     "difficulty": "Fácil de jugar · exige cuidar el escudo y la resistencia al caos",
     "budget": "Báculo (Staff) y niveles de gema · compara antes de cambiar las dos manos"
   },
-  "summary": "En mapas T12, empieza por un enemigo débil en medio del grupo. Lánzale Contagio (Contagion) y Drenar esencia (Essence Drain) y sigue andando. Su muerte propaga el daño. Guarda la Efigie oscura (Dark Effigy) para un raro que sobreviva o para el jefe.",
+  "summary": "En mapas T12+ con vida baja (Low Life), elige Rotura del alma (Rupture the Soul) y comprueba que los grupos mueren malditos. Conserva Aluvión final (Final Barrage). La recarga protege el escudo después de recibir daño, elijas la cuarta ascendencia que elijas.",
   "strengths": [
     "Limpia en cadena desde el acto 1 con dos botones y sigue al día en mapas gracias a la propagación de Contagio (Contagion).",
     "En 1.0 Drenar esencia (Essence Drain) escala mejor a niveles altos de gema: 454,8 de daño por segundo a nivel 20 y 2.368,1 a nivel 30.",
@@ -24,7 +24,7 @@
   "weaknesses": [
     "El daño estimado de poe.ninja sirve para comparar personajes. Mide los tiempos contra el mismo jefe para saber cuánto aporta la Efigie oscura (Dark Effigy).",
     "El daño de caos recibido elimina el doble de escudo: sin resistencia al caos el escudo se rompe rápido.",
-    "Con Vida eterna (Eternal Life), la vida tampoco se cura mientras quede escudo: si te bajan la vida, sigue baja hasta que el escudo vuelva a romperse.",
+    "Con Vida eterna (Eternal Life), la vida queda fija mientras tengas escudo. Con vida baja (Low Life) queda muy poco margen al romperse y los hechizos cuestan más con Filacteria cristalina (Crystalline Phylactery).",
     "Los mapas que fallan al morir castigan más que a otras configuraciones mientras el escudo sea pequeño."
   ],
   "hotbar": [
@@ -40,7 +40,7 @@
       "key": "Clic der.",
       "skillEs": "Drenar esencia",
       "skillEn": "Essence Drain",
-      "role": "Daño principal · cada lanzamiento",
+      "role": "Daño al primer blanco",
       "icon": "essence-drain",
       "active": true
     },
@@ -79,39 +79,39 @@
   ],
   "persistent": [
     {
-      "skillEs": "Blasfemia + Desesperación",
-      "skillEn": "Blasphemy + Despair",
-      "icon": "despair",
-      "note": "Una maldición automática. Si prefieres Cadenas temporales (Temporal Chains) en el aura, reserva Desesperación (Despair) para el jefe y usa ambas solo con límite de dos maldiciones."
+      "skillEs": "Blasfemia + Cadenas temporales",
+      "skillEn": "Blasphemy + Temporal Chains",
+      "icon": "temporal-chains",
+      "note": "En mapas, ralentiza y maldice a tu alrededor. Reserva 60 de Espíritu (Spirit) antes de ajustes. Si usas una sola maldición, puedes dejar Desesperación (Despair) en el aura y jugar con tres teclas."
     },
     {
       "skillEs": "Presencia marchitante",
       "skillEn": "Withering Presence",
       "icon": "withering-presence",
-      "note": "Reserva 30 de Espíritu (Spirit) antes de modificadores. Comprueba en el juego el total con tu aura y sus asistencias."
+      "note": "Reserva 30 de Espíritu (Spirit) y Claridad I (Clarity I) añade 10. Con el aura anterior son 100 antes de otros ajustes. Comprueba en ambos conjuntos que siguen activas."
     }
   ],
   "rotation": {
     "mapping": [
-      "Busca un blanco fácil en el centro. Abre con Contagio (Contagion) y apunta Drenar esencia (Essence Drain) a ese mismo enemigo. Si eliges al raro, retrasas la primera muerte.",
-      "Mantén Descarga (Unleash) y Área magnificada II (Magnified Area II) en Contagio. Encadenamiento III (Chain III) en Drenar esencia ayuda a alcanzar más blancos.",
-      "Muévete en cuanto salgan los dos hechizos. Si el primer enemigo muere y quedan grupos aislados, vuelve a sembrar allí. Si tarda en morir, prioriza niveles de Drenar esencia."
+      "Mira el icono de Cadenas temporales (Temporal Chains) en varios enemigos. Si faltan marcas, comprueba el nivel efectivo de la maldición, el Espíritu (Spirit) y el alcance de Blasfemia (Blasphemy).",
+      "Abre con Contagio (Contagion) y Drenar esencia (Essence Drain) sobre el mismo enemigo débil. Muévete en cuanto salgan. La primera baja propaga el daño y, si muere maldito, puede hacer explotar al enemigo.",
+      "Si el grupo queda fuera del aura, vuelve a aplicar los hechizos donde haga falta. No te acerques a un golpe para forzar una explosión. Si tarda la primera baja, sube Drenar esencia (Essence Drain)."
     ],
     "bossing": [
-      "Con una sola maldición, usa Desesperación (Despair) en Blasfemia (Blasphemy). Si ya usas Cadenas temporales (Temporal Chains) en el aura y tienes Susurros de condenación (Whispers of Doom), lanza Desesperación a mano con antelación. El notable dobla la demora.",
-      "Aplica Contagio (Contagion) y Drenar esencia (Essence Drain). Pon Efigie oscura (Dark Effigy) junto al objetivo afectado. Con Sobreabundancia II (Overabundance II) puedes poner dos desde la misma tecla.",
-      "Esquiva mientras actúa el daño. Repón las efigies cuando haga falta y renueva las dos marcas antes de que caduquen.",
-      "Solo para un jefe aislado puedes sustituir Encadenamiento III (Chain III) por Enloquecer (Derange). Si baja demasiado el escudo, vuelve al montaje de mapas."
+      "Con Susurros de condenación (Whispers of Doom) y dos maldiciones, lanza Desesperación (Despair) a mano al empezar. La demora base de 1,5 s pasa a 3 s sin otros ajustes. Mantén Cadenas temporales (Temporal Chains) en el aura.",
+      "Aplica Contagio (Contagion) y Drenar esencia (Essence Drain). Coloca Efigie oscura (Dark Effigy) cerca. Sobreabundancia II (Overabundance II) permite dos efigies con la misma tecla.",
+      "Esquiva mientras actúa el daño. Renueva las marcas y repón las efigies según caduquen. Si el escudo baja, aléjate para dejar que empiece la recarga.",
+      "Ante un jefe solo, si llevas Cénit II (Zenith II), prueba Acritud (Acrimony) en lugar de Encadenamiento III (Chain III). Comprueba el maná. Vuelve a los saltos para limpiar."
     ]
   },
   "defense": {
-    "choice": "Escudo de energía (Energy Shield) como reserva principal con Vida eterna (Eternal Life)",
-    "why": "El árbol 1.0 alrededor de la Bruja está lleno de notables de escudo (Fusión, Defensor pesado, Energía pura, Barrera mejorada). Con Vida eterna (Eternal Life) la vida no cambia mientras quede escudo, así que el daño que lo atraviesa no te baja la vida hasta que el escudo se rompe. La vida no se abandona: Forma sin alma (Soulless Form) regenera como maná un 6 % de tu vida máxima por segundo. En la liga 0.5.5, el 88 % de 689 Liches con estas gemas llevaba Vida eterna.",
+    "choice": "Vida baja (Low Life) con Vida eterna (Eternal Life) y escudo de energía (Energy Shield)",
+    "why": "Con el 35 % de la vida máxima o menos tienes vida baja (Low Life). Vida eterna (Eternal Life) mantiene fija la vida que tengas mientras quede escudo, incluso frente a la curación. No te pone en vida baja. Forma sin alma (Soulless Form) sigue usando el 6 % de tu vida máxima por segundo para regenerar maná. La vida sin reservar de una ficha no indica la vida actual.",
     "rules": [
-      "Mantén el escudo de energía por encima de la vida antes de tomar Vida eterna (Eternal Life).",
-      "Resistencia al caos lo más alta posible: el daño de caos quita el doble de escudo.",
-      "El frasco de vida solo sube tu vida cuando el escudo está a 0: guárdalo para ese momento.",
-      "Resistencias elementales al 75 % antes de entrar en mapas."
+      "En campaña, espera a tener más escudo que vida para tomar Vida eterna (Eternal Life). Comprueba tu vida real antes de contar las bonificaciones de vida baja (Low Life).",
+      "Al romperse el escudo puedes perder vida y Filacteria cristalina (Crystalline Phylactery) encarece el maná un 50 %. Usa el frasco de vida en una emergencia y vuelve a comprobar tu estado.",
+      "Revisa el 75 % elemental sin viales y sube la resistencia al caos. El daño de caos elimina el doble de escudo.",
+      "Barrera paciente (Patient Barrier) aumenta el escudo máximo un 50 % y retrasa la recarga. Eclosión de almas (Soul Bloom) y sus tres pasivas pequeñas reducen esa espera, aunque uses Rotura del alma (Rupture the Soul)."
     ],
     "rejected": [
       {
@@ -123,13 +123,13 @@
         "why": "Convierte todo el escudo en maná y anula Vida eterna (Eternal Life)."
       },
       {
-        "name": "Vida completa sin escudo",
-        "why": "Desperdicia la ascendencia y los notables de escudo que ya están en la ruta; aguanta menos golpes por punto invertido."
+        "name": "Ajuste al dolor (Pain Attunement)",
+        "why": "En 1.0 exige que te golpee un enemigo con tu vida baja para dar un 20 % más de daño durante 8 s. Los impactos que recibes tienen un 50 % más de bonificación de daño crítico. Evita ese riesgo."
       }
     ]
   },
   "ascendancy": {
-    "why": "Forma sin alma (Soulless Form) sostiene el maná. Vida eterna (Eternal Life) protege la vida mientras quede escudo. Filacteria cristalina (Crystalline Phylactery) duplica una joya básica no única. En la última prueba elige según lo que te frene en mapas.",
+    "why": "Para T12+ con vida baja (Low Life) recomiendo Rotura del alma (Rupture the Soul). Aprovecha las bajas dentro del aura sin gastar escudo. Prueba Potenciación sobrenatural (Eldritch Empowerment) solo si el jefe aislado es el problema y puedes pagar cada lanzamiento.",
     "steps": [
       {
         "nodeId": "33570",
@@ -138,7 +138,7 @@
         "nameEn": "Soulless Form",
         "when": "1.ª ascensión (actos 2–3)",
         "effect": "El 10 % del daño recibido atraviesa el escudo. Sin regeneración de maná propia: regeneras maná igual al 6 % de tu vida máxima por segundo.",
-        "why": "Maná sin frasco en buena parte de la campaña: con 1.000 de vida son 60 de maná por segundo."
+        "why": "Cuenta la vida máxima, aunque estés en vida baja (Low Life). Con 1.000 de vida máxima son 60 de maná por segundo antes de modificadores."
       },
       {
         "nodeId": "28431",
@@ -147,7 +147,7 @@
         "nameEn": "Eternal Life",
         "when": "2.ª ascensión (cuando tu escudo supere a la vida)",
         "effect": "La vida no puede cambiar mientras tengas escudo de energía.",
-        "why": "Mientras quede escudo, el daño que lo atraviesa no te baja la vida."
+        "why": "La vida se queda como estaba. Si ya era baja, seguirá baja. Mientras quede escudo tampoco subirá con un frasco."
       },
       {
         "nodeId": "17788",
@@ -163,26 +163,53 @@
         "points": "7–8",
         "nameEs": "Rotura del alma",
         "nameEn": "Rupture the Soul",
-        "when": "4.ª ascensión, si los grupos mueren malditos",
-        "effect": "Los enemigos malditos que matas tú o que matan aliados en tu presencia tienen un 33 % de probabilidad de explotar por un cuarto de su vida máxima como daño de caos.",
-        "why": "Aprovecha la primera muerte en grupos densos sin otro botón. Comprueba que tu aura alcanza a los grupos antes de que mueran. Contra un jefe sin esbirros apenas aporta."
+        "when": "4.ª prueba · Mapas con vida baja",
+        "effect": "Primero, un 15 % de área de maldiciones. Cada enemigo maldito que mates tú o maten tus aliados en tu presencia tiene un 33 % de probabilidad de explotar por un cuarto de su vida máxima como daño de caos.",
+        "why": "Ayuda tras la primera baja si hay vecinos al alcance. Contra un jefe sin esbirros no añade daño útil."
       }
     ],
     "alternative": {
-      "nameEs": "Cuarta prueba para jefes",
-      "nodes": "Potenciación sobrenatural (Eldritch Empowerment)",
-      "why": "Sustituye a Rotura del alma (Rupture the Soul). Un hechizo inflige un 30 % más si sacrificas el 5 % del escudo máximo al lanzarlo. Dos lanzamientos seguidos cuestan un 10 %. El sacrificio permite la recarga. Evita sumarle otros costes de escudo mientras lo pruebas."
+      "nodeId": "58932",
+      "points": "7–8",
+      "nameEs": "Potenciación sobrenatural",
+      "nameEn": "Eldritch Empowerment",
+      "when": "4.ª prueba · Alternativa para jefes",
+      "effect": "Primero, un 20 % de escudo máximo aumentado. Cada hechizo que lanzas sacrifica un 5 % del máximo. Si lo pagas entero, ese hechizo inflige un 30 % más de daño. El sacrificio no interrumpe la recarga.",
+      "why": "El daño degenerativo directo de ambos hechizos se beneficia en la simulación. Sigue sin verificarse si el daño propagado conserva el bono. Dos lanzamientos cuestan el 10 % del escudo máximo antes de recuperar nada."
+    },
+    "checks": {
+      "maps": "Antes de gastar los puntos, mira el icono de Cadenas temporales (Temporal Chains) en los grupos antes de que mueran. PoE2DB da un límite de enemigo 76 con la maldición a nivel efectivo 16 y de 78 a nivel 17. Apunta a nivel 18 o superior y verifica el aura dentro del mapa.",
+      "boss": "Con recarga base activa recuperas un 12,5 % por segundo. Dos lanzamientos por segundo gastan un 10 %. Un golpe puede dejarte varios segundos sin recuperar nada. Evita sumar Enloquecer (Derange) u Horizonte final (Event Horizon).",
+      "test": "Compara tres mapas T12 parecidos. Cuenta los grupos que necesitan otra aplicación y mide aparte el jefe. Vigila el mínimo de escudo y el maná. Si cae el escudo o pasas el combate huyendo, conserva la opción de mapas."
+    },
+    "sample": {
+      "groups": [
+        {
+          "label": "Nivel 82–86",
+          "maps": 2,
+          "boss": 7,
+          "other": 0
+        },
+        {
+          "label": "Nivel 90–93",
+          "maps": 7,
+          "boss": 14,
+          "other": 2
+        }
+      ],
+      "note": "13 dic 2026 · De 64 Liches (Lich) con daño estimado alto en poe.ninja, 32 llevaban las tres primeras elecciones y ocho puntos. Se ve el reparto final, sin saber el orden ni la vida actual. Las explosiones y el tiempo de mapa no se reflejan en el daño de Drenar esencia (Essence Drain).",
+      "lowLife": "En otra consulta con Aluvión final (Final Barrage) se validaron 10 fichas con Rotura del alma (Rupture the Soul) y 11 con Potenciación sobrenatural (Eldritch Empowerment). Todas llevaban Cadenas temporales (Temporal Chains) en el aura y 20 de 21 tenían Barrera paciente (Patient Barrier). La pasiva sugiere vida baja (Low Life), pero solo puedes confirmarla dentro del juego."
     }
   },
   "tree": {
-    "summary": "Ruta de báculo (Staff) sobre el árbol oficial 1.0. Las etapas acumulan 28, 52, 74, 99 y 118 puntos con misiones y opciones incluidas. En mapas aprovecha el engarce de joya y busca velocidad de lanzamiento. El nivel orienta, comprueba los puntos disponibles.",
+    "summary": "Ruta de báculo (Staff) con 28, 52, 74, 100 y 118 puntos acumulados. Incluye la segunda maldición y la rama de vida baja (Low Life). Si ya llevas Caos puro (Pure Chaos), puedes conservarlo para la efigie y terminar con 119. Usa puntos nuevos y evita pagar por reembolsos.",
     "attributes": "En los nodos de atributo elige Inteligencia (Intelligence) salvo que te falte Destreza para una asistencia (Swift Affliction pide Destreza). Al empezar usa Exhumar (Unearth): Volcán (Volcano) pide Fuerza.",
     "anoint": {
       "nameEs": "Peligro creciente",
       "nameEn": "Growing Peril",
       "effect": "1 % de daño de caos degenerativo aumentado por cada punto de resistencia al caos, hasta su límite. Es daño aumentado (aditivo), no un multiplicador «más».",
       "recipe": "Melancolía líquida potente (Potent Liquid Melancholy) + Sufrimiento líquido concentrado (Concentrated Liquid Suffering) + Desesperación líquida (Liquid Despair)",
-      "when": "Para el amuleto final con resistencia al caos alta. Si buscas velocidad y conservas tu amuleto, valora antes Barrera aceleradora (Hastening Barrier). Usa Paranoia líquida (Liquid Paranoia), Codicia líquida diluida (Diluted Liquid Greed) y de nuevo Paranoia líquida. Aporta un 5 % de velocidad de lanzamiento y otro 10 % con la vida llena. Comprueba el resultado antes de confirmar."
+      "when": "Espera a tener el amuleto definitivo y resistencia al caos alta. Con vida baja (Low Life), Barrera aceleradora (Hastening Barrier) solo da un 5 % de velocidad de lanzamiento. El 10 % adicional exige vida llena."
     },
     "avoid": [
       {
@@ -199,6 +226,11 @@
         "nameEs": "Enlace sobrenatural",
         "nameEn": "Eldritch Battery",
         "why": "Anula Vida eterna (Eternal Life)."
+      },
+      {
+        "nameEs": "Horizonte final",
+        "nameEn": "Event Horizon",
+        "why": "Cada habilidad de caos hace perder un 3 % de vida y escudo máximos. Con vida baja (Low Life) protege la recarga y evita esta pérdida."
       }
     ],
     "notables": [
@@ -217,11 +249,11 @@
         "why": "29 % de daño de caos y 20 % de defensas."
       },
       {
-        "id": "14934",
-        "nameEs": "Espiral de manía",
-        "nameEn": "Spiral into Mania",
+        "id": "64046",
+        "nameEs": "Entropía",
+        "nameEn": "Entropy",
         "stage": "s1",
-        "why": "10 % de velocidad de lanzamiento y +13 % de resistencia al caos."
+        "why": "Con la Bruja (Witch), 20 % de daño de caos y 18 % de duración. Continúa por el arco de daño hasta la rama central."
       },
       {
         "id": "56063",
@@ -229,6 +261,13 @@
         "nameEn": "Lingering Horror",
         "stage": "s1",
         "why": "Sube a 29 % de daño de caos en 1.0 (antes 23 %) y 15 % de duración."
+      },
+      {
+        "id": "36302",
+        "nameEs": "Signos practicados",
+        "nameEn": "Practiced Signs",
+        "stage": "s1",
+        "why": "8 % de velocidad de lanzamiento. Conecta con Energía pura (Pure Energy) por otra pasiva de velocidad."
       },
       {
         "id": "2254",
@@ -315,46 +354,85 @@
         "why": "Busca un Zafiro (Sapphire) con velocidad de lanzamiento, escudo y daño de caos o hechizos. Si ya llevas una buena joya, pon la que más te aporte en Filacteria cristalina (Crystalline Phylactery) y la otra aquí."
       },
       {
-        "id": "3894",
-        "nameEs": "Voluntad sobrenatural",
-        "nameEn": "Eldritch Will",
+        "id": "1823",
+        "nameEs": "Corona iluminada",
+        "nameEn": "Illuminated Crown",
         "stage": "s4",
-        "why": "3 % de vida, maná y escudo y umbrales según escudo."
+        "why": "Aumenta un 70 % el escudo que aporta el casco. Gana valor con un casco de mucho escudo."
+      },
+      {
+        "id": "62230",
+        "nameEs": "Barrera paciente",
+        "nameEn": "Patient Barrier",
+        "stage": "s4",
+        "why": "50 % de escudo máximo aumentado a cambio de un inicio de recarga un 20 % más lento. Con la espera base de 4 s, pasa a 5 s sin otros ajustes."
+      },
+      {
+        "id": "51169",
+        "nameEs": "Eclosión de almas",
+        "nameEn": "Soul Bloom",
+        "stage": "s4",
+        "why": "Tres pasivas del 6 % y el notable del 15 % suman un 33 % de inicio más rápido. Con Barrera paciente (Patient Barrier), la espera baja de 5 a 3,54 s sin otros ajustes. La cantidad recargada por segundo se mantiene."
+      },
+      {
+        "id": "50485",
+        "nameEs": "Zona de control",
+        "nameEn": "Zone of Control",
+        "stage": "s4",
+        "why": "20 % de área de maldiciones, 10 % de magnitud y entorpecimiento. Con las tres pequeñas suman un 50 % de área para el aura."
+      },
+      {
+        "id": "47759",
+        "nameEs": "Susurros de condenación",
+        "nameEn": "Whispers of Doom",
+        "stage": "s4",
+        "why": "Solo para dos maldiciones. A un punto del atributo de la etapa 3, permite una más y dobla la demora de activación. Comprueba que ambas coinciden en el jefe."
+      },
+      {
+        "id": "2999",
+        "nameEs": "Aluvión final",
+        "nameEn": "Final Barrage",
+        "stage": "s5",
+        "why": "20 % de velocidad de lanzamiento aumentada con vida baja (Low Life) y 10 % reducida con vida llena. Conserva la rama si ya la usas. La velocidad acorta los lanzamientos, sin acelerar el daño degenerativo."
+      },
+      {
+        "id": "2335",
+        "nameEs": "Avanzar en el tiempo",
+        "nameEn": "Turn the Clock Forward",
+        "stage": "s5",
+        "why": "20 % de daño de hechizos y 15 % de velocidad de proyectiles de hechizo. Conserva este tramo para llegar antes al primer blanco."
       },
       {
         "id": "4931",
         "nameEs": "Escudo confiable",
         "nameEn": "Dependable Ward",
-        "stage": "s4",
-        "why": "+8 % de resistencia al caos y recarga del escudo antes."
-      },
-      {
-        "id": "42077",
-        "nameEs": "Infusión de esencia",
-        "nameEn": "Essence Infusion",
-        "stage": "s4",
-        "why": "Recarga del escudo un 12 % antes y +12 de Inteligencia."
-      },
-      {
-        "id": "7706",
-        "nameEs": "Acólito de la cripta",
-        "nameEn": "Crypt Acolyte",
         "stage": "s5",
-        "why": "+12 % de resistencia al caos tras tres nodos de Decaimiento (Decay). Su otro bonus pide consumir cadáveres. Opcional si ya estás al máximo de caos."
+        "why": "Opcional si falta resistencia al caos. Desde la bifurcación son cinco puntos para +8 % de resistencia y un inicio un 24 % más rápido en total. Con las dos ramas anteriores, la espera baja a 2,92 s."
       },
       {
-        "id": "19044",
-        "nameEs": "Intensidad arcana",
-        "nameEn": "Arcane Intensity",
+        "id": "16790",
+        "nameEs": "Lanzamiento de hechizos eficiente",
+        "nameEn": "Efficient Casting",
         "stage": "s5",
-        "why": "3 % de daño de hechizos por cada 100 de maná máximo. Tres puntos con el camino; opcional."
+        "why": "Tres puntos en total para un 36 % de eficiencia de coste de maná y un 15 % de regeneración aumentada. Adelántalos si te quedas sin maná en el jefe."
+      }
+    ],
+    "mapSteps": [
+      {
+        "id": "33093",
+        "text": "Si ya tienes Efervescente (Effervescent), pasa a la recarga sin quitar puntos. Si te falta, usa el siguiente punto libre. Conserva Caos puro (Pure Chaos) si valoras los impactos de la efigie."
       },
       {
-        "id": "52191",
-        "nameEs": "Horizonte final",
-        "nameEn": "Event Horizon",
-        "stage": "s5",
-        "why": "53 % de daño de caos aumentado. Cada habilidad de caos quita un 3 % de vida y escudo. Opcional si la recarga lo permite. Déjalo para el final."
+        "id": "51169",
+        "text": "Conserva Barrera paciente (Patient Barrier). Desde el atributo de la rama central, toma tres pasivas del 6 % de inicio de recarga y Eclosión de almas (Soul Bloom) del 15 %. Son cuatro puntos."
+      },
+      {
+        "id": "2999",
+        "text": "Con vida baja (Low Life) mantén Aluvión final (Final Barrage) y sus conexiones. Si la vida suele estar llena, omite ese desvío de siete puntos desde la rama de Barrera mejorada (Enhanced Barrier)."
+      },
+      {
+        "id": "4931",
+        "text": "Después, Escudo confiable (Dependable Ward) si falta resistencia al caos. Si te quedas sin maná en jefes, adelanta Lanzamiento de hechizos eficiente (Efficient Casting)."
       }
     ]
   },
@@ -531,7 +609,7 @@
       {
         "id": "g4",
         "label": "Mapas",
-        "levels": "Nivel 62+",
+        "levels": "Nivel 65+ · vida baja",
         "setups": [
           {
             "skillEs": "Drenar esencia",
@@ -544,9 +622,9 @@
                 "icon": "swift-affliction-ii"
               },
               {
-                "es": "Acritud",
-                "en": "Acrimony",
-                "icon": "acrimony"
+                "es": "Cénit II",
+                "en": "Zenith II",
+                "icon": "zenith-ii"
               },
               {
                 "es": "Lanzamiento calculado",
@@ -564,7 +642,7 @@
                 "icon": "chain-iii"
               }
             ],
-            "note": "Para limpiar, Encadenamiento III (Chain III) añade dos saltos. El 40 % menos afecta a los impactos tras encadenarse. La calidad normal alarga la duración. Contra un jefe aislado puedes cambiar esa asistencia por Enloquecer (Derange), un 30 % más de daño degenerativo a cambio de un coste adicional de escudo igual al de maná."
+            "note": "Encadenamiento III (Chain III) añade dos saltos y penaliza los impactos posteriores. Cénit II (Zenith II) da un 25 % de eficiencia de maná y un 30 % más de daño por encima del 90 % de maná. Si rara vez cumples esa condición, compara Acritud (Acrimony) en su lugar. Ante un jefe solo puedes llevar ambas quitando los saltos. Acritud eleva el coste al 120 %."
           },
           {
             "skillEs": "Efigie oscura",
@@ -572,7 +650,7 @@
             "icon": "dark-effigy",
             "supports": [
               {
-                "es": "Toque marchitante",
+                "es": "Toque marchitante",
                 "en": "Withering Touch",
                 "icon": "withering-touch"
               },
@@ -587,17 +665,17 @@
                 "icon": "overabundance-ii"
               },
               {
-                "es": "Adaptación al caos",
-                "en": "Chaos Attunement",
-                "icon": "chaos-attunement"
+                "es": "Área concentrada",
+                "en": "Concentrated Area",
+                "icon": "concentrated-area"
               },
               {
-                "es": "Maestría de caos",
-                "en": "Chaos Mastery",
-                "icon": "chaos-mastery"
+                "es": "Ejecutar III",
+                "en": "Execute III",
+                "icon": "execute-iii"
               }
             ],
-            "note": "Contra raros y jefes, Sobreabundancia II (Overabundance II) añade un tótem y reduce la duración un 40 %. Si ya funciona con cuatro asistencias, no compres el quinto hueco para limpiar. Marchitamiento (Withered) amplifica el daño degenerativo, no estos impactos."
+            "note": "Sobreabundancia II (Overabundance II) permite un tótem adicional a cambio de duración. Ejecutar III (Execute III) mejora los impactos con vida baja (Low Life) y contra objetivos con vida baja. La simulación lo aplica al proyectil del tótem. Compruébalo en el jefe. No lo cuentes para el daño degenerativo. Si no juegas con vida baja, compara Maestría de caos (Chaos Mastery)."
           },
           {
             "skillEs": "Contagio",
@@ -628,32 +706,63 @@
             "note": "Con calidad normal 20, afecta a dos objetivos adicionales. Área magnificada II (Magnified Area II) suma un 45 % de área. Descarga (Unleash) repite con sellos. Añade Lanzamiento rápido II (Rapid Casting II) para un 20 % de velocidad aumentada. Con solo tres huecos, prueba a cambiar Congelamiento caótico (Chaotic Freeze) por velocidad. Perderás la contribución de los impactos de caos a la congelación."
           },
           {
-            "skillEs": "Blasfemia + Desesperación",
-            "skillEn": "Blasphemy + Despair",
+            "skillEs": "Blasfemia + Cadenas temporales",
+            "skillEn": "Blasphemy + Temporal Chains",
             "icon": "blasphemy",
+            "supports": [
+              {
+                "es": "Área magnificada II",
+                "en": "Magnified Area II",
+                "icon": "magnified-area-ii"
+              },
+              {
+                "es": "Potencia lenta",
+                "en": "Slow Potency",
+                "icon": "slow-potency"
+              }
+            ],
+            "note": "Pon la maldición dentro del aura. Antes de T12+ revisa su nivel efectivo en ambos conjuntos y el icono sobre los enemigos. El +5 a hechizos de caos del báculo no sube Cadenas temporales (Temporal Chains). Si puedes, sube la gema base a 18 para depender menos del equipo."
+          },
+          {
+            "skillEs": "Desesperación",
+            "skillEn": "Despair",
+            "icon": "despair",
             "supports": [
               {
                 "es": "Maldición mejorada",
                 "en": "Heightened Curse",
                 "icon": "heightened-curse"
-              },
-              {
-                "es": "Área magnificada II",
-                "en": "Magnified Area II",
-                "icon": "magnified-area-ii"
               }
             ],
-            "note": "Monta una sola maldición automática para jugar con tres teclas. Si ya llevas Cadenas temporales (Temporal Chains) en el aura y Desesperación (Despair) a mano, conserva Susurros de condenación (Whispers of Doom) o comprueba que tienes otro +1 al límite. Revisa el Espíritu (Spirit) reservado con las asistencias reales."
+            "note": "Cuarta tecla contra raros y jefes con Susurros de condenación (Whispers of Doom) u otra fuente de límite. Si solo puedes mantener una maldición y prefieres tres teclas, pon esta en el aura en lugar de Cadenas temporales (Temporal Chains)."
+          },
+          {
+            "skillEs": "Presencia marchitante",
+            "skillEn": "Withering Presence",
+            "icon": "withering-presence",
+            "supports": [
+              {
+                "es": "Claridad I",
+                "en": "Clarity I",
+                "icon": "clarity-i"
+              },
+              {
+                "es": "Duración prolongada II",
+                "en": "Prolonged Duration II",
+                "icon": "prolonged-duration-ii"
+              }
+            ],
+            "note": "Comprueba la reserva de Espíritu (Spirit). Claridad I (Clarity I) es opcional, añade 10 de reserva y aumenta un 30 % la regeneración de maná mientras la habilidad esté activa."
           }
         ]
       }
     ],
-    "levelingOrder": "Sube Drenar esencia (Essence Drain) en cuanto cumplas nivel e Inteligencia, después Efigie oscura (Dark Effigy). En Contagio (Contagion) prioriza la calidad normal y la cobertura. Subirlo aumenta el daño propio y el coste, el radio base sigue en 1,7 m."
+    "levelingOrder": "Primero comprueba que la maldición del aura alcanza el nivel de los enemigos. Sube Drenar esencia (Essence Drain) a nivel base 19 con nivel 84 y 147 de Inteligencia si sostienes el maná. Después, Efigie oscura (Dark Effigy). En Contagio (Contagion) conserva calidad 20 y compara una copia de más nivel si los grupos sobreviven."
   },
   "gear": {
     "weaponChoice": {
       "pick": "Báculo (Staff) en mapas",
-      "why": "Un báculo con +5 a hechizos de caos admite una mejora de nivel con una sola runa. Compara los niveles, el multiplicador de daño, la velocidad y el maná por baja antes de sustituirlo.",
+      "why": "Con Traición de Aldur (Betrayal of Aldur) se pueden transformar los modificadores elementales del propio báculo, incluidos los niveles de hechizos de rayo, en sus equivalentes de caos. Comprueba el +5 a hechizos de caos en el arma. Con la runa de Assandra puedes sumar otro nivel. Compara velocidad, daño y maná también contra jefes sin bajas.",
       "alternative": "Alternativa para ganar escudo con Varita y foco (Wand + Focus). La varita rúnica da 52–57 % más daño y el foco del ocultista, 20–21 %. El báculo rúnico llega al 88–99 %. Compara también los niveles de hechizo y las pasivas del foco."
     },
     "slots": [
@@ -827,8 +936,8 @@
         "priority": "Dos huecos: el engarce de la ruta y la Filacteria cristalina (Crystalline Phylactery), que duplica una joya rara. En 1.0 las joyas ya no sacan probabilidad de crítico."
       }
     ],
-    "runes": "En un báculo (Staff) apto, prioriza una Runa de sabiduría de Assandra, la bruja herbolaria (Hedgewitch Assandra's Rune of Wisdom) para +1 a todos los hechizos. Límite de una. La Runa de hierro (Iron Rune) normal da un 40 % de daño de hechizos aumentado en 1.0 y la mayor (Greater Iron Rune), un 50 %. Verifica el resultado en el juego antes de sustituir una runa. En armadura, el Núcleo de alma de Tacati (Soul Core of Tacati) da +13 % de resistencia al caos. Compara el escudo que perderías y no cuentes con modificar una pieza corrupta.",
-    "flasks": "Frasco de vida para emergencias: tu vida solo sube con el escudo a 0. El frasco de maná suele sobrar desde Forma sin alma (Soulless Form), según tu vida y tu ritmo. Viales (Charms): Vial de piedra (Stone Charm) contra el aturdimiento y Vial de descongelación (Thawing Charm) contra la congelación; añade Vial de amatista (Amethyst Charm) (resistencia al caos) en mapas con daño de caos. Amuleto: busca Espíritu (Spirit) y escudo; el ungimiento final es Peligro creciente (Growing Peril)."
+    "runes": "En un báculo (Staff) compatible usa una Runa de sabiduría de Assandra, la bruja herbolaria (Hedgewitch Assandra's Rune of Wisdom) para +1 a todos los hechizos. Si el otro hueco lo ocupa Traición de Aldur (Betrayal of Aldur), conserva ambas. Solo con un hueco disponible valora la Runa de hierro mayor (Greater Iron Rune) del 50 % de daño de hechizos aumentado. En armadura, compara el +13 % de resistencia al caos del Núcleo de alma de Tacati (Soul Core of Tacati) con el escudo que perderías.",
+    "flasks": "Lleva el frasco de vida para cuando el escudo se rompa. Conserva el de maná hasta probar un jefe sin bajas. Revisa aturdimiento, congelación y resistencia al caos sin contar los viales. En el amuleto prioriza niveles de hechizo, escudo y resistencias. El daño con escudo lleno puede perderse tras un sacrificio, aunque mantengas vida baja (Low Life)."
   },
   "uniques": [
     {
@@ -937,32 +1046,32 @@
     "mapping": [
       "Tres mapas ordinarios del mismo grado sin morir antes de subir de grado.",
       "Los seis mapas que fallan al morir —Islas de Jade (The Jade Isles), Embalse Sagrado (Sacred Reservoir), Mansión Abandonada (Derelict Mansion), Cámara sellada (Sealed Vault), Los salones del patriarca (The Patriarch Halls) y Los salones de la matriarca (The Matriarch Halls)— solo con escudo estable y resistencias al máximo.",
-      "Compara tres mapas T12 parecidos. Cuenta los grupos que requieren un segundo lanzamiento y separa el tiempo de jefe. Si te detienes a lanzar, busca velocidad. Si fallan las primeras bajas, sube Drenar esencia (Essence Drain)."
+      "Compara tres mapas T12 parecidos. Cuenta las primeras bajas con icono de maldición, los grupos que te obligan a parar otra vez y las roturas de escudo. Mide el jefe aparte."
     ],
     "bossing": [
       "Combina Drenar esencia (Essence Drain), Marchitamiento (Withered) y Efigie oscura (Dark Effigy). Su aportación por separado en un combate real está por medir.",
-      "Prueba Enloquecer (Derange) en vez de Encadenamiento III (Chain III) en un jefe aislado. Conserva la rotación corta. Extracción de almas (Soul Extraction) consume Decaimiento (Decay) y requiere otra tecla, así que se queda como prueba opcional."
+      "Con Cénit II (Zenith II) cambia Encadenamiento III (Chain III) por Acritud (Acrimony) si puedes pagar el maná. Conserva las cuatro teclas. Prueba Potenciación sobrenatural (Eldritch Empowerment) solo con margen de escudo tras recibir daño."
     ],
     "upgrades": [
       {
         "order": 1,
-        "item": "Montaje de mapas",
-        "why": "Apunta los dos hechizos al mismo enemigo. Añade Lanzamiento rápido II (Rapid Casting II) a Contagio (Contagion) si hay hueco."
+        "item": "Maldición y defensas",
+        "why": "Busca el icono en el primer enemigo antes de que muera. Revisa el 75 % elemental sin viales y la resistencia al caos."
       },
       {
         "order": 2,
-        "item": "Nivel de gema y velocidad",
-        "why": "Drenar esencia (Essence Drain) de nivel base 17 pide nivel 72 y 126 de Inteligencia. Para nivel base 18 necesitas nivel 78 y 137 de Inteligencia. Acércate a Efervescente (Effervescent)."
+        "item": "Cuarta prueba",
+        "why": "Para grupos malditos con vida baja (Low Life), toma Rotura del alma (Rupture the Soul). Si falta la primera baja, corrige el daño de la gema."
       },
       {
         "order": 3,
-        "item": "Joya y báculo",
-        "why": "Aprovecha el engarce libre y añade un nivel de hechizos con una sola runa de Assandra si el arma lo permite."
+        "item": "Velocidad y recarga",
+        "why": "Toma Efervescente (Effervescent) y las cuatro pasivas hasta Eclosión de almas (Soul Bloom). Mantén Aluvión final (Final Barrage) mientras juegues con vida baja (Low Life)."
       },
       {
         "order": 4,
-        "item": "Cinturón y anillo",
-        "why": "Comprueba el 75 % elemental sin viales. Busca las piezas juntas y conserva velocidad, vida y requisitos. Deja el cambio de arma para después."
+        "item": "Daño y maná",
+        "why": "Sube Drenar esencia (Essence Drain) con el maná bajo control. Si te quedas sin él contra el jefe, prioriza Lanzamiento de hechizos eficiente (Efficient Casting)."
       }
     ]
   },
@@ -1008,7 +1117,7 @@
       {
         "date": "1.0",
         "title": "Enloquecer (Derange)",
-        "detail": "30 % más de daño degenerativo; paga el coste de maná también en escudo."
+        "detail": "30 % más de daño degenerativo. Añade un coste de escudo igual al de maná. Evítalo en esta ruta de vida baja (Low Life)."
       },
       {
         "date": "8 dic",
@@ -1039,6 +1148,26 @@
   },
   "faq": [
     {
+      "q": "¿Para qué sirve la recarga si elijo Rotura del alma (Rupture the Soul)?",
+      "a": "Para que el escudo vuelva antes tras recibir daño. Con Barrera paciente (Patient Barrier) la espera pasa de 4 a 5 s. Eclosión de almas (Soul Bloom) y sus tres pasivas la dejan en unos 3,54 s. Es un cálculo sin otros modificadores. Puedes aplazar la segunda rama si ya aguantas y tienes la resistencia al caos cubierta."
+    },
+    {
+      "q": "¿La ficha sabe si tengo vida baja (Low Life)?",
+      "a": "La vida máxima y la vida sin reservar no muestran la vida durante el mapa. Comprueba que tu vida actual es el 35 % del máximo o menos, o que un efecto te considera en vida baja. Vida eterna (Eternal Life) mantiene tu vida fija mientras tengas escudo. Forma sin alma (Soulless Form) calcula el maná con la vida máxima."
+    },
+    {
+      "q": "¿El 30 % más de Potenciación sobrenatural (Eldritch Empowerment) se propaga?",
+      "a": "Los modificadores de hechizo se aplican al daño degenerativo de Drenar esencia (Essence Drain) y Contagio (Contagion). La simulación aplica el 30 % al lanzamiento pagado. Sigue sin verificarse en el juego si los enemigos alcanzados por propagación conservan ese bono. Evita contarlo otra vez en cada salto."
+    },
+    {
+      "q": "¿Hay un quinto botón defensivo si se rompe el escudo?",
+      "a": "Solo si te sobran 30 de Espíritu (Spirit) en ambos conjuntos, valora Convalecencia (Convalescence). Su activación inicia la recarga de inmediato y evita que se interrumpa durante unos segundos. Requiere otra tecla y tiene 30 s de enfriamiento. Conserva el aura de maldición. Si ya usas Runa de poder (Sigil of Power) como quinta tecla, elige una de las dos."
+    },
+    {
+      "q": "¿Tengo que quitar Caos puro (Pure Chaos)?",
+      "a": "Puedes conservarlo y usar un punto nuevo. El 11 % ganado como daño de caos extra ayuda a los impactos, incluida la efigie en la simulación. No aumenta el daño degenerativo de Drenar esencia (Essence Drain). Solo lo devolvería si prefieres acelerar la limpieza ya."
+    },
+    {
       "q": "¿Por qué me siento lento en T12 si mi daño parece alto?",
       "a": "poe.ninja estima daño bajo ciertas condiciones. El tiempo entre grupos depende también de cuánto tardas en lanzar los dos hechizos y dónde consigues la primera baja. De 41 Liches (Lich) con daño estimado alto, 39 usaban Descarga (Unleash) en Contagio (Contagion), 26 usaban Lanzamiento rápido II (Rapid Casting II) y 25 combinaban ambas. Muestra del 13 de diciembre, sin tiempos de mapa."
     },
@@ -1056,7 +1185,7 @@
     },
     {
       "q": "Me quedo sin maná contra jefes.",
-      "a": "Antes de Forma sin alma (Soulless Form), lleva el frasco de maná. Después, subir vida máxima aumenta la regeneración de maná. Su base es el 6 % de tu vida por segundo."
+      "a": "Forma sin alma (Soulless Form) aporta por segundo el 6 % de tu vida máxima antes de modificadores. El maná por baja deja de ayudarte contra un jefe solo. Mide cuánto te queda al renovar los dos hechizos y las efigies. Si baja demasiado, prueba Lanzamiento de hechizos eficiente (Efficient Casting)."
     },
     {
       "q": "¿Varita y foco o báculo?",
@@ -1069,8 +1198,52 @@
   ],
   "sources": [
     {
-      "label": "Liches (Lich) con Drenar esencia (Essence Drain) y Contagio (Contagion) · poe.ninja",
+      "label": "Convalecencia (Convalescence) · reserva y recarga",
+      "url": "https://poe2db.tw/sp/Convalescence"
+    },
+    {
+      "label": "Liches (Lich) con Aluvión final (Final Barrage) · consulta dinámica de poe.ninja",
+      "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Lich&skills=Essence+Drain%2CContagion&passiveids=2999%2C17788%2C28431%2C33570&sort=dps"
+    },
+    {
+      "label": "Liches con ambas gemas · liga 1.0",
       "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Lich&skills=Essence+Drain%2CContagion&sort=dps"
+    },
+    {
+      "label": "Cadenas temporales (Temporal Chains) · nivel de enemigo",
+      "url": "https://poe2db.tw/sp/Temporal_Chains"
+    },
+    {
+      "label": "Blasfemia (Blasphemy) · aura y reserva",
+      "url": "https://poe2db.tw/sp/Blasphemy"
+    },
+    {
+      "label": "Vida baja (Low Life) · umbral",
+      "url": "https://poe2db.tw/sp/Low_Life"
+    },
+    {
+      "label": "Recarga del escudo de energía (Energy Shield Recharge)",
+      "url": "https://poe2db.tw/sp/Energy_Shield_Recharge"
+    },
+    {
+      "label": "Ejecutar III (Execute III) · impactos",
+      "url": "https://poe2db.tw/sp/Execute_III"
+    },
+    {
+      "label": "Cénit II (Zenith II) · maná",
+      "url": "https://poe2db.tw/sp/Zenith_II"
+    },
+    {
+      "label": "Daño ganado como extra (Damage Gained as extra X)",
+      "url": "https://poe2db.tw/sp/Damage_Gained_as_extra_X"
+    },
+    {
+      "label": "Traición de Aldur (Betrayal of Aldur)",
+      "url": "https://poe2db.tw/sp/Betrayal_of_Aldur"
+    },
+    {
+      "label": "Path of Building 2 · simulación 0.25.0",
+      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/tag/v0.25.0"
     },
     {
       "label": "Eficiencia II (Efficiency II) · coste",
@@ -1127,10 +1300,6 @@
     {
       "label": "Ladder 0.5.5 en poe.ninja: Liche con las tres gemas",
       "url": "https://poe.ninja/poe2/builds/forbiddenrites?class=Lich&skills=Essence+Drain%2CContagion%2CDark+Effigy"
-    },
-    {
-      "label": "Liches con ambas gemas · liga 1.0",
-      "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Lich&skills=Essence+Drain%2CContagion&sort=dps"
     },
     {
       "label": "Contagio (Contagion) · calidad, radio y coste",

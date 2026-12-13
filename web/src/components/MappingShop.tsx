@@ -128,7 +128,7 @@ export default function MappingShop(props: PlayerPage) {
           <details>
             <summary>Si necesitas repetir los dos lanzamientos</summary>
             <p><Bilingual text="Si tarda la primera baja, sube Drenar esencia (Essence Drain). Si la cadena empieza pero pierde fuerza, prueba otro Contagio (Contagion) más alto. Conserva el de calidad 20. Subir el nivel aumenta su daño y su coste, el radio base sigue en 1,7 m."/></p>
-            <p><Bilingual text="Si solo falta alcance, conserva Área magnificada II (Magnified Area II). Para un jefe aislado puedes sustituir Encadenamiento III (Chain III) por Enloquecer (Derange) si sostienes el coste extra de escudo."/></p>
+            <p><Bilingual text="Para ganar alcance conserva Área magnificada II (Magnified Area II). Si usas Cénit II (Zenith II), prueba Acritud (Acrimony) en lugar de Encadenamiento III (Chain III) ante un jefe aislado. Vigila el maná y evita costes extra de escudo con vida baja (Low Life)."/></p>
           </details>
         </div>
       </div>

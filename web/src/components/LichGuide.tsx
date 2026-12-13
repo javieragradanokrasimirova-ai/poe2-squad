@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ExternalLink, FlaskConical, Footprints, MousePointer2, Shield, ShieldOff, Swords, Skull } from "lucide-react";
-import type { Guide, Route } from "../types";
+import type { Character, Guide, Route } from "../types";
 import Today, { type PlayerPage } from "./Today";
 import StageRoute from "./StageRoute";
 import PassiveTree, { AscendancyTree, useTree } from "./PassiveTree";
@@ -13,7 +13,7 @@ export function CharacterPage(props: PlayerPage & { guide: Guide; route: Route }
   const profile = state.snapshot?.profile;
   switch (tab) {
     case "combate": return <><Overview guide={guide} /><Endgame guide={guide} /></>;
-    case "arbol": return <TreeSection actual={profile?.nodes} guide={guide} stageId={state.viewed.tree}
+    case "arbol": return <TreeSection profile={profile} guide={guide} stageId={state.viewed.tree}
       focus={hash === "susurros" ? "47759" : hash.startsWith("pasiva-") ? hash.slice(7) : undefined}
       path={state.snapshot?.plan?.steps.find(s=>s.path)?.path}/>;
     case "gemas": return <>{profile && <EquippedGems profile={profile} guide={guide}/>}<Gems guide={guide} stageId={state.viewed.gems} /></>;
@@ -55,8 +55,8 @@ function Overview({ guide }: { guide: Guide }) {
           </div>
           <div className="divider" />
           <div className="gem">
-            <GameIcon slug="soul-extraction" size={36}/>
-            <div><strong>4.º botón opcional</strong><p className="muted"><Bilingual text="Extracción de almas (Soul Extraction) consume Decaimiento (Decay). Canaliza en una ventana segura contra jefes." /></p></div>
+            <GameIcon slug="despair" size={36}/>
+            <div><strong>E · Cuarta tecla para raros y jefes</strong><p className="muted"><Bilingual text="Desesperación (Despair) a mano si puedes mantener dos maldiciones. El aura aplica la otra. Con un solo hueco de maldición, usa el aura y tres teclas." /></p></div>
           </div>
           <div className="divider" />
           <p className="kicker" style={{ marginBottom: 10 }}>Siempre activas</p>
@@ -132,15 +132,37 @@ function Defense({ guide }: { guide: Guide }) {
   );
 }
 
-function TreeSection({ guide, stageId, focus, path, actual }: { guide: Guide; stageId: string; focus?: string; path?: string[]; actual?: string[] }) {
+function TreeSection({ guide, stageId, focus, path, profile }: { guide: Guide; stageId: string; focus?: string; path?: string[]; profile?: Character | null }) {
   const { tree, img, error } = useTree();
+  const actual = profile?.nodes;
+  const [boss, setBoss] = useState(false);
   const t = guide.tree;
+  const { checks, steps, alternative, sample } = guide.ascendancy;
+  const fourth = boss ? alternative : steps[3];
+  const life = profile?.metrics.life;
+  const [shield, setShield] = useState("");
+  const maximum = Number(shield || (actual?.includes(alternative.nodeId) && profile?.metrics.es) || 7000);
+  useEffect(() => {
+    // The full-size tree replaces a short loading placeholder above the anchor.
+    if (tree && window.location.hash === "#ascendencia") document.getElementById("ascendencia")?.scrollIntoView();
+  }, [tree]);
   return (
     <>
       <section className="section" id="arbol">
         <SectionHead kicker="Árbol de pasivas 1.0" title="Tu ruta por etapas">
           {actual ? "Tu foto y la ruta de la guía sobre el árbol oficial de GGG." : "Ruta orientativa sobre el árbol oficial de GGG."} Arrastra para moverte y usa la rueda para acercar.
         </SectionHead>
+        <div className="map-route">
+          <a className="link" href="#ascendencia">Comparar las dos rutas de la cuarta prueba</a>
+          <details open={!focus && (stageId === "s4" || stageId === "s5")}>
+            <summary>Si ya estás en mapas con vida baja (Low Life)</summary>
+            <ol className="list numbered">
+              {t.mapSteps.map(step => <li key={step.id}>
+                {actual?.includes(step.id) && <span className="up">En tu foto · </span>}<Bilingual text={step.text}/>{" "}
+                <a className="link" href={"#pasiva-" + step.id}>Ver en el árbol</a></li>)}
+            </ol>
+          </details>
+        </div>
         {tree ? <PassiveTree actual={actual} focus={focus} path={path} guide={guide} tree={tree} img={img} stageId={stageId} /> : <div className="panel loading">{error ? `No se pudo cargar el árbol (${error}).` : "Cargando el árbol 1.0…"}</div>}
         <div className="grid g3" style={{ marginTop: 16 }}>
           <div className="panel panel-body">
@@ -174,12 +196,56 @@ function TreeSection({ guide, stageId, focus, path, actual }: { guide: Guide; st
         </div>
       </section>
       <section className="section" id="ascendencia">
-        <SectionHead kicker="Ascendencia" title="Liche (Lich)">
+        <SectionHead kicker="Liche (Lich) · Puntos 7 y 8" title="Cuarta prueba con vida baja">
           <Bilingual text={guide.ascendancy.why} />
         </SectionHead>
-        {tree ? <AscendancyTree actual={actual} guide={guide} tree={tree} img={img} /> : <div className="panel loading">Cargando la ascendencia…</div>}
-        <div className="notice" style={{ marginTop: 16 }}>
-          <strong>Alternativa: {guide.ascendancy.alternative.nameEs}.</strong> {guide.ascendancy.alternative.nodes}. <Bilingual text={guide.ascendancy.alternative.why} />
+        <div className="tabs fourth-choice" role="group" aria-label="Últimos dos puntos de ascendencia">
+          {[steps[3], alternative].map((choice, i) => <button key={choice.nodeId} type="button"
+            className={"tab" + (choice === fourth ? " active" : "")} aria-pressed={choice === fourth} onClick={() => setBoss(i === 1)}>
+            <small>{i === 0 ? "Mapas · Recomendada" : "Jefe aislado · Alternativa"}{actual?.includes(choice.nodeId) && " · En tu foto"}</small>
+            {choice.nameEs} <span className="en">({choice.nameEn})</span>
+          </button>)}
+        </div>
+        <div className="panel panel-body fourth-detail" aria-live="polite">
+          <div>
+            <strong><Bilingual text={fourth.effect}/></strong>
+            <p><Bilingual text={fourth.why}/></p>
+            <p className="muted"><Bilingual text={boss ? checks.boss : checks.maps}/></p>
+          </div>
+          <div>
+            {boss ? <>
+              <label>Escudo máximo con la rama de jefe
+                <input type="number" min="1" max="999999" step="1" value={shield}
+                  placeholder={String((actual?.includes(alternative.nodeId) && profile?.metrics.es) || 7000)}
+                  onChange={e => setShield(e.target.value)}/>
+              </label>
+              {Number.isInteger(maximum) && maximum > 0 && maximum <= 999999
+                ? <p className="num">{!shield && !actual?.includes(alternative.nodeId) && "Ejemplo · "}
+                  {fmt(maximum * .05, 1)} por hechizo · {fmt(maximum * .1, 1)} por pareja · {fmt(maximum * .125, 1)}/s de recarga base activa.</p>
+                : <p className="warn">Indica el escudo máximo como número entero positivo.</p>}
+            </> : <>
+              <strong>Cuatro puntos para volver a recargar antes</strong>
+              <p><Bilingual text="Con Barrera paciente (Patient Barrier) la espera de 5 s baja a 3,54 s con Eclosión de almas (Soul Bloom) y sus tres pasivas. El cálculo supone que no hay otros ajustes."/></p>
+              <a className="link" href="#pasiva-51169">Ver la rama de recarga</a>
+            </>}
+            {life != null && life > 0 && <p className="small muted">Con {fmt(life, 0)} de vida máxima, el umbral es {fmt(Math.floor(life * 35 / 100), 0)} o menos.
+              {actual?.includes("33570") && <> La base de maná es {fmt(life * .06, 1)}/s.</>} La foto no indica la vida actual.</p>}
+          </div>
+        </div>
+        {tree ? <AscendancyTree actual={actual} guide={guide} tree={tree} img={img} boss={boss}/> :
+          <div className="panel loading">{error ? "No se pudo cargar la ascendencia." : "Cargando la ascendencia…"}</div>}
+        <div className="map-route">
+          <p><Bilingual text={checks.test}/></p>
+          <details>
+            <summary>Qué eligen los Liches en poe.ninja</summary>
+            <p className="muted"><Bilingual text={sample.note}/></p>
+            {sample.groups.map(g => <div key={g.label} className="fourth-sample">
+              <strong>{g.label}</strong>
+              <div aria-hidden="true"><i style={{flex:g.maps}}/><i style={{flex:g.boss}}/><i style={{flex:g.other}}/></div>
+              <p><span>{g.maps} con {steps[3].nameEs}</span> · <span>{g.boss} con {alternative.nameEs}</span>{g.other > 0 && <> · {g.other} con otra opción</>}</p>
+            </div>)}
+            <p><Bilingual text={sample.lowLife}/></p>
+          </details>
         </div>
       </section>
     </>

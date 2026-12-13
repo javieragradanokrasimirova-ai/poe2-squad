@@ -49,7 +49,9 @@ export function ProfileBanner({ state }: { state: RouteState }) {
             </div>;
           })}
         </div>
-        <div className="profile-foot">Estimaciones de Path of Building · Nivel {profile.level}</div>
+        <div className="profile-foot">Estimaciones de Path of Building · Nivel {profile.level}
+          {profile.nodes.includes("2999") && <> · Vida actual sin verificar</>}
+        </div>
       </> : <p className="profile-foot">{local ? "Panel privado de este PC" : "Guía de campaña y mapas · Parche 1.0"}</p>}
     </div>
     {profile ? <div className="resists">

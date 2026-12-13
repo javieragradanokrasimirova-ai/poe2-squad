@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Crosshair, Maximize2, Minus, Plus } from "lucide-react";
 import type { Guide, TreeData } from "../types";
 import { Hover } from "./ItemTooltip";
+import { Bilingual } from "./ui";
 import TreeCanvas, { KIND, SpriteIcon, type Sprite, type TreeCanvasHandle } from "./TreeCanvas";
 
 const KIND_LABEL: Record<number, string> = { 0: "Pasiva", 1: "Notable", 2: "Clave", 3: "Engarce de joya", 5: "Inicio de clase", 6: "Atributo", 7: "Ascendencia" };
@@ -12,7 +13,7 @@ export function useTree() {
   const [error, setError] = useState("");
   useEffect(() => {
     let alive = true;
-    fetch("./data/tree-1.0.json")
+    fetch("./data/tree-1.0.json", { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
       .then((data: TreeData) => {
         if (!alive) return;
@@ -40,12 +41,8 @@ export default function PassiveTree({ guide, tree, img, stageId, focus, path, ac
   const notes = useMemo(() => Object.fromEntries(guide.tree.notables.map((n) => [n.id, n])), [guide]);
   const labels = useMemo(() => ({
     ...Object.fromEntries(guide.tree.notables.map((n) => [n.id, n.nameEs])),
-    "47759": "Susurros de condenación",
+    "55149": "Caos puro",
   }), [guide]);
-  const showCurse = () => {
-    setSelected("47759");
-    canvas.current?.focus("47759", 0.41);
-  };
   useEffect(() => {
     if (!focus || !tree.nodes[focus]) return;
     const index = tree.route.findIndex(stage => stage.nodes.includes(focus));
@@ -176,8 +173,12 @@ export default function PassiveTree({ guide, tree, img, stageId, focus, path, ac
               {tree.nodes[id]?.[4] && " (" + tree.nodes[id][4] + ")"}
             </button>)}
           </div>}
-          <button type="button" className="link" style={{marginTop: 10}} onClick={showCurse}>Localizar Susurros de condenación</button>
-          {selected === "47759" && <p className="small">Susurros de condenación (Whispers of Doom) · Opcional, a un punto desde el atributo de la etapa 3. Permite otra maldición y duplica la demora de activación.</p>}
+          <div className="tree-next">
+            <a className="link" href="#susurros">Localizar Susurros de condenación</a>
+            <a className="link" href="#pasiva-55149">Localizar Caos puro</a>
+          </div>
+          {selected === "47759" && <p className="small">{notes["47759"].why}</p>}
+          {selected === "55149" && <p className="small">Caos puro (Pure Chaos) mejora los impactos. Si puedes usar un punto nuevo, consérvalo para la efigie.</p>}
         </header>
         <div className="scroll">
           {stageNotables.map((id) => {
@@ -217,19 +218,22 @@ export default function PassiveTree({ guide, tree, img, stageId, focus, path, ac
   );
 }
 
-export function AscendancyTree({ guide, tree, img, actual }: { actual?: string[]; guide: Guide; tree: TreeData; img: HTMLImageElement | null }) {
+export function AscendancyTree({ guide, tree, img, actual, boss }: { actual?: string[]; guide: Guide; tree: TreeData; img: HTMLImageElement | null; boss: boolean }) {
   const asc = tree.ascendancy;
   const [active, setActive] = useState<string | null>(null);
   const sprite: Sprite = useMemo(() => ({ img, frames: tree.sprite.frames }), [img, tree]);
   const start = Object.keys(asc.nodes).find((id) => asc.nodes[id][2] === KIND.ascStart) ?? "";
-  const guideNodes = useMemo(() => [start, ...asc.route.flatMap((r) => r.nodes)], [asc, start]);
-  const allocated = useMemo(() => new Set(actual ? actual.filter(id => id in asc.nodes) : guideNodes), [asc, actual, guideNodes]);
+  // Preview exactly four pairs. Keep the snapshot separate so the two
+  // mutually exclusive fourth choices never look allocated together.
+  const steps = useMemo(() => boss ? [...guide.ascendancy.steps.slice(0, 3), guide.ascendancy.alternative]
+    : guide.ascendancy.steps, [boss, guide]);
+  const pairs = useMemo(() => asc.route.map(r => boss && r.id === "a4" ? asc.boss : r.nodes), [asc, boss]);
+  const allocated = useMemo(() => new Set([start, ...pairs.flat()]), [pairs, start]);
   const fresh = useMemo(() => {
-    const step = asc.route.find((r) => r.nodes.includes(active ?? ""));
-    return new Set(step ? step.nodes : []);
-  }, [asc, active]);
-  const pending = useMemo(() => new Set(guideNodes.filter(id => !allocated.has(id))), [guideNodes, allocated]);
-  const labels = useMemo(() => Object.fromEntries(guide.ascendancy.steps.map((s) => [s.nodeId, s.nameEs])), [guide]);
+    const pair = pairs.find(nodes => nodes.includes(active ?? ""));
+    return new Set(pair ?? pairs[3]);
+  }, [pairs, active]);
+  const labels = useMemo(() => Object.fromEntries(steps.map(s => [s.nodeId, s.nameEs])), [steps]);
   const ids = useMemo(() => Object.keys(asc.nodes), [asc]);
 
   return (
@@ -241,19 +245,19 @@ export function AscendancyTree({ guide, tree, img, actual }: { actual?: string[]
           sprite={sprite}
           allocated={allocated}
           fresh={fresh}
-          planned={pending}
+          planned={new Set()}
           fitIds={ids}
           labels={labels}
           minScale={0.05}
           maxScale={1.2}
           padding={60}
           interactive={false}
-          ariaLabel={actual ? "Ascendencia de la foto con la ruta recomendada en línea discontinua." : "Ascendencia recomendada de Liche."}
+          ariaLabel={"Ruta de ocho puntos de Liche con " + steps[3].nameEs + " en la cuarta prueba."}
           onSelect={(id) => setActive(id)}
         />
       </div>
       <div className="asc-steps">
-        {guide.ascendancy.steps.map((step) => {
+        {steps.map((step) => {
           const node = asc.nodes[step.nodeId];
           return (
             <div
@@ -267,10 +271,12 @@ export function AscendancyTree({ guide, tree, img, actual }: { actual?: string[]
                 <span className="pts">{step.points}</span>
               </div>
               <div>
-                <p className="kicker">{actual && (allocated.has(step.nodeId) ? "Asignada · " : "Sin asignar · ")}{step.when}</p>
+                <p className="kicker">{actual && (actual.includes(step.nodeId) ? "En tu foto · " : "Sin asignar · ")}{step.when}</p>
                 <h3><Hover en={step.nameEn}>{step.nameEs} <span className="en">({step.nameEn})</span></Hover></h3>
-                <p className="effect">{step.effect}</p>
-                <p className="muted">{step.why}</p>
+                {step === steps[3] ? <p className="muted">Solo una cuarta rama. Los primeros seis puntos se mantienen.</p> : <>
+                  <p className="effect"><Bilingual text={step.effect}/></p>
+                  <p className="muted"><Bilingual text={step.why}/></p>
+                </>}
               </div>
             </div>
           );

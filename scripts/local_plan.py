@@ -244,12 +244,19 @@ def next_passive(model, level, guide, route, tree):
         targets.extend(stage["targets"])
         if stage["id"] == stage_id:
             break
-    # Optional life/ES sacrifice and mana scaling need a judgement beyond the snapshot.
+    # A snapshot shows maximum life, not current life. Do not send a full-life
+    # character down the Final Barrage branch or assume two active curses.
     excluded = {"52191", "19044"}
+    if not any(i.get("unique") == "Coward's Legacy" for i in model["items"]):
+        excluded.add("2999")
+    skills = model.get("skills", [])
+    gems = {s["name"] for s in skills} | {g["name"] for s in skills for g in s["supports"]}
+    if not {"Temporal Chains", "Despair"} <= gems or "59" in model["nodes"]:
+        excluded.add("47759")
     if not any(i["slot"] == "off" and i["base"].endswith("Focus") for i in model["items"]):
         excluded.add("11838")
     if model["metrics"]["chaos"] >= TARGET:
-        excluded.add("7706")
+        excluded.update(("7706", "4931"))
     graph = defaultdict(list)
     for a, b, *_ in tree["edges"]:
         if a in allowed and b in allowed:
@@ -271,6 +278,10 @@ def next_passive(model, level, guide, route, tree):
     nearest = min(candidates, key=lambda i: len(paths[i]))
     if "33093" in candidates and "63074" in own and len(paths["33093"]) <= 3:
         nearest = "33093"  # speed after Dark Entries, without assuming free points
+    elif "51169" in candidates and "62230" in own and len(paths["51169"]) <= 4:
+        nearest = "51169"  # compensate Patient Barrier before a second recharge wheel
+    elif "4931" in candidates and "51169" in own and len(paths["4931"]) <= 5:
+        nearest = "4931"
     return notes[nearest], paths[nearest]
 
 
@@ -281,7 +292,9 @@ def spare_intelligence(model, tree, path):
     if not path or path[-1] != "33093" or not stats.get("int") or not stats.get("reqInt"):
         return []
     own = set(model["nodes"]) & tree["nodes"].keys()
-    candidates = {n for n in model.get("weaponInt", []) if n in own and
+    # Do not undo the approach to Final Barrage even if it is still unfinished.
+    own_branch = own - {"47168", "50104", "44495", "23382"}
+    candidates = {n for n in model.get("weaponInt", []) if n in own_branch and
                   tree["nodes"][n][2] == tree["kinds"]["attribute"]}
     # Leave room for level 18, one more support and integer rounding. The
     # actual total can also depend on equipment. Confirm it in the game.
@@ -315,6 +328,8 @@ def milestones(model, level, dashboard, tree):
     ct = skills.get("Contagion")
     mapping = bool(route.get("mapping") and level >= 72 and ed and ed["level"] >= 16 and ct)
     nodes = set(model["nodes"])
+    low_life_setup = bool({"2999", "55048"} & nodes) or any(
+        i.get("unique") == "Coward's Legacy" for i in model["items"])
     sockets = {n for n in nodes if n in tree["nodes"] and tree["nodes"][n][2] == tree["kinds"]["jewel"]}
     if "17788" in nodes:
         sockets.add("17788")
@@ -371,7 +386,15 @@ def milestones(model, level, dashboard, tree):
         step("chaos-mastery", "Revisa las asistencias de Drenar esencia (Essence Drain)",
              f"Hay {len(ed['supports'])} en la foto. Comprueba si queda un hueco libre antes de gastar un orbe. "
              "La exportación no confirma cuántos huecos están abiertos.", "#gemas")
-    if {"Despair", "Temporal Chains"} <= gems and "47759" not in nodes:
+    chains = next((g for g in skills.get("Blasphemy", {}).get("supports", [])
+                   if g["name"] == "Temporal Chains"), None)
+    if mapping and level >= 78 and chains and chains.get("level", 18) < 18:
+        step("temporal-chains", "Comprueba Cadenas temporales (Temporal Chains)",
+             f"Nivel base {chains['level']} en Blasfemia (Blasphemy). Con nivel efectivo 16 el límite es 76 "
+             "y con 17 es 78 según PoE2DB. Para T12+ apunta a 18 o más. Comprueba el nivel con el equipo "
+             "y el icono de maldición antes de la primera baja. El +5 a hechizos de caos no sube esta gema.",
+             "#gemas")
+    if {"Despair", "Temporal Chains"} <= gems and not {"47759", "59"} & nodes:
         step("whispers-of-doom", "Comprueba si se mantienen dos maldiciones",
              "Hay Desesperación (Despair) y Cadenas temporales (Temporal Chains), sin Susurros de condenación "
              "(Whispers of Doom) asignado. Solo valora el punto si usas ambas y no tienes otra fuente de límite. "
@@ -387,6 +410,11 @@ def milestones(model, level, dashboard, tree):
                   "de Inteligencia. Abajo puedes localizar los nodos en orden. Comprueba los requisitos, "
                   "el maná y el Oro del reembolso antes de confirmar." if refund else
                   "Distancia estimada en el árbol 1.0 de GGG. Comprueba los puntos disponibles.")
+        if path == ["33093"] and "55149" in nodes:
+            refund = []
+            advice = ("Usa primero un punto libre. Solo si te urge, cambia Caos puro (Pure Chaos) en el "
+                      "mismo conjunto. Conservas el daño degenerativo pero pierdes daño de impacto de la efigie. "
+                      "Comprueba el coste en Oro antes de confirmar.")
         step("chaos-attunement", f"{notable['nameEs']} ({notable['nameEn']})",
              f"A {distance} por la ruta de la guía desde tus pasivas. {notable['why']} {advice}",
              "#pasiva-" + notable["id"], path=path, refund=refund)
@@ -446,13 +474,13 @@ def milestones(model, level, dashboard, tree):
             if replaceable and (WISDOM in stones or WISDOM_ID in supplies):
                 supplies["greater-iron-rune"] = 1
         amulet = next((i for i in model["items"] if i["slot"] == "amulet"), None)
-        if (amulet and amulet["spells"] >= 2 and "28431" in nodes and "44293" not in nodes
+        if (amulet and not low_life_setup and amulet["spells"] >= 2 and "28431" in nodes and "44293" not in nodes
                 and amulet.get("corrupted") is False and not amulet.get("sanctified")
                 and not any("Allocates " in line for line in amulet["mods"])):
             supplies.update({"liquid-paranoia": 2, "diluted-liquid-greed": 1})
             step("amulet", "Opcional · Barrera aceleradora (Hastening Barrier)",
-                 "Solo si conservas el amuleto sin ungir. Suma un 5 % de velocidad de lanzamiento "
-                 "y otro 10 % con la vida llena. Comprueba la vista previa antes de gastar.",
+                 "Solo si conservas el amuleto y sueles estar con la vida llena. Suma un 5 % de velocidad "
+                 "y otro 10 % con la vida llena. Con vida baja (Low Life) deja la unción para más adelante.",
                  "?vista=comercio#comprar")
     reserve = set(supplies)
     if mapping and "uncut-support-gem-4" in supplies:
@@ -486,7 +514,11 @@ def make_plan(model, level, dashboard, tree, previous):
                           "link": "?vista=comercio#comprar"})
 
         def priority(s):
-            if s["link"] == "#pasiva-33093" or s["icon"] == "contagion":
+            if s["icon"] == "temporal-chains":
+                return -2
+            if level >= 80 and s["link"] == "#ascendencia" and "17788" in model["nodes"]:
+                return -1
+            if s["link"] in ("#pasiva-33093", "#pasiva-51169") or s["icon"] == "contagion":
                 return 0
             if s["icon"] in ("uncut-skill-gem-17", "rapid-casting-ii"):
                 return 1
