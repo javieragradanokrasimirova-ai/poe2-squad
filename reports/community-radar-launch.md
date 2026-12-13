@@ -1,10 +1,18 @@
 # Radar comunitario de lanzamiento · Squad 1
 
-Corte: 11 de diciembre de 2026 (actualizado 07:23Z). Liga Conquistadores de Wraeclast (Conquerors of Wraeclast), viernes 11. Prioridad: **vender mejoras útiles de campaña y consumibles; comprar únicamente con prueba 1.0 y rotación confirmada; evitar trampas de augurios eliminados y picos ilíquidos de Standard pre-lanzamiento**.
+## Pulso actual (13 dic 07:50 UTC)
 
-## Pulso de mercado y comunidad (11 dic 07:23Z)
+Corte 13 dic 2026 07:50 UTC. Confirmada en las API: Conquistadores de Wraeclast (Conquerors of Wraeclast), sin respaldo de Estándar (Standard). 1 Orbe divino (Divine Orb) = 82,526861 Orbes exaltados (Exalted Orb); 619 artículos y 150 pares. Instantánea del intercambio: 06:00 UTC, no órdenes ejecutables [S33]. Catalizador de saqueador (Reaver Catalyst): 14,47 exaltados, +1280% indicado por el proveedor, volumen 1092,66 exaltados. Runa de hierro (Iron Rune): 7,34 exaltados, +167,4%; Runa de hierro mayor (Greater Iron Rune): 9,53 exaltados, +131,4%, volumen 41321,20 exaltados. Son series de dos puntos no nulos, no tendencias semanales demostradas [S34]. Hay 92 diferenciales y 30 rutas triangulares históricas; ninguna acredita >= 0,10 Div/10k Oro (Gold), al faltar comisiones reales y cotizaciones ejecutables [S34]. Comunidad: 128 entradas, cuatro de seis fuentes disponibles; las 20 entradas recuperadas de Reddit son de octubre. Los titulares nuevos no prueban viralidad ni demanda de compra [S35]. Las observaciones conservadas debajo son históricas, no recomendaciones ni cotizaciones actuales.
 
-Barrido del 11 de diciembre a las 07:23Z. Liga detectada: Standard como respaldo de prelanzamiento; Conquistadores de Wraeclast (Conquerors of Wraeclast) todavía no está disponible en las fuentes consultadas. 1 Orbe divino (Divine Orb) = 1.439,26 Orbes exaltados (Exalted Orb), equivalente a 4,65 Orbes del caos (Chaos Orb); epoch del intercambio 1796968800. Hay 96 diferenciales y 6 rutas triangulares históricas, pero cero rutas con ROI >= 0,10 Div/10k Oro (Gold) verificable: faltan comisiones reales y cotizaciones ejecutables. Esencia de hechicería (Essence of Sorcery; traducción descriptiva) figura a 17,46 Div y +27.638.629% en la serie del proveedor poe2scout: anomalía no corroborada, no oportunidad validada. Runa glacial (Glacial Rune) cotiza a 0,0005544 Div con volumen de solo 0,80 Ex; el pico anterior no persiste. Comunidad: 115 entradas; r/PathOfExile2 falla por tiempo de espera, Raxxanterax y GhazzyTV devuelven HTTP 503. Los metadatos de Mobalytics incorporan una guía 1.0 de Ritualista (Ritualist), publicada a las 04:25Z [S31]; no se ha leído la guía ni medido adopción o demanda. Fuentes S26, S31 y S32.
+## Tres señales bajo vigilancia
+
+- **Sin verificar:** Catalizador de saqueador (Reaver Catalyst): +1280%, 14,47 Orbes exaltados (Exalted Orb); serie corta. Contrastar precio ejecutable y ventas antes de comprar. [S34].
+- **Sin verificar:** Runa de hierro (Iron Rune): +167,4%; Runa de hierro mayor (Greater Iron Rune): +131,4%; series cortas. Comprobar demanda y coste en Oro (Gold) antes de operar. [S34].
+- **Sin verificar:** 92 diferenciales y 30 rutas triangulares sin rentabilidad por Oro (Gold) acreditada. No operar sin acreditar al menos 0,10 Div/10k Oro (Gold). [S34].
+
+Fuentes actuales: S33 `data/market_latest.json`; S34 `data/opportunities.json`; S35 `data/community_latest.json`.
+
+## Archivo histórico de investigación (11 dic; no cotizaciones actuales)
 
 ## Alcance de la evidencia
 
