@@ -1,16 +1,16 @@
 # Radar comunitario de lanzamiento · Squad 1
 
-## Pulso actual (13 dic 13:50 UTC)
+## Pulso actual (13 dic 14:00 UTC)
 
-Corte 13 dic 2026 13:50 UTC. Confirmada en las API: Conquistadores de Wraeclast (Conquerors of Wraeclast), sin respaldo de Estándar (Standard). 1 Orbe divino (Divine Orb) = 98,116506 Orbes exaltados (Exalted Orb); 644 artículos y 150 pares. Instantánea del intercambio: 12:00 UTC, no órdenes ejecutables [S36]. Núcleo de alma de enfriamiento de Topotante (Topotante's Soul Core of Dampening): 48,32 exaltados, +1987% indicado por el proveedor, volumen 990,98 exaltados. Núcleo de alma de aislamiento de Zalatl (Zalatl's Soul Core of Insulation): 33,60 exaltados, +988,5%, volumen 845,76 exaltados. Ambas series tienen solo dos puntos no nulos: no demuestran tendencias semanales ni oportunidades ejecutables [S37]. Runa de hierro mayor (Greater Iron Rune): 10,40 exaltados, +290,4% en una serie de tres puntos, volumen 58811,03 exaltados [S37]. Hay 92 diferenciales y 30 rutas triangulares históricas; ninguna acredita >= 0,10 Div/10k Oro (Gold), al faltar comisiones reales y cotizaciones ejecutables [S37]. Comunidad: 111 entradas, cuatro de seis fuentes disponibles; las dos fuentes de Reddit agotaron el tiempo de respuesta. El índice incluye una guía de Sombra de dagas (Dagger Shadow) de Maxroll con fecha 13 dic 12:52 UTC; los metadatos no prueban viralidad, eficacia ni demanda de compra [S38]. Las observaciones conservadas debajo son históricas, no recomendaciones ni cotizaciones actuales. Nombres españoles contrastados con PoE2DB, sin trasladar sus valores mecánicos antiguos [S39].
+Corte 13 dic 2026 14:00 UTC (instantánea de mercado 12:00 UTC, 24 lecturas horarias sin huecos). 1 Orbe divino (Divine Orb) = 98,12 Orbes exaltados (Exalted Orb) (+68,9 % en 24 h) y 21,21 Orbes de caos (Chaos Orb) (4,63 exaltados por caos). El Orbe exaltado (Exalted Orb) pierde un 40,8 % frente al divino en 24 h. En consumibles del Liche: las tres runas mayores de resistencia caen ~45 % en divinos y suben Augurio de ecos abisales (Omen of Abyssal Echoes) y Augurio de la luz (Omen of Light). Sin arbitraje validado al faltar comisiones reales en Oro (Gold). Comunidad (últimas 48 h): sin parches ni Liches destacados nuevos [S36,S37,S38].
 
-## Tres señales bajo vigilancia
+## Tres señales confirmadas (24 h, >=5.000 ex, 3 últimas lecturas)
 
-- **Sin verificar:** Núcleo de alma de enfriamiento de Topotante (Topotante's Soul Core of Dampening): +1987%, 48,32 Orbes exaltados (Exalted Orb); serie de dos puntos. Contrastar precio ejecutable y ventas antes de comprar. [S37].
-- **Sin verificar:** Núcleo de alma de aislamiento de Zalatl (Zalatl's Soul Core of Insulation): +988,5%, 33,60 Orbes exaltados (Exalted Orb); serie de dos puntos. Comprobar demanda y coste en Oro (Gold) antes de operar. [S37].
-- **Sin verificar:** Runa de hierro mayor (Greater Iron Rune): +290,4%, 10,40 Orbes exaltados (Exalted Orb); serie de tres puntos. No operar sin acreditar al menos 0,10 Div/10k Oro (Gold). [S37].
+- **Confirmada:** Orbe divino (Divine Orb) a 98,12 Orbes exaltados (Exalted Orb) (+68,9 % en 24 h; Orbe exaltado cae -40,8 % en divinos; Orbe de caos / Chaos Orb estable a 21,21 por divino, 4,63 ex). Pasar Orbes exaltados sobrantes a Orbe de caos (Chaos Orb) o Orbe divino (Divine Orb). [S36]
+- **Confirmada:** Runas mayores de resistencia caen ~45 % en divinos: Runa de tormenta mayor (Greater Storm Rune) 2,96 ex (-44,8 %, vol. 8.167 ex), Runa glacial mayor (Greater Glacial Rune) 2,59 ex (-44,9 %, vol. 6.258 ex) y Runa del desierto mayor (Greater Desert Rune) 2,30 ex (-44,9 %, vol. 5.520 ex). Comprar ahora las que falten para cerrar el 75 % elemental en mapas. [S36]
+- **Confirmada:** Augurio de ecos abisales (Omen of Abyssal Echoes) +78,0 % en divinos (1,58 div / 155,02 ex, vol. 73.862 ex) y Augurio de la luz (Omen of Light) +41,5 % en divinos (3,22 div / 315,94 ex, vol. 45.085 ex). Vender los drops de Ritual cotizando en Orbe divino (Divine Orb). [S36]
 
-Fuentes actuales: S36 `data/market_latest.json`; S37 `data/opportunities.json`; S38 `data/community_latest.json`; [S39 · nombres españoles](https://poe2db.tw/sp/Version_0.2.1).
+Fuentes actuales: S36 `data/market_latest.json` (+ historial 24 h en git); S37 `data/opportunities.json`; S38 `data/community_latest.json`.
 
 ## Archivo histórico de investigación (11 dic; no cotizaciones actuales)
 

@@ -1,7 +1,78 @@
 {
-  "generatedAt": "2026-12-13T09:10:00+01:00",
+  "generatedAt": "2026-12-13T15:05:00+01:00",
   "schema": "Cada aviso: id único, urgency (alta|media|baja), category (mercado|crafting|build|liga), title, why, action, opcional items[{es,en}], tradeUrl, createdAt, expiresAt (ISO). Los avisos caducados no se muestran.",
   "alerts": [
+    {
+      "id": "radar-divino-exaltado-caida",
+      "urgency": "alta",
+      "category": "mercado",
+      "title": "Orbe exaltado (Exalted Orb) cae un 40,8 % frente a Orbe divino (Divine Orb)",
+      "why": "En las últimas 24 h (24 lecturas horarias, sin huecos) el Orbe divino (Divine Orb) sube de 58,09 a 98,12 exaltados (+68,9 %; últimas 3 lecturas: 98,29, 97,17 y 98,12; vol. 1,64 M ex), mientras el Orbe de caos (Chaos Orb) aguanta a 21,21 por divino (4,63 ex; vol. 1,64 M ex).",
+      "action": "Convierte tus Orbe exaltado (Exalted Orb) sobrantes a Orbe de caos (Chaos Orb) o Orbe divino (Divine Orb) y revisa precios fijados en exaltados.",
+      "items": [
+        {
+          "es": "Orbe divino",
+          "en": "Divine Orb"
+        },
+        {
+          "es": "Orbe de caos",
+          "en": "Chaos Orb"
+        },
+        {
+          "es": "Orbe exaltado",
+          "en": "Exalted Orb"
+        }
+      ],
+      "tradeUrl": null,
+      "createdAt": "2026-12-13T15:05:00+01:00",
+      "expiresAt": "2026-12-14T03:00:00+01:00"
+    },
+    {
+      "id": "radar-runas-resistencia-bajada",
+      "urgency": "alta",
+      "category": "mercado",
+      "title": "Runas mayores de resistencia caen un ~45 % en divinos",
+      "why": "En 24 h (24 lecturas, sin huecos) bajan de forma sostenida las 3 últimas lecturas en Orbe divino (Divine Orb): Runa de tormenta mayor (Greater Storm Rune) a 2,96 ex (-44,8 % en divinos, vol. 8.167 ex), Runa glacial mayor (Greater Glacial Rune) a 2,59 ex (-44,9 %, vol. 6.258 ex) y Runa del desierto mayor (Greater Desert Rune) a 2,30 ex (-44,9 %, vol. 5.520 ex).",
+      "action": "Compra ahora las runas mayores de resistencia que necesites para cerrar el 75 % elemental en primeros mapas.",
+      "items": [
+        {
+          "es": "Runa de tormenta mayor",
+          "en": "Greater Storm Rune"
+        },
+        {
+          "es": "Runa glacial mayor",
+          "en": "Greater Glacial Rune"
+        },
+        {
+          "es": "Runa del desierto mayor",
+          "en": "Greater Desert Rune"
+        }
+      ],
+      "tradeUrl": null,
+      "createdAt": "2026-12-13T15:05:00+01:00",
+      "expiresAt": "2026-12-14T03:00:00+01:00"
+    },
+    {
+      "id": "radar-augurios-ecos-luz-alza",
+      "urgency": "media",
+      "category": "mercado",
+      "title": "Augurio de ecos abisales (Omen of Abyssal Echoes) y Augurio de la luz (Omen of Light) en alza",
+      "why": "En 24 h (24 lecturas, sin huecos), Augurio de ecos abisales (Omen of Abyssal Echoes) sube de 0,89 a 1,58 divinos (+78,0 %; últimas 3 lecturas: 1,54, 1,56 y 1,58 div; 155,02 ex; vol. 73.862 ex) y Augurio de la luz (Omen of Light) sube de 2,28 a 3,22 divinos (+41,5 %; últimas 3: 3,21, 3,22 y 3,22 div; 315,94 ex; vol. 45.085 ex).",
+      "action": "Si te caen estos augurios, véndelos cotizando en Orbe divino (Divine Orb) y no a precios antiguos en exaltados.",
+      "items": [
+        {
+          "es": "Augurio de ecos abisales",
+          "en": "Omen of Abyssal Echoes"
+        },
+        {
+          "es": "Augurio de la luz",
+          "en": "Omen of Light"
+        }
+      ],
+      "tradeUrl": null,
+      "createdAt": "2026-12-13T15:05:00+01:00",
+      "expiresAt": "2026-12-14T03:00:00+01:00"
+    },
     {
       "id": "original-sin-rework",
       "urgency": "baja",

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-13T13:50:54+00:00",
-  "headline": "Conquistadores: 98,12 exaltados por divino; picos provisionales en núcleos de alma",
-  "metaPulseSummary": "Corte 13 dic 2026 13:50 UTC. Confirmada en las API: Conquistadores de Wraeclast (Conquerors of Wraeclast), sin respaldo de Estándar (Standard). 1 Orbe divino (Divine Orb) = 98,116506 Orbes exaltados (Exalted Orb); 644 artículos y 150 pares. Instantánea del intercambio: 12:00 UTC, no órdenes ejecutables [S36]. Núcleo de alma de enfriamiento de Topotante (Topotante's Soul Core of Dampening): 48,32 exaltados, +1987% indicado por el proveedor, volumen 990,98 exaltados. Núcleo de alma de aislamiento de Zalatl (Zalatl's Soul Core of Insulation): 33,60 exaltados, +988,5%, volumen 845,76 exaltados. Ambas series tienen solo dos puntos no nulos: no demuestran tendencias semanales ni oportunidades ejecutables [S37]. Runa de hierro mayor (Greater Iron Rune): 10,40 exaltados, +290,4% en una serie de tres puntos, volumen 58811,03 exaltados [S37]. Hay 92 diferenciales y 30 rutas triangulares históricas; ninguna acredita >= 0,10 Div/10k Oro (Gold), al faltar comisiones reales y cotizaciones ejecutables [S37]. Comunidad: 111 entradas, cuatro de seis fuentes disponibles; las dos fuentes de Reddit agotaron el tiempo de respuesta. El índice incluye una guía de Sombra de dagas (Dagger Shadow) de Maxroll con fecha 13 dic 12:52 UTC; los metadatos no prueban viralidad, eficacia ni demanda de compra [S38]. Las observaciones conservadas debajo son históricas, no recomendaciones ni cotizaciones actuales. Nombres españoles contrastados con PoE2DB, sin trasladar sus valores mecánicos antiguos [S39].",
+  "generatedAt": "2026-12-13T14:05:00+00:00",
+  "headline": "Conquistadores: 98,12 exaltados y 21,21 caos por divino; caen runas de resistencia y suben augurios",
+  "metaPulseSummary": "Corte 13 dic 2026 14:00 UTC (instantánea de mercado 12:00 UTC, sin huecos en 24 h / 24 lecturas). 1 Orbe divino (Divine Orb) = 98,12 Orbes exaltados (Exalted Orb) (+68,9 % en 24 h) y 21,21 Orbes de caos (Chaos Orb) (4,63 exaltados por caos). El Orbe exaltado (Exalted Orb) pierde un 40,8 % frente al divino en 24 h. En divisas del Liche: las tres runas mayores de resistencia caen ~45 % en divinos (Runa de tormenta mayor / Greater Storm Rune 2,96 ex, Runa glacial mayor / Greater Glacial Rune 2,59 ex, Runa del desierto mayor / Greater Desert Rune 2,30 ex), mientras suben Augurio de ecos abisales (Omen of Abyssal Echoes, +78,0 % en divinos, 1,58 div / 155,02 ex) y Augurio de la luz (Omen of Light, +41,5 % en divinos, 3,22 div / 315,94 ex). Sin arbitraje validado al faltar comisiones reales en Oro (Gold). Comunidad (últimas 48 h): sin parches ni Liches destacados nuevos [S36,S37,S38].",
   "hypeBuilds": [
     {
       "name": "Duelista de Ciclón (Duelist Cyclone)",
@@ -678,17 +678,17 @@
       "kind": "local"
     },
     {
-      "title": "S36 · Mercado de Conquistadores, 13 dic 13:50 UTC; intercambio 12:00 UTC",
+      "title": "S36 · Mercado de Conquistadores e historial 24 h (13 dic 14:00 UTC; intercambio 12:00 UTC)",
       "url": "data/market_latest.json",
       "kind": "local"
     },
     {
-      "title": "S37 · Diferenciales y series cortas, 13 dic 13:50 UTC",
+      "title": "S37 · Diferenciales sin comisiones reales en Oro (13 dic 14:00 UTC)",
       "url": "data/opportunities.json",
       "kind": "local"
     },
     {
-      "title": "S38 · Comunidad: cuatro fuentes disponibles; Reddit sin respuesta, 13 dic 13:50 UTC",
+      "title": "S38 · Comunidad últimas 48 h: 4 de 6 fuentes; Reddit sin respuesta (13 dic 14:01 UTC)",
       "url": "data/community_latest.json",
       "kind": "local"
     },
@@ -700,22 +700,22 @@
   ],
   "currentSignals": [
     {
-      "status": "sin verificar",
-      "signal": "Núcleo de alma de enfriamiento de Topotante (Topotante's Soul Core of Dampening): +1987%, 48,32 Orbes exaltados (Exalted Orb); serie de dos puntos",
-      "source": "S37",
-      "action": "Contrastar precio ejecutable y ventas antes de comprar."
+      "status": "confirmada",
+      "signal": "Orbe divino (Divine Orb) a 98,12 Orbes exaltados (Exalted Orb) (+68,9 % en 24 h; Orbe exaltado cae -40,8 % en divinos; Orbe de caos / Chaos Orb estable a 21,21 por divino, 4,63 ex)",
+      "source": "S36",
+      "action": "Pasar Orbes exaltados sobrantes a Orbe de caos (Chaos Orb) o Orbe divino (Divine Orb)."
     },
     {
-      "status": "sin verificar",
-      "signal": "Núcleo de alma de aislamiento de Zalatl (Zalatl's Soul Core of Insulation): +988,5%, 33,60 Orbes exaltados (Exalted Orb); serie de dos puntos",
-      "source": "S37",
-      "action": "Comprobar demanda y coste en Oro (Gold) antes de operar."
+      "status": "confirmada",
+      "signal": "Runas mayores de resistencia caen ~45 % en divinos en 24 h (24 lecturas, vol. >5.500 ex cada una): Tormenta (Greater Storm Rune) 2,96 ex, Glacial (Greater Glacial Rune) 2,59 ex, Desierto (Greater Desert Rune) 2,30 ex",
+      "source": "S36",
+      "action": "Comprar ahora las runas mayores que falten para cerrar el 75 % elemental en mapas."
     },
     {
-      "status": "sin verificar",
-      "signal": "Runa de hierro mayor (Greater Iron Rune): +290,4%, 10,40 Orbes exaltados (Exalted Orb); serie de tres puntos",
-      "source": "S37",
-      "action": "No operar sin acreditar al menos 0,10 Div/10k Oro (Gold)."
+      "status": "confirmada",
+      "signal": "Augurio de ecos abisales (Omen of Abyssal Echoes) +78,0 % en divinos (1,58 div / 155,02 ex, vol. 73.862 ex) y Augurio de la luz (Omen of Light) +41,5 % en divinos (3,22 div / 315,94 ex, vol. 45.085 ex)",
+      "source": "S36",
+      "action": "Vender los drops de Ritual cotizando en Orbe divino (Divine Orb), no en precios viejos en exaltados."
     }
   ]
 }
