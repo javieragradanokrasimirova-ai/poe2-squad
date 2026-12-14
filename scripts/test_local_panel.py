@@ -239,6 +239,15 @@ class PlanTests(unittest.TestCase):
         self.assertIsNone(replan()["mapping"]["after"])
         self.assertFalse(any(b.get("mapping") for b in replan()["buys"]))
 
+    def test_missing_resists_suggest_swapping_iron_runes(self):
+        d = self.mapping_player()
+        d["items"].append({**d["items"][0], "slot": "helmet", "runes": ["Greater Iron Rune"], "sockets": 1})
+        steps = make_plan(d, 76, self.base, self.tree, [])["steps"]
+        self.assertEqual(1, sum(s["title"] == "Cubre resistencias cambiando runas" for s in steps))
+        d["items"][-1]["runes"] = []
+        steps = make_plan(d, 76, self.base, self.tree, [])["steps"]
+        self.assertFalse(any(s["title"] == "Cubre resistencias cambiando runas" for s in steps))
+
     def test_mapping_does_not_spend_twice_or_break_requirements(self):
         d = self.mapping_player()
         d["items"][0]["attrs"]["int"] = 45

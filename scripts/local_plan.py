@@ -442,6 +442,22 @@ def milestones(model, level, dashboard, tree):
         step("greater-glacial-rune", "Revisa los huecos de armadura",
              "La Runa glacial mayor (Greater Glacial Rune) da un 18 % al frío según PoE2DB. "
              "Confirma que el hueco sigue vacío antes de usarla.", "#equipo", supply="greater-glacial-rune")
+    # Swapping an Iron Rune for a resistance rune is far cheaper than a new piece.
+    runes = {"fire": "desert", "cold": "glacial", "lightning": "storm"}
+    wanted = [k for k in runes if gaps[k]]
+    iron = [i for i in model["items"] if i["slot"] in ARMOUR and not i.get("sanctified")
+            and any(r.endswith("Iron Rune") for r in i["runes"])]
+    if wanted and iron:
+        slots = {"helmet": "el casco", "chest": "la pechera", "gloves": "los guantes", "boots": "las botas"}
+        where = ", ".join(f"{slots.get(i['slot'], i['slot'])} ({sum(r.endswith('Iron Rune') for r in i['runes'])})"
+                          for i in iron)
+        step(f"greater-{runes[wanted[0]]}-rune", "Cubre resistencias cambiando runas",
+             "Te faltan " + " y ".join(f"{gaps[k]:g} de {RES[k]}" for k in wanted) + ". Cada runa mayor desértica "
+             "(Desert, fuego), glacial (Glacial, frío) o de tormenta (Storm, rayo) da un 18 % en armadura según "
+             f"PoE2DB. Tienes Runas de hierro (Iron Rune) en {where}. Al cambiarlas pierdes algo de escudo. "
+             + ("En una pieza corrupta, comprueba antes que el juego deja sustituirla. "
+                if any(i.get("corrupted") for i in iron) else "") + "Pruébalo antes de comprar otra pieza.",
+             "#equipo")
     if mapping:
         assists = {s["name"] for s in ct["supports"]}
         if {"Magnified Area II", "Unleash"} - assists:
@@ -522,7 +538,7 @@ def make_plan(model, level, dashboard, tree, previous):
                 return 0
             if s["icon"] in ("uncut-skill-gem-17", "rapid-casting-ii"):
                 return 1
-            if s.get("supply") == WISDOM_ID or s.get("slot") == "jewel":
+            if s.get("supply") == WISDOM_ID or s.get("slot") == "jewel" or s["title"].endswith("cambiando runas"):
                 return 2
             return 3 if s["link"] == "?vista=comercio#comprar" else 4
         steps.sort(key=priority)
