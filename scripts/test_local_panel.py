@@ -122,6 +122,16 @@ class ReaderTests(unittest.TestCase):
         self.assertIsNone(other["metrics"]["dps"])
         self.assertEqual(65, other["metrics"]["cold"])
 
+    def test_adds_campaign_resists_only_when_the_export_left_them_unticked(self):
+        def cold(level, ticked):
+            config = f'<Config><ConfigSet><Input name="questAct 1Example" boolean="{ticked}"/></ConfigSet></Config>'
+            xml = example().replace('level="76"', f'level="{level}"').replace("<Tree ", config + "<Tree ")
+            return parse_export(code(xml))["metrics"]["cold"]
+
+        self.assertEqual(55, cold(76, "false"))
+        self.assertEqual(40, cold(76, "true"))
+        self.assertEqual(40, cold(40, "false"))
+
     def test_combined_implicit_rune_and_uncertain_modifiers(self):
         data = player()
         self.assertEqual({"fire": 32, "cold": 18, "lightning": 18, "chaos": 0}, data["items"][0]["resists"])

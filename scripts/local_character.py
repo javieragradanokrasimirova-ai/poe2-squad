@@ -280,6 +280,13 @@ def parse_export(code):
         metrics[key] = round(stats[stat] + max(0, stats.get(stat + "OverCap", 0))) - buffs[key]
         if not -300 <= metrics[key] <= 1000:
             raise ValueError("resistance")
+    # poe.ninja exports every campaign reward unticked. In game, a finished campaign adds 15 to each
+    # elemental resistance (checked against the character screen, 14-dec-2026).
+    quests = [e for e in root.findall("Config//Input") if (e.get("name") or "").startswith("quest")]
+    if level >= 70 and quests and not any(e.get("boolean") == "true" for e in quests):
+        for key in ("fire", "cold", "lightning"):
+            if metrics[key] is not None:
+                metrics[key] += 15
     return {"level": level, "metrics": metrics, "buffs": buffs, "items": gear,
             "nodes": nodes, "weaponInt": weapon_int, "skills": skills, "ascended": build.get("ascendClassName") == "Lich"}
 
