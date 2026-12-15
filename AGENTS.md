@@ -24,7 +24,7 @@ Orden de autoridad. Una fuente de abajo nunca contradice a una de arriba:
 - Nombra siempre las entidades en **español con el nombre inglés oficial entre paréntesis** para facilitar búsquedas en `trade2`.
 
 ## 3. Quién hace qué
-- **Chat gestor (Claude Sonnet 5.5):** el único que edita la guía, la web y las reglas, y el único que hace commit de ellas. Decide los desacuerdos según la sección 2.
+- **Chat gestor (orquestador):** GPT-6.3 Astra, `reasoningEffort: "medium"` y `serviceTier: "priority"` (modo turbo), desde el 15-dic-2026. Antes lo era Claude Sonnet 5.5. Es el único que edita la guía, la web y las reglas, y el único que hace commit de ellas. Decide los desacuerdos según la sección 2. Al empezar lee `knowledge/mercado.md` y, en local, `%LOCALAPPDATA%\poe2-squad\relevo-gestor.md` (estado personal, sin versionar).
 - **Ayudantes:** investigan o revisan y escriben su informe en `work/research/` (sin versionar). No editan nada más ni hacen commit.
 - **Barrido programado (cada 3 h, `freshSession: true`):** solo `reports/community-radar-launch.*` y sus avisos (`id` con prefijo `radar-`) en `data/alerts.json`. No ejecuta recolectores: de eso se encarga el workflow cada 20 min.
 - La memoria vive en el repo (`knowledge/`, `reports/`, `data/`), no en historiales de chat.
@@ -34,11 +34,13 @@ Orden de autoridad. Una fuente de abajo nunca contradice a una de arriba:
 - **Automatizaciones (tareas programadas): Gemini (`antigravity`), nunca GPT.** Radar: `gemini-4-hydrogen` con `thought_level: "high"`.
 - Codex: `gpt-6-astra` (`reasoningEffort: "medium"`) para tareas rápidas y síntesis; `gpt-6.2-sol` (o `gpt-6.1-sol`) para análisis profundo de builds, mercado y crafteo; `gpt-6.3-astra` en `persistent` para encargos grandes cuando el usuario lo pida.
 - Opcional: `opencode/deepseek-v4.1-flash-free` (`agent: "build"`) para limpiar ruido.
-- Claude: el gestor es `claude-sonnet-5-5`; `claude-opus-5-5` solo para arquitectura o diseño pesados.
+- Claude: `claude-sonnet-5-5` fue el gestor hasta el 15-dic-2026; `claude-opus-5-5` solo para arquitectura o diseño pesados.
+- Gestor actual: `gpt-6.3-astra` en `medium` con `serviceTier: "priority"`. Los ayudantes siguen las reglas de arriba.
 ## 5. El jugador
 - Estándar con comercio. Viernes de estreno largo; entre semana, sesiones cortas.
 - **Solo el Liche de Drenar esencia y Contagio**, con 4–5 botones activos como máximo.
 - En el mercado cuenta la **eficiencia de Oro (Divinos por cada 10k de Oro)**.
+- Comunicación: español, corto y claro, con pasos concretos. El jugador dicta por voz y manda capturas. Pronombres neutros. Comprueba los datos reales antes de aconsejar y di qué no está verificado.
 - La red de clase puede bloquear `pathofexile.com`. La API de búsqueda valida consultas sin sesión, pero la web del mercado la exige: no des por probado que un enlace rellena los filtros si no lo has visto.
 
 ## 6. Web, datos y avisos
