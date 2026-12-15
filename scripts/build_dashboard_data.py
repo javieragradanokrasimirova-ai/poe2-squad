@@ -1,10 +1,11 @@
 """Assemble the JSON read by the PoE2 Squad web: Lich guide + live trade data + alerts."""
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 from collect_market import DATA, ROOT, read_json, timestamp, utf8_console, write_json
 from stage_searches import build_stages
 from market_history import build_history, previous_snapshots
+from price_watch import RISE_RULES
 
 DASHBOARD = ROOT / "web" / "public" / "data" / "dashboard.json"
 
@@ -83,6 +84,20 @@ def active_alerts(feed, now):
     return sorted(alerts, key=lambda a: rank.get(a.get("urgency"), 3))
 
 
+def price_watch(now):
+    """Serie horaria (7 días) de los objetos vigilados. Solo precios públicos, nada del jugador."""
+    path = DATA / "price_watch.json"
+    state = read_json(path) if path.is_file() else {}
+    cutoff = (now - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    items = [
+        {"id": item["id"], "en": item["en"], "es": item["es"], "league": item.get("league"),
+         "series": [p for p in item.get("series", []) if p["t"] >= cutoff]}
+        for item in state.get("items", {}).values() if item.get("series")
+    ]
+    return {"updatedAt": state.get("updatedAt"), "items": items,
+            "rules": [{"hours": hours, "rise": round(rise * 100)} for _, hours, rise in RISE_RULES]}
+
+
 def main():
     utf8_console()
     audit = read_json(DATA / "poe2_audit.json")
@@ -118,6 +133,7 @@ def main():
             "history": history,
         },
         "watch": watch,
+        "priceWatch": price_watch(now.astimezone(timezone.utc)),
         "ladder": public_ladder(optional_report("liche-liga.json")),
         "searches": {
             "league": searches.get("league"),

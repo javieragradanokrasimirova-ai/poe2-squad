@@ -1,4 +1,4 @@
-"""Run the six stages of the PoE2 Squad Capa 0 pipeline."""
+"""Run the stages of the PoE2 Squad Capa 0 pipeline."""
 
 import argparse
 import subprocess
@@ -9,6 +9,7 @@ from collect_market import ROOT, utf8_console
 
 STEPS = (
     ("collect_market.py", "Mercado"),
+    ("price_watch.py", "Seguimiento de precios y avisos"),
     ("analyze_arbitrage.py", "Arbitraje y tendencia"),
     ("collect_community.py", "Comunidad"),
     ("trade2_links.py", "Búsquedas Trade2"),

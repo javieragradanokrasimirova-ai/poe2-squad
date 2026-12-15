@@ -172,10 +172,19 @@ export type Route = {
   stages: Stage[]; uniques: RouteUnique[];
 };
 
+/** Lectura horaria del precio de un objeto vigilado (scripts/price_watch.py). */
+export type PriceReading = { t: string; ex: number; div: number | null; qty: number };
+export type PriceWatch = {
+  updatedAt: string | null;
+  items: { id: string; en: string; es: string; league: string | null; series: PriceReading[] }[];
+  rules: { hours: number; rise: number }[];
+};
+
 export type Dashboard = {
   generatedAt: string;
   market: { generatedAt: string; league: string; targetLaunchLeague: string; isPreLaunchFallback: boolean; rates: Rates; history: ((Rates & { at: string }) | null)[] };
   watch: MarketItem[];
+  priceWatch?: PriceWatch;
   ladder: Ladder;
   searches: { league: string; items: TradeSearch[] };
   alerts: Alert[];

@@ -27,6 +27,12 @@ jobs:
         with:
           python-version: '3.12'
       - name: Collect, validate and build dashboard data
+        env:
+          # Aviso al móvil (ntfy). El tema es un secreto del repositorio; sin él no se envía nada.
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          # Solo las ejecuciones que guardan su estado envían avisos (un push no lo guarda y repetiría).
+          PRICE_WATCH_NOTIFY: ${{ github.event_name != 'push' && '1' || '0' }}
+          PRICE_WATCH_LEVELS: ${{ vars.PRICE_WATCH_LEVELS }}
         run: python scripts/run_pipeline.py
       - name: Commit refreshed snapshots
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -35,7 +41,7 @@ jobs:
           if [[ -n "$(git status --porcelain data/ web/public/data/dashboard.json)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/market_latest.json data/opportunities.json data/community_latest.json data/live_searches.json data/poe2_audit.json web/public/data/dashboard.json
+            git add data/market_latest.json data/opportunities.json data/community_latest.json data/live_searches.json data/poe2_audit.json data/price_watch.json web/public/data/dashboard.json
             if ! git diff --cached --quiet; then
               git commit -m "chore(data): actualización automática Capa 0 [skip ci]"
               git pull --rebase --autostash origin main
