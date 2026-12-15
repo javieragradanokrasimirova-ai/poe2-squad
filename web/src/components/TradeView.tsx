@@ -8,7 +8,6 @@ import { Coin, Delta, MarketIcon, QuoteNote, Spark } from "./MarketUI";
 import type { PlayerPage } from "./Today";
 import { ItemName } from "./Loadout";
 import Shop from "./Shop";
-import { PriceTracker } from "./PriceTracker";
 
 type AlertsProps = { alerts: Alert[]; seen: string[]; setSeen: (ids: string[]) => void };
 type TradeProps = PlayerPage & AlertsProps;
@@ -45,7 +44,6 @@ export function TradeView(props: TradeProps) {
   const { tab, data, hash } = props;
   if (tab === "avisos") return <Alerts {...props} />;
   if (tab === "comprar") return <Shop {...props}/>;
-  if (tab === "seguimiento") return <PriceTracker data={data}/>;
   if (!isCurrent(data.market)) return <div className="plate panel-body">Precios pendientes de {data.market.targetLaunchLeague}. Puedes seguir consultando los filtros de compra.</div>;
   if (tab === "tasas") return <Converter data={data}/>;
   if (tab === "precios") return <Prices data={data} pinned={hash.replace(/^precio-/, "")} key={hash}/>;

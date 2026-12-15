@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
-import { BellRing, BookOpen, ChartNoAxesCombined, CircleAlert, Coins, Compass, Gem, Map, Network, RefreshCw, Scale, Shield, ShoppingBag, Skull, Swords, TrendingUp } from "lucide-react";
+import { BookOpen, ChartNoAxesCombined, CircleAlert, Coins, Compass, Gem, Map, Network, RefreshCw, Scale, Shield, ShoppingBag, Skull, Swords, TrendingUp } from "lucide-react";
 import type { Dashboard, Guide, Route } from "./types";
 import { local, useRoute, useSynced } from "./route";
 import { activeAlerts, isCurrent, stale } from "./market";
@@ -15,7 +15,7 @@ const guideTabs = [
 ] as const;
 const tradeTabs = [
   ["comprar", "Comprar", ShoppingBag], ["vender", "Vender", TrendingUp], ["precios", "Precios", ChartNoAxesCombined],
-  ["seguimiento", "Seguimiento", BellRing], ["tasas", "Conversor", Coins], ["avisos", "Avisos", CircleAlert],
+  ["tasas", "Conversor", Coins], ["avisos", "Avisos", CircleAlert],
 ] as const;
 const aliases: Record<string, string> = {
   resumen: "hoy", mapas: "combate", defensa: "equipo", unicos: "equipo", ascendencia: "arbol", susurros: "arbol",
