@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T17:42:47Z",
+  "generatedAt": "2026-12-15T18:02:01Z",
   "league": "Conquerors of Wraeclast",
   "targetLaunchLeague": "Conquerors of Wraeclast",
   "isPreLaunchFallback": false,
@@ -15,23 +15,23 @@
         "ExchangeSnapshot": "ok",
         "SnapshotPairs": "ok",
         "Items/Categories": "ok",
-        "Currencies/currency": "TimeoutError",
+        "Currencies/currency": "ok",
         "Currencies/fragments": "ok",
         "Currencies/runes": "TimeoutError",
-        "Currencies/essences": "TimeoutError",
+        "Currencies/essences": "ok",
         "Currencies/ritual": "TimeoutError",
         "Currencies/delirium": "TimeoutError",
-        "Currencies/breach": "TimeoutError",
-        "Currencies/abyss": "TimeoutError",
-        "Currencies/uncutgems": "TimeoutError",
+        "Currencies/breach": "ok",
+        "Currencies/abyss": "ok",
+        "Currencies/uncutgems": "ok",
         "Currencies/lineagesupportgems": "TimeoutError",
         "Currencies/ultimatum": "ok",
         "Currencies/idol": "TimeoutError",
         "Currencies/expedition": "ok",
-        "Currencies/vaultkeys": "TimeoutError",
-        "Currencies/incursion": "TimeoutError",
+        "Currencies/vaultkeys": "ok",
+        "Currencies/incursion": "ok",
         "Currencies/verisium": "TimeoutError",
-        "Currencies/vaal": "ok"
+        "Currencies/vaal": "TimeoutError"
       },
       "exchangeSnapshotEpoch": 1797350400
     },
@@ -87,8 +87,13 @@
     },
     {
       "category": "fragments",
-      "count": 32,
+      "count": 25,
       "topItem": "Azmeri Reliquary Key"
+    },
+    {
+      "category": "incursion",
+      "count": 11,
+      "topItem": "Jiquani's Thesis"
     },
     {
       "category": "lineagesupportgems",
@@ -117,8 +122,13 @@
     },
     {
       "category": "vaal",
-      "count": 36,
-      "topItem": "Jiquani's Thesis"
+      "count": 25,
+      "topItem": "Jiquani's Soul Core of Radiance"
+    },
+    {
+      "category": "vaultkeys",
+      "count": 7,
+      "topItem": "Zarokh's Reliquary Key: Against the Darkness"
     }
   ],
   "items": [
@@ -457,7 +467,7 @@
     {
       "id": "jiquanis-thesis",
       "name": "Jiquani's Thesis",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/soulcoresoul.webp",
       "valueExalted": 3905.19163218477,
       "valueDivine": 18.2,
@@ -562,7 +572,7 @@
     {
       "id": "quipolatls-thesis",
       "name": "Quipolatl's Thesis",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/soulcorescience.webp",
       "valueExalted": 2343.114979310862,
       "valueDivine": 10.920000000000002,
@@ -583,7 +593,7 @@
     {
       "id": "guatelitzis-thesis",
       "name": "Guatelitzi's Thesis",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/soulcoreblood.webp",
       "valueExalted": 2332.3864308707934,
       "valueDivine": 10.869999999999997,
@@ -772,7 +782,7 @@
     {
       "id": "against-the-darkness",
       "name": "Zarokh's Reliquary Key: Against the Darkness",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeysanctum2.webp",
       "valueExalted": 1501.9967816095268,
       "valueDivine": 7.0,
@@ -793,7 +803,7 @@
     {
       "id": "the-arbiters-reliquary-key",
       "name": "The Arbiter's Reliquary Key",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeypinnacle.webp",
       "valueExalted": 1478.393975041377,
       "valueDivine": 6.889999999999999,
@@ -1087,7 +1097,7 @@
     {
       "id": "the-trialmasters-reliquary-key",
       "name": "The Trialmaster's Reliquary Key",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyultimatum.webp",
       "valueExalted": 772.4554876848995,
       "valueDivine": 3.5999999999999996,
@@ -1213,7 +1223,7 @@
     {
       "id": "xeshts-reliquary-key",
       "name": "Xesht's Reliquary Key",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeybreach.webp",
       "valueExalted": 590.0701642037427,
       "valueDivine": 2.75,
@@ -1885,7 +1895,7 @@
     {
       "id": "citaqualotls-thesis",
       "name": "Citaqualotl's Thesis",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/soulcoresacrifice.webp",
       "valueExalted": 308.9821950739598,
       "valueDivine": 1.44,
@@ -2221,7 +2231,7 @@
     {
       "id": "orb-of-extraction",
       "name": "Orb of Extraction",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursionsocketableextractorcurrency.webp",
       "valueExalted": 218.8623881773882,
       "valueDivine": 1.02,
@@ -2725,7 +2735,7 @@
     {
       "id": "vaal-cultivation-orb",
       "name": "Vaal Cultivation Orb",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursionhistoricvaalorb.webp",
       "valueExalted": 151.3369042955999,
       "valueDivine": 0.7053,
@@ -2788,7 +2798,7 @@
     {
       "id": "ritualistic-reliquary-key",
       "name": "Ritualistic Reliquary Key",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyritual.webp",
       "valueExalted": 140.3508706929702,
       "valueDivine": 0.6540999999999999,
@@ -3124,7 +3134,7 @@
     {
       "id": "crystallised-corruption",
       "name": "Crystallised Corruption",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncrystallisedcorruption.webp",
       "valueExalted": 88.29595366176004,
       "valueDivine": 0.4115,
@@ -3565,7 +3575,7 @@
     {
       "id": "architects-orb",
       "name": "Architect's Orb",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursiongreatervaalorb.webp",
       "valueExalted": 49.6946363743952,
       "valueDivine": 0.2316,
@@ -4237,7 +4247,7 @@
     {
       "id": "core-destabiliser",
       "name": "Core Destabiliser",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncoredestabliser.webp",
       "valueExalted": 35.94063727422797,
       "valueDivine": 0.1675,
@@ -5119,7 +5129,7 @@
     {
       "id": "olroths-reliquary-key",
       "name": "Olroth's Reliquary Key",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyexpedition.webp",
       "valueExalted": 19.538832419051932,
       "valueDivine": 0.09106,
@@ -7618,7 +7628,7 @@
     {
       "id": "ancient-infuser",
       "name": "Ancient Infuser",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursionancientinfusion.webp",
       "valueExalted": 6.5100831934332914,
       "valueDivine": 0.03034,
@@ -7702,7 +7712,7 @@
     {
       "id": "twilight-reliquary-key",
       "name": "Twilight Reliquary Key",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyworld.webp",
       "valueExalted": 6.439274773728843,
       "valueDivine": 0.03001,
@@ -13519,7 +13529,7 @@
     {
       "id": "vaal-siphoner",
       "name": "Vaal Siphoner",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/incubatorstackable/incursionvaalsiphoner.webp",
       "valueExalted": 0.27186141747132436,
       "valueDivine": 0.0012670000000000001,
