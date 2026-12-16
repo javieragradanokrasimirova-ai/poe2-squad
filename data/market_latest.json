@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T04:41:29Z",
+  "generatedAt": "2026-12-16T05:00:55Z",
   "league": "Conquerors of Wraeclast",
   "targetLaunchLeague": "Conquerors of Wraeclast",
   "isPreLaunchFallback": false,
@@ -16,9 +16,9 @@
         "SnapshotPairs": "ok",
         "Items/Categories": "ok",
         "Currencies/currency": "ok",
-        "Currencies/fragments": "TimeoutError",
-        "Currencies/runes": "TimeoutError",
-        "Currencies/essences": "TimeoutError",
+        "Currencies/fragments": "ok",
+        "Currencies/runes": "ok",
+        "Currencies/essences": "ok",
         "Currencies/ritual": "ok",
         "Currencies/delirium": "ok",
         "Currencies/breach": "ok",
@@ -62,8 +62,8 @@
     },
     {
       "category": "breach",
-      "count": 28,
-      "topItem": "Breachstone"
+      "count": 26,
+      "topItem": "Reaver Catalyst"
     },
     {
       "category": "currency",
@@ -72,12 +72,12 @@
     },
     {
       "category": "delirium",
-      "count": 28,
+      "count": 26,
       "topItem": "Concentrated Liquid Isolation"
     },
     {
       "category": "essences",
-      "count": 81,
+      "count": 82,
       "topItem": "Essence of Hysteria"
     },
     {
@@ -87,7 +87,7 @@
     },
     {
       "category": "fragments",
-      "count": 19,
+      "count": 23,
       "topItem": "Azmeri Reliquary Key"
     },
     {
@@ -733,7 +733,7 @@
     {
       "id": "simulacrum",
       "name": "Simulacrum",
-      "category": "delirium",
+      "category": "fragments",
       "iconUrl": "https://assets.poe.ninja/poe2/items/atlascurrency/deliriumfragment.webp",
       "valueExalted": 1718.6184263292994,
       "valueDivine": 8.38,
@@ -3019,7 +3019,7 @@
     {
       "id": "breachstone",
       "name": "Breachstone",
-      "category": "breach",
+      "category": "fragments",
       "iconUrl": "https://assets.poe.ninja/poe2/items/breachstone/breachstone.webp",
       "valueExalted": 83.88006400580946,
       "valueDivine": 0.4089999999999999,
@@ -8663,7 +8663,7 @@
     {
       "id": "simulacrum-splinter",
       "name": "Simulacrum Splinter",
-      "category": "delirium",
+      "category": "fragments",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/deliriumsplinter.webp",
       "valueExalted": 4.474970651850275,
       "valueDivine": 0.02182,
@@ -12820,6 +12820,24 @@
       "source": "poe.ninja"
     },
     {
+      "id": "lesser-essence-of-battle",
+      "name": "Lesser Essence of Battle",
+      "category": "essences",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9BdHRhY2tFc3NlbmNlTGVzc2VyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7cff2d5df7/AttackEssenceLesser.png",
+      "valueExalted": 1,
+      "valueDivine": 0.004876009631700722,
+      "valueChaos": 0.16504296114491016,
+      "volumeExalted": 2,
+      "sparklineChange7d": -7.62013280271333,
+      "sparklineData": [
+        0.0,
+        7.142856377551032,
+        -46.42857181122449,
+        -7.62013280271333
+      ],
+      "source": "poe2scout"
+    },
+    {
       "id": "diluted-liquid-ire",
       "name": "Diluted Liquid Ire",
       "category": "delirium",
@@ -13952,7 +13970,7 @@
     {
       "id": "breach-splinter",
       "name": "Breach Splinter",
-      "category": "breach",
+      "category": "fragments",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/breachstonesplinter.webp",
       "valueExalted": 0.17089793969692185,
       "valueDivine": 0.0008333,
