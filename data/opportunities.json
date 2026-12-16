@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-16T04:23:17Z",
+  "generatedAt": "2026-12-16T04:41:29Z",
   "league": "Conquerors of Wraeclast",
   "isPreLaunchFallback": false,
   "summary": {
     "pairsAnalyzed": 150,
-    "directSpreads": 95,
+    "directSpreads": 96,
     "triangularPaths": 30,
     "momentumMovers": 30,
     "minPairVolumeDivine": 1,
@@ -1839,6 +1839,31 @@
     },
     {
       "currencyOne": {
+        "id": "liquid-verisium",
+        "name": "Liquid Verisium",
+        "category": "verisium",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvTGlxdWlkTWV0YWxWZXJpc2l1bSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/af9a074e38/LiquidMetalVerisium.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Liquid Verisium / Divine Orb",
+      "directRate": 0.05057054,
+      "impliedRate": 0.05776897,
+      "directValueExalted": 10.37129605,
+      "impliedValueExalted": 11.847591,
+      "divergencePct": -12.46,
+      "volumeExalted": 39991.71755778,
+      "stockValue": 11279.71520861,
+      "goldEfficiency": "Media",
+      "score": 30.54,
+      "actionHint": "Compara una compra de Liquid Verisium con Divine Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
         "id": "greater-chaos-orb",
         "name": "Greater Chaos Orb",
         "category": "currency",
@@ -2992,6 +3017,25 @@
   ],
   "momentumMovers": [
     {
+      "id": "omen-of-chaotic-quantity",
+      "name": "Omen of Chaotic Quantity",
+      "category": "ritual",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBQYWNrU2l6ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9ea6c86009/OmenOnChaosMapPackSize.png",
+      "valueExalted": 343.51047,
+      "valueDivine": 1.6749603603100418,
+      "valueChaos": 56.69398515307983,
+      "volumeExalted": 343.51047,
+      "sparklineChange7d": 5260.050715030565,
+      "sparklineData": [
+        0.0,
+        776.4769005893198,
+        1471.1000257946039,
+        5260.050715030565
+      ],
+      "source": "poe2scout",
+      "signal": "Watch"
+    },
+    {
       "id": "kalisas-crescendo",
       "name": "Kalisa's Crescendo",
       "category": "lineagesupportgems",
@@ -3034,6 +3078,26 @@
       ],
       "source": "poe.ninja",
       "signal": "Watch"
+    },
+    {
+      "id": "the-runefathers-alloy",
+      "name": "The Runefather's Alloy",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQWxsb3kzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/226e099997/Alloy3.png",
+      "valueExalted": 65.319016,
+      "valueDivine": 0.3184961511492136,
+      "valueChaos": 10.780443819711765,
+      "volumeExalted": 6923.815696000001,
+      "sparklineChange7d": 2057.6187199149545,
+      "sparklineData": [
+        0.0,
+        120.27633643844062,
+        323.52807941171716,
+        771.0869525388198,
+        2057.6187199149545
+      ],
+      "source": "poe2scout",
+      "signal": "Spike"
     },
     {
       "id": "emergent-protection",
@@ -3082,7 +3146,7 @@
     {
       "id": "idol-of-eeshta",
       "name": "Idol of Eeshta",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketableowlspecial.webp",
       "valueExalted": 104.53219712411024,
       "valueDivine": 0.5097,
@@ -3104,7 +3168,7 @@
     {
       "id": "idol-of-ralakesh",
       "name": "Idol of Ralakesh",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablemonkeyspecial.webp",
       "valueExalted": 317.8828831516007,
       "valueDivine": 1.55,
@@ -3148,7 +3212,7 @@
     {
       "id": "idol-of-sirrius",
       "name": "Idol of Sirrius",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablewolfspecial.webp",
       "valueExalted": 328.13716970487815,
       "valueDivine": 1.6,
@@ -3278,50 +3342,6 @@
       "signal": "Spike"
     },
     {
-      "id": "uncut-spirit-gem-8",
-      "name": "Uncut Spirit Gem (Level 8)",
-      "category": "uncutgems",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/uncutreservationgemstackable/uncutskillgembuff.webp",
-      "valueExalted": 58.408416207468306,
-      "valueDivine": 0.2848,
-      "valueChaos": 9.639897966664932,
-      "volumeExalted": 2268.24818558497,
-      "sparklineChange7d": 1051,
-      "sparklineData": [
-        null,
-        null,
-        0,
-        98.81,
-        397.7,
-        739.7,
-        1051
-      ],
-      "source": "poe.ninja",
-      "signal": "Spike"
-    },
-    {
-      "id": "greater-rune-of-tithing",
-      "name": "Greater Rune of Tithing",
-      "category": "runes",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/lightningrunespecial2.webp",
-      "valueExalted": 30.639808221192997,
-      "valueDivine": 0.1494,
-      "valueChaos": 5.056884677737854,
-      "volumeExalted": 414.27317675240863,
-      "sparklineChange7d": 876.1,
-      "sparklineData": [
-        null,
-        null,
-        0,
-        760.7,
-        1273,
-        1245,
-        876.1
-      ],
-      "source": "poe.ninja",
-      "signal": "Watch"
-    },
-    {
       "id": "ailiths-chimes",
       "name": "Ailith's Chimes",
       "category": "lineagesupportgems",
@@ -3385,6 +3405,26 @@
         -86.9
       ],
       "source": "poe.ninja",
+      "signal": "Watch"
+    },
+    {
+      "id": "medveds-crest-of-the-circle",
+      "name": "Medved's Crest of the Circle",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvVWh0cmVkQ3Jlc3QiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/273a9b8731/UhtredCrest.png",
+      "valueExalted": 0.64309907,
+      "valueDivine": 0.0031357572594577767,
+      "valueChaos": 0.10613897482233786,
+      "volumeExalted": 562.71168625,
+      "sparklineChange7d": -85.68014538984346,
+      "sparklineData": [
+        0.0,
+        -73.55665357820538,
+        -82.5664641187787,
+        -84.57951216438889,
+        -85.68014538984346
+      ],
+      "source": "poe2scout",
       "signal": "Watch"
     },
     {
@@ -3628,28 +3668,6 @@
       ],
       "source": "poe.ninja",
       "signal": "Watch"
-    },
-    {
-      "id": "call-of-the-shadows",
-      "name": "Call of the Shadows",
-      "category": "ritual",
-      "iconUrl": "https://assets.poe.ninja/poe2/items/pinnaclekeystackable/ritualeffigypieces.webp",
-      "valueExalted": 22.579938990316926,
-      "valueDivine": 0.1101,
-      "valueChaos": 3.7266599934333184,
-      "volumeExalted": 51927.70710579696,
-      "sparklineChange7d": -68.23,
-      "sparklineData": [
-        null,
-        null,
-        null,
-        0,
-        -4.56,
-        -56.47,
-        -68.23
-      ],
-      "source": "poe.ninja",
-      "signal": "Dip"
     }
   ]
 }

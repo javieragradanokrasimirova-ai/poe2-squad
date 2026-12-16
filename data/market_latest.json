@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T04:23:17Z",
+  "generatedAt": "2026-12-16T04:41:29Z",
   "league": "Conquerors of Wraeclast",
   "targetLaunchLeague": "Conquerors of Wraeclast",
   "isPreLaunchFallback": false,
@@ -15,23 +15,23 @@
         "ExchangeSnapshot": "ok",
         "SnapshotPairs": "ok",
         "Items/Categories": "ok",
-        "Currencies/currency": "TimeoutError",
+        "Currencies/currency": "ok",
         "Currencies/fragments": "TimeoutError",
         "Currencies/runes": "TimeoutError",
         "Currencies/essences": "TimeoutError",
-        "Currencies/ritual": "TimeoutError",
-        "Currencies/delirium": "TimeoutError",
-        "Currencies/breach": "TimeoutError",
-        "Currencies/abyss": "TimeoutError",
-        "Currencies/uncutgems": "TimeoutError",
-        "Currencies/lineagesupportgems": "TimeoutError",
-        "Currencies/ultimatum": "TimeoutError",
-        "Currencies/idol": "TimeoutError",
-        "Currencies/expedition": "TimeoutError",
-        "Currencies/vaultkeys": "TimeoutError",
-        "Currencies/incursion": "TimeoutError",
-        "Currencies/verisium": "TimeoutError",
-        "Currencies/vaal": "TimeoutError"
+        "Currencies/ritual": "ok",
+        "Currencies/delirium": "ok",
+        "Currencies/breach": "ok",
+        "Currencies/abyss": "ok",
+        "Currencies/uncutgems": "ok",
+        "Currencies/lineagesupportgems": "ok",
+        "Currencies/ultimatum": "ok",
+        "Currencies/idol": "ok",
+        "Currencies/expedition": "ok",
+        "Currencies/vaultkeys": "ok",
+        "Currencies/incursion": "ok",
+        "Currencies/verisium": "ok",
+        "Currencies/vaal": "ok"
       },
       "exchangeSnapshotEpoch": 1797390000
     },
@@ -82,13 +82,23 @@
     },
     {
       "category": "expedition",
-      "count": 21,
+      "count": 25,
       "topItem": "Emergent Vigour"
     },
     {
       "category": "fragments",
-      "count": 28,
+      "count": 19,
       "topItem": "Azmeri Reliquary Key"
+    },
+    {
+      "category": "idol",
+      "count": 16,
+      "topItem": "Idol of Sirrius"
+    },
+    {
+      "category": "incursion",
+      "count": 11,
+      "topItem": "Jiquani's Thesis"
     },
     {
       "category": "lineagesupportgems",
@@ -97,7 +107,7 @@
     },
     {
       "category": "ritual",
-      "count": 65,
+      "count": 48,
       "topItem": "Raven-Touched Shard"
     },
     {
@@ -106,14 +116,29 @@
       "topItem": "Aldur's Legacy"
     },
     {
+      "category": "ultimatum",
+      "count": 30,
+      "topItem": "Opiloti's Soul Core of Assault"
+    },
+    {
       "category": "uncutgems",
       "count": 42,
       "topItem": "Uncut Skill Gem (Level 20)"
     },
     {
       "category": "vaal",
-      "count": 66,
-      "topItem": "Jiquani's Thesis"
+      "count": 25,
+      "topItem": "Jiquani's Soul Core of Radiance"
+    },
+    {
+      "category": "vaultkeys",
+      "count": 8,
+      "topItem": "Zarokh's Reliquary Key: Against the Darkness"
+    },
+    {
+      "category": "verisium",
+      "count": 24,
+      "topItem": "The Runefather's Alloy"
     }
   ],
   "items": [
@@ -435,7 +460,7 @@
     {
       "id": "jiquanis-thesis",
       "name": "Jiquani's Thesis",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/soulcoresoul.webp",
       "valueExalted": 5002.040980688736,
       "valueDivine": 24.390000000000004,
@@ -540,7 +565,7 @@
     {
       "id": "guatelitzis-thesis",
       "name": "Guatelitzi's Thesis",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/soulcoreblood.webp",
       "valueExalted": 2729.691080482455,
       "valueDivine": 13.31,
@@ -624,7 +649,7 @@
     {
       "id": "against-the-darkness",
       "name": "Zarokh's Reliquary Key: Against the Darkness",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeysanctum2.webp",
       "valueExalted": 1948.3144451227138,
       "valueDivine": 9.5,
@@ -834,7 +859,7 @@
     {
       "id": "quipolatls-thesis",
       "name": "Quipolatl's Thesis",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/soulcorescience.webp",
       "valueExalted": 1458.1595478760523,
       "valueDivine": 7.110000000000001,
@@ -960,7 +985,7 @@
     {
       "id": "the-arbiters-reliquary-key",
       "name": "The Arbiter's Reliquary Key",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeypinnacle.webp",
       "valueExalted": 1144.3783793457624,
       "valueDivine": 5.579999999999999,
@@ -981,7 +1006,7 @@
     {
       "id": "tangmazus-reliquary-key",
       "name": "Tangmazu's Reliquary Key",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeydelirium.webp",
       "valueExalted": 1025.428655327744,
       "valueDivine": 5.0,
@@ -1086,7 +1111,7 @@
     {
       "id": "the-trialmasters-reliquary-key",
       "name": "The Trialmaster's Reliquary Key",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyultimatum.webp",
       "valueExalted": 861.3600704753051,
       "valueDivine": 4.2,
@@ -1107,7 +1132,7 @@
     {
       "id": "opilotis-soul-core-of-assault",
       "name": "Opiloti's Soul Core of Assault",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcorefrenzycharge.webp",
       "valueExalted": 844.9532119900612,
       "valueDivine": 4.12,
@@ -1233,7 +1258,7 @@
     {
       "id": "xeshts-reliquary-key",
       "name": "Xesht's Reliquary Key",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeybreach.webp",
       "valueExalted": 563.9857604302592,
       "valueDivine": 2.75,
@@ -1296,7 +1321,7 @@
     {
       "id": "ritualistic-reliquary-key",
       "name": "Ritualistic Reliquary Key",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyritual.webp",
       "valueExalted": 543.4771873237044,
       "valueDivine": 2.65,
@@ -1630,9 +1655,27 @@
       "source": "poe.ninja"
     },
     {
+      "id": "omen-of-chaotic-quantity",
+      "name": "Omen of Chaotic Quantity",
+      "category": "ritual",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBQYWNrU2l6ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9ea6c86009/OmenOnChaosMapPackSize.png",
+      "valueExalted": 343.51047,
+      "valueDivine": 1.6749603603100418,
+      "valueChaos": 56.69398515307983,
+      "volumeExalted": 343.51047,
+      "sparklineChange7d": 5260.050715030565,
+      "sparklineData": [
+        0.0,
+        776.4769005893198,
+        1471.1000257946039,
+        5260.050715030565
+      ],
+      "source": "poe2scout"
+    },
+    {
       "id": "olroths-reliquary-key",
       "name": "Olroth's Reliquary Key",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyexpedition.webp",
       "valueExalted": 342.4931708794665,
       "valueDivine": 1.6699999999999997,
@@ -1653,7 +1696,7 @@
     {
       "id": "idol-of-sirrius",
       "name": "Idol of Sirrius",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablewolfspecial.webp",
       "valueExalted": 328.13716970487815,
       "valueDivine": 1.6,
@@ -1695,7 +1738,7 @@
     {
       "id": "idol-of-ralakesh",
       "name": "Idol of Ralakesh",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablemonkeyspecial.webp",
       "valueExalted": 317.8828831516007,
       "valueDivine": 1.55,
@@ -1758,7 +1801,7 @@
     {
       "id": "rabbit-idol",
       "name": "Rabbit Idol",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablerabbit.webp",
       "valueExalted": 297.3743100450458,
       "valueDivine": 1.45,
@@ -1926,7 +1969,7 @@
     {
       "id": "head-of-the-king",
       "name": "Head of the King",
-      "category": "fragments",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/mapfragment/kingofthemisthead.webp",
       "valueExalted": 250.20459189996956,
       "valueDivine": 1.22,
@@ -2367,7 +2410,7 @@
     {
       "id": "orb-of-extraction",
       "name": "Orb of Extraction",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursionsocketableextractorcurrency.webp",
       "valueExalted": 184.94631227491195,
       "valueDivine": 0.9018,
@@ -2388,7 +2431,7 @@
     {
       "id": "soul-core-of-azcapa",
       "name": "Soul Core of Azcapa",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcorewealthrarity.webp",
       "valueExalted": 181.23426054262552,
       "valueDivine": 0.8837000000000002,
@@ -2493,7 +2536,7 @@
     {
       "id": "citaqualotls-thesis",
       "name": "Citaqualotl's Thesis",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/soulcoresacrifice.webp",
       "valueExalted": 158.32618438260369,
       "valueDivine": 0.7719999999999999,
@@ -2619,7 +2662,7 @@
     {
       "id": "tzamotos-soul-core-of-ferocity",
       "name": "Tzamoto's Soul Core of Ferocity",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcorerage.webp",
       "valueExalted": 138.92507422380277,
       "valueDivine": 0.6774,
@@ -2661,7 +2704,7 @@
     {
       "id": "vaal-cultivation-orb",
       "name": "Vaal Cultivation Orb",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursionhistoricvaalorb.webp",
       "valueExalted": 134.5567481521066,
       "valueDivine": 0.6561,
@@ -2808,7 +2851,7 @@
     {
       "id": "crystallised-corruption",
       "name": "Crystallised Corruption",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncrystallisedcorruption.webp",
       "valueExalted": 110.0490032897735,
       "valueDivine": 0.5366,
@@ -2829,7 +2872,7 @@
     {
       "id": "idol-of-eeshta",
       "name": "Idol of Eeshta",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketableowlspecial.webp",
       "valueExalted": 104.53219712411024,
       "valueDivine": 0.5097,
@@ -3163,6 +3206,25 @@
       "source": "poe.ninja"
     },
     {
+      "id": "the-runefathers-alloy",
+      "name": "The Runefather's Alloy",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQWxsb3kzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/226e099997/Alloy3.png",
+      "valueExalted": 65.319016,
+      "valueDivine": 0.3184961511492136,
+      "valueChaos": 10.780443819711765,
+      "volumeExalted": 6923.815696000001,
+      "sparklineChange7d": 2057.6187199149545,
+      "sparklineData": [
+        0.0,
+        120.27633643844062,
+        323.52807941171716,
+        771.0869525388198,
+        2057.6187199149545
+      ],
+      "source": "poe2scout"
+    },
+    {
       "id": "liquid-despair",
       "name": "Liquid Despair",
       "category": "delirium",
@@ -3266,6 +3328,25 @@
         1051
       ],
       "source": "poe.ninja"
+    },
+    {
+      "id": "celestial-alloy",
+      "name": "Celestial Alloy",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQWxsb3k0Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/df21374115/Alloy4.png",
+      "valueExalted": 55.419773,
+      "valueDivine": 0.2702273469346676,
+      "valueChaos": 9.14664344189874,
+      "volumeExalted": 7315.410036,
+      "sparklineChange7d": 284.80143375995755,
+      "sparklineData": [
+        0.0,
+        33.584823196597256,
+        173.21651378505442,
+        253.45271344017323,
+        284.80143375995755
+      ],
+      "source": "poe2scout"
     },
     {
       "id": "styrns-ferocity",
@@ -3396,7 +3477,7 @@
     {
       "id": "architects-orb",
       "name": "Architect's Orb",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursiongreatervaalorb.webp",
       "valueExalted": 52.091775690649406,
       "valueDivine": 0.254,
@@ -3438,7 +3519,7 @@
     {
       "id": "idol-of-egrin",
       "name": "Idol of Egrin",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablecatspecial.webp",
       "valueExalted": 50.881769877362665,
       "valueDivine": 0.24810000000000001,
@@ -3518,6 +3599,24 @@
         -81.13
       ],
       "source": "poe.ninja"
+    },
+    {
+      "id": "revered-starlit-ore",
+      "name": "Revered Starlit Ore",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3JhZnRpbmcvVmVyaXNpdW0vVmVyaXNpdW1PcmVfU3RhcmxpdF8yeDRfQXJtb3VyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6b74e4cff7/VerisiumOre_Starlit_2x4_Armour.png",
+      "valueExalted": 47.35685,
+      "valueDivine": 0.23091245672700633,
+      "valueChaos": 7.815914754495339,
+      "volumeExalted": 47.35685,
+      "sparklineChange7d": -34.30780105862038,
+      "sparklineData": [
+        0.0,
+        64.71967182748486,
+        -61.52183267813483,
+        -34.30780105862038
+      ],
+      "source": "poe2scout"
     },
     {
       "id": "darktongues-reproach",
@@ -3669,7 +3768,7 @@
     {
       "id": "idol-of-maxarius",
       "name": "Idol of Maxarius",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablestagspecial.webp",
       "valueExalted": 40.935111920683546,
       "valueDivine": 0.1996,
@@ -3711,7 +3810,7 @@
     {
       "id": "xopecs-soul-core-of-power",
       "name": "Xopec's Soul Core of Power",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcorepowercharge.webp",
       "valueExalted": 38.412557428577294,
       "valueDivine": 0.1873,
@@ -3753,7 +3852,7 @@
     {
       "id": "idol-of-thruldana",
       "name": "Idol of Thruldana",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablesnakespecial.webp",
       "valueExalted": 37.366620200143,
       "valueDivine": 0.1822,
@@ -3774,7 +3873,7 @@
     {
       "id": "soul-core-of-quipolatl",
       "name": "Soul Core of Quipolatl",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcorespeed.webp",
       "valueExalted": 35.80796864404483,
       "valueDivine": 0.1746,
@@ -3795,7 +3894,7 @@
     {
       "id": "soul-core-of-tacati",
       "name": "Soul Core of Tacati",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcorechaos.webp",
       "valueExalted": 35.70542577851205,
       "valueDivine": 0.1741,
@@ -4026,7 +4125,7 @@
     {
       "id": "uhtreds-saga",
       "name": "Uhtred's Saga",
-      "category": "ritual",
+      "category": "expedition",
       "iconUrl": "https://assets.poe.ninja/poe2/items/omen/specialexpeditionpage4.webp",
       "valueExalted": 31.603711157201072,
       "valueDivine": 0.1541,
@@ -4047,7 +4146,7 @@
     {
       "id": "primate-idol",
       "name": "Primate Idol",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablemonkey.webp",
       "valueExalted": 31.41913399924208,
       "valueDivine": 0.1532,
@@ -4108,9 +4207,47 @@
       "source": "poe.ninja"
     },
     {
+      "id": "sovereign-alloy",
+      "name": "Sovereign Alloy",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQWxsb3kxIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/34231c4ea8/Alloy1.png",
+      "valueExalted": 31.319937,
+      "valueDivine": 0.1527163144762598,
+      "valueChaos": 5.169135145352034,
+      "volumeExalted": 11744.976375,
+      "sparklineChange7d": 328.2299513595678,
+      "sparklineData": [
+        0.0,
+        46.78092596742227,
+        180.13522324703808,
+        284.5212434405325,
+        328.2299513595678
+      ],
+      "source": "poe2scout"
+    },
+    {
+      "id": "transcendent-alloy",
+      "name": "Transcendent Alloy",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQWxsb3k1Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4ffca7b84e/Alloy5.png",
+      "valueExalted": 31.080858,
+      "valueDivine": 0.15155056296952243,
+      "valueChaos": 5.12967683924447,
+      "volumeExalted": 10536.410862,
+      "sparklineChange7d": 132.96175358536487,
+      "sparklineData": [
+        0.0,
+        9.354611616822584,
+        72.97466376241155,
+        105.53418354692798,
+        132.96175358536487
+      ],
+      "source": "poe2scout"
+    },
+    {
       "id": "core-destabiliser",
       "name": "Core Destabiliser",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncoredestabliser.webp",
       "valueExalted": 30.639808221192997,
       "valueDivine": 0.1494,
@@ -4194,7 +4331,7 @@
     {
       "id": "soul-core-of-puhuarte",
       "name": "Soul Core of Puhuarte",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcorefire.webp",
       "valueExalted": 29.4092938347997,
       "valueDivine": 0.1434,
@@ -4509,7 +4646,7 @@
     {
       "id": "soul-core-of-jiquani",
       "name": "Soul Core of Jiquani",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcorelife.webp",
       "valueExalted": 26.620127892308236,
       "valueDivine": 0.1298,
@@ -4677,7 +4814,7 @@
     {
       "id": "olroths-saga",
       "name": "Olroth's Saga",
-      "category": "ritual",
+      "category": "expedition",
       "iconUrl": "https://assets.poe.ninja/poe2/items/omen/specialexpeditionpage1.webp",
       "valueExalted": 21.944173224013724,
       "valueDivine": 0.107,
@@ -4780,6 +4917,24 @@
       "source": "poe.ninja"
     },
     {
+      "id": "omen-of-chaotic-effectiveness",
+      "name": "Omen of Chaotic Effectiveness",
+      "category": "ritual",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBNb25zdGVyRWZmZWN0aXZlbmVzcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1dc9f3dea9/OmenOnChaosMapMonsterEffectiveness.png",
+      "valueExalted": 21,
+      "valueDivine": 0.10239620226571515,
+      "valueChaos": 3.4659021840431135,
+      "volumeExalted": 21,
+      "sparklineChange7d": 704.2552917700327,
+      "sparklineData": [
+        0.0,
+        692.8789474764613,
+        4010.5901579373567,
+        704.2552917700327
+      ],
+      "source": "poe2scout"
+    },
+    {
       "id": "voranas-carnage",
       "name": "Vorana's Carnage",
       "category": "runes",
@@ -4845,7 +5000,7 @@
     {
       "id": "voranas-saga",
       "name": "Vorana's Saga",
-      "category": "ritual",
+      "category": "expedition",
       "iconUrl": "https://assets.poe.ninja/poe2/items/omen/specialexpeditionpage2.webp",
       "valueExalted": 19.850247909834472,
       "valueDivine": 0.09679,
@@ -4967,6 +5122,25 @@
         -6.96
       ],
       "source": "poe.ninja"
+    },
+    {
+      "id": "the-runebinders-alloy",
+      "name": "The Runebinder's Alloy",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQWxsb3kyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/e0ba7ace00/Alloy2.png",
+      "valueExalted": 18.22589,
+      "valueDivine": 0.08886961518631786,
+      "valueChaos": 3.0080548551014066,
+      "volumeExalted": 328.06602,
+      "sparklineChange7d": 27.95604688082287,
+      "sparklineData": [
+        0.0,
+        56.561171357592976,
+        45.80748670570005,
+        44.77116017603784,
+        27.95604688082287
+      ],
+      "source": "poe2scout"
     },
     {
       "id": "blazing-flux",
@@ -5349,7 +5523,7 @@
     {
       "id": "medveds-saga",
       "name": "Medved's Saga",
-      "category": "ritual",
+      "category": "expedition",
       "iconUrl": "https://assets.poe.ninja/poe2/items/omen/specialexpeditionpage3.webp",
       "valueExalted": 16.07256874360706,
       "valueDivine": 0.07837,
@@ -5601,7 +5775,7 @@
     {
       "id": "ox-idol",
       "name": "Ox Idol",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketableox.webp",
       "valueExalted": 14.862562930320324,
       "valueDivine": 0.07247,
@@ -5622,7 +5796,7 @@
     {
       "id": "guatelitzis-soul-core-of-endurance",
       "name": "Guatelitzi's Soul Core of Endurance",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcoreendurancecharge.webp",
       "valueExalted": 14.376509747694971,
       "valueDivine": 0.0701,
@@ -5956,6 +6130,25 @@
       "source": "poe.ninja"
     },
     {
+      "id": "liquid-verisium",
+      "name": "Liquid Verisium",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvTGlxdWlkTWV0YWxWZXJpc2l1bSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/af9a074e38/LiquidMetalVerisium.png",
+      "valueExalted": 11.847591,
+      "valueDivine": 0.057768967828450785,
+      "valueChaos": 1.9553615010737873,
+      "volumeExalted": 78359.96687399999,
+      "sparklineChange7d": 70.8969892399912,
+      "sparklineData": [
+        0.0,
+        15.687269643901569,
+        60.98683856273266,
+        69.05488316245847,
+        70.8969892399912
+      ],
+      "source": "poe2scout"
+    },
+    {
       "id": "charging-rune",
       "name": "Charging Rune",
       "category": "runes",
@@ -5979,7 +6172,7 @@
     {
       "id": "topotantes-soul-core-of-dampening",
       "name": "Topotante's Soul Core of Dampening",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcorefire.webp",
       "valueExalted": 11.271511779362564,
       "valueDivine": 0.05496,
@@ -5996,6 +6189,25 @@
         223.2
       ],
       "source": "poe.ninja"
+    },
+    {
+      "id": "olroths-crest-of-the-sun",
+      "name": "Olroth's Crest of the Sun",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvT2xyb3RoQ3Jlc3QiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7af5ff0fcb/OlrothCrest.png",
+      "valueExalted": 11.241501,
+      "valueDivine": 0.05481366715077329,
+      "valueChaos": 1.8553306127534686,
+      "volumeExalted": 753.180567,
+      "sparklineChange7d": 151.61674605229948,
+      "sparklineData": [
+        0.0,
+        14.475524857592138,
+        52.31171181212324,
+        84.43206764333398,
+        151.61674605229948
+      ],
+      "source": "poe2scout"
     },
     {
       "id": "courtesan-mannans-rune-of-cruelty",
@@ -6042,7 +6254,7 @@
     {
       "id": "quipolatls-soul-core-of-flow",
       "name": "Quipolatl's Soul Core of Flow",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcoretimecooldown.webp",
       "valueExalted": 11.140256911480613,
       "valueDivine": 0.05432,
@@ -6084,7 +6296,7 @@
     {
       "id": "estazuntis-soul-core-of-convalescence",
       "name": "Estazunti's Soul Core of Convalescence",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcoretimeslow.webp",
       "valueExalted": 10.808018027154423,
       "valueDivine": 0.0527,
@@ -6126,7 +6338,7 @@
     {
       "id": "soul-core-of-citaqualotl",
       "name": "Soul Core of Citaqualotl",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcoreelementalresist.webp",
       "valueExalted": 10.808018027154423,
       "valueDivine": 0.0527,
@@ -6420,7 +6632,7 @@
     {
       "id": "atmohuas-soul-core-of-retreat",
       "name": "Atmohua's Soul Core of Retreat",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcoreenergyshield.webp",
       "valueExalted": 8.818686435818599,
       "valueDivine": 0.043,
@@ -6504,7 +6716,7 @@
     {
       "id": "citaqualotls-soul-core-of-foulness",
       "name": "Citaqualotl's Soul Core of Foulness",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcorechaos2.webp",
       "valueExalted": 8.67717728138337,
       "valueDivine": 0.04231,
@@ -6567,7 +6779,7 @@
     {
       "id": "soul-core-of-atmohua",
       "name": "Soul Core of Atmohua",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcorestrength.webp",
       "valueExalted": 8.511057839220276,
       "valueDivine": 0.0415,
@@ -6609,7 +6821,7 @@
     {
       "id": "zalatls-soul-core-of-insulation",
       "name": "Zalatl's Soul Core of Insulation",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcorelightning.webp",
       "valueExalted": 8.457735549143234,
       "valueDivine": 0.04124,
@@ -6668,6 +6880,25 @@
         132.0
       ],
       "source": "poe.ninja"
+    },
+    {
+      "id": "mystic-alloy",
+      "name": "Mystic Alloy",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQ2VsZXN0aWFsVmVyaXNpdW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1478b03254/CelestialVerisium.png",
+      "valueExalted": 8.205672,
+      "valueDivine": 0.040010935706576926,
+      "valueChaos": 1.3542884050638773,
+      "volumeExalted": 878.006904,
+      "sparklineChange7d": 123.9513265437389,
+      "sparklineData": [
+        0.0,
+        5.415802566662387,
+        52.27167557793386,
+        89.93608528725927,
+        123.9513265437389
+      ],
+      "source": "poe2scout"
     },
     {
       "id": "styrns-mountain",
@@ -6861,7 +7092,7 @@
     {
       "id": "tacatis-soul-core-of-affliction",
       "name": "Tacati's Soul Core of Affliction",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcorechaos1.webp",
       "valueExalted": 7.596375478667928,
       "valueDivine": 0.03704,
@@ -6945,7 +7176,7 @@
     {
       "id": "idol-of-grold",
       "name": "Idol of Grold",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablebearspecial.webp",
       "valueExalted": 7.456917181543356,
       "valueDivine": 0.03636,
@@ -7134,7 +7365,7 @@
     {
       "id": "twilight-reliquary-key",
       "name": "Twilight Reliquary Key",
-      "category": "fragments",
+      "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyworld.webp",
       "valueExalted": 6.814998843308188,
       "valueDivine": 0.03323,
@@ -7218,7 +7449,7 @@
     {
       "id": "hayoxis-soul-core-of-heatproofing",
       "name": "Hayoxi's Soul Core of Heatproofing",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcoreice.webp",
       "valueExalted": 6.657082830387716,
       "valueDivine": 0.03246,
@@ -7260,7 +7491,7 @@
     {
       "id": "soul-core-of-opiloti",
       "name": "Soul Core of Opiloti",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcorephysical.webp",
       "valueExalted": 6.462251385875445,
       "valueDivine": 0.03151,
@@ -7323,7 +7554,7 @@
     {
       "id": "soul-core-of-topotante",
       "name": "Soul Core of Topotante",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcoretrielement.webp",
       "valueExalted": 6.361759377653325,
       "valueDivine": 0.03102,
@@ -7365,7 +7596,7 @@
     {
       "id": "soul-core-of-zalatl",
       "name": "Soul Core of Zalatl",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcoremana.webp",
       "valueExalted": 6.298182801023005,
       "valueDivine": 0.03071,
@@ -7638,7 +7869,7 @@
     {
       "id": "ancient-infuser",
       "name": "Ancient Infuser",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursionancientinfusion.webp",
       "valueExalted": 5.744451327146023,
       "valueDivine": 0.02801,
@@ -7655,6 +7886,25 @@
         404.6
       ],
       "source": "poe.ninja"
+    },
+    {
+      "id": "warding-starlit-ore",
+      "name": "Warding Starlit Ore",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3JhZnRpbmcvVmVyaXNpdW0vVmVyaXNpdW1PcmVfU3RhcmxpdF8yeDRfV2VhcG9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/0bb113db28/VerisiumOre_Starlit_2x4_Weapon.png",
+      "valueExalted": 5.7105265,
+      "valueDivine": 0.027844582216082214,
+      "valueChaos": 0.9424822032564798,
+      "volumeExalted": 217.000007,
+      "sparklineChange7d": 16.241120831528242,
+      "sparklineData": [
+        0.0,
+        -50.9477265670646,
+        -37.243175632579465,
+        -14.822563589987114,
+        16.241120831528242
+      ],
+      "source": "poe2scout"
     },
     {
       "id": "paquates-pact",
@@ -7762,6 +8012,25 @@
       "source": "poe.ninja"
     },
     {
+      "id": "prismatic-alloy",
+      "name": "Prismatic Alloy",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvU292ZXJlaWduVmVyaXNpdW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/3565edc5d4/SovereignVerisium.png",
+      "valueExalted": 5.327686,
+      "valueDivine": 0.02597784825067709,
+      "valueChaos": 0.8792970734902819,
+      "volumeExalted": 841.774388,
+      "sparklineChange7d": 57.77214737080516,
+      "sparklineData": [
+        0.0,
+        -17.313704629655135,
+        61.29196839921951,
+        64.84176037491238,
+        57.77214737080516
+      ],
+      "source": "poe2scout"
+    },
+    {
       "id": "thane-grannells-rune-of-mastery",
       "name": "Thane Grannell's Rune of Mastery",
       "category": "runes",
@@ -7785,7 +8054,7 @@
     {
       "id": "soul-core-of-cholotl",
       "name": "Soul Core of Cholotl",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcoredex.webp",
       "valueExalted": 5.3055678626657485,
       "valueDivine": 0.02587,
@@ -7848,7 +8117,7 @@
     {
       "id": "soul-core-of-zantipi",
       "name": "Soul Core of Zantipi",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcoreint.webp",
       "valueExalted": 5.250194715278051,
       "valueDivine": 0.0256,
@@ -8163,7 +8432,7 @@
     {
       "id": "soul-core-of-ticaba",
       "name": "Soul Core of Ticaba",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcorecrit.webp",
       "valueExalted": 4.692361526779758,
       "valueDivine": 0.02288,
@@ -8352,7 +8621,7 @@
     {
       "id": "xipocados-soul-core-of-dominion",
       "name": "Xipocado's Soul Core of Dominion",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcoreminion.webp",
       "valueExalted": 4.489326653024864,
       "valueDivine": 0.02189,
@@ -8539,6 +8808,25 @@
       "source": "poe.ninja"
     },
     {
+      "id": "veridical-starlit-ore",
+      "name": "Veridical Starlit Ore",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3JhZnRpbmcvVmVyaXNpdW0vVmVyaXNpdW1PcmVfU3RhcmxpdF8xeDEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8811af0254/VerisiumOre_Starlit_1x1.png",
+      "valueExalted": 4.1723714,
+      "valueDivine": 0.020344523133432626,
+      "valueChaos": 0.6886205308523344,
+      "volumeExalted": 58.413199600000006,
+      "sparklineChange7d": 5.492184985729853,
+      "sparklineData": [
+        0.0,
+        175.1902452148911,
+        339.217419535109,
+        102.00703400759848,
+        5.492184985729853
+      ],
+      "source": "poe2scout"
+    },
+    {
       "id": "ancient-rune-of-the-horde",
       "name": "Ancient Rune of the Horde",
       "category": "runes",
@@ -8562,7 +8850,7 @@
     {
       "id": "uromotis-soul-core-of-attenuation",
       "name": "Uromoti's Soul Core of Attenuation",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcorecurses2.webp",
       "valueExalted": 4.11401976517491,
       "valueDivine": 0.02006,
@@ -8707,6 +8995,25 @@
       "source": "poe.ninja"
     },
     {
+      "id": "runic-alloy",
+      "name": "Runic Alloy",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvU2NyYXBWZXJpc2l1bSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/a16ffa5970/ScrapVerisium.png",
+      "valueExalted": 3.9567237,
+      "valueDivine": 0.019293022871178518,
+      "valueChaos": 0.6530293958802451,
+      "volumeExalted": 435.239607,
+      "sparklineChange7d": 353.3255762711865,
+      "sparklineData": [
+        0.0,
+        63.88682033898305,
+        627.2634745762712,
+        358.52542372881356,
+        353.3255762711865
+      ],
+      "source": "poe2scout"
+    },
+    {
       "id": "snake-idol",
       "name": "Snake Idol",
       "category": "ritual",
@@ -8726,6 +9033,25 @@
         110.4
       ],
       "source": "poe.ninja"
+    },
+    {
+      "id": "protective-alloy",
+      "name": "Protective Alloy",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvSW1wdXJlVmVyaXNpdW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/240b446d85/ImpureVerisium.png",
+      "valueExalted": 3.9321582,
+      "valueDivine": 0.019173241256570973,
+      "valueChaos": 0.6489750330182399,
+      "volumeExalted": 51.1180566,
+      "sparklineChange7d": 167.34228663288567,
+      "sparklineData": [
+        0.0,
+        14.543024272848793,
+        232.29903338504832,
+        121.90143890492809,
+        167.34228663288567
+      ],
+      "source": "poe2scout"
     },
     {
       "id": "craiceanns-rune-of-recovery",
@@ -8772,7 +9098,7 @@
     {
       "id": "soul-core-of-tzamoto",
       "name": "Soul Core of Tzamoto",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcorecold.webp",
       "valueExalted": 3.8843237463814946,
       "valueDivine": 0.01894,
@@ -8982,7 +9308,7 @@
     {
       "id": "wolf-idol",
       "name": "Wolf Idol",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablewolf.webp",
       "valueExalted": 3.679238015315946,
       "valueDivine": 0.01794,
@@ -9085,6 +9411,25 @@
       "source": "poe.ninja"
     },
     {
+      "id": "expansive-alloy",
+      "name": "Expansive Alloy",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvU3RhbmRhcmRWZXJpc2l1bSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4ee9afb77c/StandardVerisium.png",
+      "valueExalted": 3.6477761,
+      "valueDivine": 0.017786591397887696,
+      "valueChaos": 0.6020397691376319,
+      "volumeExalted": 306.4131924,
+      "sparklineChange7d": 144.3409314658481,
+      "sparklineData": [
+        0.0,
+        81.65870815094824,
+        108.19539805872816,
+        146.6238893381774,
+        144.3409314658481
+      ],
+      "source": "poe2scout"
+    },
+    {
       "id": "perfect-essence-of-abrasion",
       "name": "Perfect Essence of Abrasion",
       "category": "essences",
@@ -9129,7 +9474,7 @@
     {
       "id": "bear-idol",
       "name": "Bear Idol",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablebear.webp",
       "valueExalted": 3.615661438685626,
       "valueDivine": 0.01763,
@@ -9146,6 +9491,25 @@
         41.22
       ],
       "source": "poe.ninja"
+    },
+    {
+      "id": "cyclonic-alloy",
+      "name": "Cyclonic Alloy",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvSW1idWVkVmVyaXNpdW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/083dc3c30d/ImbuedVerisium.png",
+      "valueExalted": 3.6090689,
+      "valueDivine": 0.01759785471787153,
+      "valueChaos": 0.5956514182320036,
+      "volumeExalted": 61.3541713,
+      "sparklineChange7d": 117.10959503479685,
+      "sparklineData": [
+        0.0,
+        20.61082733048023,
+        98.49252182078581,
+        235.2359988806715,
+        117.10959503479685
+      ],
+      "source": "poe2scout"
     },
     {
       "id": "yaomacs-orb-of-sacrifice",
@@ -9192,7 +9556,7 @@
     {
       "id": "soul-core-of-xopec",
       "name": "Soul Core of Xopec",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/greatersoulcorelightning.webp",
       "valueExalted": 3.5725934351618607,
       "valueDivine": 0.01742,
@@ -9337,6 +9701,25 @@
       "source": "poe.ninja"
     },
     {
+      "id": "swift-alloy",
+      "name": "Swift Alloy",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUHVyZVZlcmlzaXVtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8418cd5cc3/PureVerisium.png",
+      "valueExalted": 3.2752032,
+      "valueDivine": 0.015969922348977025,
+      "valueChaos": 0.5405492344792854,
+      "volumeExalted": 671.416656,
+      "sparklineChange7d": 120.00615237944272,
+      "sparklineData": [
+        0.0,
+        18.102542603374516,
+        62.75588111025645,
+        133.19157392006926,
+        120.00615237944272
+      ],
+      "source": "poe2scout"
+    },
+    {
       "id": "warding-rune-of-obsession",
       "name": "Warding Rune of Obsession",
       "category": "runes",
@@ -9402,7 +9785,7 @@
     {
       "id": "cholotls-soul-core-of-war",
       "name": "Cholotl's Soul Core of War",
-      "category": "vaal",
+      "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcoreprojectile.webp",
       "valueExalted": 3.2362528362143603,
       "valueDivine": 0.01578,
@@ -9419,6 +9802,25 @@
         -82.82
       ],
       "source": "poe.ninja"
+    },
+    {
+      "id": "adaptive-alloy",
+      "name": "Adaptive Alloy",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQ2hpcHBlZFZlcmlzaXVtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5795b74448/ChippedVerisium.png",
+      "valueExalted": 3.2072287,
+      "valueDivine": 0.015638478032266985,
+      "valueChaos": 0.5293305217169407,
+      "volumeExalted": 141.1180628,
+      "sparklineChange7d": 301.7455285340244,
+      "sparklineData": [
+        0.0,
+        20.160065282284336,
+        87.53518240996041,
+        172.8308548679103,
+        301.7455285340244
+      ],
+      "source": "poe2scout"
     },
     {
       "id": "adaptive-catalyst",
@@ -10240,6 +10642,25 @@
       "source": "poe.ninja"
     },
     {
+      "id": "uhtreds-crest-of-the-chalice",
+      "name": "Uhtred's Crest of the Chalice",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvTWVkdmVkQ3Jlc3QiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/75a8fb110a/MedvedCrest.png",
+      "valueExalted": 2.306375,
+      "valueDivine": 0.011245906714313752,
+      "valueChaos": 0.3806509595105922,
+      "volumeExalted": 576.59375,
+      "sparklineChange7d": -65.38348400553016,
+      "sparklineData": [
+        0.0,
+        -64.82547362172578,
+        -54.937622615693485,
+        -61.708601749944506,
+        -65.38348400553016
+      ],
+      "source": "poe2scout"
+    },
+    {
       "id": "carapace-catalyst",
       "name": "Carapace Catalyst",
       "category": "breach",
@@ -10427,6 +10848,25 @@
         94.0
       ],
       "source": "poe.ninja"
+    },
+    {
+      "id": "venerable-starlit-ore",
+      "name": "Venerable Starlit Ore",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3JhZnRpbmcvVmVyaXNpdW0vVmVyaXNpdW1PcmVfU3RhcmxpdF8yeDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ef8350565a/VerisiumOre_Starlit_2x3.png",
+      "valueExalted": 2.0270271,
+      "valueDivine": 0.009883803663318383,
+      "valueChaos": 0.33454655490498,
+      "volumeExalted": 75.00000270000001,
+      "sparklineChange7d": 82.03247,
+      "sparklineData": [
+        0.0,
+        77.65131000000001,
+        70.19082,
+        192.01717,
+        82.03247
+      ],
+      "source": "poe2scout"
     },
     {
       "id": "lesser-essence-of-command",
@@ -10935,7 +11375,7 @@
     {
       "id": "boar-idol",
       "name": "Boar Idol",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketableboar.webp",
       "valueExalted": 1.7245659125302,
       "valueDivine": 0.008409,
@@ -11208,7 +11648,7 @@
     {
       "id": "cat-idol",
       "name": "Cat Idol",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablecat.webp",
       "valueExalted": 1.4915885220397367,
       "valueDivine": 0.007273,
@@ -11519,6 +11959,25 @@
         -55.14
       ],
       "source": "poe.ninja"
+    },
+    {
+      "id": "exceptional-verisium",
+      "name": "Exceptional Verisium",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUGVyZmVjdFZlcmlzaXVtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/fce9475fdb/PerfectVerisium.png",
+      "valueExalted": 1.2590141,
+      "valueDivine": 0.0061389648780470155,
+      "valueChaos": 0.20779141518719402,
+      "volumeExalted": 4069.1335711999996,
+      "sparklineChange7d": -23.37957553458917,
+      "sparklineData": [
+        0.0,
+        0.9455755256207343,
+        -17.692783229769482,
+        -11.972853067888389,
+        -23.37957553458917
+      ],
+      "source": "poe2scout"
     },
     {
       "id": "refined-flesh-catalyst",
@@ -12216,7 +12675,7 @@
     {
       "id": "stag-idol",
       "name": "Stag Idol",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablestag.webp",
       "valueExalted": 1.0393744850402014,
       "valueDivine": 0.005068,
@@ -12279,7 +12738,7 @@
     {
       "id": "owl-idol",
       "name": "Owl Idol",
-      "category": "ritual",
+      "category": "idol",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketableowl.webp",
       "valueExalted": 1.0313761415286449,
       "valueDivine": 0.005028999999999999,
@@ -12447,7 +12906,7 @@
     {
       "id": "vaal-siphoner",
       "name": "Vaal Siphoner",
-      "category": "vaal",
+      "category": "incursion",
       "iconUrl": "https://assets.poe.ninja/poe2/items/incubatorstackable/incursionvaalsiphoner.webp",
       "valueExalted": 0.9786691086447991,
       "valueDivine": 0.004772,
@@ -13117,6 +13576,44 @@
       "source": "poe.ninja"
     },
     {
+      "id": "medveds-crest-of-the-circle",
+      "name": "Medved's Crest of the Circle",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvVWh0cmVkQ3Jlc3QiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/273a9b8731/UhtredCrest.png",
+      "valueExalted": 0.64309907,
+      "valueDivine": 0.0031357572594577767,
+      "valueChaos": 0.10613897482233786,
+      "volumeExalted": 562.71168625,
+      "sparklineChange7d": -85.68014538984346,
+      "sparklineData": [
+        0.0,
+        -73.55665357820538,
+        -82.5664641187787,
+        -84.57951216438889,
+        -85.68014538984346
+      ],
+      "source": "poe2scout"
+    },
+    {
+      "id": "voranas-crest-of-the-scythe",
+      "name": "Vorana's Crest of the Scythe",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvVm9yYW5hQ3Jlc3QiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/af46d3f422/VoranaCrest.png",
+      "valueExalted": 0.6246215,
+      "valueDivine": 0.0030456604501673526,
+      "valueChaos": 0.10308938195477552,
+      "volumeExalted": 297.9444555,
+      "sparklineChange7d": -58.440009786080616,
+      "sparklineData": [
+        0.0,
+        -55.07410560869022,
+        -60.31135533224485,
+        -59.721929317808666,
+        -58.440009786080616
+      ],
+      "source": "poe2scout"
+    },
+    {
       "id": "lesser-essence-of-electricity",
       "name": "Lesser Essence of Electricity",
       "category": "essences",
@@ -13556,6 +14053,25 @@
         286.1
       ],
       "source": "poe.ninja"
+    },
+    {
+      "id": "verisium",
+      "name": "Verisium",
+      "category": "verisium",
+      "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUmVmaW5lZFZlcmlzaXVtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/35616acb9f/RefinedVerisium.png",
+      "valueExalted": 0.013653508,
+      "valueDivine": 6.657463651450285e-05,
+      "valueChaos": 0.00225341539033572,
+      "volumeExalted": 29113.85298118,
+      "sparklineChange7d": 5.771991372937535,
+      "sparklineData": [
+        0.0,
+        -15.355972655489602,
+        -9.359668289656465,
+        -0.3805606460392741,
+        5.771991372937535
+      ],
+      "source": "poe2scout"
     },
     {
       "id": "wisdom",
