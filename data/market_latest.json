@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T02:22:58Z",
+  "generatedAt": "2026-12-16T02:43:06Z",
   "league": "Conquerors of Wraeclast",
   "targetLaunchLeague": "Conquerors of Wraeclast",
   "isPreLaunchFallback": false,
@@ -26,9 +26,9 @@
         "Currencies/uncutgems": "TimeoutError",
         "Currencies/lineagesupportgems": "TimeoutError",
         "Currencies/ultimatum": "TimeoutError",
-        "Currencies/idol": "ok",
-        "Currencies/expedition": "ok",
-        "Currencies/vaultkeys": "ok",
+        "Currencies/idol": "TimeoutError",
+        "Currencies/expedition": "TimeoutError",
+        "Currencies/vaultkeys": "TimeoutError",
         "Currencies/incursion": "TimeoutError",
         "Currencies/verisium": "TimeoutError",
         "Currencies/vaal": "TimeoutError"
@@ -82,18 +82,13 @@
     },
     {
       "category": "expedition",
-      "count": 25,
+      "count": 21,
       "topItem": "Emergent Vigour"
     },
     {
       "category": "fragments",
-      "count": 21,
+      "count": 28,
       "topItem": "Azmeri Reliquary Key"
-    },
-    {
-      "category": "idol",
-      "count": 16,
-      "topItem": "Idol of Sirrius"
     },
     {
       "category": "lineagesupportgems",
@@ -102,7 +97,7 @@
     },
     {
       "category": "ritual",
-      "count": 45,
+      "count": 65,
       "topItem": "Raven-Touched Shard"
     },
     {
@@ -119,11 +114,6 @@
       "category": "vaal",
       "count": 66,
       "topItem": "Jiquani's Thesis"
-    },
-    {
-      "category": "vaultkeys",
-      "count": 7,
-      "topItem": "Zarokh's Reliquary Key: Against the Darkness"
     }
   ],
   "items": [
@@ -655,7 +645,7 @@
     {
       "id": "against-the-darkness",
       "name": "Zarokh's Reliquary Key: Against the Darkness",
-      "category": "vaultkeys",
+      "category": "fragments",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeysanctum2.webp",
       "valueExalted": 1889.5330520401933,
       "valueDivine": 9.0,
@@ -991,7 +981,7 @@
     {
       "id": "the-arbiters-reliquary-key",
       "name": "The Arbiter's Reliquary Key",
-      "category": "vaultkeys",
+      "category": "fragments",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeypinnacle.webp",
       "valueExalted": 1209.3011533057236,
       "valueDivine": 5.76,
@@ -1117,7 +1107,7 @@
     {
       "id": "the-trialmasters-reliquary-key",
       "name": "The Trialmaster's Reliquary Key",
-      "category": "vaultkeys",
+      "category": "fragments",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyultimatum.webp",
       "valueExalted": 860.7872792627546,
       "valueDivine": 4.1,
@@ -1264,7 +1254,7 @@
     {
       "id": "xeshts-reliquary-key",
       "name": "Xesht's Reliquary Key",
-      "category": "vaultkeys",
+      "category": "fragments",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeybreach.webp",
       "valueExalted": 587.8547273013934,
       "valueDivine": 2.8,
@@ -1537,7 +1527,7 @@
     {
       "id": "ritualistic-reliquary-key",
       "name": "Ritualistic Reliquary Key",
-      "category": "vaultkeys",
+      "category": "fragments",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyritual.webp",
       "valueExalted": 396.80194092844056,
       "valueDivine": 1.89,
@@ -1621,7 +1611,7 @@
     {
       "id": "idol-of-sirrius",
       "name": "Idol of Sirrius",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablewolfspecial.webp",
       "valueExalted": 350.6133552119025,
       "valueDivine": 1.67,
@@ -1726,7 +1716,7 @@
     {
       "id": "idol-of-ralakesh",
       "name": "Idol of Ralakesh",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablemonkeyspecial.webp",
       "valueExalted": 321.22061884683285,
       "valueDivine": 1.53,
@@ -1768,7 +1758,7 @@
     {
       "id": "rabbit-idol",
       "name": "Rabbit Idol",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablerabbit.webp",
       "valueExalted": 306.524250664298,
       "valueDivine": 1.46,
@@ -1915,7 +1905,7 @@
     {
       "id": "olroths-reliquary-key",
       "name": "Olroth's Reliquary Key",
-      "category": "vaultkeys",
+      "category": "fragments",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyexpedition.webp",
       "valueExalted": 279.2309954681619,
       "valueDivine": 1.33,
@@ -2902,7 +2892,7 @@
     {
       "id": "idol-of-eeshta",
       "name": "Idol of Eeshta",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketableowlspecial.webp",
       "valueExalted": 99.03252673859546,
       "valueDivine": 0.4717,
@@ -3280,7 +3270,7 @@
     {
       "id": "idol-of-egrin",
       "name": "Idol of Egrin",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablecatspecial.webp",
       "valueExalted": 60.80097465231556,
       "valueDivine": 0.2896,
@@ -3616,7 +3606,7 @@
     {
       "id": "idol-of-maxarius",
       "name": "Idol of Maxarius",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablestagspecial.webp",
       "valueExalted": 44.15208898267252,
       "valueDivine": 0.21030000000000001,
@@ -3721,7 +3711,7 @@
     {
       "id": "idol-of-thruldana",
       "name": "Idol of Thruldana",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablesnakespecial.webp",
       "valueExalted": 41.31778940461223,
       "valueDivine": 0.1968,
@@ -4099,7 +4089,7 @@
     {
       "id": "primate-idol",
       "name": "Primate Idol",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablemonkey.webp",
       "valueExalted": 31.49221753400322,
       "valueDivine": 0.15,
@@ -4288,7 +4278,7 @@
     {
       "id": "uhtreds-saga",
       "name": "Uhtred's Saga",
-      "category": "expedition",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/omen/specialexpeditionpage4.webp",
       "valueExalted": 28.76289201438961,
       "valueDivine": 0.137,
@@ -4876,7 +4866,7 @@
     {
       "id": "voranas-saga",
       "name": "Vorana's Saga",
-      "category": "expedition",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/omen/specialexpeditionpage2.webp",
       "valueExalted": 19.854793414604565,
       "valueDivine": 0.09457,
@@ -5023,7 +5013,7 @@
     {
       "id": "olroths-saga",
       "name": "Olroth's Saga",
-      "category": "expedition",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/omen/specialexpeditionpage1.webp",
       "valueExalted": 18.809251792475656,
       "valueDivine": 0.08958999999999999,
@@ -5422,7 +5412,7 @@
     {
       "id": "medveds-saga",
       "name": "Medved's Saga",
-      "category": "expedition",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/omen/specialexpeditionpage3.webp",
       "valueExalted": 16.176502406632988,
       "valueDivine": 0.07705,
@@ -5590,7 +5580,7 @@
     {
       "id": "ox-idol",
       "name": "Ox Idol",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketableox.webp",
       "valueExalted": 15.046981537746738,
       "valueDivine": 0.07167,
@@ -6451,7 +6441,7 @@
     {
       "id": "idol-of-grold",
       "name": "Idol of Grold",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablebearspecial.webp",
       "valueExalted": 9.575733611505912,
       "valueDivine": 0.04561,
@@ -7207,7 +7197,7 @@
     {
       "id": "twilight-reliquary-key",
       "name": "Twilight Reliquary Key",
-      "category": "vaultkeys",
+      "category": "fragments",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyworld.webp",
       "valueExalted": 6.8128163931893635,
       "valueDivine": 0.03245,
@@ -9160,7 +9150,7 @@
     {
       "id": "bear-idol",
       "name": "Bear Idol",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablebear.webp",
       "valueExalted": 3.6258039787482375,
       "valueDivine": 0.01727,
@@ -9244,7 +9234,7 @@
     {
       "id": "wolf-idol",
       "name": "Wolf Idol",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablewolf.webp",
       "valueExalted": 3.3990600125034143,
       "valueDivine": 0.01619,
@@ -10693,7 +10683,7 @@
     {
       "id": "boar-idol",
       "name": "Boar Idol",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketableboar.webp",
       "valueExalted": 1.8773560612603788,
       "valueDivine": 0.008942,
@@ -11197,7 +11187,7 @@
     {
       "id": "cat-idol",
       "name": "Cat Idol",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablecat.webp",
       "valueExalted": 1.4960902809820464,
       "valueDivine": 0.007126,
@@ -11638,7 +11628,7 @@
     {
       "id": "stag-idol",
       "name": "Stag Idol",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketablestag.webp",
       "valueExalted": 1.1794885207068673,
       "valueDivine": 0.005618,
@@ -12037,7 +12027,7 @@
     {
       "id": "owl-idol",
       "name": "Owl Idol",
-      "category": "idol",
+      "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/azmerisocketableowl.webp",
       "valueExalted": 1.0768238915460169,
       "valueDivine": 0.005129000000000001,
