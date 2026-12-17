@@ -1,0 +1,10 @@
+.xp-check { --xp-accent:var(--frost); border-left:3px solid var(--xp-accent); padding:10px 14px; margin:14px 0; background:#0b141e80; color:#c6d3df; font-size:.94rem; }
+.xp-check[data-state="ok"] { --xp-accent:#98dcbd; }
+.xp-check[data-state="high"],.xp-check[data-state="low"] { --xp-accent:#ffc080; }
+.xp-line,.xp-line label { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.xp-line input { width:4.5rem; padding:5px; background:#0c111a; color:#fff; border:1px solid #53677b; border-radius:4px; font:inherit; }
+.xp-line strong { margin-left:auto; color:var(--xp-accent); font-variant-numeric:tabular-nums; }
+.xp-track { height:4px; background:#364251; margin:9px 0; }
+.xp-track div { height:100%; background:var(--xp-accent); }
+.mk .xp-check p { margin:5px 0; font-size:inherit; }
+.xp-check summary { color:var(--frost); cursor:pointer; font-size:.88rem; }

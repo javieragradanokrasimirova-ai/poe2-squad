@@ -32,7 +32,7 @@
   min-width:0; padding:var(--pad); border:1px solid var(--edge); border-radius:5px;
   background:linear-gradient(120deg,#1c222b,#15171e 85%); box-shadow:inset 0 1px #ffffff08;
 }
-.mk-bar,.mk-tools,.mk-actions,.mk-toggle,.mk-actions button,.mk-skill,.mk-row-actions,.mk-row-actions button,.mk-zone,.mk-done {
+.mk-bar,.mk-tools,.mk-actions,.mk-toggle,.mk-actions button,.mk-skill,.mk-row-actions,.mk-row-actions button,.mk-done {
   display:flex; align-items:center; gap:9px;
 }
 .mk-bar,.mk-tools,.mk-actions { justify-content:space-between; flex-wrap:wrap; }
@@ -45,9 +45,6 @@
 .mk-rotation { grid-area:rotation; }
 .mk-stepper { margin:0; }
 .mk-stepper input { border-color:#5d7385; color:var(--frost); }
-.mk-zone { flex-wrap:wrap; margin-top:12px; padding:8px 12px; border:1px dashed #5d7385; border-radius:4px; color:#cfe3ef; font-size:.92rem; }
-.mk-zone svg { color:var(--frost); }
-.mk-zone .btn { margin-left:auto; }
 .mk-steps { display:grid; grid-template-columns:repeat(8,1fr); margin:16px -6px 0; position:relative; isolation:isolate; }
 .mk-steps:before { content:""; position:absolute; inset:17px 6% auto; height:1px; background:#58616b; z-index:-1; }
 .mk-steps button { display:grid; gap:6px; justify-items:center; color:#b5c1ce; font-size:.87rem; background:none; border:0; padding:0 2px; }

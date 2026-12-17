@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Check, ChevronRight, ExternalLink, MapPin, Minus, Network, Play, Plus, ShoppingBag } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, ExternalLink, Minus, Network, Play, Plus, ShoppingBag } from "lucide-react";
 import type { Dashboard, LocalState } from "../types";
 import type { MonkProgress } from "../route";
 import { findItem, isCurrent, stale, tradeUrl } from "../market";
 import {
-  MAX_LEVEL, MONK_GEAR, MONK_GEMS, MONK_LINKS, MONK_SKILLS, MONK_STAGES, MONK_SUPPLIES, campaignArea, gearPlan, icon, kindLabel,
+  MAX_LEVEL, MONK_GEAR, MONK_GEMS, MONK_LINKS, MONK_SKILLS, MONK_STAGES, MONK_SUPPLIES, gearPlan, icon, kindLabel,
   monkQuery, nextChange, stageIndex, type GearStatus, type MonkGear, type MonkSkill,
 } from "../monk";
-import { useNow } from "../clock";
+import { CampaignXp } from "./CampaignXp";
 import { Coin } from "./MarketUI";
 import { Hover } from "./ItemTooltip";
 import { onArrows } from "./ui";
@@ -104,8 +104,6 @@ function NowTab({ data, monk, area }: Props & { area?: LocalState["detector"]["a
   const stage = MONK_STAGES[shown];
   const next = nextChange(level);
   const plan = gearPlan(level, owned);
-  const now = useNow();
-  const zone = campaignArea(area, now);
   const left = next ? next.level - level : 0;
 
   return <div className="mk mk-now">
@@ -114,10 +112,7 @@ function NowTab({ data, monk, area }: Props & { area?: LocalState["detector"]["a
         <h2>Tu nivel</h2>
         <LevelStepper level={level} set={setLevel}/>
       </div>
-      {zone && zone.level !== level && <div className="mk-zone" role="status">
-        <MapPin size={16}/><span>Última zona: acto {zone.act}, nivel {zone.level}. Es el nivel de la zona, no el tuyo.</span>
-        <button type="button" className="btn ghost" onClick={() => setLevel(zone.level)}>Usar nivel {zone.level}</button>
-      </div>}
+      <CampaignXp level={level} area={area}/>
       <div className="mk-steps" role="group" aria-label="Etapas de la campaña" data-arrows onKeyDown={onArrows}>
         {MONK_STAGES.map((s, i) => <button key={s.level} type="button" aria-pressed={shown === i} data-past={here > i} data-here={here === i}
           onClick={() => setPreview(i === here ? null : i)} title={s.title}>

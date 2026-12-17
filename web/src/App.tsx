@@ -172,7 +172,7 @@ export function Workspace({ feed }: { feed: Feed & { data: Ready } }) {
 
   const guideName = route === "monje" ? "Mi Monje" : "Mi Liche";
   const GuideIcon = routeIcons[route];
-  const area = state.snapshot?.detector.area;
+  const area = !state.lost && state.snapshot?.detector.available ? state.snapshot.detector.area : null;
   const lichLevel = state.level;
 
   return <div onClick={followLink}>
