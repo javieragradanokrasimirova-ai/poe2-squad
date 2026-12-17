@@ -1,0 +1,37 @@
+/* Market signals and crafting calculator (Comercio) */
+.market-signals { margin-bottom: 20px; }
+.market-signals .plate-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; }
+.signal-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 26px; padding: 6px var(--pad) 10px; }
+.signal-title { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; font-size: 1rem; color: var(--title, var(--gold-bright)); }
+.signal-title svg { color: var(--gold); }
+.signal-list { margin: 0; padding: 0; list-style: none; }
+.signal-row { padding: 10px 0; border-top: 1px solid var(--hairline); display: grid; gap: 5px; }
+.signal-main { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; color: var(--paper); }
+.signal-main strong { font-weight: 600; line-height: 1.25; }
+.signal-price { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+.signal-price small { color: var(--muted); font-size: .84rem; }
+.signal-facts { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.signal-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.signal-notes { border-top: 1px solid var(--hairline); padding: 11px var(--pad) 13px; color: var(--muted); }
+.signal-notes summary { cursor: pointer; color: var(--gold-bright); font-size: .92rem; }
+.signal-notes .list { margin-top: 10px; gap: 7px; }
+.signal-notes b { color: var(--paper); font-weight: 600; }
+
+.craft-calc { margin-top: 20px; }
+.craft-calc .plate-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.craft-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 26px; }
+.craft-check { display: flex; align-items: center; gap: 9px; margin-top: 14px; font-size: .92rem; color: #c9c1b6; }
+.craft-check input { width: 17px; height: 17px; accent-color: var(--gold); }
+.craft-material { display: grid; grid-template-columns: minmax(0, 1fr) 64px 39px; gap: 8px; align-items: center; margin-top: 16px; }
+.craft-material > span { grid-column: 1 / -1; }
+.craft-material input { min-width: 0; height: 39px; padding: 7px 10px; color: var(--text); background: #101013; border: 1px solid var(--line); border-radius: 3px; }
+.craft-material .icon-btn { width: 39px; height: 39px; }
+.craft-material :disabled { opacity: .55; cursor: not-allowed; }
+.craft-verdict { margin: 0 0 4px; font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
+.craft-net { margin-top: 10px; }
+.craft-net dd { font-size: 1.02rem; text-align: right; }
+.craft-limits { margin-top: 14px; gap: 6px; }
+
+@media (max-width: 900px) {
+  .signal-cols, .craft-grid { grid-template-columns: 1fr; }
+}

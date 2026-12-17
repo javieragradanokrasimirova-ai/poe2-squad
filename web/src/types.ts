@@ -1,3 +1,5 @@
+import type { MarketSignals } from "./signals";
+
 export type Rates = { divineToExalted: number; divineToChaos: number | null; chaosToExalted: number | null };
 
 export type MarketItem = {
@@ -171,6 +173,8 @@ export type Dashboard = {
     history: ((Rates & { at: string }) | null)[];
   };
   watch: MarketItem[];
+  /** Market signals in divines (scripts/market_signals.py); absent in older dashboards. */
+  signals?: MarketSignals | null;
   ladder: Ladder;
   alerts: Alert[];
   guide: Guide | null;

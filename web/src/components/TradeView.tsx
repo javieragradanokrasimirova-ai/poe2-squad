@@ -15,6 +15,8 @@ import { ItemName } from "./Loadout";
 import { Hover } from "./ItemTooltip";
 import { MonkShopping } from "./MonkCampaign";
 import Shop from "./Shop";
+import { MarketSignals } from "./MarketSignals";
+import { CraftCalc } from "./CraftCalc";
 
 type AlertsProps = { alerts: Alert[]; seen: string[]; hide: (id: string) => void; restore: () => void };
 type TradeProps = PlayerPage & AlertsProps & { route: RouteKey; monk: MonkProgress; setRoute: (key: RouteKey) => void };
@@ -66,8 +68,8 @@ export function TradeView(props: TradeProps) {
     {props.route === "monje" ? <MonkShopping data={data} monk={props.monk}/> : <Shop {...props}/>}
   </>;
   if (!isCurrent(data.market)) return <div className="plate panel-body">Precios pendientes de {data.market.targetLaunchLeague}. Puedes seguir consultando los filtros de compra.</div>;
-  if (tab === "tasas") return <Converter data={data}/>;
-  if (tab === "precios") return <Prices data={data} pinned={hash.replace(/^precio-/, "")} key={hash}/>;
+  if (tab === "tasas") return <><Converter data={data}/><CraftCalc data={data}/></>;
+  if (tab === "precios") return <><MarketSignals data={data}/><Prices data={data} pinned={hash.replace(/^precio-/, "")} key={hash}/></>;
   return <Sell {...props}/>;
 }
 

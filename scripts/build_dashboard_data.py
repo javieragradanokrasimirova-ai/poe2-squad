@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 from collect_market import DATA, ROOT, read_json, timestamp, utf8_console, write_json
 from stage_searches import build_stages
 from market_history import build_history, previous_snapshots
+from market_signals import build_signals, spanish_names
 
 DASHBOARD = ROOT / "web" / "public" / "data" / "dashboard.json"
 
@@ -24,7 +25,7 @@ WATCHLIST = (
     ("Uncut Skill Gem (Level 18)", "Gema de habilidad sin tallar (nivel 18)"),
     ("Uncut Skill Gem (Level 19)", "Gema de habilidad sin tallar (nivel 19)"),
     ("Uncut Support Gem (Level 4)", "Gema de asistencia sin tallar (nivel 4)"),
-    ("Greater Chaos Orb", "Orbe de caos mayor"),
+    ("Greater Chaos Orb", "Orbe de caos superior"),
     ("Perfect Exalted Orb", "Orbe exaltado perfecto"),
     ("Perfect Chaos Orb", "Orbe de caos perfecto"),
     ("Orb of Annulment", "Orbe de anulación"),
@@ -124,16 +125,18 @@ def main():
     ]
 
     guide = optional_report("starter-1.0-verdict.json")
+    exchange_at = exchange_time(market)
 
     dashboard = {
         "generatedAt": timestamp(),
         "market": {
             **{key: market.get(key)
                for key in ("generatedAt", "league", "targetLaunchLeague", "isPreLaunchFallback", "rates")},
-            "exchangeAt": exchange_time(market),
+            "exchangeAt": exchange_at,
             "history": history,
         },
         "watch": watch,
+        "signals": build_signals(market, history, prices, spanish_names(WATCHLIST), exchange_at),
         "ladder": public_ladder(optional_report("liche-liga.json")),
         "alerts": active_alerts(feed, now),
         "guide": guide,
