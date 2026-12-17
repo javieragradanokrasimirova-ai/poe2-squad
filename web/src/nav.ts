@@ -4,7 +4,7 @@ export type RouteKey = "monje" | "liche";
 export type Tab = { key: string; label: string };
 
 export const ROUTES: { key: RouteKey; name: string; build: string; home: string }[] = [
-  { key: "monje", name: "Monje", build: "Ballesta de hielo · campaña", home: "monje" },
+  { key: "monje", name: "Monje", build: "De ballesta a Palma fragmentadora", home: "monje" },
   { key: "liche", name: "Liche", build: "Drenar esencia y Contagio · mapas", home: "hoy" },
 ];
 /** The route a device opens with until the player picks one. */
@@ -17,6 +17,7 @@ export const lichTabs: Tab[] = [
 ];
 export const monkTabs: Tab[] = [
   { key: "monje", label: "Ahora" }, { key: "monje-equipo", label: "Equipo" }, { key: "monje-gemas", label: "Gemas y pasivas" },
+  { key: "monje-mapas", label: "Palma y mapas" },
 ];
 export const tradeTabs: Tab[] = [
   { key: "comprar", label: "Comprar" }, { key: "vender", label: "Vender" }, { key: "precios", label: "Precios" },
@@ -37,6 +38,9 @@ export type Place = {
 };
 
 const isMonkHash = (hash: string) => hash === "monje" || hash.startsWith("monje-");
+/** A monk tab, or an anchor inside one (`#monje-mapas-arbol` opens Palma y mapas). */
+const monkTab = (hash: string) =>
+  monkTabs.find(t => t.key !== "monje" && (hash === t.key || hash.startsWith(t.key + "-")))?.key ?? "monje";
 
 function cleanHash(raw: string) {
   const hash = raw.replace(/^#/, "");
@@ -56,7 +60,7 @@ export function parsePlace(search: string, rawHash: string, active: RouteKey): P
     return { trade, route: active, tab, hash, explicit: false };
   }
   if (isMonkHash(hash)) {
-    return { trade, route: "monje", tab: monkTabs.find(t => t.key === hash)?.key ?? "monje", hash, explicit: true };
+    return { trade, route: "monje", tab: monkTab(hash), hash, explicit: true };
   }
   const section = /^pasiva-\d+$/.test(hash) ? "arbol" : aliases[hash] ?? hash;
   const lich = lichTabs.find(t => t.key === section);
@@ -79,5 +83,6 @@ export function lichShopAnchor(hash: string) {
 }
 
 export function pageTitle(place: Place) {
-  return (place.trade ? "Comercio" : place.route === "monje" ? "Campaña del monje" : "Mi Liche") + " · PoE2 Squad";
+  return (place.trade ? "Comercio" : place.route === "monje" ? place.tab === "monje-mapas" ? "Palma y mapas del monje" : "Campaña del monje"
+    : "Mi Liche") + " · PoE2 Squad";
 }

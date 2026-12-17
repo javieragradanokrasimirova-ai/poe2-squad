@@ -25,6 +25,13 @@ test("monk links open the monk route and keep unknown monk sections on its first
   assert.equal(guide("#monje-equipo").tab, "monje-equipo");
   assert.equal(guide("#monje-gemas").tab, "monje-gemas");
   assert.equal(guide("#monje-otra").tab, "monje");
+  assert.equal(guide("#monje-mapas").tab, "monje-mapas");
+  for (const hash of ["#monje-mapas-arbol", "#monje-mapas-compras", "#monje-mapas-compra-staff", "#monje-mapas-transicion"]) {
+    assert.deepEqual([guide(hash).route, guide(hash).tab, guide(hash).explicit], ["monje", "monje-mapas", true], hash);
+  }
+  // Anchors of other monk tabs keep their tab; a lookalike prefix does not count.
+  assert.equal(guide("#monje-equipo-x").tab, "monje-equipo");
+  assert.equal(guide("#monje-mapasx").tab, "monje");
 });
 
 test("an address without a known section resumes the active route at its first tab", () => {
@@ -65,12 +72,13 @@ test("encoded anchors are decoded and malformed ones do not break navigation", (
 });
 
 test("tabs, links and titles follow the view and the route", () => {
-  assert.deepEqual(tabsFor({ trade: false, route: "monje" }).map(t => t.key), ["monje", "monje-equipo", "monje-gemas"]);
+  assert.deepEqual(tabsFor({ trade: false, route: "monje" }).map(t => t.key), ["monje", "monje-equipo", "monje-gemas", "monje-mapas"]);
   assert.equal(tabsFor({ trade: false, route: "liche" })[0].key, "hoy");
   assert.equal(tabsFor({ trade: true, route: "monje" })[0].key, "comprar");
   assert.equal(href("liche", "monje"), "?vista=liche#monje");
   assert.equal(href("comercio"), "?vista=comercio");
   assert.equal(pageTitle(guide("#monje")), "Campaña del monje · PoE2 Squad");
+  assert.equal(pageTitle(guide("#monje-mapas-arbol")), "Palma y mapas del monje · PoE2 Squad");
   assert.equal(pageTitle(guide("#hoy")), "Mi Liche · PoE2 Squad");
   assert.equal(pageTitle(trade("#avisos")), "Comercio · PoE2 Squad");
   assert.equal(isRouteKey("monje") && isRouteKey("liche"), true);

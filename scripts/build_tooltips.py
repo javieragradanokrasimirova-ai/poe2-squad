@@ -30,7 +30,7 @@ PATCH_NOTES_FULL = PATCH_NOTES / "public" / "ai" / "poe2-1.0-completo.md"
 HEADERS = {"User-Agent": "PoE2-Squad/1.0 (personal non-commercial dashboard)"}
 
 # Names that are not a PoE2DB entity (hotbar actions, combos) are skipped.
-SKIP = {"Move", "Life Flask", "Dodge Roll", "Jewel Socket"}
+SKIP = {"Move", "Life Flask", "Dodge Roll", "Jewel Socket", "Madrid", "Boots", "Body Armour", "Jewel"}
 # Extra entities the guide mentions in prose or that the trade view links to.
 EXTRA = ["Withered Wand", "Magus Tiara", "Havoc Raiment", "Sapphire", "Lapis Amulet", "Sapphire Ring",
          "Amethyst Ring", "Chaos Bolt", "Withering Disintegration", "Swift Affliction II", "Eldritch Battery", "Chaos Inoculation",
@@ -69,7 +69,9 @@ def guide_names(guide):
         names.extend(re.findall(r"\(([A-Z][A-Za-z' ]+)\)", slot["base"]))
     names.extend(EXTRA)
     # Monk gear rows start with [level, Spanish name, English name].
-    monk = (ROOT / "web/src/monk.ts").read_text(encoding="utf-8")
+    monk = "\n".join((ROOT / "web/src" / source).read_text(encoding="utf-8")
+                     for source in ("monk.ts", "monkEndgame.ts"))
+    names.extend(re.findall(r'\["\d+",\s*"([^"]+)",', monk))
     names.extend(re.findall(r'^\s*\[\d+,\s*"[^"]+",\s*"([^"]+)"', monk, re.M))
     names.extend(re.findall(r'\ben:\s*"([^"]+)"', monk))
     names.extend(re.findall(r'\(([A-Z][A-Za-z ]+)\)"', monk))

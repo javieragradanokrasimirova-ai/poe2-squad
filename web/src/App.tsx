@@ -28,7 +28,7 @@ const Monk = memo(MonkCampaign);
 
 const icons: Record<string, typeof Compass> = {
   hoy: Compass, combate: Swords, gemas: Gem, arbol: Network, equipo: Shield, etapa: MapIcon, faq: BookOpen,
-  monje: Compass, "monje-equipo": Backpack, "monje-gemas": Gem,
+  monje: Compass, "monje-equipo": Backpack, "monje-gemas": Gem, "monje-mapas": MapIcon,
   comprar: ShoppingBag, vender: TrendingUp, precios: ChartNoAxesCombined, tasas: Coins, avisos: CircleAlert,
 };
 const routeIcons = { monje: Crosshair, liche: Skull };

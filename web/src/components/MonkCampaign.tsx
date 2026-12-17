@@ -11,6 +11,7 @@ import { CampaignXp } from "./CampaignXp";
 import { Coin } from "./MarketUI";
 import { Hover } from "./ItemTooltip";
 import { onArrows } from "./ui";
+import { MonkEndgameView } from "./MonkEndgameLazy";
 import "./monk.css";
 
 const external = { target: "_blank", rel: "noreferrer" };
@@ -35,6 +36,7 @@ export function MonkBanner({ level }: { level: number }) {
 export function MonkCampaign({ tab, data, monk, area }: Props & { tab: string; area?: LocalState["detector"]["area"] }) {
   if (tab === "monje-equipo") return <GearTab data={data} monk={monk}/>;
   if (tab === "monje-gemas") return <SkillsTab level={monk.level}/>;
+  if (tab === "monje-mapas") return <MonkEndgameView data={data} monk={monk}/>;
   return <NowTab data={data} monk={monk} area={area}/>;
 }
 
@@ -295,6 +297,7 @@ export function MonkShopping({ data, monk }: Props) {
     <aside className="side">
       <div className="mk"><Supplies data={data}/></div>
       <p className="small muted">Compara el Oro de cada anuncio y la moneda antes de pagar. Las marcas «Lo tengo» son las mismas que en <a href="?vista=liche#monje-equipo">Mi Monje</a>.</p>
+      <p className="small"><a className="link" href="?vista=liche#monje-mapas-compras">Compras de palma y mapas <ArrowRight size={14}/></a></p>
     </aside>
   </div>;
 }
