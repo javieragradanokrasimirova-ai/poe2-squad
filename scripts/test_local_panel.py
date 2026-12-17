@@ -7,6 +7,7 @@ from pathlib import Path
 import base64
 import json
 import secrets
+import subprocess
 import tempfile
 import threading
 import time
@@ -22,11 +23,29 @@ from local_character import (SLUG, iso, parse_export, parse_item, read_ladder,
                              profile_config, resistance_rolls, MAX_CODE, MAX_XML)
 from local_panel import Panel, public_feed, valid_setting, MAX_AGE
 from local_sync import sync_once
-from local_update import fingerprint
+from local_update import fingerprint, main as update_main
 from local_plan import (attach_prices, currency_queries, make_plan, next_passive, previous_gear,
                         replacement, quote_queue, spare_intelligence)
 from local_trade import (CYCLE, MAX_SEARCHES, SPACING, Quota, SEARCH, API, fresh,
                          lookup, prices, read, retry_delay, signature)
+
+
+class UpdateTests(unittest.TestCase):
+    def test_failed_fetch_replaces_stale_success_without_exposing_command(self):
+        for error in (subprocess.TimeoutExpired(["git", "fetch", "PRIVATE"], 900),
+                      OSError("PRIVATE")):
+            with self.subTest(error=type(error).__name__), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "fuente" / ".git").mkdir(parents=True)
+                log = root / "actualizacion.log"
+                log.write_text("Actualizado")
+                with patch("local_update.local_dir", return_value=root), \
+                        patch("local_update.subprocess.run", side_effect=error):
+                    self.assertEqual(update_main(), 1)
+                detail = log.read_text(encoding="utf-8")
+                self.assertIn(type(error).__name__, detail)
+                self.assertNotIn("PRIVATE", detail)
+                self.assertFalse((root / "actualizando").exists())
 
 
 def code(xml):

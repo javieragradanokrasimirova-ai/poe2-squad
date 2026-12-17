@@ -70,7 +70,13 @@ def main():
     try:
         print("Actualizado." if update(directory) else "Ya estaba al día.")
     except (RuntimeError, OSError, subprocess.SubprocessError) as exc:
-        print(exc)
+        if not isinstance(exc, RuntimeError):
+            # The background process has no stdout. Keep machine paths and arguments private.
+            detail = time.strftime("%d/%m %H:%M") + " " + type(exc).__name__
+            if isinstance(exc, subprocess.TimeoutExpired):
+                detail += f" ({exc.timeout} s)"
+            (directory / "actualizacion.log").write_text(detail + "\n", encoding="utf-8")
+        print(type(exc).__name__)
         return 1
     finally:
         lock.unlink(missing_ok=True)

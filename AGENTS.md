@@ -28,6 +28,7 @@ Orden de autoridad. Una fuente de abajo nunca contradice a una de arriba:
 - **Ayudantes:** investigan o revisan y escriben su informe en `work/research/` (sin versionar). No editan nada más ni hacen commit.
 - **Barrido programado (cada 3 h, `freshSession: true`):** solo `reports/community-radar-launch.*` y sus avisos (`id` con prefijo `radar-`) en `data/alerts.json`. No ejecuta recolectores: de eso se encarga el workflow cada 20 min.
 - La memoria vive en el repo (`knowledge/`, `reports/`, `data/`), no en historiales de chat.
+- Para orientarte usa `python -B scripts/ops_check.py --solo contexto`. Es un índice complementario. Consulta `knowledge/monje.md` para el Monje y `knowledge/trabajo-con-agentes.md` para evaluar métodos de trabajo. Al adoptar una recomendación externa, busca la fuente original, un contraejemplo y una prueba local. Distingue resultados medidos de estimaciones.
 
 ## 4. Modelos (reglas del usuario)
 - **PROHIBIDO `gpt-6.2-astra`.**

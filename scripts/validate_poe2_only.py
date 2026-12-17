@@ -4,7 +4,8 @@ import sys
 
 from collect_market import BLACKLIST, DATA, ROOT, forbidden_patterns, read_json, timestamp, utf8_console, write_json
 
-SCAN_PATTERNS = ("reports/*.md", "reports/*.json", "data/*.json", "knowledge/liche.md", "knowledge/trade2.md")
+SCAN_PATTERNS = ("reports/*.md", "reports/*.json", "data/*.json", "knowledge/*.md",
+                 "README.md", "web/index.html", "web/src/**/*.ts", "web/src/**/*.tsx")
 
 
 def audit(root, blacklist):

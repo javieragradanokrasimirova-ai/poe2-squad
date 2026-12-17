@@ -1,6 +1,8 @@
 # PoE2 Squad — Conquistadores de Wraeclast (1.0)
 
-Guía del Liche de Drenar esencia y Contagio y panel de comercio para **Path of Exile 2 (1.0)**.
+Guías del Monje de ballesta a Palma fragmentadora y del Liche de Drenar esencia y Contagio, con panel de comercio para **Path of Exile 2 (1.0)**.
+
+Para comprobar la copia local sin actualizar datos, ejecuta `python -B scripts/ops_check.py --solo diagnostico`. La antigüedad de un informe no acredita que una tarea haya fallado.
 
 - Web: https://javieragradanokrasimirova-ai.github.io/poe2-squad/
 - Datos JSON: https://javieragradanokrasimirova-ai.github.io/poe2-squad/data/dashboard.json
