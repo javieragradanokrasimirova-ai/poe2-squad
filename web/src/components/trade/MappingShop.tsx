@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { ArrowRight, ExternalLink, ListOrdered, Scale, ShieldCheck, SlidersHorizontal } from "lucide-react";
-import { bestObserved, elementName, elements, findItem, isCurrent, priceCaps, recentSearches, stale } from "../market";
-import { materials, splitOffers, type GearLine, type MaterialStep, type Split } from "../mapping";
-import { tradeUrl, type TradeLang } from "../route";
-import type { MapBuy, TradeQuery } from "../types";
-import { BuyLinks, Coin, CopyName, MarketIcon } from "./MarketUI";
-import type { PlayerPage } from "./Today";
-import { Bilingual, fmt, fmtDate, GameIcon } from "./ui";
+import { bestObserved, elementName, elements, findItem, isCurrent, priceCaps, recentSearches, stale } from "../../market";
+import { materials, splitOffers, type GearLine, type MaterialStep, type Split } from "../../mapping";
+import { tradeUrl, type TradeLang } from "../../route";
+import type { MapBuy, TradeQuery } from "../../types";
+import { BuyLinks, Coin, CopyName, MarketIcon } from "../shared/MarketUI";
+import type { PlayerPage } from "../lich/Today";
+import { Bilingual, fmt, fmtDate, GameIcon } from "../shared/ui";
 import "./mapping.css";
 
 function Material({ data, step }: Pick<PlayerPage, "data"> & { step: MaterialStep }) {

@@ -2,9 +2,9 @@
  * (≈600 KB) and its sprite are shared with the Lich and downloaded only once. */
 import { useMemo, useRef, useState } from "react";
 import { Crosshair, Maximize2, Minus, Plus } from "lucide-react";
-import type { MonkTreeData } from "../monkEndgame";
-import { useTree } from "./PassiveTree";
-import TreeCanvas, { KIND, type Sprite, type TreeCanvasHandle } from "./TreeCanvas";
+import type { MonkTreeData } from "../../monkEndgame";
+import { useTree } from "../shared/PassiveTree";
+import TreeCanvas, { KIND, type Sprite, type TreeCanvasHandle } from "../shared/TreeCanvas";
 
 const KIND_LABEL: Record<number, string> = { 0: "Pasiva", 1: "Notable", 2: "Clave", 3: "Engarce de joya", 5: "Inicio de clase", 6: "Atributo", 7: "Ascendencia" };
 

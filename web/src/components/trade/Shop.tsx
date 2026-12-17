@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { ArrowRight, ExternalLink, Gem, SlidersHorizontal, ShoppingBag } from "lucide-react";
-import { tradeUrl } from "../route";
-import { bestListing, bestVariant, convert, currencies, elementName, elements, findItem, isCurrent, liveQuote, stale, suggest, toMapBuy, upper } from "../market";
-import type { MapBuy, Upgrade } from "../types";
-import { ItemName } from "./Loadout";
-import { Bilingual, fmt, GameIcon } from "./ui";
-import { BuyLinks, Coin, CopyName, MarketIcon, QuoteNote } from "./MarketUI";
-import type { PlayerPage } from "./Today";
+import { tradeUrl } from "../../route";
+import { bestListing, bestVariant, convert, currencies, elementName, elements, findItem, isCurrent, liveQuote, stale, suggest, toMapBuy, upper } from "../../market";
+import type { MapBuy, Upgrade } from "../../types";
+import { ItemName } from "../lich/Loadout";
+import { Bilingual, fmt, GameIcon } from "../shared/ui";
+import { BuyLinks, Coin, CopyName, MarketIcon, QuoteNote } from "../shared/MarketUI";
+import type { PlayerPage } from "../lich/Today";
 import MappingShop from "./MappingShop";
 
 function Supplies({ data, state }: PlayerPage) {

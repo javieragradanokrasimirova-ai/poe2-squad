@@ -261,7 +261,7 @@ test("every section anchor opens the Palma y mapas tab", () => {
 });
 
 test("monk endgame texts are PoE2 only, Spanish with English names and without emojis", () => {
-  const files = ["../src/monkEndgame.ts", "../src/components/MonkEndgame.tsx", "../src/components/MonkTree.tsx", "../public/data/monk-tree-1.0.json"];
+  const files = ["../src/monkEndgame.ts", "../src/components/monk/MonkEndgame.tsx", "../src/components/monk/MonkTree.tsx", "../public/data/monk-tree-1.0.json"];
   const text = files.map(f => readFileSync(new URL(f, import.meta.url), "utf8")).join("\n");
   const blacklist = new URL("../../knowledge/poe1-blacklist.json", import.meta.url);
   if (existsSync(blacklist)) {

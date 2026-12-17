@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Hammer, Plus } from "lucide-react";
-import type { Dashboard } from "../types";
-import { craftPlan, emptyCraft, type CraftInput } from "../craft";
-import { freshness } from "../market";
-import { useNow } from "../clock";
-import { useStored } from "../store";
-import { fmt } from "./ui";
+import type { Dashboard } from "../../types";
+import { craftPlan, emptyCraft, type CraftInput } from "../../craft";
+import { freshness } from "../../market";
+import { useNow } from "../../clock";
+import { useStored } from "../../store";
+import { fmt } from "../shared/ui";
 import "./marketIntel.css";
 
 type NumberKey = Exclude<keyof CraftInput, "consumesBase">;

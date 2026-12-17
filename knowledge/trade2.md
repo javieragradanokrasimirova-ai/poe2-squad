@@ -129,7 +129,7 @@ Precio al nivel del tercero al quinto anuncio comparable; si no se vende, bajar 
 Por IP: 5 peticiones/10 s, 15/60 s, 30/300 s, 600/6 h. Pasarse bloquea varios minutos. La API valida la consulta: rechaza modificadores, filtros, categorías y órdenes que no existen.
 
 ## Grados que marcan los mínimos
-Nivel requerido aproximado (80 % del nivel de objeto del modificador; fórmula **sin verificar** en 1.0). Detalle en `work/research/04-umbrales.md`.
+Nivel requerido aproximado (80 % del nivel de objeto del modificador; fórmula **sin verificar** en 1.0). Usa la tabla como aproximación. Confirma los requisitos del anuncio antes de comprar. Los filtros de campaña están en [stage_searches.py](../scripts/stage_searches.py).
 
 | Modificador | Grados (nivel requerido) |
 | --- | --- |

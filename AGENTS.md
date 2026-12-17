@@ -13,7 +13,7 @@ Reglas obligatorias para el chat gestor, sus ayudantes y el barrido programado. 
 
 ## 2. Qué se considera verdad
 Orden de autoridad. Una fuente de abajo nunca contradice a una de arriba:
-1. Notas oficiales 1.0 locales (solo lectura): `C:\Users\Javi\.t3\projects\personal\poe2-patch-notes\public\ai\` (capítulos `01` a `13`) y `public\data\patch-notes.json`. URL pública: `https://poe2-notas.pages.dev/llms.txt`.
+1. Notas oficiales 1.0 locales (solo lectura) en `../personal/poe2-patch-notes` o la carpeta indicada por `POE2_NOTES_ROOT`. Lee los capítulos 01 a 13 de `public/ai` y `public/data/patch-notes.json`. URL pública: `https://poe2-notas.pages.dev/llms.txt`.
 2. Exportación oficial del árbol de GGG (`grindinggear/poe2-skilltree-export`).
 3. PoE2DB. Muchos valores aún pueden ser anteriores a la 1.0.
 4. Datos de ladder de ligas anteriores: dicen qué se jugó, no qué funciona en 1.0.
@@ -26,9 +26,9 @@ Orden de autoridad. Una fuente de abajo nunca contradice a una de arriba:
 ## 3. Quién hace qué
 - **Chat gestor (orquestador):** GPT-6.3 Astra, `reasoningEffort: "medium"` y `serviceTier: "priority"` (modo turbo), desde el 15-dic-2026. Antes lo era Claude Sonnet 5.5. Es el único que edita la guía, la web y las reglas, y el único que hace commit de ellas. Decide los desacuerdos según la sección 2. Al empezar lee `knowledge/mercado.md` y, en local, `%LOCALAPPDATA%\poe2-squad\relevo-gestor.md` (estado personal, sin versionar).
 - **Ayudantes:** investigan o revisan y escriben su informe en `work/research/` (sin versionar). No editan nada más ni hacen commit.
-- **Barrido programado (cada 3 h, `freshSession: true`):** solo `reports/community-radar-launch.*` y sus avisos (`id` con prefijo `radar-`) en `data/alerts.json`. No ejecuta recolectores: de eso se encarga el workflow cada 20 min.
+- **Barrido programado (cada 3 h, `freshSession: true`):** solo `reports/community-radar-launch.*` y sus avisos (`id` con prefijo `radar-`) en `data/alerts.json`. Usa enlaces públicos de las notas y rutas relativas del repo al citar fuentes. No ejecuta recolectores: de eso se encarga el workflow cada 20 min.
 - La memoria vive en el repo (`knowledge/`, `reports/`, `data/`), no en historiales de chat.
-- Para orientarte usa `python -B scripts/ops_check.py --solo contexto`. Es un índice complementario. Consulta `knowledge/monje.md` para el Monje y `knowledge/trabajo-con-agentes.md` para evaluar métodos de trabajo. Al adoptar una recomendación externa, busca la fuente original, un contraejemplo y una prueba local. Distingue resultados medidos de estimaciones.
+- Antes de publicar cambios de código ejecuta `python -B scripts/check.py`. Para orientarte usa `python -B scripts/ops_check.py --solo contexto`. Es un índice complementario. Consulta `knowledge/monje.md` para el Monje y `knowledge/trabajo-con-agentes.md` para evaluar métodos de trabajo. Al adoptar una recomendación externa, busca la fuente original, un contraejemplo y una prueba local. Distingue resultados medidos de estimaciones.
 
 ## 4. Modelos (reglas del usuario)
 - **PROHIBIDO `gpt-6.2-astra`.**

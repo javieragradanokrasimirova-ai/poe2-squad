@@ -84,7 +84,7 @@ Candidatos a sobreprecio: Nebuloch (Nebuloch); Escudo torre de acero negro (Blac
 
 Creadores: DEADRABB1T. Clase/ascendencia: Bruja / Liche (Witch / Lich). Riesgo de compra: **Medio**.
 
-Plan enlazado por el índice comunitario [S09](https://www.reddit.com/r/pathofexile2builds/comments/1yh2buh/path_of_exile_2_10_league_starter_build_index/). El ajuste de Contagio afecta a repartir venenos, no a todas las otras penalizaciones degenerativas de caos [S01](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/13-actualizaciones-8-dic.md). Demanda potencial de varitas y focos; revalorar niveles de gema tras pasar a prefijo.
+Plan enlazado por el índice comunitario [S09](https://www.reddit.com/r/pathofexile2builds/comments/1yh2buh/path_of_exile_2_10_league_starter_build_index/). El ajuste de Contagio afecta a repartir venenos, no a todas las otras penalizaciones degenerativas de caos [S01](https://poe2-notas.pages.dev/ai/13-actualizaciones-8-dic.md). Demanda potencial de varitas y focos; revalorar niveles de gema tras pasar a prefijo.
 
 Candidatos a sobreprecio: Varitas (Wands) de caos; Focos (Foci) de caos.
 
@@ -100,7 +100,7 @@ Candidatos a sobreprecio: Amuletos (Amulets) con recuperación útil para la var
 
 Creadores: Jrad. Clase/ascendencia: Druida / Chamán (Druid / Shaman). Riesgo de compra: **Alto**.
 
-Vídeo indexado propone Furia del rey [S12](https://pobarchives.com/build/xKBhj8Np); notas locales marcan el único como reequilibrado [S04](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/03-objetos-unicos.md). Exigir ficha real y prueba de jefe antes de pagar prima. No se ha medido popularidad masiva.
+Vídeo indexado propone Furia del rey [S12](https://pobarchives.com/build/xKBhj8Np); notas locales marcan el único como reequilibrado [S04](https://poe2-notas.pages.dev/ai/03-objetos-unicos.md). Exigir ficha real y prueba de jefe antes de pagar prima. No se ha medido popularidad masiva.
 
 Candidatos a sobreprecio: Furia del rey (Fury of the King); Talismanes (Talismans) raros.
 
@@ -124,7 +124,7 @@ Candidatos a sobreprecio: Espadas de una mano (One Hand Swords) raras; Espadas d
 
 Creadores: Maxroll. Clase/ascendencia: Cazadora / Ritualista (Huntress / Ritualist). Riesgo de compra: **Alto**.
 
-Guía 1.0 publicada el 10 de diciembre en Maxroll [S22](https://news.google.com/rss/articles/CBMiY0FVX3lxTFBMOWQxbmhtUXMyelBOS1NxVVZUUkNhRUhLZWk3c0RucDcwTGdQM3dYd21zZF95bDZ5MFlDalNFRVZiTWVmVXJjcEhFdXQtMTJxQldFV3lDbFdRQ0xCWWJaWTQtZw?oc=5). Riesgo alto de pagar prima por únicos antiguos que perdieron sus modificadores de Espinas (Thorns) en 1.0 (Beetlebite y Tumba de hielo / Icetomb) [S04](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/03-objetos-unicos.md); priorizar las runas de Espinas rediseñadas [S02](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/09-cambios-de-objetos.md).
+Guía 1.0 publicada el 10 de diciembre en Maxroll [S22](https://news.google.com/rss/articles/CBMiY0FVX3lxTFBMOWQxbmhtUXMyelBOS1NxVVZUUkNhRUhLZWk3c0RucDcwTGdQM3dYd21zZF95bDZ5MFlDalNFRVZiTWVmVXJjcEhFdXQtMTJxQldFV3lDbFdRQ0xCWWJaWTQtZw?oc=5). Riesgo alto de pagar prima por únicos antiguos que perdieron sus modificadores de Espinas (Thorns) en 1.0 (Beetlebite y Tumba de hielo / Icetomb) [S04](https://poe2-notas.pages.dev/ai/03-objetos-unicos.md); priorizar las runas de Espinas rediseñadas [S02](https://poe2-notas.pages.dev/ai/09-cambios-de-objetos.md).
 
 Candidatos a sobreprecio: Beetlebite (sin Espinas en 1.0); Tumba de hielo (Icetomb, sin Espinas en 1.0); Equipo raro con Espinas (Thorns).
 
@@ -132,7 +132,7 @@ Candidatos a sobreprecio: Beetlebite (sin Espinas en 1.0); Tumba de hielo (Iceto
 
 Creadores: GhazzyTV. Clase/ascendencia: Bruja / Infernalista (Witch / Infernalist). Riesgo de compra: **Medio**.
 
-Vídeos del 9 de diciembre sobre nivelación y builds 1.0 [S24](https://www.youtube.com/watch?v=eC0ovzdqrcY) más directo de preparación de Tierlists y Starters 1.0 [S27](https://www.youtube.com/watch?v=W-1QOvVkENQ) y evento Faction War [S28](https://www.youtube.com/watch?v=nOLfsuMktu0) del 10 de diciembre, manteniendo aún enlaces de 0.5 hasta cierre definitivo. En notas 1.0, Beidat's Gaze/Hand/Will suben su reserva de vida al 33% y entra Vasallo de K'Tash (Demon Magus) [S25](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/05-cambios-de-ascendencia.md); esperar a guías 1.0 cerradas antes de pagar prima.
+Vídeos del 9 de diciembre sobre nivelación y builds 1.0 [S24](https://www.youtube.com/watch?v=eC0ovzdqrcY) más directo de preparación de Tierlists y Starters 1.0 [S27](https://www.youtube.com/watch?v=W-1QOvVkENQ) y evento Faction War [S28](https://www.youtube.com/watch?v=nOLfsuMktu0) del 10 de diciembre, manteniendo aún enlaces de 0.5 hasta cierre definitivo. En notas 1.0, Beidat's Gaze/Hand/Will suben su reserva de vida al 33% y entra Vasallo de K'Tash (Demon Magus) [S25](https://poe2-notas.pages.dev/ai/05-cambios-de-ascendencia.md); esperar a guías 1.0 cerradas antes de pagar prima.
 
 Candidatos a sobreprecio: Cetros (Sceptres) con +nivel de esbirros; Equipo con Espíritu (Spirit) temprano.
 
@@ -140,7 +140,7 @@ Candidatos a sobreprecio: Cetros (Sceptres) con +nivel de esbirros; Equipo con E
 
 ### Acólito del heraldo (Herald of the Dreamer)
 
-El 8 de diciembre añade una pasiva que concede Heraldo de Chayula e Ira del soñador: ataques ajenos a heraldos aplican Decaimiento; explosiones al consumirlo mediante golpes mortales y posibilidad de activarlas sobre objetivos vivos [S01](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/13-actualizaciones-8-dic.md).
+El 8 de diciembre añade una pasiva que concede Heraldo de Chayula e Ira del soñador: ataques ajenos a heraldos aplican Decaimiento; explosiones al consumirlo mediante golpes mortales y posibilidad de activarlas sobre objetivos vivos [S01](https://poe2-notas.pages.dev/ai/13-actualizaciones-8-dic.md).
 
 Objetivos: Dagas raras de caos (Daggers); Benevolencia (Benevolence).
 
@@ -150,7 +150,7 @@ Día 1 comprobar reserva, ataque y explosión sobre objetivo vivo. Comprar una b
 
 ### Runas para hechiceros (Caster Runes)
 
-En varitas y báculos: hierro 25/40/50/60% de daño de hechizos aumentado; desierto, glaciales y tormenta 12/14/16/18% como daño elemental extra [S02](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/09-cambios-de-objetos.md).
+En varitas y báculos: hierro 25/40/50/60% de daño de hechizos aumentado; desierto, glaciales y tormenta 12/14/16/18% como daño elemental extra [S02](https://poe2-notas.pages.dev/ai/09-cambios-de-objetos.md).
 
 Objetivos: Runa de hierro (Iron Rune); Runa del desierto (Desert Rune); Runa glacial (Glacial Rune); Runa de tormenta (Storm Rune).
 
@@ -160,7 +160,7 @@ Separar grado y efecto normal del chamánico. Comprar 3 unidades solo tras 2 ven
 
 ### Nuevos prefijos de hechizo (Wands / Staves / Foci)
 
-Nivel de gema pasa a prefijo y reduce máximos; prefijos de daño aumentado pasan a más daño, con valores y nuevos sufijos aún sin cerrar en el texto [S02](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/09-cambios-de-objetos.md).
+Nivel de gema pasa a prefijo y reduce máximos; prefijos de daño aumentado pasan a más daño, con valores y nuevos sufijos aún sin cerrar en el texto [S02](https://poe2-notas.pages.dev/ai/09-cambios-de-objetos.md).
 
 Objetivos: Varita de duelo (Dueling Wand); Focos (Foci); Báculos (Staves).
 
@@ -170,7 +170,7 @@ Inspeccionar objeto y grupos de modificadores. Fabricar una prueba solo con cost
 
 ### Escudos separados (Tower / Crest / Targe / Bucklers)
 
-Tres clases nuevas de escudo; estas y broqueles siguen contando como escudos. Tarjas pasan a Parada (Parry) [S02](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/09-cambios-de-objetos.md).
+Tres clases nuevas de escudo; estas y broqueles siguen contando como escudos. Tarjas pasan a Parada (Parry) [S02](https://poe2-notas.pages.dev/ai/09-cambios-de-objetos.md).
 
 Objetivos: Escudo torre de acero negro (Blacksteel Tower Shield); Tarja estratificada (Stratified Targe); Escudos con blasón (Crest Shields); Broqueles (Bucklers).
 
@@ -180,7 +180,7 @@ Crear búsquedas distintas y comprobar habilidad. Vender hallazgos; no comprar u
 
 ### Llaves de jefes (Pinnacle Fragments)
 
-Cinco llaves dejan de escalar con el modificador de tablilla a piedras guía, pero conservan el escalado de la propia piedra guía [S03](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/10-endgame-y-ligas.md).
+Cinco llaves dejan de escalar con el modificador de tablilla a piedras guía, pero conservan el escalado de la propia piedra guía [S03](https://poe2-notas.pages.dev/ai/10-endgame-y-ligas.md).
 
 Objetivos: Fragmento de crisis antiguo (Ancient Crisis Fragment); Fragmento de crisis descolorido (Faded Crisis Fragment); Fragmento de crisis desgastado (Weathered Crisis Fragment); Cuna del origen (Origin Cradle); Chispa del origen (Origin Spark).
 
@@ -190,7 +190,7 @@ Días 2–3 verificar comerciabilidad por llave; si no es comerciable, solo segu
 
 ### Demanda compartida de armas nuevas (Swords / Daggers / Traps)
 
-Nuevas armas; la baliza precursora corrupta también incorpora recompensas de esos tipos [S03](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/10-endgame-y-ligas.md).
+Nuevas armas; la baliza precursora corrupta también incorpora recompensas de esos tipos [S03](https://poe2-notas.pages.dev/ai/10-endgame-y-ligas.md).
 
 Objetivos: Espadas (Swords); Dagas (Daggers); Trampas (Traps).
 
@@ -200,7 +200,7 @@ Vender hallazgos día 1. Fabricar una pieza tras dos ventas comparables en 60 mi
 
 ### Runas de Espinas rediseñadas (Reworked Thorns Runes)
 
-En 1.0, Beetlebite y Tumba de hielo (Icetomb) pierden sus modificadores de Espinas (Thorns) [S04](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/03-objetos-unicos.md), mientras que Runa Legado de Colmillos de Edyrn (Legacy of Edyrn's Tusks) pasa a +120-160 de daño físico de Espinas y Runa Legado de La espina de sangre (Legacy of The Blood Thorn) suma +5% a la probabilidad crítica de Espinas [S02](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/09-cambios-de-objetos.md).
+En 1.0, Beetlebite y Tumba de hielo (Icetomb) pierden sus modificadores de Espinas (Thorns) [S04](https://poe2-notas.pages.dev/ai/03-objetos-unicos.md), mientras que Runa Legado de Colmillos de Edyrn (Legacy of Edyrn's Tusks) pasa a +120-160 de daño físico de Espinas y Runa Legado de La espina de sangre (Legacy of The Blood Thorn) suma +5% a la probabilidad crítica de Espinas [S02](https://poe2-notas.pages.dev/ai/09-cambios-de-objetos.md).
 
 Objetivos: Runa Legado de Colmillos de Edyrn (Legacy of Edyrn's Tusks); Runa Legado de La espina de sangre (Legacy of The Blood Thorn).
 
@@ -272,7 +272,7 @@ Acción: Comprar hasta 3 unidades con margen neto >=20%; separar grados y coste 
 
 ### Ídolo de Thruldana (Idol of Thruldana) · Alta
 
-Categoría: consumible. Señal: D1–2: prueba alcanza +1 veneno simultáneo y mantiene rendimiento pese al daño 10% más lento [S02](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/09-cambios-de-objetos.md).
+Categoría: consumible. Señal: D1–2: prueba alcanza +1 veneno simultáneo y mantiene rendimiento pese al daño 10% más lento [S02](https://poe2-notas.pages.dev/ai/09-cambios-de-objetos.md).
 
 Acción: Comprar una unidad con rotación confirmada; vender hallazgos a demanda de veneno.
 
@@ -386,10 +386,10 @@ Acción: Vender hallazgos de Fisura (Breach); comprar piloto máximo de 3 unidad
 
 ## Fuentes y trazabilidad
 
-- [S01 · Actualizaciones del 8 de diciembre, leído](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/13-actualizaciones-8-dic.md) — local
-- [S02 · Cambios de objetos, leído](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/09-cambios-de-objetos.md) — local
-- [S03 · Final del juego y ligas, leído](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/10-endgame-y-ligas.md) — local
-- [S04 · Objetos únicos, consultado](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/03-objetos-unicos.md) — local
+- [S01 · Actualizaciones del 8 de diciembre, leído](https://poe2-notas.pages.dev/ai/13-actualizaciones-8-dic.md) — local
+- [S02 · Cambios de objetos, leído](https://poe2-notas.pages.dev/ai/09-cambios-de-objetos.md) — local
+- [S03 · Final del juego y ligas, leído](https://poe2-notas.pages.dev/ai/10-endgame-y-ligas.md) — local
+- [S04 · Objetos únicos, consultado](https://poe2-notas.pages.dev/ai/03-objetos-unicos.md) — local
 - [S05 · Directorio de creadores](https://mobalytics.gg/poe-2/creator-starter-builds) — creator-directory
 - [S06 · Directorio de iniciadores](https://mobalytics.gg/poe-2/starter-builds) — creator-directory
 - [S07 · LexD: Herrero de Kitava](https://mobalytics.gg/poe-2/builds/avatar-of-fire-smith-of-kitava-lexd) — creator-guide
@@ -402,15 +402,15 @@ Acción: Vender hallazgos de Fisura (Breach); comprar piloto máximo de 3 unidad
 - [S14 · Vídeos recientes de Goratha y CaptainLance9](https://exilehubnews.com/) — creator-video-index
 - [S15 · Maxroll: guía de Goratha; acceso directo fallido, enlace localizado](https://maxroll.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide) — unread-primary-link
 - [S16 · Хикка: iniciadores por clase, 9 de diciembre](https://www.youtube.com/watch?v=iOpTOjQNux0) — youtube-search-metadata
-- [S17 · Resumen y liga, leído](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/01-resumen-y-liga.md) — local
-- [S18 · Reglas operativas, leído](/C:/Users/Javi/.t3/projects/poe2-squad/knowledge/poe2-rules.md) — local
+- [S17 · Resumen y liga, leído](https://poe2-notas.pages.dev/ai/01-resumen-y-liga.md) — local
+- [S18 · Reglas operativas, leído](../knowledge/poe2-rules.md) — local
 - [S19 · Maxroll: The Master At Arms Ascendancy Reveal (10 dic)](https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSzlLUGx2Rmo0LUZ2ZkNTUzYtSm1VRVJQclhvM2lSVEs1QmZISXJ3UGxnbjV2bWdnaENQLTVZbTlmVFYyV3dGOTExcjBoY3JCdlJ6MVo2UHJiVWxIQ2ZmNkp0c25oamtkc1JuNHJiQlNJZXNFYTIxcnNKdTVDOE8ycEpQUEZHRHNG?oc=5) — news
 - [S20 · Mobalytics: PoE 2 Duelist - Overview, Skills, and Ascendancies (10 dic)](https://news.google.com/rss/articles/CBMiVEFVX3lxTE9JTHhTb3ZOWjBmY3UwczFnbEg4ZFBfem1BNWRKc1cxd2hKQ2tSdDRJZEd3RmgwRUZOYXEzaVJDQnFacWlFMHE4YTd1a1Y4b1cwY0dyRQ?oc=5) — news
 - [S21 · Mobalytics: [1.0] Ulf's GIGA DUELIST League Starter (9 dic)](https://news.google.com/rss/articles/CBMijgFBVV95cUxPR3VpTWlaRGlDM0JBY2pfME5vNnpORjlteUpOVWtCYVQ2TFN5dWxlX3o2VUY0SVR5RGk0LW0wQlFqeHVlZWxjWmRzVUtjRnIyVk5xWm5XYXFoMVdKTFpzaTZYSnhYZXpSWXJaczE3QTZkeVJza1VrVm11Z3JmdzFZelZ2NklJSWYzSzd4a2NR?oc=5) — creator-guide
 - [S22 · Maxroll: Thorns Ritualist Build Guide 1.0 (10 dic)](https://news.google.com/rss/articles/CBMiY0FVX3lxTFBMOWQxbmhtUXMyelBOS1NxVVZUUkNhRUhLZWk3c0RucDcwTGdQM3dYd21zZF95bDZ5MFlDalNFRVZiTWVmVXJjcEhFdXQtMTJxQldFV3lDbFdRQ0xCWWJaWTQtZw?oc=5) — creator-guide
 - [S23 · Maxroll: PoE 2’s Assassin Gameplay & Coin Mechanic Reveal (10 dic)](https://news.google.com/rss/articles/CBMiiwFBVV95cUxPR1UxX2wza0JxcEM1U3NOY0kwck5PU0tELThjZlRlT183QksxaXVZeWhiZmZNZk9EUGtQTmZLdFpqdjVzeFRDZzVTb29pZ0k1cGZ1OVNWMGFrMzJTdURkLVc3bTUxRkZFZkRDZG8wbFpFdnd5Wi1EV1BXZy04Zm9tY1YzYmUyc0k4UHhz?oc=5) — news
 - [S24 · GhazzyTV: How to Level Infernalist Witch Minions & Builds 1.0 (9 dic)](https://www.youtube.com/watch?v=eC0ovzdqrcY) — youtube
-- [S25 · Cambios de ascendencia 1.0, leído](/C:/Users/Javi/.t3/projects/personal/poe2-patch-notes/public/ai/05-cambios-de-ascendencia.md) — local
+- [S25 · Cambios de ascendencia 1.0, leído](https://poe2-notas.pages.dev/ai/05-cambios-de-ascendencia.md) — local
 - [S26 · Snapshot de mercado y arbitraje Standard (11 dic 07:23Z)](data/opportunities.json) — local
 - [S27 · GhazzyTV: [LIVE] Tierlists and Starters - 1.0 Prep (10 dic 14:57Z)](https://www.youtube.com/watch?v=W-1QOvVkENQ) — youtube
 - [S28 · GhazzyTV: THE FACTION WAR HAS BEGUN (10 dic 12:08Z)](https://www.youtube.com/watch?v=nOLfsuMktu0) — youtube

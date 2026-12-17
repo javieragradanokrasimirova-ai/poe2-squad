@@ -51,5 +51,6 @@ Precios del 15-dic en div: Clavícula 0,89 (+27 % en 24 h), Augurio de tallado 1
 - **Diamante (Diamond) sin identificar, nivel de objeto 82**, de Sevira. [poe2db](https://poe2db.tw/us/Diamond) lista 6 únicos: Controlled Metamorphosis, Prism of Belief, The Adorned, Heart of the Well, Flesh Crucible y Pale Sovereign's Demand. No indica qué suelta Sevira. La pista de Pale Sovereign's Demand es solo el nombre del icono (`ConquerorsDemand`). **Sin verificar**.
 - Sevira suelta las gemas de linaje Devoción de Sevira (Sevira's Devotion, 2,45 div) y Malicia de Sevira (Sevira's Malice, 0,26 div).
 
-## Scripts de análisis
-Copias de trabajo (sin versionar) en `work/research/mercado-scripts/`: `hist.py` (historial horario por objeto), `dvh.py` (Divino por liga), `rig.py` (un objeto entre ligas), `inv2.py` e `inv3.py` (inventario frente a ligas pasadas).
+## Reproducir el análisis disponible
+
+[Historial horario](../scripts/market_history.py) reconstruye las lecturas desde Git. [Señales](../scripts/market_signals.py) contrasta los movimientos y [sus pruebas](../scripts/test_market_signals.py) documentan los descartes. Las comparaciones entre ligas de estas notas son históricas. Para repetirlas hace falta volver a obtener las series de esas ligas.

@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { campaignXp, combatArea } from "../campaignXp";
-import { campaignArea } from "../monk";
-import { useNow } from "../clock";
-import type { LocalState } from "../types";
+import { campaignXp, combatArea } from "../../campaignXp";
+import { campaignArea } from "../../monk";
+import { useNow } from "../../clock";
+import type { LocalState } from "../../types";
 import "./campaignXp.css";
 
 type Props = { level: number; area?: LocalState["detector"]["area"] };

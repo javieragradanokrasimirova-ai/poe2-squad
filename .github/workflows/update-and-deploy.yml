@@ -28,20 +28,13 @@ jobs:
           python-version: '3.12'
       - name: Collect, validate and build dashboard data
         run: python scripts/run_pipeline.py
-      - name: Test dashboard and diagnostics
-        run: |
-          python -B scripts/test_dashboard.py
-          python -B scripts/test_ops_check.py
-          python -B scripts/test_market_signals.py
-          python -B scripts/test_local_panel.py UpdateTests
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm --prefix web ci
-      - run: npm --prefix web test
-      - run: npm --prefix web run build
+      - run: python -B scripts/check.py
       - name: Commit refreshed snapshots
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         shell: bash

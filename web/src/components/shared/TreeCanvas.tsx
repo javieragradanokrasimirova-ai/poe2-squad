@@ -1,5 +1,5 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef } from "react";
-import type { TreeData, TreeEdge, TreeNode } from "../types";
+import type { TreeData, TreeEdge, TreeNode } from "../../types";
 
 export const KIND = { small: 0, notable: 1, keystone: 2, jewel: 3, mastery: 4, start: 5, attribute: 6, ascStart: 7 } as const;
 

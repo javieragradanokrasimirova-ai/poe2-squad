@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { ArrowRight, Check, ChevronDown, ClipboardList, ExternalLink, Scale, UsersRound } from "lucide-react";
-import type { Dashboard, Guide, Route, Step } from "../types";
-import { local, tradeUrl, type RouteState } from "../route";
-import { bestObserved, bestVariant, change, findItem, isCurrent, liveQuote, recentSearches, stale, suggest, summaryGains } from "../market";
+import type { Dashboard, Guide, Route, Step } from "../../types";
+import { local, tradeUrl, type RouteState } from "../../route";
+import { bestObserved, bestVariant, change, findItem, isCurrent, liveQuote, recentSearches, stale, suggest, summaryGains } from "../../market";
 import { metricHint, metricName, metrics } from "./Character";
-import { Coin, Delta, MarketIcon, QuoteNote, Spark } from "./MarketUI";
-import { Bilingual, fmt, fmtDate, GameIcon } from "./ui";
+import { Coin, Delta, MarketIcon, QuoteNote, Spark } from "../shared/MarketUI";
+import { Bilingual, fmt, fmtDate, GameIcon } from "../shared/ui";
 
 export type PlayerPage = { data: Dashboard; state: RouteState; tab: string; hash: string };
 type TodayProps = PlayerPage & { guide: Guide; route: Route };

@@ -1,9 +1,9 @@
 import { Activity, TrendingDown, TrendingUp } from "lucide-react";
-import type { Dashboard } from "../types";
-import { useNow } from "../clock";
-import { discardText, madridTime, riskText, signalView, type SignalRow } from "../signals";
-import { Coin, Delta } from "./MarketUI";
-import { fmt } from "./ui";
+import type { Dashboard } from "../../types";
+import { useNow } from "../../clock";
+import { discardText, madridTime, riskText, signalView, type SignalRow } from "../../signals";
+import { Coin, Delta } from "../shared/MarketUI";
+import { fmt } from "../shared/ui";
 import "./marketIntel.css";
 
 /** Where each number comes from. Listings and sales are named so nobody mixes them up. */

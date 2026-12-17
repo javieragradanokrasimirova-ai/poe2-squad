@@ -1,8 +1,8 @@
 import { ArrowRight, Gem, Shield } from "lucide-react";
-import type { Character, GearItem, Guide, Plan } from "../types";
-import { elements, elementName } from "../market";
-import { Hover, useTooltipCards } from "./ItemTooltip";
-import { ago, GameIcon } from "./ui";
+import type { Character, GearItem, Guide, Plan } from "../../types";
+import { elements, elementName } from "../../market";
+import { Hover, useTooltipCards } from "../shared/ItemTooltip";
+import { ago, GameIcon } from "../shared/ui";
 
 // Additional Spanish names for common bases, supports and flasks from PoE2DB /sp/.
 // Unrecognised items keep the English export label under the Spanish slot.

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Crosshair, Maximize2, Minus, Plus } from "lucide-react";
-import type { Guide, TreeData } from "../types";
+import type { Guide, TreeData } from "../../types";
 import { Hover } from "./ItemTooltip";
 import { Bilingual } from "./ui";
 import TreeCanvas, { KIND, SpriteIcon, type Sprite, type TreeCanvasHandle } from "./TreeCanvas";

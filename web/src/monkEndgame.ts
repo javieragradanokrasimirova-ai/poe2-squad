@@ -1,5 +1,5 @@
 /** Martial Artist Monk after the campaign: Shattering Palm + Eventide Petals in maps.
- * Sources: helper report of 17-dic-2026 with the manager's review (work/research/monje-endgame),
+ * Sources: knowledge/monje.md,
  * the 1.0 patch notes, GGG's 1.0.0 tree export (scripts/build_monk_tree.py) and PoE2DB.
  * Only types are imported, so the tests can load this file directly. */
 import type { TradeQuery, TreeEdge, TreeNode } from "./types";

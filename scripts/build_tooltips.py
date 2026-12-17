@@ -20,11 +20,13 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from patch_sources import patch_sources
+
 ROOT = Path(__file__).resolve().parent.parent
 GUIDE = ROOT / "reports" / "starter-1.0-verdict.json"
 CACHE = ROOT / "data" / "cache" / "poe2db"
 OUTPUT = ROOT / "web" / "public" / "data" / "tooltips.json"
-PATCH_NOTES = Path(r"C:/Users/Javi/.t3/projects/personal/poe2-patch-notes")
+_, PATCH_NOTES = patch_sources(ROOT)
 PATCH_NOTES_SCRIPTS = PATCH_NOTES / "scripts"
 PATCH_NOTES_FULL = PATCH_NOTES / "public" / "ai" / "poe2-1.0-completo.md"
 HEADERS = {"User-Agent": "PoE2-Squad/1.0 (personal non-commercial dashboard)"}
@@ -189,6 +191,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--refresh", action="store_true", help="ignore the local PoE2DB page cache")
     args = parser.parse_args()
+    if not (PATCH_NOTES_SCRIPTS / "build_poe2db_catalog.py").is_file() or not PATCH_NOTES_FULL.is_file():
+        parser.error("Faltan el catálogo o las notas completas. Define POE2_NOTES_ROOT antes de regenerar fichas.")
     sys.path.insert(0, str(PATCH_NOTES_SCRIPTS))
     from build_poe2db_catalog import parse_popup_card  # noqa: E402  (read-only reuse)
 

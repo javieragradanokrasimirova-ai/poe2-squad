@@ -10,16 +10,16 @@ import { DEFAULT_ROUTE, ROUTES, href, isRouteKey, pageTitle, parsePlace, tabsFor
 import { local, useMonkProgress, useRoute, useStored, useSynced } from "./route";
 import { activeAlerts, exchangeTime, freshness, hideAlert, isCurrent, type Freshness as Tier } from "./market";
 import { isStringList } from "./store";
-import { MonkBanner, MonkCampaign } from "./components/MonkCampaign";
-import { ProfileBanner, SyncDetails, SyncStrip } from "./components/Character";
-import { Coin } from "./components/MarketUI";
-import { ago, fmtDate, onArrows } from "./components/ui";
+import { MonkBanner, MonkCampaign } from "./components/monk/MonkCampaign";
+import { ProfileBanner, SyncDetails, SyncStrip } from "./components/lich/Character";
+import { Coin } from "./components/shared/MarketUI";
+import { ago, fmtDate, onArrows } from "./components/shared/ui";
 
 // The Lich guide (tree canvas included) and the trade desk load apart from the
 // first screen and are fetched in the background once the page is idle.
 const loaders = {
-  lich: () => import("./components/LichGuide"),
-  trade: () => import("./components/TradeView"),
+  lich: () => import("./components/lich/LichGuide"),
+  trade: () => import("./components/trade/TradeView"),
 };
 const CharacterPage = lazy(() => loaders.lich().then(m => ({ default: memo(m.CharacterPage) })));
 const TradeView = lazy(() => loaders.trade().then(m => ({ default: memo(m.TradeView) })));

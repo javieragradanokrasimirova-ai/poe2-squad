@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { ExternalLink, FlaskConical, Footprints, MousePointer2, Shield, ShieldOff, Swords, Skull } from "lucide-react";
-import type { Character, Guide, Route } from "../types";
+import type { Character, Guide, Route } from "../../types";
 import Today, { type PlayerPage } from "./Today";
 import StageRoute from "./StageRoute";
-import PassiveTree, { AscendancyTree, useTree } from "./PassiveTree";
-import { Bilingual, GameIcon, SectionHead, fmt, onArrows } from "./ui";
+import PassiveTree, { AscendancyTree, useTree } from "../shared/PassiveTree";
+import { Bilingual, GameIcon, SectionHead, fmt, onArrows } from "../shared/ui";
 import { Equipped, EquippedGems } from "./Loadout";
-import { Hover } from "./ItemTooltip";
+import { Hover } from "../shared/ItemTooltip";
 
 export function CharacterPage(props: PlayerPage & { guide: Guide; route: Route }) {
   const { data, tab, hash, guide, route, state } = props;

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Check, Copy, ExternalLink, Minus } from "lucide-react";
-import { bestObserved, change, liveQuote, coinNames, currencies, mapQuery, units, type Options } from "../market";
-import type { Currency, MapBuy, MarketItem, Quote, Rates, TradeGroup } from "../types";
-import { tradeUrl, type RouteState } from "../route";
+import { bestObserved, change, liveQuote, coinNames, currencies, mapQuery, units, type Options } from "../../market";
+import type { Currency, MapBuy, MarketItem, Quote, Rates, TradeGroup } from "../../types";
+import { tradeUrl, type RouteState } from "../../route";
 import { ago, fmt, fmtDate, GameIcon } from "./ui";
 
 export function CopyName({ name }: { name: string }) {

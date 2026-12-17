@@ -2,20 +2,20 @@
  * gems and fights. Loaded on demand from the monk view; nothing here reads the game. */
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Check, ExternalLink, Minus, Plus, RotateCcw } from "lucide-react";
-import type { Dashboard } from "../types";
-import type { MonkProgress } from "../route";
-import { findItem, isCurrent, stale, tradeUrl } from "../market";
-import { useStored } from "../store";
+import type { Dashboard } from "../../types";
+import type { MonkProgress } from "../../route";
+import { findItem, isCurrent, stale, tradeUrl } from "../../market";
+import { useStored } from "../../store";
 import {
   ASCENDANCY, ASCENDANCY_NOTE, BUDGETS, CI_CRITERIA, CI_NOTE, ENDGAME_LINKS, ENDGAME_STAGES, GEAR_SLOTS, LINEAGE_ADVICE, MAX_BUTTONS,
   OBSERVED, ROTATIONS, SECTIONS, SKILL_SETUPS, SPIRIT_NOTE, SUPPORTS, TRANSITION_NOTE, TRANSITION_STEPS,
   fieldVerdict, activeSupports, gemIssues, limitQuery, nextPurchase, normalizeProgress, pointsAtLevel, proofLabel, purchasesFor, routeOrder, routeProgress,
   stageForLevel, toggle, transitionVerdict, voranaVerdict,
   type EndgameProgress, type MonkTreeData, type Proof, type Purchase, type StageId, type Verdict,
-} from "../monkEndgame";
-import { Hover, useTooltipCards } from "./ItemTooltip";
-import { Coin } from "./MarketUI";
-import { ago, fmtDate, onArrows } from "./ui";
+} from "../../monkEndgame";
+import { Hover, useTooltipCards } from "../shared/ItemTooltip";
+import { Coin } from "../shared/MarketUI";
+import { ago, fmtDate, onArrows } from "../shared/ui";
 import "./monkEndgame.css";
 
 const MonkTreeCanvas = lazy(() => import("./MonkTree"));

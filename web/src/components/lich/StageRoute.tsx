@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { ChevronRight, ExternalLink, Minus, Plus } from "lucide-react";
-import type { Route, RouteUnique } from "../types";
-import { tradeUrl, useSynced, type RouteState } from "../route";
-import { Bilingual, GameIcon, SectionHead, onArrows } from "./ui";
-import { isStringList } from "../store";
-import { Hover } from "./ItemTooltip";
+import type { Route, RouteUnique } from "../../types";
+import { tradeUrl, useSynced, type RouteState } from "../../route";
+import { Bilingual, GameIcon, SectionHead, onArrows } from "../shared/ui";
+import { isStringList } from "../../store";
+import { Hover } from "../shared/ItemTooltip";
 
 export default function StageRoute({ route, state, league }: { route: Route; state: RouteState; league: string }) {
   const { level, current, viewed, lang } = state;

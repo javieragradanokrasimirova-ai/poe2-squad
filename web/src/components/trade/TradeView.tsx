@@ -1,19 +1,19 @@
 import { useState } from "react";
 import { ArrowDownUp, ArrowRight, Bell, Calculator, ChevronDown, CircleAlert, Coins, Crosshair, ExternalLink, Search, Skull, TrendingDown, TrendingUp, X } from "lucide-react";
-import type { Alert, Currency, Dashboard, MarketItem } from "../types";
+import type { Alert, Currency, Dashboard, MarketItem } from "../../types";
 import {
   autoUnit, change, coinNames, comparable, convert, currencies, exchangeTime, goldReturns, isCurrent, opportunities, rate, stale, trend, units,
   volumeDivine,
-} from "../market";
-import { ROUTES, type RouteKey } from "../nav";
-import { useNow } from "../clock";
-import { Bilingual, fmt, fmtDate, GameIcon, onArrows, until } from "./ui";
-import { tradeUrl, type MonkProgress } from "../route";
-import { Coin, Delta, MarketIcon, QuoteNote, Spark } from "./MarketUI";
-import type { PlayerPage } from "./Today";
-import { ItemName } from "./Loadout";
-import { Hover } from "./ItemTooltip";
-import { MonkShopping } from "./MonkCampaign";
+} from "../../market";
+import { ROUTES, type RouteKey } from "../../nav";
+import { useNow } from "../../clock";
+import { Bilingual, fmt, fmtDate, GameIcon, onArrows, until } from "../shared/ui";
+import { tradeUrl, type MonkProgress } from "../../route";
+import { Coin, Delta, MarketIcon, QuoteNote, Spark } from "../shared/MarketUI";
+import type { PlayerPage } from "../lich/Today";
+import { ItemName } from "../lich/Loadout";
+import { Hover } from "../shared/ItemTooltip";
+import { MonkShopping } from "../monk/MonkCampaign";
 import Shop from "./Shop";
 import { MarketSignals } from "./MarketSignals";
 import { CraftCalc } from "./CraftCalc";

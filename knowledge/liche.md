@@ -79,5 +79,6 @@ Fuentes entre corchetes: **[N]** notas oficiales 1.0, **[A]** árbol oficial de 
 
 8. Códigos de zona de los actos 5 y 6 en el registro (el detector espera `G5_` y `G6_`).
 
-## Informes completos
-`work/research/01-mecanicas.md`, `02-builds.md`, `03-comunidad.md` (solo en el PC, sin versionar).
+## Fuentes para revisar las decisiones
+
+Consulta las [notas de la versión](https://poe2-notas.pages.dev/llms.txt), la [guía versionada](../reports/starter-1.0-verdict.json) y la [muestra de la liga](../reports/liche-liga.json). La muestra describe decisiones observadas. Para cambiar la guía, aplica el orden de fuentes de AGENTS.md.

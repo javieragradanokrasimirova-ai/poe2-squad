@@ -8,19 +8,47 @@ Para comprobar la copia local sin actualizar datos, ejecuta `python -B scripts/o
 - Datos JSON: https://javieragradanokrasimirova-ai.github.io/poe2-squad/data/dashboard.json
 - Reglas de trabajo: [AGENTS.md](AGENTS.md)
 
-## Piezas
-- `scripts/` (Python, sin modelos): mercado (`poe2scout`, `poe.ninja`), comunidad, enlaces `trade2`, auditoría Cero-PoE1 y datos de la web.
-- `reports/`: la guía (`starter-1.0-verdict.json`), las etapas y sus compras (`liche-etapas.json`), el radar y el plan de comercio.
-- `knowledge/`: lo verificado sobre la build, reglas 1.0 y lista negra de PoE1.
-- `web/`: React + Vite.
-- `infra/price-cron/`: Worker de Cloudflare que lanza la actualización cada 20 min.
+## Arranque en otro equipo
 
-## Uso
+Python 3.12 usa solo la biblioteca estándar. La web usa Node.js 22, npm, React y Vite. Desde la raíz, instala las dependencias una vez y verifica la copia sin descargar precios ni acceder al perfil.
+
 ```powershell
-python scripts/run_pipeline.py        # datos + auditoría + JSON de la web
-python scripts/validate_poe2_only.py  # solo la auditoría
-npm --prefix web run dev              # web en local
+npm --prefix web ci
+python -B scripts/check.py
 ```
+
+El mismo comando de comprobación se ejecuta en GitHub antes de publicar. Descubre las pruebas de Python, ejecuta las de la web y compila en `web/dist/`. Para trabajar en la interfaz usa `npm --prefix web run dev`.
+
+## Dónde cambiar cada cosa
+
+| Tarea | Fuente que se edita | Interfaz o resultado |
+|---|---|---|
+| Monje | [Decisiones](knowledge/monje.md), [campaña](web/src/monk.ts) y [mapas](web/src/monkEndgame.ts) | [Componentes del Monje](web/src/components/monk/) |
+| Liche | [Decisiones](knowledge/liche.md), [guía](reports/starter-1.0-verdict.json) y [etapas](reports/liche-etapas.json) | [Componentes del Liche](web/src/components/lich/) |
+| Comercio | [Método](knowledge/mercado.md), [filtros](knowledge/trade2.md), [señales](scripts/market_signals.py) y [fabricación](web/src/craft.ts) | [Componentes de comercio](web/src/components/trade/) |
+| Navegación y recursos comunes | [Rutas](web/src/nav.ts), [estado](web/src/store.ts) y [entrada](web/src/App.tsx) | [Componentes compartidos](web/src/components/shared/) |
+| Avisos | [Avisos vigentes](data/alerts.json) e [informe del radar](reports/community-radar-launch.md) | El [generador](scripts/build_dashboard_data.py) omite los caducados |
+| Panel de Windows | [Instalador](scripts/panel_windows.py), [servidor](scripts/level_server.py) y [actualizador](scripts/local_update.py) | Instalación privada por equipo |
+
+## Datos y regeneración
+
+Los archivos de [datos públicos](web/public/data/) son resultados generados. Para cambiar el contenido, edita su fuente. Los comandos de los árboles y fichas solo hacen falta si cambia la guía correspondiente.
+
+| Resultado | Comando |
+|---|---|
+| Precios, comunidad y web con descarga nueva | `python scripts/run_pipeline.py` |
+| Auditoría y web a partir de la copia local | `python scripts/validate_poe2_only.py` y después `python scripts/build_dashboard_data.py` |
+| Árbol base y ruta del Liche | `python scripts/build_tree_data.py` |
+| Ruta del Monje | `python scripts/build_monk_tree.py` |
+| Fichas de ambas guías | `python scripts/build_tooltips.py` |
+
+Para regenerar las fichas, el [catálogo de fuentes](knowledge/patch-1.0-sources.json) apunta al proyecto vecino de notas. Si está en otro lugar, define `POE2_NOTES_ROOT` con su carpeta raíz. La compilación normal usa las fichas versionadas.
+
+## Continuar en T3 Code
+
+- `python -B scripts/ops_check.py --solo contexto` resume rutas, fuentes y decisiones. [AGENTS.md](AGENTS.md) reúne las reglas y [Trabajo con agentes](knowledge/trabajo-con-agentes.md) explica el método.
+- Las investigaciones provisionales de los ayudantes permanecen en la carpeta local ignorada `work/`. Las decisiones verificadas se conservan en [knowledge](knowledge/) con su fuente y sus límites.
+- El perfil, el relevo personal y los registros se quedan en la carpeta privada del panel. Los datos publicados deben poder leerse en una copia limpia del proyecto.
 
 ## Panel local (automático)
 Doble clic en `activar-panel.cmd` una vez: instala el panel en `%LOCALAPPDATA%\poe2-squad`, lo arranca y lo deja iniciándose con la sesión de Windows. Se abre en http://127.0.0.1:47811/. `apagar-panel.cmd` lo detiene y quita el inicio automático.

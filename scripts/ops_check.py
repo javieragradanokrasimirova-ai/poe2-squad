@@ -23,6 +23,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from validate_poe2_only import audit
+from patch_sources import patch_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 OK, AVISO, FALLO = "OK", "AVISO", "FALLO"
@@ -51,7 +52,9 @@ INDEX = (
     ("knowledge/patch-1.0-sources.json", "capítulos de las notas 1.0"),
     ("reports/starter-1.0-verdict.json", "guía del Liche (web)"),
     ("reports/liche-etapas.json", "etapas y compras del Liche"),
-    ("web/src/monk.ts", "guía del Monje (en código de la web)"),
+    ("web/src/monk.ts", "campaña del Monje"),
+    ("web/src/monkEndgame.ts", "Palma y mapas del Monje"),
+    ("scripts/check.py", "pruebas locales y compilación, iguales a CI"),
     ("data/alerts.json", "avisos"),
     ("reports/community-radar-launch.json", "radar (barrido cada 3 h)"),
 )
@@ -252,7 +255,9 @@ def check_rules(root):
     workflow = root / ".github" / "workflows" / "update-and-deploy.yml"
     if workflow.is_file():
         flow = workflow.read_text(encoding="utf-8")
-        untested = [name for name in ("test_dashboard.py", "test_local_panel.py") if (root / "scripts" / name).is_file() and name not in flow]
+        if re.search(r"^\s*- run: python -B scripts/check\.py\s*$", flow, re.M) and (root / "scripts/check.py").is_file():
+            return out
+        untested = [p.name for p in (root / "scripts").glob("test_*.py") if p.name not in flow]
         package = root / "web" / "package.json"
         if package.is_file() and '"test"' in package.read_text(encoding="utf-8") and "run test" not in flow and "npm test" not in flow and "npm --prefix web test" not in flow:
             untested.append("npm --prefix web test")
@@ -325,10 +330,11 @@ def sources(root):
     out = []
     meta = root / "knowledge" / "patch-1.0-sources.json"
     if meta.is_file():
-        info = read_json(meta)
-        local = Path(info.get("localRoot", ""))
-        out.append(f"Notas 1.0: {'locales disponibles' if local.is_dir() else 'sin copia local, usar'} "
-                   f"{info.get('publicLiveUrl')} ({len(info.get('chapters', []))} capítulos)")
+        info, local = patch_sources(root)
+        available = (local / "public/data/patch-notes.json").is_file() and (local / "public/ai").is_dir()
+        chapters = sum(str(c.get("id", "")).isdigit() for c in info.get("chapters", []))
+        out.append(f"Notas 1.0: {'locales disponibles' if available else 'sin copia local, usar'} "
+                   f"{info.get('publicLiveUrl')} ({chapters} capítulos)")
     tree = root / "scripts" / "build_tree_data.py"
     if tree.is_file():
         ref = re.search(r'^EXPORT_REF\s*=\s*"([^"]+)"', tree.read_text(encoding="utf-8"), re.M)

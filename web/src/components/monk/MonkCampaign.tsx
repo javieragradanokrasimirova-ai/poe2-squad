@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, ChevronRight, ExternalLink, Minus, Network, Play, Plus, ShoppingBag } from "lucide-react";
-import type { Dashboard, LocalState } from "../types";
-import type { MonkProgress } from "../route";
-import { findItem, isCurrent, stale, tradeUrl } from "../market";
+import type { Dashboard, LocalState } from "../../types";
+import type { MonkProgress } from "../../route";
+import { findItem, isCurrent, stale, tradeUrl } from "../../market";
 import {
   MAX_LEVEL, MONK_GEAR, MONK_GEMS, MONK_LINKS, MONK_SKILLS, MONK_STAGES, MONK_SUPPLIES, gearPlan, icon, kindLabel,
   monkQuery, nextChange, stageIndex, type GearStatus, type MonkGear, type MonkSkill,
-} from "../monk";
+} from "../../monk";
 import { CampaignXp } from "./CampaignXp";
-import { Coin } from "./MarketUI";
-import { Hover } from "./ItemTooltip";
-import { onArrows } from "./ui";
+import { Coin } from "../shared/MarketUI";
+import { Hover } from "../shared/ItemTooltip";
+import { onArrows } from "../shared/ui";
 import { MonkEndgameView } from "./MonkEndgameLazy";
 import "./monk.css";
 
