@@ -7,22 +7,35 @@ import TreeCanvas, { KIND, SpriteIcon, type Sprite, type TreeCanvasHandle } from
 
 const KIND_LABEL: Record<number, string> = { 0: "Pasiva", 1: "Notable", 2: "Clave", 3: "Engarce de joya", 5: "Inicio de clase", 6: "Atributo", 7: "Ascendencia" };
 
+// The tree (about 600 KB) is downloaded and parsed once per page, not on every visit to the tab.
+let treeData: TreeData | null = null;
+let treeRequest: Promise<TreeData> | null = null;
+let treeImage: HTMLImageElement | null = null;
+
+function loadTree() {
+  treeRequest ??= fetch("./data/tree-1.0.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() as Promise<TreeData> : Promise.reject(new Error("HTTP " + r.status))))
+    .then((data) => (treeData = data))
+    .catch((e) => { treeRequest = null; throw e; });
+  return treeRequest;
+}
+
 export function useTree() {
-  const [tree, setTree] = useState<TreeData | null>(null);
-  const [img, setImg] = useState<HTMLImageElement | null>(null);
+  const [tree, setTree] = useState<TreeData | null>(treeData);
+  const [img, setImg] = useState<HTMLImageElement | null>(() => (treeImage?.complete && treeImage.naturalWidth ? treeImage : null));
   const [error, setError] = useState("");
   useEffect(() => {
     let alive = true;
-    fetch("./data/tree-1.0.json", { cache: "no-cache" })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
-      .then((data: TreeData) => {
+    loadTree()
+      .then((data) => {
         if (!alive) return;
         setTree(data);
-        const image = new Image();
-        image.onload = () => alive && setImg(image);
-        image.src = "./" + data.sprite.image;
+        const image = treeImage ?? (treeImage = new Image());
+        if (image.complete && image.naturalWidth) return setImg(image);
+        image.addEventListener("load", () => { if (alive) setImg(image); }, { once: true });
+        if (!image.src) image.src = "./" + data.sprite.image;
       })
-      .catch((e) => alive && setError(e instanceof Error ? e.message : "Error"));
+      .catch((e) => { if (alive) setError(e instanceof Error ? e.message : "Error"); });
     return () => { alive = false; };
   }, []);
   return { tree, img, error };

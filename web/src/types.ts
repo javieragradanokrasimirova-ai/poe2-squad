@@ -15,18 +15,6 @@ export type MarketItem = {
   source?: string;
 };
 
-export type TradeSearch = {
-  id: string;
-  name: string;
-  pillar: string;
-  url: string;
-  filtersSummary: string;
-  why: string;
-  targetMaxPrice: string | null;
-  requiresLaunch?: boolean;
-  availableInSelectedLeague?: boolean;
-};
-
 export type Alert = {
   id: string;
   urgency: "alta" | "media" | "baja";
@@ -174,10 +162,16 @@ export type Route = {
 
 export type Dashboard = {
   generatedAt: string;
-  market: { generatedAt: string; league: string; targetLaunchLeague: string; isPreLaunchFallback: boolean; rates: Rates; history: ((Rates & { at: string }) | null)[] };
+  market: {
+    /** When the pipeline downloaded the prices. */
+    generatedAt: string;
+    /** Time of the poe2scout exchange snapshot behind those prices, when known. */
+    exchangeAt?: string | null;
+    league: string; targetLaunchLeague: string; isPreLaunchFallback: boolean; rates: Rates;
+    history: ((Rates & { at: string }) | null)[];
+  };
   watch: MarketItem[];
   ladder: Ladder;
-  searches: { league: string; items: TradeSearch[] };
   alerts: Alert[];
   guide: Guide | null;
   route: Route | null;

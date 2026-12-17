@@ -1,6 +1,6 @@
 """Assemble the JSON read by the PoE2 Squad web: Lich guide + live trade data + alerts."""
 
-from datetime import datetime
+from datetime import UTC, datetime
 
 from collect_market import DATA, ROOT, read_json, timestamp, utf8_console, write_json
 from stage_searches import build_stages
@@ -50,7 +50,6 @@ WATCHLIST = (
     ("Uncut Skill Gem (Level 20)", "Gema de habilidad sin tallar (nivel 20)"),
     ("Uncut Support Gem (Level 5)", "Gema de asistencia sin tallar (nivel 5)"),
 )
-LICH_PILLARS = {"L", "U"}
 
 
 def optional_report(filename):
@@ -66,6 +65,23 @@ def public_ladder(report):
                     **{k: {"median": g[k]["median"]} for k in ("es", "ehp", "dps")}}
                    for g in report["groups"]],
     }
+
+
+def exchange_time(market):
+    """Hour of the poe2scout exchange snapshot behind the rates, in UTC, or None.
+
+    The download time says when the pipeline ran; this says how old the exchange prices are."""
+    epoch = ((market.get("sources") or {}).get("poe2scout") or {}).get("exchangeSnapshotEpoch")
+    if isinstance(epoch, bool) or not isinstance(epoch, (int, float)) or epoch <= 0:
+        return None
+    at = datetime.fromtimestamp(epoch, UTC)
+    try:
+        downloaded = datetime.fromisoformat(str(market.get("generatedAt")).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if downloaded.tzinfo is None or (at - downloaded).total_seconds() > 300:
+        return None
+    return at.isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
 def active_alerts(feed, now):
@@ -89,7 +105,6 @@ def main():
     if not audit["passed"]:
         raise RuntimeError("La auditoría Cero-PoE1 bloqueó la actualización del dashboard.")
     market = read_json(DATA / "market_latest.json")
-    searches = read_json(DATA / "live_searches.json")
     alerts_path = DATA / "alerts.json"
     feed = read_json(alerts_path) if alerts_path.is_file() else {}
     now = datetime.now().astimezone()
@@ -115,14 +130,11 @@ def main():
         "market": {
             **{key: market.get(key)
                for key in ("generatedAt", "league", "targetLaunchLeague", "isPreLaunchFallback", "rates")},
+            "exchangeAt": exchange_time(market),
             "history": history,
         },
         "watch": watch,
         "ladder": public_ladder(optional_report("liche-liga.json")),
-        "searches": {
-            "league": searches.get("league"),
-            "items": [row for row in searches.get("searches", []) if row.get("pillar") in LICH_PILLARS],
-        },
         "alerts": active_alerts(feed, now),
         "guide": guide,
         "route": build_stages(guide),

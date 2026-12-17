@@ -51,7 +51,6 @@ button:not(:disabled):hover, a:hover { color: #ffe8bc; }
 .view-btn[aria-current]::after { content:""; position: absolute; height: 8px; width: 8px; background: #f8dca0; border: 1px solid #be904b; bottom: -4px; left: calc(50% - 4px); transform: rotate(45deg); box-shadow: 0 0 8px #f6be6f8c; }
 .urgent-dot, .league-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 8px #e3b14f4d; flex: none; }
 .urgent-dot { background: var(--bad); }
-.league-dot.live { background: var(--good); box-shadow: 0 0 9px #8ccea25e; }
 .header-meta { margin-left: auto; gap: 9px; }
 .exchange { gap: 10px; margin-right: 10px; padding-right: 20px; border-right: 1px solid var(--line-2); }
 .exchange .coin { gap: 7px; font-weight: 550; font-size: 1rem; }
@@ -801,4 +800,50 @@ body:has(.editor[open]) { overflow: hidden; }
 @media (max-width: 760px) {
   .fourth-detail, .fourth-sample { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .fourth-detail > div + div { border: 0; border-top: 1px solid var(--line); padding: 12px 0 0; }
+}
+
+/* Character routes: the monk's campaign and the Lich's maps never share progress. */
+.league-dot[data-tier=fresh] { background: var(--good); box-shadow: 0 0 9px #8ccea25e; }
+.league-dot[data-tier=late] { background: var(--warn); }
+.league-dot[data-tier=old] { background: var(--bad); box-shadow: 0 0 8px #ef89764d; }
+.league-dot[data-tier=other] { background: #77706b; box-shadow: none; }
+.fresh { cursor: help; }
+.banner-placeholder { margin-top: 21px; min-height: 228px; border: 1px solid var(--trim); background: linear-gradient(112deg,#18131e 32%,#19181e 72%,#151519); }
+.view-loading { color: var(--muted); }
+.view-error { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.tab-dock { display: flex; align-items: stretch; }
+.tab-dock .subnav { flex: 1; min-width: 0; }
+.route-switch { display: flex; flex: none; background: linear-gradient(#1b1a1e,#141418); border: 1px solid var(--trim); border-top: 0; border-right: 0; box-shadow: 0 9px 22px #0003; }
+.route-switch button { display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 16px; color: var(--muted); background: transparent; border: 0; text-align: left; }
+.route-switch button + button { border-left: 1px solid #ffffff14; }
+.route-switch button span { display: grid; gap: 2px; line-height: 1.1; }
+.route-switch b { font: 600 .95rem/1.1 var(--font-title); letter-spacing: .045em; }
+.route-switch small { font-size: .78rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+.route-switch button:hover { background: #92724a12; }
+.route-switch button[aria-pressed=true] { color: #f5d490; background: linear-gradient(#28221f,#382d20); box-shadow: inset 0 -2px #d0a263; }
+.route-switch button[aria-pressed=true] small { color: #d9c29a; }
+.route-switch + .subnav { border-left: 1px solid #8a6943; }
+.shop-route { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.shop-route > span { color: var(--muted); font-size: .9rem; margin-right: 4px; }
+.shop-route button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 5px 12px; border: 1px solid #413b39; border-radius: var(--radius); background: #131316; color: var(--muted); font-weight: 600; }
+.shop-route button small { color: var(--faint); font-size: .82rem; font-weight: 450; }
+.shop-route button[aria-pressed=true] { color: var(--gold-bright); border-color: var(--bronze); background: linear-gradient(180deg,#2a2119,#1b1510); }
+.alert-items { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; }
+.alert-items li { padding: 3px 10px; border: 1px solid var(--line-2); border-radius: 999px; background: #0000002e; font-size: .88rem; color: var(--paper); }
+.price-name .volume { color: var(--faint); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.next-stage { color: var(--muted); font-size: .92rem; }
+.next-stage strong { color: var(--paper); }
+@media (max-width: 1040px) {
+  .route-switch button { padding-inline: 12px; }
+}
+@media (max-width: 850px) {
+  .tab-dock { flex-direction: column; }
+  .route-switch { border-right: 1px solid var(--trim); border-bottom: 1px solid #3e352b; box-shadow: none; }
+  .route-switch button { flex: 1; justify-content: center; min-height: 42px; }
+  .route-switch button span { display: flex; align-items: baseline; gap: 8px; }
+  .route-switch + .subnav { border-left: 1px solid var(--trim); }
+  html:has(.route-switch) { scroll-padding-top: calc(var(--top) + 112px); }
+}
+@media (max-width: 600px) {
+  .shop-route button small { display: none; }
 }

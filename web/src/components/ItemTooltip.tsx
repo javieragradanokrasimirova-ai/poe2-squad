@@ -31,17 +31,26 @@ export function TooltipProvider({ children }: { children: ReactNode }) {
   const timer = useRef<number | null>(null);
 
   useEffect(() => {
-    fetch("./data/tooltips.json", { cache: "no-cache" })
+    // Cards are extra detail: fetch them once the first screen is drawn.
+    let alive = true;
+    const load = () => fetch("./data/tooltips.json", { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : {}))
-      .then((data: Record<string, TooltipCard>) => setCards(data && typeof data === "object" ? data : {}))
-      .catch(() => setCards({}));
+      .then((data: Record<string, TooltipCard>) => { if (alive) setCards(data && typeof data === "object" ? data : {}); })
+      .catch(() => {});
+    const idle = window.requestIdleCallback?.(load, { timeout: 2500 });
+    const timer = idle === undefined ? window.setTimeout(load, 1200) : 0;
+    return () => { alive = false; if (idle !== undefined) window.cancelIdleCallback(idle); window.clearTimeout(timer); };
   }, []);
 
   useEffect(() => {
     const close = () => setActive(null);
+    const escape = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     window.addEventListener("scroll", close, { passive: true });
     window.addEventListener("resize", close);
-    return () => { window.removeEventListener("scroll", close); window.removeEventListener("resize", close); };
+    window.addEventListener("keydown", escape);
+    return () => {
+      window.removeEventListener("scroll", close); window.removeEventListener("resize", close); window.removeEventListener("keydown", escape);
+    };
   }, []);
 
   const show = useCallback((el: HTMLElement, en: string) => {
@@ -70,12 +79,12 @@ export function useTooltipCards() {
 }
 
 /** Wraps any element so hovering or focusing it shows the PoE2DB card for `en`. */
-export function Hover({ en, children, className, as: Tag = "span" }: { en: string; children: ReactNode; className?: string; as?: "span" | "div" }) {
+export function Hover({ en, children, className, as: Tag = "span", childFocusable }: { en: string; children: ReactNode; className?: string; as?: "span" | "div"; childFocusable?: boolean }) {
   const { cards, show, hide } = useContext(TooltipContext);
   if (!cards[en.toLowerCase()]) return Tag === "div" ? <div className={className}>{children}</div> : <span className={className}>{children}</span>;
   const props = {
     className: `has-card${className ? ` ${className}` : ""}`,
-    tabIndex: 0,
+    tabIndex: childFocusable ? undefined : 0,
     onMouseEnter: (e: React.MouseEvent<HTMLElement>) => show(e.currentTarget, en),
     onMouseLeave: hide,
     onFocus: (e: React.FocusEvent<HTMLElement>) => show(e.currentTarget, en),

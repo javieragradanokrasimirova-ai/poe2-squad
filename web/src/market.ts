@@ -17,8 +17,50 @@ export function stale(at: string, minutes = 60) {
   const age = Date.now() - Date.parse(at);
   return !Number.isFinite(age) || age < -300000 || age > minutes * 60000;
 }
+const urgency = { alta: 0, media: 1, baja: 2 };
+/** Alerts in force now: no expired or future ones, each id once, most urgent and newest first. */
 export function activeAlerts(alerts: Alert[], now: number) {
-  return alerts.filter(a => (!a.expiresAt || Date.parse(a.expiresAt) > now) && (!a.createdAt || Date.parse(a.createdAt) <= now));
+  const seen = new Set<string>();
+  return alerts.filter(a => {
+    if ((a.expiresAt && !(Date.parse(a.expiresAt) > now)) || (a.createdAt && !(Date.parse(a.createdAt) <= now))) return false;
+    if (seen.has(a.id)) return false;
+    seen.add(a.id);
+    return true;
+  }).sort((a, b) => (urgency[a.urgency] ?? 3) - (urgency[b.urgency] ?? 3)
+    || (Date.parse(b.createdAt ?? "") || 0) - (Date.parse(a.createdAt ?? "") || 0));
+}
+/** Hide one more alert. Newest marks last, at most `limit`, so the list never outgrows
+ * what the panel accepts (300) and never drops a mark the other PC may still need. */
+export function hideAlert(seen: readonly string[], id: string, limit = 200) {
+  return [...seen.filter(x => x !== id), id].slice(-limit);
+}
+
+/** When the prices were observed on the exchange, falling back to the download time. */
+export function exchangeTime(market: Dashboard["market"]) {
+  const at = market.exchangeAt;
+  return at && Number.isFinite(Date.parse(at)) ? at : market.generatedAt;
+}
+export type Freshness = "fresh" | "late" | "old" | "other";
+/** fresh: downloaded within the hour and the exchange snapshot is at most 3 h old
+ * (poe2scout publishes its hourly snapshot one to two hours late); late: up to 6 h; old: older. */
+export function freshness(market: Dashboard["market"], now: number): Freshness {
+  if (!isCurrent(market)) return "other";
+  const age = (at: string) => now - Date.parse(at);
+  const download = age(market.generatedAt), exchange = age(exchangeTime(market));
+  if (!Number.isFinite(download) || !Number.isFinite(exchange) || download < -300_000) return "old";
+  if (download <= 60 * 60_000 && exchange <= 180 * 60_000) return "fresh";
+  return Math.max(download, exchange) <= 6 * 3600_000 ? "late" : "old";
+}
+
+/** Readable denomination: divines from one divine up, exalted below. */
+export function autoUnit(item: Pick<MarketItem, "valueDivine">): Currency {
+  return (item.valueDivine ?? 0) >= 1 ? "divine" : "exalted";
+}
+/** Reference volume in divines, as the collector stores it (poe.ninja: volumePrimaryValue;
+ * poe2scout: CurrentQuantity × price). The time window behind it is not documented. */
+export function volumeDivine(item: Pick<MarketItem, "volumeExalted">, rates: Rates) {
+  const n = convert(item.volumeExalted, rates, "exalted", "divine");
+  return n != null && n > 0 ? n : null;
 }
 export function rate(rates: Rates | null, unit: Currency) {
   if (!rates) return null;
@@ -154,6 +196,16 @@ export function tradePayload(query: TradeQuery, maxLevel?: number, ranking?: Tra
   return ranking
     ? { query: { ...limited, stats: [...stats, ranking] }, sort: { ["statgroup." + stats.length]: "desc" } }
     : { query: limited, sort: { price: "asc" } };
+}
+
+export type TradeLang = "en" | "es";
+
+/** trade2 link with the character's level as the highest requirement the item may have.
+ * Unsaved searches travel as `?q=<JSON>` (knowledge/trade2.md). */
+export function tradeUrl(league: string, lang: TradeLang, query: TradeQuery, maxLevel?: number, ranking?: TradeGroup) {
+  const host = lang === "es" ? "https://es.pathofexile.com" : "https://www.pathofexile.com";
+  const q = encodeURIComponent(JSON.stringify(tradePayload(query, maxLevel, ranking)));
+  return `${host}/trade2/search/poe2/${encodeURIComponent(league)}?q=${q}`;
 }
 
 export function priceCaps(maxDiv: number, market: Dashboard["market"]) {

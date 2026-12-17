@@ -4,6 +4,7 @@ import type { ElementKey, Metric } from "../types";
 import { importCode, LOCAL_URL, local, type RouteState } from "../route";
 import { elementName, elements, missing, stale, upper } from "../market";
 import { ago, fmt, fmtDate, GameIcon } from "./ui";
+import { useNow } from "../clock";
 import { Hover } from "./ItemTooltip";
 
 
@@ -72,15 +73,16 @@ export function ProfileBanner({ state }: { state: RouteState }) {
 }
 
 export function SyncStrip({state, show}: {state: RouteState; show: () => void}) {
+  const now = useNow();
   const s = state.snapshot, p = s?.profile;
   const problem = state.lost || !!s?.hold || !!s?.cacheError || (p && s?.stale)
     || Object.values(s?.status ?? {}).some(value => !!value.error);
-  const age = p?.snapshotAt ? "Foto de " + ago(p.snapshotAt) : p?.source === "manual"
-    ? "Importada " + ago(p.checkedAt) : p ? "Fecha de foto desconocida" : "Esperando foto";
+  const age = p?.snapshotAt ? "Foto de " + ago(p.snapshotAt, now) : p?.source === "manual"
+    ? "Importada " + ago(p.checkedAt, now) : p ? "Fecha de foto desconocida" : "Esperando foto";
   return <button className={"sync-strip" + (problem ? " problem" : "")} onClick={show} type="button">
     <span><LockKeyhole size={14}/>{state.lost ? "Panel desconectado" : problem ? "Revisar actualización" : "Solo en este PC"}</span>
     <span className={p?.snapshotAt && stale(p.snapshotAt, 720) ? "warn" : ""}><Clock3 size={14}/>{age}</span>
-    <span>{s?.detector.at && s.detector.level === state.level ? "Nivel del juego · " + ago(s.detector.at) :
+    <span>{s?.detector.at && s.detector.level === state.level ? "Nivel del juego · " + ago(s.detector.at, now) :
       s?.detector.available ? "Sin subida reciente en el registro" : "Registro no disponible"}</span>
     <span className="sync-open">Estado y fuentes <ChevronDown size={15}/></span>
   </button>;

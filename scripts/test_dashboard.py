@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
 
-from build_dashboard_data import active_alerts
+from build_dashboard_data import active_alerts, exchange_time
 from collect_market import ROOT, TARGET_LEAGUE, read_json
 from market_history import build_history, previous_snapshots
 from stage_searches import build_stages
@@ -28,6 +28,16 @@ class DashboardTests(unittest.TestCase):
             {"id": "broken", "expiresAt": "2026-12-13T11:40:00"},
         ]}
         self.assertEqual(["high", "low"], [a["id"] for a in active_alerts(feed, now)])
+
+    def test_exchange_time_comes_from_the_snapshot(self):
+        market = {"generatedAt": "2026-12-17T13:51:47Z", "sources": {"poe2scout": {"exchangeSnapshotEpoch": 1797508800}}}
+        self.assertEqual("2026-12-17T12:00:00Z", exchange_time(market))
+        for broken in ({}, {"sources": {}}, {"sources": {"poe2scout": {"exchangeSnapshotEpoch": True}}},
+                       {"sources": {"poe2scout": {"exchangeSnapshotEpoch": 0}}}, {"sources": {"poe2scout": None}}):
+            self.assertIsNone(exchange_time({"generatedAt": market["generatedAt"], **broken}))
+        # A snapshot later than the download is not trusted.
+        self.assertIsNone(exchange_time({**market, "generatedAt": "2026-12-17T11:00:00Z"}))
+        self.assertIsNone(exchange_time({**market, "generatedAt": "sin fecha"}))
 
     def test_hourly_values_never_fill_gaps(self):
         now = sample("2026-12-13T08:00:00Z", 2)

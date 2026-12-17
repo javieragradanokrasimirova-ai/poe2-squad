@@ -1,5 +1,5 @@
 import { Hover, useTooltipCards } from "./ItemTooltip";
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 
 const formats = new Map<number, Intl.NumberFormat>();
 function nf(digits: number) {
@@ -26,15 +26,41 @@ export function fmtDate(iso: string | undefined, withTime = true) {
     : { day: "numeric", month: "short", year: "numeric" });
 }
 
-export function ago(iso: string | undefined) {
+export function ago(iso: string | undefined | null, now = Date.now()) {
   if (!iso) return "";
-  const minutes = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  const minutes = Math.round((now - new Date(iso).getTime()) / 60000);
   if (!Number.isFinite(minutes)) return "";
   if (minutes < 1) return "ahora";
   if (minutes < 60) return `hace ${minutes} min`;
   const hours = Math.round(minutes / 60);
   if (hours < 48) return `hace ${hours} h`;
   return `hace ${Math.round(hours / 24)} días`;
+}
+
+/** Time left until a date: "en 25 min", "en 3 h", "en 2 días". */
+export function until(iso: string | undefined | null, now = Date.now()) {
+  if (!iso) return "";
+  const minutes = Math.round((new Date(iso).getTime() - now) / 60000);
+  if (!Number.isFinite(minutes) || minutes < 0) return "";
+  if (minutes < 60) return `en ${Math.max(1, minutes)} min`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 48) return `en ${hours} h`;
+  return `en ${Math.round(hours / 24)} días`;
+}
+
+/** Arrow keys, Home and End move between the buttons of a tab list or a button group. */
+export function onArrows(event: KeyboardEvent<HTMLElement>) {
+  const keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"];
+  if (!keys.includes(event.key)) return;
+  const items = [...event.currentTarget.querySelectorAll<HTMLElement>("button:not(:disabled), [role=tab]")]
+    .filter(el => el.closest("[data-arrows]") === event.currentTarget);
+  const index = items.indexOf(document.activeElement as HTMLElement);
+  if (index < 0 || !items.length) return;
+  event.preventDefault();
+  const step = event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1;
+  const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : (index + step + items.length) % items.length;
+  items[next].focus();
+  items[next].click();
 }
 
 export const iconSrc = (slug: string) => `./icons/${slug}.webp`;

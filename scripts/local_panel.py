@@ -23,7 +23,10 @@ MAX_SETTINGS = 20_000
 def valid_setting(key, value):
     if key == "trade-lang":
         return value in ("en", "es")
-    return (key in ("hidden-alerts", "uniques-seen") and isinstance(value, list) and len(value) <= 300
+    if key == "monk-level":
+        # Typed by the player in the web: the game log is only read for the Lich's level.
+        return isinstance(value, int) and not isinstance(value, bool) and 1 <= value <= 100
+    return (key in ("hidden-alerts", "uniques-seen", "monk-gear") and isinstance(value, list) and len(value) <= 300
             and all(isinstance(item, str) and len(item) <= 120 for item in value))
 
 

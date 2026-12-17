@@ -68,13 +68,15 @@ function MarketGlance({ data }: { data: Dashboard }) {
   </section>;
 }
 
-function Reference({ state, guide }: TodayProps) {
+function Reference({ state, guide, route }: TodayProps) {
+  const next = route.stages[route.stages.findIndex(s => s.id === state.viewed.id) + 1];
   return <section className="plate">
     <div className="plate-head"><h2><ClipboardList/>{local ? "Mientras llega la ficha" : "Ruta del Liche"}</h2></div>
     <div className="panel-body intro-body">
       <h3>{state.viewed.label}</h3>
       <p><Bilingual text={state.viewed.goal}/></p>
       <ul className="list">{state.viewed.steps.map(step => <li key={step}><Bilingual text={step}/></li>)}</ul>
+      {next && <p className="next-stage">Siguiente etapa: <strong>{next.label}</strong> · {next.area === "Map" ? "nivel " + next.levels[0] + "+" : "nivel " + next.levels[0] + "–" + next.levels[1]}</p>}
       {state.viewed.area === "Map" && <a className="link" href="#ascendencia">Cuarta prueba con vida baja (Low Life) <ArrowRight size={14}/></a>}
       {state.viewed.area === "Map" && state.level >= 72 && <a className="btn primary" href="?vista=comercio#comprar">Ver compras para T12 <ArrowRight size={14}/></a>}
       <a className="link" href="#etapa">Ver las etapas de la guía <ArrowRight size={15}/></a>

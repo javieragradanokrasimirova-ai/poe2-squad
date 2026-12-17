@@ -1,10 +1,17 @@
-import { useEffect, useState } from "react";
-import type { LocalState, Route, Stage, TradeGroup, TradeQuery } from "./types";
-import { stale, tradePayload } from "./market";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { LocalState, Route, Stage } from "./types";
+import { stale, type TradeLang } from "./market";
+import { isLevel, isPanel, isStringList, useStored, useSynced } from "./store";
+import { clampLevel, knownMarks } from "./monk";
+
+export { useStored, useSynced } from "./store";
+export { tradeUrl, type TradeLang } from "./market";
 
 export const LOCAL_URL = "http://127.0.0.1:47811/";
-export const local = location.hostname === "127.0.0.1" && document.querySelector('meta[name="panel-local"]') !== null;
+export const local = isPanel();
 const headers = { "X-Panel-Local": "1" };
+/** The panel keeps reading sources while a page asks for its state (IDLE = 180 s). */
+const POLL_VISIBLE = 4000, POLL_HIDDEN = 60_000;
 
 export async function importCode(code: string) {
   if (!local) return false;
@@ -12,47 +19,7 @@ export async function importCode(code: string) {
   return response.ok;
 }
 
-export type TradeLang = "en" | "es";
-
-export function useStored<T>(key: string, initial: T) {
-  const [value, setValue] = useState<T>(() => {
-    try {
-      const raw = window.localStorage.getItem(`poe2-squad-${key}`);
-      return raw === null ? initial : (JSON.parse(raw) as T);
-    } catch {
-      return initial;
-    }
-  });
-  useEffect(() => {
-    try { window.localStorage.setItem(`poe2-squad-${key}`, JSON.stringify(value)); }
-    catch { /* Private browsing can limit storage. Keep this session usable. */ }
-  }, [key, value]);
-  return [value, setValue] as const;
-}
-
-/** A preference kept in the browser and, in the local panel, shared with the player's other PC. */
-export function useSynced<T>(key: string, initial: T, snapshot: LocalState | null) {
-  const [value, setValue] = useStored<T>(key, initial);
-  const remote = snapshot?.settings?.[key];
-  const incoming = remote === undefined ? undefined : JSON.stringify(remote);
-
-  function save(next: T) {
-    setValue(next);
-    if (!local) return;
-    fetch("/ajustes", {
-      method: "POST", credentials: "omit",
-      headers: { ...headers, "Content-Type": "application/json" },
-      body: JSON.stringify({ key, value: next }),
-    }).catch(() => { /* The browser copy stays; the next change is sent again. */ });
-  }
-
-  useEffect(() => { if (incoming !== undefined) setValue(JSON.parse(incoming) as T); }, [incoming]);
-  // Marks made before the panel could share them.
-  useEffect(() => {
-    if (snapshot && incoming === undefined && JSON.stringify(value) !== JSON.stringify(initial)) save(value);
-  }, [!snapshot]);
-  return [value, save] as const;
-}
+const isLang = (value: unknown): value is TradeLang => value === "en" || value === "es";
 
 function stageByLevel(stages: Stage[], level: number) {
   return stages.find((s) => level >= s.levels[0] && level <= s.levels[1]) ?? stages[stages.length - 1];
@@ -68,20 +35,18 @@ function stageByArea(stages: Stage[], code: string, level: number) {
   return undefined;
 }
 
-export function useRoute(route: Route) {
-  const [manualLevel, setManualLevel] = useState(route.gem?.levels.find(([gem]) => gem === 18)?.[1] ?? 65);
+/** State of the local panel: asks every 4 s while the page is visible and once a
+ * minute while it is hidden, so the panel stays awake without busy polling. */
+function usePanelState() {
   const [snapshot, setSnapshot] = useState<LocalState | null>(null);
-  const [lang, setLang] = useSynced<TradeLang>("trade-lang", "en", snapshot);
   const [lost, setLost] = useState(false);
-  const [picked, setPicked] = useState<string | null>(null);
-
   useEffect(() => {
     if (!local) return;
-    let alive = true;
-    let timer = 0;
-    let previous = "";
-    let startedAt = "";
+    let alive = true, busy = false, timer = 0, previous = "", startedAt = "";
     async function poll() {
+      window.clearTimeout(timer);
+      if (busy) return;
+      busy = true;
       try {
         const response = await fetch("/estado", { headers, cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(6000) });
         if (!response.ok) throw new Error();
@@ -100,31 +65,53 @@ export function useRoute(route: Route) {
       } catch {
         if (alive) setLost(true);
       } finally {
-        if (alive) timer = window.setTimeout(poll, 4000);
+        busy = false;
+        if (alive) timer = window.setTimeout(poll, document.visibilityState === "hidden" ? POLL_HIDDEN : POLL_VISIBLE);
       }
     }
+    const wake = () => { if (document.visibilityState !== "hidden") poll(); };
     poll();
-    return () => { alive = false; window.clearTimeout(timer); };
+    document.addEventListener("visibilitychange", wake);
+    return () => { alive = false; window.clearTimeout(timer); document.removeEventListener("visibilitychange", wake); };
   }, []);
+  return { snapshot, lost };
+}
+
+/** Lich route state. The game zone only moves the Lich's stage while the Lich is
+ * the active route: the log does not say which character entered the zone. */
+export function useRoute(route: Route, followZone = true) {
+  const example = route.gem?.levels.find(([gem]) => gem === 18)?.[1] ?? 65;
+  // The example level is kept in this browser, so the guide opens where it was left.
+  const [manualLevel, setManualLevel] = useStored("liche-nivel", example, isLevel);
+  const { snapshot, lost } = usePanelState();
+  const [lang, setLang] = useSynced<TradeLang>("trade-lang", "en", snapshot, isLang);
+  const [picked, setPicked] = useState<string | null>(null);
 
   const level = snapshot?.level ?? manualLevel;
-  const area = snapshot?.detector.area;
+  const area = followZone ? snapshot?.detector.area : null;
   const current = (area && !stale(area.at, 90) ? stageByArea(route.stages, area.code, level) : undefined)
     ?? stageByLevel(route.stages, level);
   const viewed = route.stages.find(s => s.id === picked) ?? current;
   useEffect(() => { setPicked(null); }, [current.id]);
-  return {
-    level, snapshot, lost, automatic: !!snapshot?.level,
-    setLevel: (value: number) => setManualLevel(Math.min(100, Math.max(1, Math.round(value) || 1))),
-    lang, setLang, current, viewed, view: setPicked,
-  };
+  const setLevel = useCallback((value: number) => { setManualLevel(Math.min(100, Math.max(1, Math.round(value) || 1))); }, [setManualLevel]);
+  const automatic = !!snapshot?.level;
+  return useMemo(() => ({
+    level, snapshot, lost, automatic, setLevel, lang, setLang, current, viewed, view: setPicked,
+  }), [level, snapshot, lost, automatic, setLevel, lang, setLang, current, viewed]);
 }
 
 export type RouteState = ReturnType<typeof useRoute>;
 
-/** trade2 link with the character's level as the highest requirement the item may have. */
-export function tradeUrl(league: string, lang: TradeLang, query: TradeQuery, maxLevel?: number, ranking?: TradeGroup) {
-  const host = lang === "es" ? "https://es.pathofexile.com" : "https://www.pathofexile.com";
-  const q = encodeURIComponent(JSON.stringify(tradePayload(query, maxLevel, ranking)));
-  return `${host}/trade2/search/poe2/${encodeURIComponent(league)}?q=${q}`;
+/** Monk campaign progress. Kept in the browser and, with the local panel, shared
+ * with the player's other PC. Never mixed with the Lich's level or marks. */
+export function useMonkProgress(snapshot: LocalState | null) {
+  const [level, saveLevel] = useSynced("monk-level", 1, snapshot, isLevel, 800);
+  const [marks, saveMarks] = useSynced<string[]>("monk-gear", [], snapshot, isStringList);
+  const owned = useMemo(() => knownMarks(marks), [marks]);
+  const setLevel = useCallback((value: number) => saveLevel(clampLevel(value)), [saveLevel]);
+  const toggle = useCallback((key: string) =>
+    saveMarks(previous => previous.includes(key) ? previous.filter(k => k !== key) : [...previous, key]), [saveMarks]);
+  return useMemo(() => ({ level, setLevel, owned, toggle }), [level, setLevel, owned, toggle]);
 }
+
+export type MonkProgress = ReturnType<typeof useMonkProgress>;

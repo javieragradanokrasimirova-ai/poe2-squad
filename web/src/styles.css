@@ -1,4 +1,6 @@
-﻿@import "tailwindcss";
+﻿/* Only the reset and theme: the site styles every class itself, so no utility classes are generated
+   (automatic scanning picked up words from the data files and added about 30 KB of unused CSS). */
+@import "tailwindcss" source(none);
 
 :root {
   --bg: #0d0e12;

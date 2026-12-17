@@ -4,7 +4,7 @@ import type { Character, Guide, Route } from "../types";
 import Today, { type PlayerPage } from "./Today";
 import StageRoute from "./StageRoute";
 import PassiveTree, { AscendancyTree, useTree } from "./PassiveTree";
-import { Bilingual, GameIcon, SectionHead, fmt } from "./ui";
+import { Bilingual, GameIcon, SectionHead, fmt, onArrows } from "./ui";
 import { Equipped, EquippedGems } from "./Loadout";
 import { Hover } from "./ItemTooltip";
 
@@ -199,7 +199,7 @@ function TreeSection({ guide, stageId, focus, path, profile }: { guide: Guide; s
         <SectionHead kicker="Liche (Lich) · Puntos 7 y 8" title="Cuarta prueba con vida baja">
           <Bilingual text={guide.ascendancy.why} />
         </SectionHead>
-        <div className="tabs fourth-choice" role="group" aria-label="Últimos dos puntos de ascendencia">
+        <div className="tabs fourth-choice" role="group" aria-label="Últimos dos puntos de ascendencia" data-arrows onKeyDown={onArrows}>
           {[steps[3], alternative].map((choice, i) => <button key={choice.nodeId} type="button"
             className={"tab" + (choice === fourth ? " active" : "")} aria-pressed={choice === fourth} onClick={() => setBoss(i === 1)}>
             <small>{i === 0 ? "Mapas · Recomendada" : "Jefe aislado · Alternativa"}{actual?.includes(choice.nodeId) && " · En tu foto"}</small>
@@ -260,9 +260,9 @@ function Gems({ guide, stageId }: { guide: Guide; stageId: string }) {
   return (
     <section className="section" id="gemas">
       <SectionHead kicker="Gemas" title="Enlaces por etapa"><Bilingual text={guide.gems.rules} /></SectionHead>
-      <div className="tabs" role="tablist" aria-label="Etapa de gemas" style={{ marginBottom: 14 }}>
+      <div className="tabs" role="tablist" aria-label="Etapa de gemas" style={{ marginBottom: 14 }} data-arrows onKeyDown={onArrows}>
         {stages.map((s) => (
-          <button key={s.id} type="button" role="tab" className="tab" aria-selected={s.id === stage.id} onClick={() => setActive(s.id)}>
+          <button key={s.id} type="button" role="tab" className="tab" aria-selected={s.id === stage.id} tabIndex={s.id === stage.id ? 0 : -1} onClick={() => setActive(s.id)}>
             {s.label}<small>{s.levels}</small>
           </button>
         ))}

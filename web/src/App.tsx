@@ -1,81 +1,179 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
-import { BookOpen, ChartNoAxesCombined, CircleAlert, Coins, Compass, Gem, Map, Network, RefreshCw, Scale, Shield, ShoppingBag, Skull, Swords, TrendingUp } from "lucide-react";
-import type { Dashboard, Guide, Route } from "./types";
-import { local, useRoute, useSynced } from "./route";
-import { activeAlerts, isCurrent, stale } from "./market";
-import { CharacterPage } from "./components/LichGuide";
+import { Component, lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import {
+  Backpack, BookOpen, ChartNoAxesCombined, CircleAlert, Coins, Compass, Crosshair, Gem, Map as MapIcon, Network, RefreshCw,
+  Scale, Shield, ShoppingBag, Skull, Swords, TrendingUp,
+} from "lucide-react";
+import type { Alert, Dashboard } from "./types";
+import { useDashboard, type Feed, type Ready } from "./feed";
+import { nextBoundary, useNow } from "./clock";
+import { DEFAULT_ROUTE, ROUTES, href, isRouteKey, pageTitle, parsePlace, tabsFor, type Place, type RouteKey } from "./nav";
+import { local, useMonkProgress, useRoute, useStored, useSynced } from "./route";
+import { activeAlerts, exchangeTime, freshness, hideAlert, isCurrent, type Freshness as Tier } from "./market";
+import { isStringList } from "./store";
 import { MonkBanner, MonkCampaign } from "./components/MonkCampaign";
-import { TradeBanner, TradeView } from "./components/TradeView";
 import { ProfileBanner, SyncDetails, SyncStrip } from "./components/Character";
 import { Coin } from "./components/MarketUI";
-import { ago, fmtDate } from "./components/ui";
+import { ago, fmtDate, onArrows } from "./components/ui";
 
-const guideTabs = [
-  ["hoy", "Hoy", Compass], ["monje", "Monje · Campaña", Map], ["combate", "Combate", Swords], ["gemas", "Gemas", Gem],
-  ["arbol", "Árbol", Network], ["equipo", "Equipo", Shield], ["etapa", "Etapas", Map], ["faq", "Guía", BookOpen],
-] as const;
-const tradeTabs = [
-  ["comprar", "Comprar", ShoppingBag], ["vender", "Vender", TrendingUp], ["precios", "Precios", ChartNoAxesCombined],
-  ["tasas", "Conversor", Coins], ["avisos", "Avisos", CircleAlert],
-] as const;
-const aliases: Record<string, string> = {
-  resumen: "hoy", mapas: "combate", defensa: "equipo", unicos: "equipo", ascendencia: "arbol", susurros: "arbol",
-  cambios: "faq", movimientos: "precios", piezas: "comprar", partido: "vender",
+// The Lich guide (tree canvas included) and the trade desk load apart from the
+// first screen and are fetched in the background once the page is idle.
+const loaders = {
+  lich: () => import("./components/LichGuide"),
+  trade: () => import("./components/TradeView"),
 };
-function locationState() {
-  const url = new URL(window.location.href);
-  const trade = url.searchParams.get("vista") === "comercio";
-  const hash = url.hash.slice(1);
-  const tabs = trade ? tradeTabs : guideTabs;
-  const section = hash.startsWith("precio-") ? "precios" : /^pasiva-\d+$/.test(hash) ? "arbol" : aliases[hash] ?? hash;
-  const tab = tabs.find(([key]) => key === section)?.[0] ?? tabs[0][0];
-  return { trade, hash, tabs, tab };
+const CharacterPage = lazy(() => loaders.lich().then(m => ({ default: memo(m.CharacterPage) })));
+const TradeView = lazy(() => loaders.trade().then(m => ({ default: memo(m.TradeView) })));
+const TradeBanner = lazy(() => loaders.trade().then(m => ({ default: memo(m.TradeBanner) })));
+const Monk = memo(MonkCampaign);
+
+const icons: Record<string, typeof Compass> = {
+  hoy: Compass, combate: Swords, gemas: Gem, arbol: Network, equipo: Shield, etapa: MapIcon, faq: BookOpen,
+  monje: Compass, "monje-equipo": Backpack, "monje-gemas": Gem,
+  comprar: ShoppingBag, vender: TrendingUp, precios: ChartNoAxesCombined, tasas: Coins, avisos: CircleAlert,
+};
+const routeIcons = { monje: Crosshair, liche: Skull };
+const homes = Object.fromEntries(ROUTES.map(r => [r.key, r.home])) as Record<RouteKey, string>;
+
+/** Reload once when a view file vanished after a new deploy; otherwise show a way out. */
+class ViewBoundary extends Component<{ children: ReactNode; reset: string }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (!/dynamically imported module|module script failed|error loading dynamically|Failed to fetch/i.test(message)) return;
+    try {
+      const last = Number(sessionStorage.getItem("poe2-squad-recarga")) || 0;
+      if (Date.now() - last < 60_000) return;
+      sessionStorage.setItem("poe2-squad-recarga", String(Date.now()));
+    } catch { return; }
+    window.location.reload();
+  }
+  componentDidUpdate(previous: { reset: string }) {
+    if (previous.reset !== this.props.reset && this.state.failed) this.setState({ failed: false });
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return <div className="plate panel-body view-error" role="alert">
+      <p>No se pudo abrir esta sección.</p>
+      <button type="button" className="btn" onClick={() => window.location.reload()}>Recargar la página</button>
+    </div>;
+  }
 }
-type Ready = Dashboard & { guide: Guide; route: Route };
 
-function Workspace({ data, loading, error, refresh }: {
-  data: Ready; loading: boolean; error: string; refresh: () => void;
-}) {
-  const [{trade, hash, tab, tabs}, navigate] = useState(locationState);
-  const { market, guide, route } = data;
-  const state = useRoute(route);
-  const [seen, setSeen] = useSynced<string[]>("hidden-alerts", [], state.snapshot);
-  const [editing, edit] = useState(false);
+/** Alerts in force, recomputed only when one starts or ends. */
+function useActiveAlerts(alerts: Alert[]) {
   const [now, setNow] = useState(Date.now);
-  const alerts = activeAlerts(data.alerts, now);
-  const unread = alerts.filter(a => !seen.includes(a.id));
-  const live = isCurrent(market) && !stale(market.generatedAt);
-  const latest = isCurrent(market);
-  const top = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
-    const onBack = () => navigate(locationState());
+    const next = nextBoundary(alerts.flatMap(a => [a.createdAt, a.expiresAt]), now);
+    if (!Number.isFinite(next)) return;
+    const timer = window.setTimeout(() => setNow(Date.now()), Math.min(next - Date.now() + 500, 2 ** 31 - 1));
+    return () => window.clearTimeout(timer);
+  }, [alerts, now]);
+  return useMemo(() => activeAlerts(alerts, now), [alerts, now]);
+}
+
+/** Age of the exchange snapshot behind the prices, with download and check times on hover. */
+function Freshness({ market, error, checkedAt }: { market: Dashboard["market"]; error: string; checkedAt: number | null }) {
+  const now = useNow(30_000);
+  const tier: Tier = freshness(market, now);
+  const known = !!market.exchangeAt && Number.isFinite(Date.parse(market.exchangeAt));
+  const exchange = exchangeTime(market);
+  const label = tier === "other" ? "Otra liga" : (known ? "Intercambio " : "Precios ") + ago(exchange, now);
+  const title = tier === "other" ? "Sin cotizaciones de " + market.targetLaunchLeague : [
+    known ? "Tasas del intercambio (poe2scout): " + fmtDate(exchange) : "",
+    "Precios de objetos (poe.ninja) descargados: " + fmtDate(market.generatedAt),
+    checkedAt ? "Comprobado " + ago(new Date(checkedAt).toISOString(), now) : "",
+    error ? "Último intento sin éxito: " + error : "",
+  ].filter(Boolean).join("\n");
+  return <span className="fresh" data-tier={tier} title={title}>
+    <i className="league-dot" data-tier={error ? "late" : tier} aria-hidden="true" />{label}
+  </span>;
+}
+
+function FeedWarning({ market, error }: { market: Dashboard["market"]; error: string }) {
+  const now = useNow(60_000);
+  const tier = freshness(market, now);
+  if (tier === "fresh" && !error) return null;
+  const text = tier === "other" ? "No hay cotizaciones de " + market.targetLaunchLeague + ". Se han ocultado los precios de otras ligas."
+    : error ? "No se pudo actualizar (" + error + "). Se muestran los precios descargados " + ago(market.generatedAt, now) + "; se reintentará solo."
+    : "Tasas del intercambio del " + fmtDate(exchangeTime(market)) + ". Confirma los importes en el juego antes de operar.";
+  return <p className="notice feed-warning" role="status">{text}</p>;
+}
+
+function ScrollTo({ place, tab }: { place: Place; tab: string }) {
+  const { hash, trade } = place;
+  useEffect(() => {
+    const home = !hash || hash === "resumen" || hash === "comprar" || Object.values(homes).includes(hash);
+    if (home) return window.scrollTo({ top: 0, behavior: "instant" });
+    const target = hash !== tab && hash !== "susurros" ? document.getElementById(hash) : null;
+    (target ?? document.getElementById("vista"))?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [hash, tab, trade]);
+  return null;
+}
+
+export function Workspace({ feed }: { feed: Feed & { data: Ready } }) {
+  const { data, loading, error, refresh, checkedAt } = feed;
+  const { market, route: lichRoute } = data;
+  const [active, setActive] = useStored<RouteKey>("ruta-activa", DEFAULT_ROUTE, isRouteKey);
+  const activeRef = useRef(active);
+  activeRef.current = active;
+  const [place, setPlace] = useState(() => parsePlace(location.search, location.hash, active));
+  const route: RouteKey = place.explicit ? place.route : active;
+  const tab = place.trade || place.explicit ? place.tab : homes[route];
+  const tabs = tabsFor({ trade: place.trade, route });
+
+  const state = useRoute(lichRoute, route === "liche");
+  const monk = useMonkProgress(state.snapshot);
+  const [seen, setSeen] = useSynced<string[]>("hidden-alerts", [], state.snapshot, isStringList);
+  const alerts = useActiveAlerts(data.alerts);
+  const unread = useMemo(() => alerts.filter(a => !seen.includes(a.id)), [alerts, seen]);
+  const hide = useCallback((id: string) => setSeen(previous => hideAlert(previous, id)), [setSeen]);
+  const restore = useCallback(() => setSeen(previous => previous.filter(id => !alerts.some(a => a.id === id))), [setSeen, alerts]);
+  const [editing, edit] = useState(false);
+  const lastTab = useRef<Record<RouteKey, string>>({ ...homes });
+
+  // An address that names a route makes it the one to resume next time. Only on
+  // navigation: another open tab changing the route must not start a tug of war.
+  useEffect(() => { if (place.explicit && place.route !== activeRef.current) setActive(place.route); }, [place, setActive]);
+  useEffect(() => { if (!place.trade) lastTab.current[route] = tab; }, [place.trade, route, tab]);
+  useEffect(() => {
+    const onBack = () => setPlace(parsePlace(location.search, location.hash, activeRef.current));
     window.addEventListener("popstate", onBack);
-    const timer = window.setInterval(() => setNow(Date.now()), 30000);
-    return () => { window.removeEventListener("popstate", onBack); window.clearInterval(timer); };
+    return () => window.removeEventListener("popstate", onBack);
   }, []);
+  useEffect(() => { document.title = pageTitle({ ...place, route }); }, [place, route]);
   useEffect(() => {
-    document.title = (trade ? "Comercio" : tab === "monje" ? "Campaña del monje" : "Mi Liche") + " · PoE2 Squad";
-    if (!hash || hash === "hoy" || hash === "resumen" || hash === "comprar" || tab === "monje") {
-      window.scrollTo({ top: 0, behavior: "instant" });
-    } else {
-      const target = hash !== tab && hash !== "susurros" ? document.getElementById(hash) : null;
-      (target ?? top.current)?.scrollIntoView({ block: "start", behavior: "instant" });
-    }
-  }, [trade, tab, hash]);
+    // Fetch the other views while the player looks at this one.
+    const run = () => { loaders.lich().catch(() => {}); loaders.trade().catch(() => {}); };
+    const idle = window.requestIdleCallback?.(run, { timeout: 5000 });
+    const timer = idle === undefined ? window.setTimeout(run, 3000) : 0;
+    return () => { if (idle !== undefined) window.cancelIdleCallback(idle); window.clearTimeout(timer); };
+  }, []);
 
-  // Keep the same snapshot when switching views.
+  const go = useCallback((url: string) => {
+    const target = new URL(url, location.href);
+    if (target.href !== location.href) window.history.pushState(null, "", target.href);
+    else window.scrollTo({ top: 0, behavior: "instant" });
+    setPlace(parsePlace(location.search, location.hash, activeRef.current));
+  }, []);
+  // Keep the same download when switching views.
   const followLink = (event: MouseEvent<HTMLDivElement>) => {
     if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     const link = (event.target as Element).closest("a");
     if (!link || link.target || link.origin !== location.origin || link.pathname !== location.pathname || link.hash === "#contenido") return;
     event.preventDefault();
-    if (link.href !== location.href) window.history.pushState(null, "", link.href);
-    else window.scrollTo({ top: 0, behavior: "instant" });
-    navigate(locationState());
+    go(link.href);
   };
-  const showStatus = () => edit(true);
-  const href = (key: string) => "?vista=" + (trade ? "comercio" : "liche") + "#" + key;
+  const switchRoute = useCallback((key: RouteKey) => {
+    setActive(key);
+    activeRef.current = key;
+    go(place.trade ? href("comercio", key === "monje" ? "monje" : "comprar") : href("liche", lastTab.current[key]));
+  }, [go, place.trade, setActive]);
+
+  const guideName = route === "monje" ? "Mi Monje" : "Mi Liche";
+  const GuideIcon = routeIcons[route];
+  const area = state.snapshot?.detector.area;
+  const lichLevel = state.level;
 
   return <div onClick={followLink}>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
@@ -86,47 +184,68 @@ function Workspace({ data, loading, error, refresh }: {
           <span><strong>PoE2 Squad</strong><small>Conquistadores de Wraeclast · 1.0</small></span>
         </a>
         <nav className="views" aria-label="Vistas">
-          <a className="view-btn" href="?vista=liche" aria-current={!trade ? "page" : undefined}><Skull size={20} />Mi Liche</a>
-          <a className="view-btn" href="?vista=comercio" aria-current={trade ? "page" : undefined}><Scale size={20} />Comercio
+          <a className="view-btn" href="?vista=liche" aria-current={!place.trade ? "page" : undefined}><GuideIcon size={20} />{guideName}</a>
+          <a className="view-btn" href="?vista=comercio" aria-current={place.trade ? "page" : undefined}><Scale size={20} />Comercio
             {unread.some(a => a.urgency === "alta") && <i className="urgent-dot" title="Avisos prioritarios" />}
           </a>
         </nav>
         <div className="header-meta">
-          {latest && <a className="exchange" href="?vista=comercio#tasas" title="Abrir conversor">
+          {isCurrent(market) && <a className="exchange" href="?vista=comercio#tasas" title="Abrir conversor">
             <Coin unit="divine" value={1} label={false}/><i>=</i><Coin unit="exalted" value={market.rates.divineToExalted} label={false}/>
             {market.rates.divineToChaos && <><i>=</i><Coin unit="chaos" value={market.rates.divineToChaos} label={false}/></>}
           </a>}
-          <span className="fresh" title={"Precios · " + fmtDate(market.generatedAt)}>
-            <i className={"league-dot" + (live && !error ? " live" : "")} />{latest ? ago(market.generatedAt) : "Otra liga"}
-          </span>
-          <button type="button" className="refresh" onClick={refresh} disabled={loading} title="Actualizar precios" aria-label="Actualizar precios">
+          <Freshness market={market} error={error} checkedAt={checkedAt} />
+          <button type="button" className="refresh" onClick={refresh} disabled={loading} title="Buscar precios nuevos" aria-label="Buscar precios nuevos">
             <RefreshCw size={16} className={loading ? "spinning" : ""} />
           </button>
         </div>
       </div>
     </header>
     <main id="contenido" className="wrap">
-      {(!live || error) && <p className="notice feed-warning" role="status">{!latest
-        ? "No hay cotizaciones de la liga actual. Se han ocultado los precios de otras ligas."
-        : (error ? "No se pudo actualizar. " : "") + "Última lectura de precios del " + fmtDate(market.generatedAt) + ". Confirma los importes antes de operar."}</p>}
-      {trade ? <TradeBanner data={data} state={state} /> : tab === "monje" ? <MonkBanner /> : <ProfileBanner state={state} />}
-      {local && tab !== "monje" && <SyncStrip state={state} show={showStatus} />}
+      <FeedWarning market={market} error={error} />
+      <ViewBoundary reset={place.trade ? "trade" : route}>
+        <Suspense fallback={<div className="banner-placeholder" aria-hidden="true" />}>
+          {place.trade ? <TradeBanner data={data} state={state} route={route} monkLevel={monk.level} />
+            : route === "monje" ? <MonkBanner level={monk.level} />
+            : <ProfileBanner state={state} />}
+        </Suspense>
+      </ViewBoundary>
+      {local && !place.trade && route === "liche" && <SyncStrip state={state} show={() => edit(true)} />}
       <div className="tab-dock">
-        <nav className="subnav" aria-label={trade ? "Secciones de Comercio" : "Secciones de Mi Liche"}>
-          {tabs.map(([key, title, Icon]) => <a key={key} href={href(key)} aria-current={key === tab ? "location" : undefined}
-            ref={el => { if (el && key === tab && el.parentElement) {
-              const rail = el.parentElement;
-              if (el.offsetLeft < rail.scrollLeft || el.offsetLeft + el.offsetWidth > rail.scrollLeft + rail.clientWidth)
-                rail.scrollLeft = el.offsetLeft - 16;
-            } }}>
-            <Icon size={17} />{title}{key === "avisos" && unread.length > 0 && <span className="count">{unread.length}</span>}
-          </a>)}
+        {!place.trade && <div className="route-switch" role="group" aria-label="Personaje" data-arrows onKeyDown={onArrows}>
+          {ROUTES.map(r => {
+            const Icon = routeIcons[r.key];
+            return <button key={r.key} type="button" aria-pressed={route === r.key} title={r.build} onClick={() => switchRoute(r.key)}>
+              <Icon size={17} /><span><b>{r.name}</b><small>Nv. {r.key === "monje" ? monk.level : lichLevel}</small></span>
+            </button>;
+          })}
+        </div>}
+        <nav className="subnav" aria-label={place.trade ? "Secciones de Comercio" : "Secciones de " + guideName}>
+          {tabs.map(({ key, label }) => {
+            const Icon = icons[key] ?? Compass;
+            return <a key={key} href={href(place.trade ? "comercio" : "liche", key)} aria-current={key === tab ? "location" : undefined}
+              ref={el => { if (el && key === tab && el.parentElement) {
+                const rail = el.parentElement;
+                if (el.offsetLeft < rail.scrollLeft || el.offsetLeft + el.offsetWidth > rail.scrollLeft + rail.clientWidth)
+                  rail.scrollLeft = el.offsetLeft - 16;
+              } }}>
+              <Icon size={17} />{label}{key === "avisos" && unread.length > 0 && <span className="count">{unread.length}</span>}
+            </a>;
+          })}
         </nav>
       </div>
-      <div className="workspace" ref={top}>
-        {trade ? <TradeView {...{data, state, tab, hash, alerts, seen, setSeen}} /> :
-          tab === "monje" ? <MonkCampaign league={market.targetLaunchLeague} /> :
-          <CharacterPage {...{data, guide, route, state, tab, hash}} />}
+      <div className="workspace" id="vista">
+        <ViewBoundary reset={(place.trade ? "comercio:" : route + ":") + tab}>
+          <Suspense fallback={<p className="plate panel-body view-loading" role="status">Cargando…</p>}>
+            {place.trade
+              ? <TradeView data={data} state={state} tab={tab} hash={place.hash} alerts={alerts} seen={seen} hide={hide} restore={restore}
+                  route={route} monk={monk} setRoute={switchRoute} />
+              : route === "monje"
+                ? <Monk tab={tab} data={data} monk={monk} area={area} />
+                : <CharacterPage data={data} guide={data.guide} route={lichRoute} state={state} tab={tab} hash={place.hash} />}
+            <ScrollTo place={place} tab={tab} />
+          </Suspense>
+        </ViewBoundary>
       </div>
     </main>
     <footer className="site-footer"><div className="wrap">
@@ -138,37 +257,11 @@ function Workspace({ data, loading, error, refresh }: {
 }
 
 export default function App() {
-  const [data, setData] = useState<Ready | null>(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const request = useRef<AbortController | null>(null);
-  const load = useCallback(async () => {
-    request.current?.abort();
-    const ctrl = new AbortController();
-    request.current = ctrl;
-    setLoading(true);
-    const timer = window.setTimeout(() => ctrl.abort("timeout"), 20000);
-    try {
-      const response = await fetch("./data/dashboard.json?t=" + Date.now(), {signal: ctrl.signal});
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const json: Ready = await response.json();
-      if (!json.guide || !json.route?.mapBuys || !json.ladder?.groups || !json.market?.history) throw new Error("datos incompletos");
-      if (request.current === ctrl) { setData(json); setError(""); }
-    } catch (e) {
-      if (request.current === ctrl) setError(e instanceof Error ? e.message : "sin conexión");
-    } finally {
-      clearTimeout(timer);
-      if (request.current === ctrl) setLoading(false);
-    }
-  }, []);
-  useEffect(() => {
-    load();
-    const timer = window.setInterval(load, (local ? 1 : 5) * 60 * 1000);
-    return () => { window.clearInterval(timer); request.current?.abort(); request.current = null; };
-  }, [load]);
-  if (data) return <Workspace data={data} loading={loading} error={error} refresh={load} />;
+  const feed = useDashboard(local);
+  if (feed.data) return <Workspace feed={feed as Feed & { data: Ready }} />;
   return <main className="loading" role="status">
     <img src="./sigil.svg" width="56" alt="" />
-    {error ? <><p>No se pudo cargar la ficha ({error}).</p><button className="btn" onClick={load} disabled={loading}>Reintentar</button></> : "Cargando tu Liche…"}
+    {feed.error ? <><p>No se pudo cargar la guía ({feed.error}).</p>
+      <button className="btn" onClick={feed.refresh} disabled={feed.loading}>Reintentar</button></> : "Cargando la guía…"}
   </main>;
 }

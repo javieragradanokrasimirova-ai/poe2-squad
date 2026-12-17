@@ -1,5 +1,5 @@
 """Build web/public/data/tooltips.json: PoE2DB (Spanish) hover cards for every
-gem, unique, base item and passive named in the Lich guide.
+gem, unique, base item and passive in the Lich and Monk guides.
 
 The card parser is reused, read-only, from the patch-notes project
 (personal/poe2-patch-notes/scripts/build_poe2db_catalog.py). Raw pages are cached in
@@ -68,6 +68,11 @@ def guide_names(guide):
     for slot in guide["gear"]["slots"]:
         names.extend(re.findall(r"\(([A-Z][A-Za-z' ]+)\)", slot["base"]))
     names.extend(EXTRA)
+    # Monk gear rows start with [level, Spanish name, English name].
+    monk = (ROOT / "web/src/monk.ts").read_text(encoding="utf-8")
+    names.extend(re.findall(r'^\s*\[\d+,\s*"[^"]+",\s*"([^"]+)"', monk, re.M))
+    names.extend(re.findall(r'\ben:\s*"([^"]+)"', monk))
+    names.extend(re.findall(r'\(([A-Z][A-Za-z ]+)\)"', monk))
     seen, unique = set(), []
     for name in names:
         if name and name not in SKIP and name.lower() not in seen:

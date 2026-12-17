@@ -2,12 +2,13 @@ import { useState } from "react";
 import { ChevronRight, ExternalLink, Minus, Plus } from "lucide-react";
 import type { Route, RouteUnique } from "../types";
 import { tradeUrl, useSynced, type RouteState } from "../route";
-import { Bilingual, GameIcon, SectionHead } from "./ui";
+import { Bilingual, GameIcon, SectionHead, onArrows } from "./ui";
+import { isStringList } from "../store";
 import { Hover } from "./ItemTooltip";
 
 export default function StageRoute({ route, state, league }: { route: Route; state: RouteState; league: string }) {
   const { level, current, viewed, lang } = state;
-  const [dismissed, setDismissed] = useSynced<string[]>("uniques-seen", [], state.snapshot);
+  const [dismissed, setDismissed] = useSynced<string[]>("uniques-seen", [], state.snapshot, isStringList);
   const [draft, setDraft] = useState<string | null>(null); // lets the level field be emptied while typing
   const indexOf = (id: string) => route.stages.findIndex((s) => s.id === id);
   const currentIndex = indexOf(current.id);
@@ -74,9 +75,9 @@ export default function StageRoute({ route, state, league }: { route: Route; sta
         </div>
       )}
 
-      <div className="tabs stage-tabs" role="tablist" aria-label="Etapa">
+      <div className="tabs stage-tabs" role="tablist" aria-label="Etapa" data-arrows onKeyDown={onArrows}>
         {route.stages.map((s) => (
-          <button key={s.id} type="button" role="tab" className={`tab${s.id === current.id ? " here" : ""}`} aria-selected={s.id === viewed.id} onClick={() => state.view(s.id === current.id ? null : s.id)}>
+          <button key={s.id} type="button" role="tab" className={`tab${s.id === current.id ? " here" : ""}`} aria-selected={s.id === viewed.id} tabIndex={s.id === viewed.id ? 0 : -1} onClick={() => state.view(s.id === current.id ? null : s.id)}>
             {s.label}<small>{s.id === current.id ? "estás aquí" : s.area === "Map" ? `nivel ${s.levels[0]}+` : `nivel ${s.levels[0]}–${s.levels[1]}`}</small>
           </button>
         ))}

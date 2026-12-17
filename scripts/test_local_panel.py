@@ -687,7 +687,11 @@ class SharingTests(unittest.TestCase):
     def test_only_known_preferences_are_accepted(self):
         self.assertTrue(valid_setting("trade-lang", "es"))
         self.assertTrue(valid_setting("uniques-seen", ["The Burden of Shadows"]))
-        for key, value in (("trade-lang", "fr"), ("perfil", []), ("hidden-alerts", "x"), ("hidden-alerts", [1])):
+        self.assertTrue(valid_setting("monk-gear", ["Tense Crossbow", "Blackheart"]))
+        self.assertTrue(valid_setting("monk-level", 23))
+        for key, value in (("trade-lang", "fr"), ("perfil", []), ("hidden-alerts", "x"), ("hidden-alerts", [1]),
+                           ("monk-level", 0), ("monk-level", 101), ("monk-level", 7.5), ("monk-level", True),
+                           ("monk-level", "23"), ("monk-gear", ["x" * 121]), ("monk-gear", ["x"] * 301)):
             self.assertFalse(valid_setting(key, value))
 
     def test_price_commits_do_not_trigger_a_reinstall(self):
