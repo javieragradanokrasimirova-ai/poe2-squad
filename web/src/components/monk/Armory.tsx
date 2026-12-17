@@ -21,7 +21,14 @@ const campaigns = [
 ];
 
 export function Armory({monk,palm,league}:{monk:MonkProgress; palm:boolean; league:string}) {
-  const [sheet,save] = useStored<Sheet|null>("monk-sheet-v1",null);
+  const [manual,save] = useStored<Sheet|null>("monk-sheet-v1",null);
+  const sheet = monk.live ?? manual;
+  const sync = monk.auto;
+  const note = sync && ({
+    ok: "Cada 15 min mientras juegas", busy: "En pausa mientras PoB2 esté abierto", idle: "Juego cerrado",
+    auth: "Vuelve a autorizar PoB2", limited: "El servidor ha pedido una pausa", failed: "No se pudo actualizar",
+    version: "Actualización pausada por cambio de versión de PoB2", edited: "La copia automática se modificó a mano"
+  })[sync.status];
   const [error,setError] = useState("");
   const [progress,update] = useEndgameProgress();
   const [pick,select] = useState(0);
@@ -60,12 +67,18 @@ export function Armory({monk,palm,league}:{monk:MonkProgress; palm:boolean; leag
             if(!file) return;
             try {
               if(file.size>5000000) throw Error("El XML supera 5 MB.");
-              save(readMonk(await file.text())); setError("");
+              save(readMonk(await file.text())); monk.showManual(true); setError("");
             } catch(err){setError(err instanceof Error ? err.message : "No se pudo leer el XML.");}
           }}/>
         </label>
-        {sheet && <button type="button" onClick={()=>{save(null);setError("");}}><X size={15}/>Quitar ficha</button>}
+        {monk.live ? <button type="button" onClick={()=>monk.showManual(true)}>Ver manual</button> : manual && <button type="button" onClick={()=>{save(null);setError("");}}><X size={15}/>Quitar ficha</button>}
       </div>
+      {sync && <div className="arm-sync">
+        {monk.live ? <><b>PoB2 automático · {sync.updatedAt && new Date(sync.updatedAt).toLocaleString("es-ES",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</b>
+          <span>{note}</span>
+          {monk.preview != null && <button className="link" onClick={()=>monk.setLevel(monk.live!.level)}>Salir de la vista previa · nivel {monk.live.level}</button>}</>
+          : sync.sheet ? <button className="link" onClick={()=>monk.showManual(false)}>Volver a la ficha automática</button> : note}
+      </div>}
       {error && <p role="alert">{error}</p>}
     </div>
     <div className="arm-detail" aria-live="polite">
@@ -87,7 +100,7 @@ export function Armory({monk,palm,league}:{monk:MonkProgress; palm:boolean; leag
         <details><summary>Habilidades y asistencias del XML</summary><p>{sheet.skills.join(" · ") || "Sin gemas guardadas"}</p></details>
       </> : <div className="arm-tip"><strong>Compara con tu equipo</strong>
         <p>Guarda el personaje en Path of Building 2 e importa su XML. Verás las piezas equipadas, las gemas y las resistencias que te faltan.</p></div>}
-      <p className="arm-note">Solo en este navegador. La ficha conserva los valores guardados en PoB2 y no cambia tus marcas.</p>
+      <p className="arm-note">{monk.live ? "Ficha privada de este PC. Cambiar el nivel solo modifica la vista previa." : "Solo en este navegador. La ficha conserva los valores guardados en PoB2 y no cambia tus marcas."}</p>
     </div>
   </section>;
 }

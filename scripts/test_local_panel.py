@@ -21,7 +21,7 @@ from collect_market import ROOT, TARGET_LEAGUE, read_json, write_json
 from level_server import State, Server, follow, make_handler
 from local_character import (SLUG, iso, parse_export, parse_item, read_ladder,
                              profile_config, resistance_rolls, MAX_CODE, MAX_XML)
-from local_panel import Panel, public_feed, valid_setting, MAX_AGE
+from local_panel import monk_snapshot, Panel, public_feed, valid_setting, MAX_AGE
 from local_sync import sync_once
 from local_update import fingerprint, main as update_main
 from local_plan import (attach_prices, currency_queries, make_plan, next_passive, previous_gear,
@@ -763,6 +763,30 @@ class DetectorTests(unittest.TestCase):
             finally:
                 stop.set()
                 watcher.join(2)
+
+
+class MonkSnapshotTests(unittest.TestCase):
+    def test_private_summary_is_optional_and_filtered(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.assertIsNone(monk_snapshot(root))
+            path = root / "pob-automatico" / "status.json"
+            path.parent.mkdir()
+            path.write_text("{")
+            self.assertIsNone(monk_snapshot(root))
+            path.write_text(json.dumps({"status": "auth"}))
+            self.assertEqual(monk_snapshot(root), {"status": "auth"})
+            data = {"status": "busy", "updatedAt": iso(time.time()), "account": "private",
+                    "sheet": {"level": 52, "nodes": ["345"], "skills": ["A"], "notes": "private",
+                              "items": {"Helmet": "A", "other": "private"}, "stats": {"Life": 800, "B": 4}}}
+            path.write_text(json.dumps(data))
+            result = monk_snapshot(root)
+            self.assertNotIn("private", json.dumps(result))
+            self.assertEqual(result["sheet"]["stats"], {"Life": 800})
+            self.assertEqual(result["sheet"]["level"], 52)
+            data["sheet"]["nodes"] = [None]
+            path.write_text(json.dumps(data))
+            self.assertIsNone(monk_snapshot(root))
 
 
 if __name__ == "__main__":

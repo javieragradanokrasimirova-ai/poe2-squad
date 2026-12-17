@@ -75,6 +75,39 @@ def error_label(exc):
     return "Lectura no disponible"
 
 
+def monk_snapshot(directory):
+    """Read only the private summary, never XML, account, file paths or PoB settings."""
+    path = directory / "pob-automatico" / "status.json"
+    try:
+        if path.stat().st_size > 65536:
+            return None
+        record = read_json(path)
+        status = record["status"]
+        if status not in ("ok", "busy", "idle", "auth", "limited", "failed", "version", "edited"):
+            return None
+        if not record.get("sheet"):
+            return {"status": status}
+        sheet = record["sheet"]
+        if type(sheet["level"]) is not int or not 1 <= sheet["level"] <= 100:
+            return None
+        if not timestamp(record["updatedAt"]):
+            return None
+        out = {"level": sheet["level"]}
+        for key, limit in (("skills", 100), ("nodes", 400)):
+            values = sheet[key]
+            if not isinstance(values, list) or len(values) > limit or not all(
+                    isinstance(v, str) and len(v) <= 90 and (key != "nodes" or v.isdigit()) for v in values):
+                return None
+            out[key] = values
+        slots = ("Weapon 1", "Helmet", "Body Armour", "Gloves", "Boots", "Ring 1", "Ring 2", "Belt", "Amulet")
+        stats = ("Life", "EnergyShield", "FireResist", "ColdResist", "LightningResist", "ChaosResist")
+        out["items"] = {k: v for k, v in sheet["items"].items() if k in slots and isinstance(v, str) and len(v) <= 90}
+        out["stats"] = {k: v for k, v in sheet["stats"].items() if k in stats and type(v) in (float, int) and abs(v) < 1e9}
+        return {"status": status, "updatedAt": record["updatedAt"], "sheet": out}
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError):
+        return None
+
+
 class Panel:
     def __init__(self, directory, detector, stop, dist=None, reader=None):
         self.directory = directory
@@ -249,6 +282,7 @@ class Panel:
         return -300 <= now - timestamp(observed) < MAX_AGE
 
     def snapshot(self):
+        monk = monk_snapshot(self.directory)
         now = time.time()
         with self.lock:
             self.until = now + IDLE
@@ -262,7 +296,7 @@ class Panel:
                 **self.profile, "items": [{k: v for k, v in item.items() if not k.startswith("_")}
                                           for item in self.profile["items"]]}
             return {"app": "poe2-squad", "startedAt": self.started, "level": self.level,
-                    "detector": detector, "profile": profile, "ladder": matching,
+                    "monk": monk, "detector": detector, "profile": profile, "ladder": matching,
                     "plan": attach_prices(self.plan, self.quotes, now) if self.plan else None,
                     "stale": not self.usable(now), "status": self.status.copy(),
                     "hold": iso(self.quota.hold) if self.quota.hold > now else None,

@@ -105,13 +105,23 @@ export type RouteState = ReturnType<typeof useRoute>;
 /** Monk campaign progress. Kept in the browser and, with the local panel, shared
  * with the player's other PC. Never mixed with the Lich's level or marks. */
 export function useMonkProgress(snapshot: LocalState | null) {
-  const [level, saveLevel] = useSynced("monk-level", 1, snapshot, isLevel, 800);
+  const [manualLevel, saveLevel] = useSynced("monk-level", 1, snapshot, isLevel, 800);
+  const [manual, setManual] = useStored("monk-manual-view", false);
+  const auto = snapshot?.monk;
+  const live = !manual ? auto?.sheet : undefined;
+  const [preview, setPreview] = useState<number | null>(null);
+  const level = live ? preview ?? live.level : manualLevel;
   const [marks, saveMarks] = useSynced<string[]>("monk-gear", [], snapshot, isStringList);
   const owned = useMemo(() => knownMarks(marks), [marks]);
-  const setLevel = useCallback((value: number) => saveLevel(clampLevel(value)), [saveLevel]);
+  const setLevel = useCallback((value: number) => {
+    if (live) setPreview(value === live.level ? null : clampLevel(value));
+    else saveLevel(clampLevel(value));
+  }, [live, saveLevel]);
   const toggle = useCallback((key: string) =>
     saveMarks(previous => previous.includes(key) ? previous.filter(k => k !== key) : [...previous, key]), [saveMarks]);
-  return useMemo(() => ({ level, setLevel, owned, toggle }), [level, setLevel, owned, toggle]);
+  const showManual = useCallback((value: boolean) => { setPreview(null); setManual(value); }, [setManual]);
+  return useMemo(() => ({ level, setLevel, owned, toggle, live, auto, showManual, preview }),
+    [level, setLevel, owned, toggle, live, auto, showManual, preview]);
 }
 
 export type MonkProgress = ReturnType<typeof useMonkProgress>;

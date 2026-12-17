@@ -188,7 +188,7 @@ export default function MonkEndgame({ data, monk, hash }: Props & {hash: string}
       </nav>
       <div className="arm-page">
         {section==="monje-mapas-transicion" && <Transition progress={progress} update={update} level={level}/>}
-        {section==="monje-mapas-arbol" && <TreeSection tree={tree} error={error} level={level} progress={progress} update={update}/>}
+        {section==="monje-mapas-arbol" && <TreeSection live={monk.live} tree={tree} error={error} level={level} progress={progress} update={update}/>}
         {section==="monje-mapas-equipo" && <GearSection level={level} progress={progress} update={update}/>}
         {section==="monje-mapas-compras" && <Purchases data={data} level={level} progress={progress} update={update}/>}
         {section==="monje-mapas-gemas" && <Gems level={level}/>}
@@ -283,10 +283,11 @@ function Transition({ progress, update, level }: { progress: EndgameProgress; up
 
 /* ------------------------------------------------------------------- tree */
 
-function TreeSection({ tree, error, level, progress, update }: { tree: MonkTreeData | null; error: string; level: number; progress: EndgameProgress; update: Update }) {
+function TreeSection({ live, tree, error, level, progress, update }: { live?: Sheet; tree: MonkTreeData | null; error: string; level: number; progress: EndgameProgress; update: Update }) {
   const name = useNames();
   const [picked, setPicked] = useState<StageId | null>(null);
-  const [sheet] = useStored<Sheet|null>("monk-sheet-v1",null);
+  const [manual] = useStored<Sheet|null>("monk-sheet-v1",null);
+  const sheet = live ?? manual;
   const [mode, setMode] = useState<"stage" | "mine" | "pob">("stage");
   const stageId = picked ?? stageForLevel(level).id;
   const index = ENDGAME_STAGES.findIndex(s => s.id === stageId);
