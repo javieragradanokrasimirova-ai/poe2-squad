@@ -1,7 +1,7 @@
 /* Class artwork from grindinggear/poe2-skilltree-export 1.0.0, assets/background-monk.webp */
 .armory { display:grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); background:#10141a; border:1px solid #695335; color:#e7dfd1; }
 .arm-loadout { position:relative; isolation:isolate; display:grid; align-content:space-between; background:radial-gradient(ellipse,#283144,#090d14 76%); padding:18px 22px; overflow:hidden; }
-.arm-loadout:before { content:""; position:absolute; z-index:-1; width:min(430px,93%); aspect-ratio:1; top:50%; left:50%; transform:translate(-50%,-50%); background:var(--portrait) 0 0/200% 200%; mask-image:radial-gradient(ellipse,#000 36%,transparent 71%); }
+.arm-loadout:before { content:""; position:absolute; z-index:-1; width:min(430px,93%); aspect-ratio:1; top:50%; left:50%; transform:translate(-50%,-50%); background:url("./portrait.webp") 0 0/200% 200%; mask-image:radial-gradient(ellipse,#000 36%,transparent 71%); }
 .arm-title,.arm-file,.arm-actions { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
 .armory h2 { color:#ffe4ae; font:600 1.28rem/1.26 var(--font-title); margin:0; }
 .arm-title span,.armory small { font-size:.8rem; color:#a0d4ef; font-weight:650; letter-spacing:.08em; text-transform:uppercase; }

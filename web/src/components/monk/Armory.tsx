@@ -44,7 +44,7 @@ export function Armory({monk,palm,league}:{monk:MonkProgress; palm:boolean; leag
   const selected = rows[pick];
   const missing = gaps(sheet?.stats??{});
   return <section className="armory" aria-label="Ficha y equipo del monje">
-    <div className="arm-loadout" style={{"--portrait":"url(./monk/portrait.webp)"} as React.CSSProperties}>
+    <div className="arm-loadout">
       <div className="arm-title"><h2>{sheet ? "Mi personaje" : "Equipo recomendado"}</h2><span>{sheet ? "PoB2 · Nv. "+sheet.level : "Nv. "+level}</span></div>
       <div className="arm-slots">
         {rows.map(({key,label,image,marked,Icon,actual,target},i)=>
