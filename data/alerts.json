@@ -1,7 +1,78 @@
 {
-  "generatedAt": "2026-12-17T00:03:00+01:00",
+  "generatedAt": "2026-12-17T21:32:00+01:00",
   "schema": "Cada aviso: id único, urgency (alta|media|baja), category (mercado|crafting|build|liga), title, why, action, opcional items[{es,en}], tradeUrl, createdAt, expiresAt (ISO). Los avisos caducados no se muestran.",
   "alerts": [
+    {
+      "id": "radar-caos-alza-vender-divinos",
+      "urgency": "alta",
+      "category": "mercado",
+      "title": "Orbe de caos (Chaos Orb) sube +38,9 % frente al divino (22,30 caos/div) y Orbe de azar cae -60,4 %",
+      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json), Orbe de caos (Chaos Orb) pasa a 22,30 por Orbe divino (Divine Orb) (+38,9 %, 11,80 ex, vol. 41,38 M ex), confirmado en intercambio por Orbe de caos superior (Greater Chaos Orb, 32,84 ex, +34,3 %, 42.351 u.) y Orbe de caos perfecto (Perfect Chaos Orb, 1,54 div, +24,2 %, 5.494 u.); Orbe de azar (Orb of Chance) revierte cayendo un -60,4 % a 14,29 ex.",
+      "action": "Convierte excedentes de Orbe de caos (Chaos Orb), superior y perfecto a Orbe divino (Divine Orb) cerca de 22,3 caos/div y paga compras pequeñas en exaltados.",
+      "items": [
+        {
+          "es": "Orbe de caos",
+          "en": "Chaos Orb"
+        },
+        {
+          "es": "Orbe de caos superior",
+          "en": "Greater Chaos Orb"
+        },
+        {
+          "es": "Orbe de caos perfecto",
+          "en": "Perfect Chaos Orb"
+        },
+        {
+          "es": "Orbe de azar",
+          "en": "Orb of Chance"
+        }
+      ],
+      "tradeUrl": null,
+      "createdAt": "2026-12-17T21:32:00+01:00",
+      "expiresAt": "2026-12-18T09:30:00+01:00"
+    },
+    {
+      "id": "radar-monje-asedio-vorana-alza",
+      "urgency": "media",
+      "category": "mercado",
+      "title": "Asedio de Vorana (Vorana's Siege) sube a 24,38 div (+34,5 %) y Orbe de joyero superior baja a 3,83 ex (-25,4 %)",
+      "why": "En 24 h (25 lecturas sin huecos, vol. 3,18 M ex, intercambio 24,52 div / +0,6 %, data/market_latest.json), Asedio de Vorana (Vorana's Siege) sube un +34,5 % hasta 24,38 div, mientras Orbe de joyero superior (Greater Jeweller's Orb) cae un -25,4 % a 3,83 ex. En tu Monje (knowledge/monje.md) aún está sin verificar si los cristales de Pétalos del anochecer (Eventide Petals) anulan el bono de aislado.",
+      "action": "No compres Asedio de Vorana (Vorana's Siege) a 24+ div sin probar antes en jefes con Área magnificada II (Magnified Area II), vende excedentes y compra Orbe de joyero superior (Greater Jeweller's Orb) a 3,83 ex si te faltan huecos.",
+      "items": [
+        {
+          "es": "Asedio de Vorana",
+          "en": "Vorana's Siege"
+        },
+        {
+          "es": "Orbe de joyero superior",
+          "en": "Greater Jeweller's Orb"
+        }
+      ],
+      "tradeUrl": null,
+      "createdAt": "2026-12-17T21:32:00+01:00",
+      "expiresAt": "2026-12-18T09:30:00+01:00"
+    },
+    {
+      "id": "radar-parche-100c-conquistadores-expedicion",
+      "urgency": "media",
+      "category": "liga",
+      "title": "Parche 1.0.0c: mitad de Oro en tropas, alijo de Oro y Verisio en Expedición",
+      "why": "En el parche 1.0.0c (17 dic, https://www.dsogaming.com/patches/path-of-exile-2-patch-1-0-0c-released-detailed/ y https://beebom.com/pathofexile-2-patch-notes-1-0-0c/), reclutar y mejorar tropas cuesta la mitad de Oro, cada misión de Conquistadores da un alijo de Oro al dueño del mapa y los comandantes obtienen Verisio con Tablillas de Expedición (Expedition Tablets). Se equilibran las fases 2–3 del jefe final de Acto 6 y vuelven 10 mapas de Acto 5, sin cambios al Monje ni al Liche.",
+      "action": "Aprovecha el descuento de Oro para sostener intercambios, usa Tablillas de Expedición (Expedition Tablets) con comandantes y no cambies tu build.",
+      "items": [
+        {
+          "es": "Verisio líquido",
+          "en": "Liquid Verisium"
+        },
+        {
+          "es": "Saga de Uhtred",
+          "en": "Uhtred's Saga"
+        }
+      ],
+      "tradeUrl": null,
+      "createdAt": "2026-12-17T21:32:00+01:00",
+      "expiresAt": "2026-12-19T21:35:00+01:00"
+    },
     {
       "id": "original-sin-rework",
       "urgency": "baja",
