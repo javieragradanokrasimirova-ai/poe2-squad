@@ -177,7 +177,7 @@ export function Workspace({ feed }: { feed: Feed & { data: Ready } }) {
           <Suspense fallback={<p role="status">Cargando…</p>}>
             {place.trade
               ? <TradeView data={data} tab={tab} hash={place.hash} alerts={alerts} seen={seen} hide={hide} restore={restore} monk={monk} />
-              : <Monk tab={tab} data={data} monk={monk} area={area} />}
+              : <Monk hash={place.hash} tab={tab} data={data} monk={monk} area={area} />}
             <ScrollTo place={place} tab={tab} />
           </Suspense>
         </ViewBoundary>

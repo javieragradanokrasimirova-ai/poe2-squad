@@ -1,10 +1,11 @@
 /** Monk after the campaign: reversible switch test, tree by stages, gear, purchases,
  * gems and fights. Loaded on demand from the monk view; nothing here reads the game. */
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Check, ExternalLink, Minus, Plus, RotateCcw } from "lucide-react";
 import type { Dashboard } from "../../types";
 import type { MonkProgress } from "../../route";
 import { findItem, isCurrent, stale, tradeUrl } from "../../market";
+import type { Sheet } from "../../monkProfile";
 import { useStored } from "../../store";
 import {
   ASCENDANCY, ASCENDANCY_NOTE, BUDGETS, CI_CRITERIA, CI_NOTE, ENDGAME_LINKS, ENDGAME_STAGES, GEAR_SLOTS, LINEAGE_ADVICE, MAX_BUTTONS,
@@ -48,7 +49,7 @@ function useMonkTree() {
 }
 
 /** Manual progress, kept only in this browser (the local panel does not accept this key yet). */
-function useEndgameProgress() {
+export function useEndgameProgress() {
   const [raw, setRaw] = useStored<unknown>("monk-endgame", null);
   const progress = useMemo(() => normalizeProgress(raw), [raw]);
   const update = useCallback((change: (p: EndgameProgress) => EndgameProgress) =>
@@ -173,21 +174,27 @@ export function MapBrief({ level }: { level: number }) {
   </section>;
 }
 
-export default function MonkEndgame({ data, monk }: Props) {
+export default function MonkEndgame({ data, monk, hash }: Props & {hash: string}) {
   const [progress, update] = useEndgameProgress();
   const { tree, error } = useMonkTree();
   const level = monk.level;
+  const section = hash.startsWith("monje-mapas-compra-") ? "monje-mapas-compras"
+    : SECTIONS.find(s=>s.id===hash)?.id ?? (progress.decision==="palma" ? "monje-mapas-arbol" : "monje-mapas-transicion");
   return <div className="mk eg">
     <Summary level={level} setLevel={monk.setLevel} progress={progress} tree={tree}/>
-    <nav className="eg-jump" aria-label="Secciones de palma y mapas">
-      {SECTIONS.map(s => <a key={s.id} href={"?vista=monje#" + s.id}>{s.label}</a>)}
-    </nav>
-    <Transition progress={progress} update={update} level={level}/>
-    <TreeSection tree={tree} error={error} level={level} progress={progress} update={update}/>
-    <GearSection level={level} progress={progress} update={update}/>
-    <Purchases data={data} level={level} progress={progress} update={update}/>
-    <Gems level={level}/>
-    <Fights progress={progress} update={update}/>
+    <div className="arm-pages">
+      <nav className="eg-jump" aria-label="Secciones de palma y mapas">
+        {SECTIONS.map((s,i) => <a key={s.id} aria-current={section===s.id?"location":undefined} href={"?vista=monje#" + s.id}><b>0{i+1}</b>{s.label}</a>)}
+      </nav>
+      <div className="arm-page">
+        {section==="monje-mapas-transicion" && <Transition progress={progress} update={update} level={level}/>}
+        {section==="monje-mapas-arbol" && <TreeSection tree={tree} error={error} level={level} progress={progress} update={update}/>}
+        {section==="monje-mapas-equipo" && <GearSection level={level} progress={progress} update={update}/>}
+        {section==="monje-mapas-compras" && <Purchases data={data} level={level} progress={progress} update={update}/>}
+        {section==="monje-mapas-gemas" && <Gems level={level}/>}
+        {section==="monje-mapas-jefes" && <Fights progress={progress} update={update}/>}
+      </div>
+    </div>
     <footer className="eg-sources">
       Fuentes · <a {...external} href={ENDGAME_LINKS.notes}>Notas oficiales 1.0</a>, <a {...external} href={ENDGAME_LINKS.tree}>árbol oficial de GGG (1.0.0)</a>, PoE2DB y la clasificación pública del 17 dic (agregados anónimos).
       Sin cifras de DPS: el Path of Building disponible usa datos de gemas anteriores a 1.0. El progreso se marca a mano y se guarda solo en este navegador.
@@ -279,7 +286,8 @@ function Transition({ progress, update, level }: { progress: EndgameProgress; up
 function TreeSection({ tree, error, level, progress, update }: { tree: MonkTreeData | null; error: string; level: number; progress: EndgameProgress; update: Update }) {
   const name = useNames();
   const [picked, setPicked] = useState<StageId | null>(null);
-  const [mode, setMode] = useState<"stage" | "mine">("stage");
+  const [sheet] = useStored<Sheet|null>("monk-sheet-v1",null);
+  const [mode, setMode] = useState<"stage" | "mine" | "pob">("stage");
   const stageId = picked ?? stageForLevel(level).id;
   const index = ENDGAME_STAGES.findIndex(s => s.id === stageId);
   const guide = ENDGAME_STAGES[index];
@@ -291,12 +299,18 @@ function TreeSection({ tree, error, level, progress, update }: { tree: MonkTreeD
     const stage = tree.stages[index];
     const before = tree.stages.slice(0, index).flatMap(s => s.nodes);
     const after = tree.stages.slice(index + 1).flatMap(s => s.nodes);
+    if (mode === "pob" && sheet?.nodes?.length) {
+      const owned = new Set(sheet.nodes);
+      const target = [...before,...stage.nodes];
+      return {allocated:target, fresh:target.filter(id=>!owned.has(id)), planned:after,
+        legend:["Falta en PoB2","Coincide","Más adelante"] as [string,string,string]};
+    }
     if (mode === "stage") return { allocated: [...before, ...stage.nodes], fresh: stage.nodes, planned: after,
       legend: ["Esta etapa", "Etapas anteriores", "Más adelante"] as [string, string, string] };
     const route = routeProgress(tree, progress.points);
     return { allocated: [...route.order.slice(0, route.done), ...route.next], fresh: route.next, planned: route.order.slice(route.done + route.next.length),
       legend: ["Siguientes 5", "Asignado", "Pendiente"] as [string, string, string] };
-  }, [tree, index, mode, progress.points]);
+  }, [tree, index, mode, progress.points, sheet]);
 
   const stage = tree?.stages[index];
   const start = stage ? stage.points - stage.nodes.length : 0;
@@ -328,7 +342,11 @@ function TreeSection({ tree, error, level, progress, update }: { tree: MonkTreeD
         <div className="mk-toggle" role="group" aria-label="Qué mostrar en el árbol" data-arrows onKeyDown={onArrows}>
           <button type="button" aria-pressed={mode === "stage"} onClick={() => setMode("stage")}>Etapa</button>
           <button type="button" aria-pressed={mode === "mine"} onClick={() => setMode("mine")}>Mi progreso</button>
+          {!!sheet?.nodes?.length && <button type="button" aria-pressed={mode==="pob"} onClick={()=>setMode("pob")}>Comparar PoB2</button>}
         </div>
+        {mode==="pob" && view && tree && <p className="notice">Coinciden {view.allocated.length-view.fresh.length} de {view.allocated.length} puntos de la ruta. {view.fresh.length
+          ? "Primeras diferencias en orden de guía · "+view.fresh.slice(0,5).map(id=>labels[id]??tree.info[id]?.[1]??id).join(" · ")
+          : "Tienes toda la ruta de esta etapa."} Las marcas manuales se mantienen aparte.</p>}
         {error ? <p className="eg-tree-msg" role="alert">No se pudo cargar la ruta del Monje ({error}).</p>
           : tree && view ? <WhenVisible label="Mostrar el árbol" height={420}>
             <MonkTreeCanvas key={mode + stageId} monk={tree} {...view} labels={labels} why={why}

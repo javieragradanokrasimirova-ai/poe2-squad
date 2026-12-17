@@ -13,6 +13,7 @@ import { Hover } from "../shared/ItemTooltip";
 import { onArrows } from "../shared/ui";
 import MonkEndgameView, { MapBrief, PalmHome, PalmShopping, usePalm } from "./MonkEndgame";
 import "./monk.css";
+import { Armory } from "./Armory";
 
 const external = { target: "_blank", rel: "noreferrer" };
 type Props = { data: Dashboard; monk: MonkProgress };
@@ -34,16 +35,17 @@ export function MonkBanner({ level, tab }: { level: number; tab: string }) {
   </section>;
 }
 
-export function MonkCampaign({ tab, data, monk, area }: Props & { tab: string; area?: LocalState["detector"]["area"] }) {
+export function MonkCampaign({ tab, hash, data, monk, area }: Props & { tab: string; hash: string; area?: LocalState["detector"]["area"] }) {
   const palm = usePalm(monk.level);
   if (tab === "monje-equipo") return <div className="desk-stack">
     <nav className="guide-links" aria-label="Campaña"><a href="#monje-equipo">Equipo</a><a href="#monje-gemas">Gemas y pasivas</a></nav>
     <GearTab data={data} monk={monk}/>
     <div id="monje-gemas"><SkillsTab level={monk.level}/></div>
   </div>;
-  if (tab === "monje-mapas") return <MonkEndgameView data={data} monk={monk}/>;
+  if (tab === "monje-mapas") return <MonkEndgameView hash={hash} data={data} monk={monk}/>;
   return <div className="desk-stack">
     <MapBrief level={monk.level} />
+    <Armory monk={monk} palm={palm} league={data.market.targetLaunchLeague}/>
     <details className="quick-help">
       <summary>¿Qué reviso si me falta daño?</summary>
       {palm ? <p>Separa el tiempo por grupo del tiempo contra un jefe. Comprueba las <a href="#monje-mapas-gemas">asistencias de cada configuración</a> y mide los intervalos entre tandas de cristales en la <a href="#monje-mapas-jefes">prueba de combate</a> antes de cambiar equipo.</p>
