@@ -1,88 +1,42 @@
-/** Views, character routes and tabs. Old links keep working: `?vista=liche#…`
- * and `?vista=comercio#…` open the same sections as before. */
-export type RouteKey = "monje" | "liche";
 export type Tab = { key: string; label: string };
-
-export const ROUTES: { key: RouteKey; name: string; build: string; home: string }[] = [
-  { key: "monje", name: "Monje", build: "De ballesta a Palma fragmentadora", home: "monje" },
-  { key: "liche", name: "Liche", build: "Drenar esencia y Contagio · mapas", home: "hoy" },
-];
-/** The route a device opens with until the player picks one. */
-export const DEFAULT_ROUTE: RouteKey = "monje";
-
-export const lichTabs: Tab[] = [
-  { key: "hoy", label: "Hoy" }, { key: "combate", label: "Combate" }, { key: "gemas", label: "Gemas" },
-  { key: "arbol", label: "Árbol" }, { key: "equipo", label: "Equipo" }, { key: "etapa", label: "Etapas" },
-  { key: "faq", label: "Guía" },
-];
+export const ROUTES = [{ key: "monje", name: "Monje", build: "De ballesta a Palma fragmentadora", home: "monje" }];
 export const monkTabs: Tab[] = [
-  { key: "monje", label: "Ahora" }, { key: "monje-equipo", label: "Equipo" }, { key: "monje-gemas", label: "Gemas y pasivas" },
-  { key: "monje-mapas", label: "Palma y mapas" },
+  { key: "monje", label: "Ahora" }, { key: "monje-equipo", label: "Campaña" }, { key: "monje-mapas", label: "Palma y mapas" },
 ];
 export const tradeTabs: Tab[] = [
-  { key: "comprar", label: "Comprar" }, { key: "vender", label: "Vender" }, { key: "precios", label: "Precios" },
-  { key: "tasas", label: "Conversor" }, { key: "avisos", label: "Avisos" },
+  { key: "precios", label: "Mercado" }, { key: "comprar", label: "Compras" },
+  { key: "tasas", label: "Calculadora" }, { key: "avisos", label: "Avisos" },
 ];
-
-const aliases: Record<string, string> = {
-  resumen: "hoy", mapas: "combate", defensa: "equipo", unicos: "equipo", ascendencia: "arbol", susurros: "arbol",
-  cambios: "faq", movimientos: "precios", piezas: "comprar", partido: "vender",
-};
-
-export const isRouteKey = (value: unknown): value is RouteKey => value === "monje" || value === "liche";
-
-export type Place = {
-  trade: boolean; route: RouteKey; tab: string; hash: string;
-  /** The address names the route, so it becomes the one to resume. */
-  explicit: boolean;
-};
-
-const isMonkHash = (hash: string) => hash === "monje" || hash.startsWith("monje-");
-/** A monk tab, or an anchor inside one (`#monje-mapas-arbol` opens Palma y mapas). */
-const monkTab = (hash: string) =>
-  monkTabs.find(t => t.key !== "monje" && (hash === t.key || hash.startsWith(t.key + "-")))?.key ?? "monje";
-
-function cleanHash(raw: string) {
-  const hash = raw.replace(/^#/, "");
-  try { return decodeURIComponent(hash); } catch { return hash; }
-}
-
-export function parsePlace(search: string, rawHash: string, active: RouteKey): Place {
+const legacy = new Map(Object.entries({
+  equipo:"monje-equipo", unicos:"monje-equipo", defensa:"monje-equipo", gemas:"monje-gemas",
+  combate:"monje-gemas", mapas:"monje-mapas", arbol:"monje-mapas-arbol",
+  ascendencia:"monje-mapas-arbol", susurros:"monje-mapas-arbol",
+}));
+export function parsePlace(search: string, rawHash: string, _previous?: string) {
   const trade = new URLSearchParams(search).get("vista") === "comercio";
-  const hash = cleanHash(rawHash);
+  let hash = rawHash.replace(/^#/, "");
+  try { hash = decodeURIComponent(hash); } catch { hash = ""; }
   if (trade) {
-    const section = hash.startsWith("precio-") ? "precios" : aliases[hash] ?? hash;
-    // Slot and filter anchors (#ring, #t12-belt, #filtros) belong to Comprar.
-    const tab = tradeTabs.find(t => t.key === section)?.key ?? "comprar";
-    // #monje… opens the monk's purchases; the Lich's slots open the Lich's.
-    if (tab === "comprar" && isMonkHash(hash)) return { trade, route: "monje", tab, hash, explicit: true };
-    if (tab === "comprar" && lichShopAnchor(hash)) return { trade, route: "liche", tab, hash, explicit: true };
-    return { trade, route: active, tab, hash, explicit: false };
+    if (hash === "partido") hash = "vender";
+    const tab = tradeTabs.find(t => t.key === hash)?.key ??
+      (!hash || hash === "movimientos" || hash === "vender" || hash.startsWith("precio-") ? "precios" : "comprar");
+    return { trade, route: "monje", tab, hash, explicit: true };
   }
-  if (isMonkHash(hash)) {
-    return { trade, route: "monje", tab: monkTab(hash), hash, explicit: true };
-  }
-  const section = /^pasiva-\d+$/.test(hash) ? "arbol" : aliases[hash] ?? hash;
-  const lich = lichTabs.find(t => t.key === section);
-  if (lich) return { trade, route: "liche", tab: lich.key, hash, explicit: true };
-  const home = ROUTES.find(r => r.key === active)!.home;
-  return { trade, route: active, tab: home, hash, explicit: false };
+  hash = legacy.get(hash) ?? (/^pasiva-\d+$/.test(hash) ? "monje-mapas-arbol" : hash);
+  const tab = /^monje-mapas(?:-|$)/.test(hash) ? "monje-mapas"
+    : /^monje-(equipo|gemas)(?:-|$)/.test(hash) ? "monje-equipo" : "monje";
+  return { trade, route: "monje", tab, hash, explicit: true };
 }
-
-export function tabsFor(place: Pick<Place, "trade" | "route">) {
-  return place.trade ? tradeTabs : place.route === "monje" ? monkTabs : lichTabs;
-}
-
-export function href(view: "liche" | "comercio", key?: string) {
+export type Place = ReturnType<typeof parsePlace>;
+export function href(view: "monje" | "comercio", key?: string) {
   return "?vista=" + view + (key ? "#" + key : "");
 }
-
-/** Lich anchors in Comercio that must open the Lich purchases whatever route is active. */
-export function lichShopAnchor(hash: string) {
-  return /^(t12-|filtros$|ring\d?$|belt$|jewel$|boots$|helmet$|chest$|gloves$|amulet$|focus$|wand$|staff$|main$|off$)/.test(hash);
-}
-
 export function pageTitle(place: Place) {
-  return (place.trade ? "Comercio" : place.route === "monje" ? place.tab === "monje-mapas" ? "Palma y mapas del monje" : "Campaña del monje"
-    : "Mi Liche") + " · PoE2 Squad";
+  const title = (place.trade ? tradeTabs : monkTabs).find(t => t.key === place.tab)?.label;
+  return title + (place.trade ? " · Comercio" : " · Monje") + " · PoE2 Squad";
+}
+// Never return the browser's scroll promise as a React effect cleanup.
+export function scrollPage(target: Element | null): void {
+  if (target) target.scrollIntoView({ block: "start", behavior: "instant" });
+  else window.scrollTo({ top: 0, behavior: "instant" });
 }

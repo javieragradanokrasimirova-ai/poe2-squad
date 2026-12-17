@@ -847,3 +847,36 @@ body:has(.editor[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   .shop-route button small { display: none; }
 }
+
+/* Monk workspace */
+.desk-stack { display:grid; gap:20px; grid-template-columns:minmax(0,1fr); }
+.next-action { display:grid; grid-template-columns:2fr 1fr 1fr; align-items:stretch; border:1px solid var(--trim); background:linear-gradient(112deg,#152833,#15191f 65%); }
+.next-action > * { padding:clamp(14px,2vw,24px); min-width:0; }
+.next-action small { display:block; color:#b9dbe6; font-weight:600; letter-spacing:.07em; text-transform:uppercase; font-size:.78rem; }
+.next-action h2 { font-size:clamp(1.17rem,2vw,1.52rem); margin:6px 0; color:#fff1cf; }
+.next-action p { margin:0; color:#c7cdd2; line-height:1.45; }
+.next-action a { display:grid; align-content:center; gap:8px; border-left:1px solid #ffffff1f; color:#f1d197; }
+.next-action a:hover,.guide-links a:hover { background:#ffffff0b; text-decoration:none; }
+.next-action strong { display:flex; gap:8px; align-items:center; justify-content:space-between; }
+.next-action svg { flex:none; }
+.guide-links { display:flex; gap:8px; flex-wrap:wrap; }
+.guide-links a { padding:6px 12px; border:1px solid var(--trim); color:#efd197; }
+#monje-gemas,#vender { scroll-margin-top:calc(var(--top) + 70px); }
+@media(max-width:850px) {
+  .next-action { grid-template-columns:1fr 1fr; }
+  .next-action > div { grid-column:1/-1; }
+  .next-action a { border-top:1px solid #ffffff1f; padding:12px; }
+  .next-action a:first-of-type { border-left:0; }
+}
+@media(max-width:430px) {
+  .subnav a { font-size:.8rem; }
+  .next-action small { letter-spacing:.02em; font-size:.71rem; }
+}
+
+.quick-help { border-left:2px solid #9a7f52; background:#ffffff04; padding:10px 16px; }
+.quick-help summary { color:#e4cc9d; cursor:pointer; font-weight:600; }
+.quick-help p { margin:8px 0; max-width:80ch; }
+.quick-help a { text-decoration:underline; color:#add9eb; }
+.mk .eg-jump { flex-wrap:wrap; gap:4px 14px; padding:4px 0 10px; border-bottom:1px solid var(--trim); }
+.mk .eg-jump a { border:0; border-radius:0; padding:4px; background:none; }
+.mk .eg-jump a:hover { text-decoration:underline; }

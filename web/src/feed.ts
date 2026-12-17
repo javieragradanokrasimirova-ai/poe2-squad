@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Dashboard, Guide, Route } from "./types";
+import type { Dashboard } from "./types";
 
-export type Ready = Dashboard & { guide: Guide; route: Route };
+export type Ready = Dashboard;
 
 /** How often the page asks for new prices while it is visible. The public data
  * changes every 20-30 minutes; the local panel refreshes its copy every 5. */
@@ -11,7 +11,7 @@ const FIRST_RETRY = 15_000;
 
 export function validDashboard(json: unknown): json is Ready {
   const d = json as Partial<Ready> | null;
-  return !!d && typeof d === "object" && !!d.guide && !!d.route?.mapBuys && !!d.ladder?.groups
+  return !!d && typeof d === "object"
     && !!d.market?.history && Number.isFinite(d.market?.rates?.divineToExalted)
     && Array.isArray(d.watch) && Array.isArray(d.alerts);
 }

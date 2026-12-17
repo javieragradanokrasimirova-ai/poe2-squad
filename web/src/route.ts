@@ -37,7 +37,7 @@ function stageByArea(stages: Stage[], code: string, level: number) {
 
 /** State of the local panel: asks every 4 s while the page is visible and once a
  * minute while it is hidden, so the panel stays awake without busy polling. */
-function usePanelState() {
+export function usePanelState() {
   const [snapshot, setSnapshot] = useState<LocalState | null>(null);
   const [lost, setLost] = useState(false);
   useEffect(() => {

@@ -1,4 +1,4 @@
-import { Component, lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { Component, memo, Suspense, useCallback, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import {
   Backpack, BookOpen, ChartNoAxesCombined, CircleAlert, Coins, Compass, Crosshair, Gem, Map as MapIcon, Network, RefreshCw,
   Scale, Shield, ShoppingBag, Skull, Swords, TrendingUp,
@@ -6,24 +6,15 @@ import {
 import type { Alert, Dashboard } from "./types";
 import { useDashboard, type Feed, type Ready } from "./feed";
 import { nextBoundary, useNow } from "./clock";
-import { DEFAULT_ROUTE, ROUTES, href, isRouteKey, pageTitle, parsePlace, tabsFor, type Place, type RouteKey } from "./nav";
-import { local, useMonkProgress, useRoute, useStored, useSynced } from "./route";
+import { href, monkTabs, tradeTabs, pageTitle, parsePlace, scrollPage, type Place } from "./nav";
+import { local, useMonkProgress, usePanelState, useSynced } from "./route";
 import { activeAlerts, exchangeTime, freshness, hideAlert, isCurrent, type Freshness as Tier } from "./market";
 import { isStringList } from "./store";
 import { MonkBanner, MonkCampaign } from "./components/monk/MonkCampaign";
-import { ProfileBanner, SyncDetails, SyncStrip } from "./components/lich/Character";
+import { TradeBanner, TradeView } from "./components/trade/TradeView";
 import { Coin } from "./components/shared/MarketUI";
 import { ago, fmtDate, onArrows } from "./components/shared/ui";
 
-// The Lich guide (tree canvas included) and the trade desk load apart from the
-// first screen and are fetched in the background once the page is idle.
-const loaders = {
-  lich: () => import("./components/lich/LichGuide"),
-  trade: () => import("./components/trade/TradeView"),
-};
-const CharacterPage = lazy(() => loaders.lich().then(m => ({ default: memo(m.CharacterPage) })));
-const TradeView = lazy(() => loaders.trade().then(m => ({ default: memo(m.TradeView) })));
-const TradeBanner = lazy(() => loaders.trade().then(m => ({ default: memo(m.TradeBanner) })));
 const Monk = memo(MonkCampaign);
 
 const icons: Record<string, typeof Compass> = {
@@ -31,23 +22,10 @@ const icons: Record<string, typeof Compass> = {
   monje: Compass, "monje-equipo": Backpack, "monje-gemas": Gem, "monje-mapas": MapIcon,
   comprar: ShoppingBag, vender: TrendingUp, precios: ChartNoAxesCombined, tasas: Coins, avisos: CircleAlert,
 };
-const routeIcons = { monje: Crosshair, liche: Skull };
-const homes = Object.fromEntries(ROUTES.map(r => [r.key, r.home])) as Record<RouteKey, string>;
-
-/** Reload once when a view file vanished after a new deploy; otherwise show a way out. */
+/** Retry the current section without discarding the dashboard. */
 class ViewBoundary extends Component<{ children: ReactNode; reset: string }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch(error: unknown) {
-    const message = error instanceof Error ? error.message : String(error);
-    if (!/dynamically imported module|module script failed|error loading dynamically|Failed to fetch/i.test(message)) return;
-    try {
-      const last = Number(sessionStorage.getItem("poe2-squad-recarga")) || 0;
-      if (Date.now() - last < 60_000) return;
-      sessionStorage.setItem("poe2-squad-recarga", String(Date.now()));
-    } catch { return; }
-    window.location.reload();
-  }
   componentDidUpdate(previous: { reset: string }) {
     if (previous.reset !== this.props.reset && this.state.failed) this.setState({ failed: false });
   }
@@ -55,7 +33,7 @@ class ViewBoundary extends Component<{ children: ReactNode; reset: string }, { f
     if (!this.state.failed) return this.props.children;
     return <div className="plate panel-body view-error" role="alert">
       <p>No se pudo abrir esta sección.</p>
-      <button type="button" className="btn" onClick={() => window.location.reload()}>Recargar la página</button>
+      <button type="button" className="btn" onClick={() => this.setState({ failed: false })}>Reintentar</button>
     </div>;
   }
 }
@@ -69,7 +47,7 @@ function useActiveAlerts(alerts: Alert[]) {
     const timer = window.setTimeout(() => setNow(Date.now()), Math.min(next - Date.now() + 500, 2 ** 31 - 1));
     return () => window.clearTimeout(timer);
   }, [alerts, now]);
-  return useMemo(() => activeAlerts(alerts, now), [alerts, now]);
+  return useMemo(() => activeAlerts(alerts, now).filter(a => !["original-sin-rework","spell-weapon-more-damage","withered-suffix"].includes(a.id)), [alerts, now]);
 }
 
 /** Age of the exchange snapshot behind the prices, with download and check times on hover. */
@@ -103,58 +81,36 @@ function FeedWarning({ market, error }: { market: Dashboard["market"]; error: st
 function ScrollTo({ place, tab }: { place: Place; tab: string }) {
   const { hash, trade } = place;
   useEffect(() => {
-    const home = !hash || hash === "resumen" || hash === "comprar" || Object.values(homes).includes(hash);
-    if (home) return window.scrollTo({ top: 0, behavior: "instant" });
-    const target = hash !== tab && hash !== "susurros" ? document.getElementById(hash) : null;
-    (target ?? document.getElementById("vista"))?.scrollIntoView({ block: "start", behavior: "instant" });
+    const target = hash && hash !== tab ? document.getElementById(hash) : null;
+    scrollPage(target || null);
   }, [hash, tab, trade]);
   return null;
 }
 
 export function Workspace({ feed }: { feed: Feed & { data: Ready } }) {
   const { data, loading, error, refresh, checkedAt } = feed;
-  const { market, route: lichRoute } = data;
-  const [active, setActive] = useStored<RouteKey>("ruta-activa", DEFAULT_ROUTE, isRouteKey);
-  const activeRef = useRef(active);
-  activeRef.current = active;
-  const [place, setPlace] = useState(() => parsePlace(location.search, location.hash, active));
-  const route: RouteKey = place.explicit ? place.route : active;
-  const tab = place.trade || place.explicit ? place.tab : homes[route];
-  const tabs = tabsFor({ trade: place.trade, route });
-
-  const state = useRoute(lichRoute, route === "liche");
+  const { market } = data;
+  const [place, setPlace] = useState(() => parsePlace(location.search, location.hash));
+  const { tab } = place;
+  const tabs = place.trade ? tradeTabs : monkTabs;
+  const state = usePanelState();
   const monk = useMonkProgress(state.snapshot);
   const [seen, setSeen] = useSynced<string[]>("hidden-alerts", [], state.snapshot, isStringList);
   const alerts = useActiveAlerts(data.alerts);
   const unread = useMemo(() => alerts.filter(a => !seen.includes(a.id)), [alerts, seen]);
   const hide = useCallback((id: string) => setSeen(previous => hideAlert(previous, id)), [setSeen]);
   const restore = useCallback(() => setSeen(previous => previous.filter(id => !alerts.some(a => a.id === id))), [setSeen, alerts]);
-  const [editing, edit] = useState(false);
-  const lastTab = useRef<Record<RouteKey, string>>({ ...homes });
-
-  // An address that names a route makes it the one to resume next time. Only on
-  // navigation: another open tab changing the route must not start a tug of war.
-  useEffect(() => { if (place.explicit && place.route !== activeRef.current) setActive(place.route); }, [place, setActive]);
-  useEffect(() => { if (!place.trade) lastTab.current[route] = tab; }, [place.trade, route, tab]);
   useEffect(() => {
-    const onBack = () => setPlace(parsePlace(location.search, location.hash, activeRef.current));
+    const onBack = () => setPlace(parsePlace(location.search, location.hash));
     window.addEventListener("popstate", onBack);
     return () => window.removeEventListener("popstate", onBack);
   }, []);
-  useEffect(() => { document.title = pageTitle({ ...place, route }); }, [place, route]);
-  useEffect(() => {
-    // Fetch the other views while the player looks at this one.
-    const run = () => { loaders.lich().catch(() => {}); loaders.trade().catch(() => {}); };
-    const idle = window.requestIdleCallback?.(run, { timeout: 5000 });
-    const timer = idle === undefined ? window.setTimeout(run, 3000) : 0;
-    return () => { if (idle !== undefined) window.cancelIdleCallback(idle); window.clearTimeout(timer); };
-  }, []);
-
+  useEffect(() => { document.title = pageTitle(place); }, [place]);
   const go = useCallback((url: string) => {
     const target = new URL(url, location.href);
     if (target.href !== location.href) window.history.pushState(null, "", target.href);
-    else window.scrollTo({ top: 0, behavior: "instant" });
-    setPlace(parsePlace(location.search, location.hash, activeRef.current));
+    else scrollPage(document.getElementById(parsePlace(target.search, target.hash).hash));
+    setPlace(parsePlace(location.search, location.hash));
   }, []);
   // Keep the same download when switching views.
   const followLink = (event: MouseEvent<HTMLDivElement>) => {
@@ -164,27 +120,21 @@ export function Workspace({ feed }: { feed: Feed & { data: Ready } }) {
     event.preventDefault();
     go(link.href);
   };
-  const switchRoute = useCallback((key: RouteKey) => {
-    setActive(key);
-    activeRef.current = key;
-    go(place.trade ? href("comercio", key === "monje" ? "monje" : "comprar") : href("liche", lastTab.current[key]));
-  }, [go, place.trade, setActive]);
-
-  const guideName = route === "monje" ? "Mi Monje" : "Mi Liche";
-  const GuideIcon = routeIcons[route];
+  const guideName = "Mi Monje";
+  const GuideIcon = Crosshair;
   const area = !state.lost && state.snapshot?.detector.available ? state.snapshot.detector.area : null;
-  const lichLevel = state.level;
+
 
   return <div onClick={followLink}>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <header className="site-header">
       <div className="wrap header-row">
-        <a className="brand" href="?vista=liche">
+        <a className="brand" href="?vista=monje">
           <img src="./sigil.svg" alt="" width="44" height="48" />
           <span><strong>PoE2 Squad</strong><small>Conquistadores de Wraeclast · 1.0</small></span>
         </a>
         <nav className="views" aria-label="Vistas">
-          <a className="view-btn" href="?vista=liche" aria-current={!place.trade ? "page" : undefined}><GuideIcon size={20} />{guideName}</a>
+          <a className="view-btn" href="?vista=monje" aria-current={!place.trade ? "page" : undefined}><GuideIcon size={20} />{guideName}</a>
           <a className="view-btn" href="?vista=comercio" aria-current={place.trade ? "page" : undefined}><Scale size={20} />Comercio
             {unread.some(a => a.urgency === "alta") && <i className="urgent-dot" title="Avisos prioritarios" />}
           </a>
@@ -203,27 +153,15 @@ export function Workspace({ feed }: { feed: Feed & { data: Ready } }) {
     </header>
     <main id="contenido" className="wrap">
       <FeedWarning market={market} error={error} />
-      <ViewBoundary reset={place.trade ? "trade" : route}>
-        <Suspense fallback={<div className="banner-placeholder" aria-hidden="true" />}>
-          {place.trade ? <TradeBanner data={data} state={state} route={route} monkLevel={monk.level} />
-            : route === "monje" ? <MonkBanner level={monk.level} />
-            : <ProfileBanner state={state} />}
-        </Suspense>
+      <ViewBoundary reset={place.trade ? "trade" : tab}>
+        {place.trade ? <TradeBanner data={data} monkLevel={monk.level} />
+          : <MonkBanner level={monk.level} tab={tab} />}
       </ViewBoundary>
-      {local && !place.trade && route === "liche" && <SyncStrip state={state} show={() => edit(true)} />}
       <div className="tab-dock">
-        {!place.trade && <div className="route-switch" role="group" aria-label="Personaje" data-arrows onKeyDown={onArrows}>
-          {ROUTES.map(r => {
-            const Icon = routeIcons[r.key];
-            return <button key={r.key} type="button" aria-pressed={route === r.key} title={r.build} onClick={() => switchRoute(r.key)}>
-              <Icon size={17} /><span><b>{r.name}</b><small>Nv. {r.key === "monje" ? monk.level : lichLevel}</small></span>
-            </button>;
-          })}
-        </div>}
         <nav className="subnav" aria-label={place.trade ? "Secciones de Comercio" : "Secciones de " + guideName}>
           {tabs.map(({ key, label }) => {
             const Icon = icons[key] ?? Compass;
-            return <a key={key} href={href(place.trade ? "comercio" : "liche", key)} aria-current={key === tab ? "location" : undefined}
+            return <a key={key} href={href(place.trade ? "comercio" : "monje", key)} aria-current={key === tab ? "location" : undefined}
               ref={el => { if (el && key === tab && el.parentElement) {
                 const rail = el.parentElement;
                 if (el.offsetLeft < rail.scrollLeft || el.offsetLeft + el.offsetWidth > rail.scrollLeft + rail.clientWidth)
@@ -235,14 +173,11 @@ export function Workspace({ feed }: { feed: Feed & { data: Ready } }) {
         </nav>
       </div>
       <div className="workspace" id="vista">
-        <ViewBoundary reset={(place.trade ? "comercio:" : route + ":") + tab}>
-          <Suspense fallback={<p className="plate panel-body view-loading" role="status">Cargando…</p>}>
+        <ViewBoundary reset={place.trade + ":" + tab}>
+          <Suspense fallback={<p role="status">Cargando…</p>}>
             {place.trade
-              ? <TradeView data={data} state={state} tab={tab} hash={place.hash} alerts={alerts} seen={seen} hide={hide} restore={restore}
-                  route={route} monk={monk} setRoute={switchRoute} />
-              : route === "monje"
-                ? <Monk tab={tab} data={data} monk={monk} area={area} />
-                : <CharacterPage data={data} guide={data.guide} route={lichRoute} state={state} tab={tab} hash={place.hash} />}
+              ? <TradeView data={data} tab={tab} hash={place.hash} alerts={alerts} seen={seen} hide={hide} restore={restore} monk={monk} />
+              : <Monk tab={tab} data={data} monk={monk} area={area} />}
             <ScrollTo place={place} tab={tab} />
           </Suspense>
         </ViewBoundary>
@@ -252,7 +187,7 @@ export function Workspace({ feed }: { feed: Feed & { data: Ready } }) {
       <span>PoE2 Squad · Proyecto independiente, sin afiliación ni respaldo de Grinding Gear Games.</span>
       <span>Precios de <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency" target="_blank" rel="noreferrer">poe.ninja</a> y <a href="https://poe2scout.com/" target="_blank" rel="noreferrer">poe2scout</a> · {fmtDate(market.generatedAt)}</span>
     </div></footer>
-    {editing && <SyncDetails state={state} close={() => edit(false)} />}
+
   </div>;
 }
 

@@ -11,33 +11,46 @@ import { CampaignXp } from "./CampaignXp";
 import { Coin } from "../shared/MarketUI";
 import { Hover } from "../shared/ItemTooltip";
 import { onArrows } from "../shared/ui";
-import { MonkEndgameView } from "./MonkEndgameLazy";
+import MonkEndgameView, { MapBrief, PalmHome, PalmShopping, usePalm } from "./MonkEndgame";
 import "./monk.css";
 
 const external = { target: "_blank", rel: "noreferrer" };
 type Props = { data: Dashboard; monk: MonkProgress };
 
-export function MonkBanner({ level }: { level: number }) {
+export function MonkBanner({ level, tab }: { level: number; tab: string }) {
+  const palm = usePalm(level);
+  const maps = tab === "monje-mapas" || (tab === "monje" && palm);
   const stage = MONK_STAGES[stageIndex(level)];
-  return <section className="monk-banner" aria-label="Ficha del monje">
-    <div className="monk-art" aria-hidden="true"><img src={icon("Rampart Raptor")} alt=""/></div>
-    <div><small>Monje  /  Campaña  /  Actos 1–6</small>
-      <h1>Ballesta de hielo</h1>
-      <p>Congela en movimiento y detona de cerca. Después, da el salto a Palma fragmentadora (Shattering Palm).</p>
-      <p className="monk-here"><a className="level" href="?vista=liche#monje">Nivel {level}</a><span>{stage.short} · {stage.title}</span></p>
+  return <section className="monk-banner" aria-label="Ficha del monje" data-maps={maps}>
+    <div className="monk-art" aria-hidden="true"><img src={icon(maps ? "Shattering Palm" : "Rampart Raptor")} alt=""/></div>
+    <div><small>Artista marcial · Nivel {level}</small>
+      <h1>{maps ? "Palma fragmentadora" : "Ballesta de hielo"}</h1>
+      <p>{maps ? "Salta entre grupos y prepara el combate contra jefes." : stage.title}</p>
     </div>
-    <nav aria-label="Recursos de campaña">
-      <a {...external} href={MONK_LINKS.tree}><Network size={17}/>Árbol del monje</a>
-      <a {...external} href={MONK_LINKS.video}><Play size={16}/>Ver vídeo</a>
+    <nav aria-label="Recursos del monje">
+      <a href={maps ? "#monje-mapas-arbol" : MONK_LINKS.tree} {...(maps ? {} : external)}><Network size={17}/>Árbol</a>
+      {maps ? <a href="#monje-mapas-compras"><ShoppingBag size={17}/>Equipo</a> : <a {...external} href={MONK_LINKS.video}><Play size={16}/>Ver vídeo</a>}
     </nav>
   </section>;
 }
 
 export function MonkCampaign({ tab, data, monk, area }: Props & { tab: string; area?: LocalState["detector"]["area"] }) {
-  if (tab === "monje-equipo") return <GearTab data={data} monk={monk}/>;
-  if (tab === "monje-gemas") return <SkillsTab level={monk.level}/>;
+  const palm = usePalm(monk.level);
+  if (tab === "monje-equipo") return <div className="desk-stack">
+    <nav className="guide-links" aria-label="Campaña"><a href="#monje-equipo">Equipo</a><a href="#monje-gemas">Gemas y pasivas</a></nav>
+    <GearTab data={data} monk={monk}/>
+    <div id="monje-gemas"><SkillsTab level={monk.level}/></div>
+  </div>;
   if (tab === "monje-mapas") return <MonkEndgameView data={data} monk={monk}/>;
-  return <NowTab data={data} monk={monk} area={area}/>;
+  return <div className="desk-stack">
+    <MapBrief level={monk.level} />
+    <details className="quick-help">
+      <summary>¿Qué reviso si me falta daño?</summary>
+      {palm ? <p>Separa el tiempo por grupo del tiempo contra un jefe. Comprueba las <a href="#monje-mapas-gemas">asistencias de cada configuración</a> y mide los intervalos entre tandas de cristales en la <a href="#monje-mapas-jefes">prueba de combate</a> antes de cambiar equipo.</p>
+        : <p>Compara la ballesta con la de <a href="#monje-equipo">tu etapa</a>. Revisa el nivel de las saetas, sus <a href="#monje-gemas">asistencias y pasivas</a> y prueba un grupo normal antes de gastar más. Si también subes despacio, introduce el nivel de zona en el panel inferior.</p>}
+    </details>
+    {palm ? <PalmHome monk={monk}/> : <NowTab data={data} monk={monk} area={area}/>}
+  </div>;
 }
 
 function LevelStepper({ level, set }: { level: number; set: (n: number) => void }) {
@@ -273,13 +286,15 @@ function SkillsTab({ level }: { level: number }) {
 
 /** Monk purchases inside Comercio: what to buy now and for the next change. */
 export function MonkShopping({ data, monk }: Props) {
+  const palm = usePalm(monk.level);
+  if (palm) return <PalmShopping data={data} monk={monk}/>;
   const league = data.market.targetLaunchLeague;
   const plan = gearPlan(monk.level, monk.owned);
   const next = nextChange(monk.level);
   return <div className="columns shop">
     <section className="plate mk-shop">
       <div className="plate-head"><h2><ShoppingBag/>Compras del monje</h2>
-        <a className="link" href="?vista=liche#monje">Nivel {monk.level} <ArrowRight size={14}/></a></div>
+        <a className="link" href="?vista=monje#monje">Nivel {monk.level} <ArrowRight size={14}/></a></div>
       <p className="subtext">Compra instantánea en trade2, en inglés, con el nivel de requisito de cada pieza. Prioritario primero.</p>
       <div className="panel-body">
         {plan.now.length > 0
@@ -296,8 +311,8 @@ export function MonkShopping({ data, monk }: Props) {
     </section>
     <aside className="side">
       <div className="mk"><Supplies data={data}/></div>
-      <p className="small muted">Compara el Oro de cada anuncio y la moneda antes de pagar. Las marcas «Lo tengo» son las mismas que en <a href="?vista=liche#monje-equipo">Mi Monje</a>.</p>
-      <p className="small"><a className="link" href="?vista=liche#monje-mapas-compras">Compras de palma y mapas <ArrowRight size={14}/></a></p>
+      <p className="small muted">Compara el Oro de cada anuncio y la moneda antes de pagar. Las marcas «Lo tengo» son las mismas que en <a href="?vista=monje#monje-equipo">Mi Monje</a>.</p>
+      <p className="small"><a className="link" href="?vista=monje#monje-mapas-compras">Compras de palma y mapas <ArrowRight size={14}/></a></p>
     </aside>
   </div>;
 }

@@ -1,29 +1,24 @@
 import { useState } from "react";
-import { ArrowDownUp, ArrowRight, Bell, Calculator, ChevronDown, CircleAlert, Coins, Crosshair, ExternalLink, Search, Skull, TrendingDown, TrendingUp, X } from "lucide-react";
+import { ArrowDownUp, ArrowRight, Bell, Calculator, ChevronDown, CircleAlert, Coins, ExternalLink, Search, TrendingDown, TrendingUp, X } from "lucide-react";
 import type { Alert, Currency, Dashboard, MarketItem } from "../../types";
 import {
-  autoUnit, change, coinNames, comparable, convert, currencies, exchangeTime, goldReturns, isCurrent, opportunities, rate, stale, trend, units,
+  autoUnit, change, coinNames, convert, currencies, exchangeTime, goldReturns, isCurrent, opportunities, rate, stale, trend, units,
   volumeDivine,
 } from "../../market";
-import { ROUTES, type RouteKey } from "../../nav";
 import { useNow } from "../../clock";
 import { Bilingual, fmt, fmtDate, GameIcon, onArrows, until } from "../shared/ui";
-import { tradeUrl, type MonkProgress } from "../../route";
-import { Coin, Delta, MarketIcon, QuoteNote, Spark } from "../shared/MarketUI";
-import type { PlayerPage } from "../lich/Today";
-import { ItemName } from "../lich/Loadout";
+import { type MonkProgress } from "../../route";
+import { Coin, Delta, MarketIcon, Spark } from "../shared/MarketUI";
 import { Hover } from "../shared/ItemTooltip";
 import { MonkShopping } from "../monk/MonkCampaign";
-import Shop from "./Shop";
 import { MarketSignals } from "./MarketSignals";
 import { CraftCalc } from "./CraftCalc";
 
 type AlertsProps = { alerts: Alert[]; seen: string[]; hide: (id: string) => void; restore: () => void };
-type TradeProps = PlayerPage & AlertsProps & { route: RouteKey; monk: MonkProgress; setRoute: (key: RouteKey) => void };
+type TradeProps = AlertsProps & { data: Dashboard; monk: MonkProgress; tab: string; hash: string };
 
-export function TradeBanner({ data, state, route, monkLevel }: Pick<PlayerPage, 'data' | 'state'> & { route: RouteKey; monkLevel: number }) {
+export function TradeBanner({ data, monkLevel: level }: { data: Dashboard; monkLevel: number }) {
   const { market } = data;
-  const level = route === "monje" ? monkLevel : state.automatic ? state.level : null;
   const [unit, setUnit] = useState<"exalted" | "chaos">("exalted");
   const values = market.history.map(row => rate(row,unit));
   const live = isCurrent(market);
@@ -31,9 +26,8 @@ export function TradeBanner({ data, state, route, monkLevel }: Pick<PlayerPage, 
     <img className="banner-art" src="./comercio.webp" width="1200" height="480" alt="" fetchPriority="high"/>
     <div className="banner-info">
       <h1>Comercio</h1>
-      <div className="purse"><span>{route === "monje" ? "Compras del monje y precios de liga"
-        : state.snapshot?.plan ? "Búsquedas según tu equipo" : "Precios y búsquedas de liga"}</span></div>
-      <div className="equiv muted small">{level != null && <span className="level">{route === "monje" ? "Monje" : "Liche"} · nivel {level}</span>} Compra instantánea · trade2</div>
+      <div className="purse"><span>Precios de liga · Monje de nivel {level}</span></div>
+      <a className="link" href="?vista=comercio#vender">Qué vender <ArrowRight size={14} /></a>
       <a className="link" href="#tasas">Convertir divisas <ArrowRight size={14} /></a>
     </div>
     <div className="rate-graph">
@@ -51,29 +45,20 @@ export function TradeBanner({ data, state, route, monkLevel }: Pick<PlayerPage, 
   </section>;
 }
 
-const routeIcons = { monje: Crosshair, liche: Skull };
-
 export function TradeView(props: TradeProps) {
   const { tab, data, hash } = props;
   if (tab === "avisos") return <Alerts {...props} />;
-  if (tab === "comprar") return <>
-    <div className="shop-route" role="group" aria-label="Compras de" data-arrows onKeyDown={onArrows}>
-      <span>Compras de</span>
-      {ROUTES.map(r => {
-        const Icon = routeIcons[r.key];
-        return <button key={r.key} type="button" aria-pressed={props.route === r.key} onClick={() => props.setRoute(r.key)}>
-          <Icon size={15}/>{r.name}<small>{r.build}</small></button>;
-      })}
-    </div>
-    {props.route === "monje" ? <MonkShopping data={data} monk={props.monk}/> : <Shop {...props}/>}
-  </>;
+  if (tab === "comprar") return <MonkShopping data={data} monk={props.monk}/>;
   if (!isCurrent(data.market)) return <div className="plate panel-body">Precios pendientes de {data.market.targetLaunchLeague}. Puedes seguir consultando los filtros de compra.</div>;
   if (tab === "tasas") return <><Converter data={data}/><CraftCalc data={data}/></>;
-  if (tab === "precios") return <><MarketSignals data={data}/><Prices data={data} pinned={hash.replace(/^precio-/, "")} key={hash}/></>;
-  return <Sell {...props}/>;
+  return <div className="desk-stack">
+    <MarketSignals data={data}/>
+    <div id="vender"><Sell data={data}/></div>
+    <Prices data={data} pinned={hash.replace(/^precio-/, "")} key={hash}/>
+  </div>;
 }
 
-const categories: Record<string, string> = { crafting: "Fabricación", build: "Liche", mercado: "Mercado", liga: "Liga" };
+const categories: Record<string, string> = { crafting: "Fabricación", build: "Personaje", mercado: "Mercado", liga: "Liga" };
 const trade2 = /^https:\/\/(www|es)\.pathofexile\.com\/trade2\//;
 
 function Alerts({alerts, seen, hide, restore}: AlertsProps) {
@@ -172,29 +157,8 @@ function Gold() {
   </section>;
 }
 
-function Resale({ data, state }: Pick<PlayerPage, "data" | "state">) {
-  const sales = state.snapshot?.plan?.sales;
-  if (!sales?.length || state.lost || state.snapshot?.stale) return null;
-  return <section className="plate">
-    <div className="plate-head"><h2><Coins/>Equipo para tasar</h2></div>
-    {sales.map((sale,i) => {
-      const sample = comparable(sale.quote);
-      return <div key={i} className="sale-row">
-        <p className="kicker">{sale.replaced ? "Ya no aparece equipado" : "Solo si lo sustituyes"}</p>
-        <h3>{sale.title} · <ItemName en={sale.base}/></h3>
-        <p className="small muted">{sale.asks.join(" · ")}</p>
-        {sample.length > 0 && <div className="equiv"><span>Del 3.º al 5.º</span>{sample.map((l,i) => <Coin key={i} value={l.price} unit={l.unit}/>)}</div>}
-        <div className="task-links"><QuoteNote quote={sale.quote}/>
-          <a className="link" target="_blank" rel="noreferrer" href={tradeUrl(data.market.targetLaunchLeague,state.lang,sale.query)}>Ver similares <ExternalLink size={13}/></a></div>
-      </div>;
-    })}
-    <p className="subtext">Son precios pedidos por piezas con mínimos parecidos. Comprueba todos los modificadores. El panel no puede ver el alijo ni confirmar ventas.</p>
-  </section>;
-}
-
-function Sell({ data, state }: PlayerPage) {
-  const reserve = new Set(state.snapshot?.plan?.reserve ?? []);
-  const items = opportunities(data).filter(i => !reserve.has(i.id));
+function Sell({ data }: { data: Dashboard }) {
+  const items = opportunities(data);
   const delta = (item: MarketItem) => change(item.history)!;
   const pools = [
     { title:"Si te sobran", Icon:TrendingDown, why:"Han perdido valor en divinos. Aparta primero lo que necesitas para tu equipo.",
@@ -204,7 +168,7 @@ function Sell({ data, state }: PlayerPage) {
   ];
   return <div className="columns sell">
     <div className="side">
-      <Resale data={data} state={state}/>
+
       {pools.map(({title, Icon, why, rows}) => <section key={title} className="plate">
         <div className="plate-head"><h2><Icon/>{title}</h2><span className="small muted">En divinos · 24 h</span></div>
         <p className="subtext">{why}</p>
@@ -218,7 +182,7 @@ function Sell({ data, state }: PlayerPage) {
         <div className="plate-head"><h2><CircleAlert/>Antes de vender</h2></div>
         <ul className="panel-body list">
           <li>Se muestran cambios de al menos el 10 % en 24 h, con precio a partir de 0,01 div y volumen de referencia desde 10 div. Es una selección de los objetos vigilados.</li>
-          <li>{state.snapshot?.plan ? <>Se apartan los materiales de <a href="?vista=liche#hoy">Mi Liche</a>. </> : "Aparta primero lo que necesites. "} Comprueba cuántas unidades acepta el Mercado de Divisas (Currency Exchange) y cuánto Oro cobra.</li>
+          <li>Aparta primero lo que necesites. Comprueba cuántas unidades acepta el Mercado de Divisas (Currency Exchange) y cuánto Oro cobra.</li>
           <li>El precio de la lista es indicativo. El que puedes ejecutar es el de la orden en el juego: compáralo antes de vender.</li>
         </ul>
       </section>

@@ -39,13 +39,13 @@ Orden de autoridad. Una fuente de abajo nunca contradice a una de arriba:
 - Gestor actual: `gpt-6.3-astra` en `medium` con `serviceTier: "priority"`. Los ayudantes siguen las reglas de arriba.
 ## 5. El jugador
 - Estándar con comercio. Viernes de estreno largo; entre semana, sesiones cortas.
-- Rutas activas: Monje Artista marcial (Martial Artist), de ballesta a Palma fragmentadora (Shattering Palm), y Liche (Lich) de Drenar esencia y Contagio. Mantén separados el equipo, las marcas, los niveles y las decisiones de ambas rutas. Prioriza movilidad, limpieza de grupos y daño contra jefes con 4–5 botones activos como máximo.
+- Ruta activa: Monje Artista marcial (Martial Artist), de ballesta a Palma fragmentadora (Shattering Palm). El Liche queda archivado. No mezcles sus datos con los del Monje. Prioriza movilidad, limpieza de grupos y daño contra jefes con 4–5 botones activos como máximo.
 - En el mercado cuenta la **eficiencia de Oro (Divinos por cada 10k de Oro)**.
 - Comunicación: español, corto y claro, con pasos concretos. El jugador dicta por voz y manda capturas. Pronombres neutros. Comprueba los datos reales antes de aconsejar y di qué no está verificado.
 - La red de clase puede bloquear `pathofexile.com`. La API de búsqueda valida consultas sin sesión, pero la web del mercado la exige: no des por probado que un enlace rellena los filtros si no lo has visto.
 
 ## 6. Web, datos y avisos
-La web tiene dos vistas. **Guía** permite elegir entre Monje (`web/src/monk.ts`) y Liche (`reports/starter-1.0-verdict.json` y árbol 1.0). **Comercio** reúne avisos, tasas, búsquedas `trade2` y precios. Conserva los enlaces anteriores, incluido `?vista=liche`. No añadas secciones internas (agentes, modelos, auditorías). Sin emojis.
+La web tiene dos vistas. **Guía** muestra solo el Monje (Ahora, Campaña y Palma y mapas). Los enlaces antiguos del Liche apuntan a su equivalente del Monje. **Comercio** reúne avisos, tasas, búsquedas `trade2` y precios. Conserva los enlaces anteriores, incluido `?vista=liche`. No añadas secciones internas (agentes, modelos, auditorías). Sin emojis.
 - **Avisos:** lo explotable *ahora* va a `data/alerts.json` → `alerts[]` con: `id` (único, kebab-case), `urgency` (`alta` | `media` | `baja`), `category` (`build`, `crafting`, `mercado`, `liga`…), `title`, `why`, `action` (qué hacer, en una frase), `items` (`[{"es","en"}]`), `tradeUrl` (o `null`), `createdAt` y `expiresAt` (ISO 8601 con zona). Los caducados se ocultan solos; borra los obsoletos al pasar.
 - **Árbol de pasivas:** `python scripts/build_tree_data.py` regenera `web/public/data/tree-1.0.json` y el sprite (ref fijada en `EXPORT_REF`). Si cambias notables o etapas, actualiza a la vez `STAGES` del script y `tree.notables` del informe.
 - **Fichas al pasar el ratón (PoE2DB):** `python scripts/build_tooltips.py` regenera `web/public/data/tooltips.json`. Ejecútalo tras editar la guía. Usa los nombres oficiales en español de PoE2DB.

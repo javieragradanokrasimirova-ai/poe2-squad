@@ -1,6 +1,6 @@
 # PoE2 Squad — Conquistadores de Wraeclast (1.0)
 
-Guías del Monje de ballesta a Palma fragmentadora y del Liche de Drenar esencia y Contagio, con panel de comercio para **Path of Exile 2 (1.0)**.
+Guía del Monje de ballesta a Palma fragmentadora, con panel de comercio para **Path of Exile 2 (1.0)**.
 
 Para comprobar la copia local sin actualizar datos, ejecuta `python -B scripts/ops_check.py --solo diagnostico`. La antigüedad de un informe no acredita que una tarea haya fallado.
 
@@ -24,7 +24,7 @@ El mismo comando de comprobación se ejecuta en GitHub antes de publicar. Descub
 | Tarea | Fuente que se edita | Interfaz o resultado |
 |---|---|---|
 | Monje | [Decisiones](knowledge/monje.md), [campaña](web/src/monk.ts) y [mapas](web/src/monkEndgame.ts) | [Componentes del Monje](web/src/components/monk/) |
-| Liche | [Decisiones](knowledge/liche.md), [guía](reports/starter-1.0-verdict.json) y [etapas](reports/liche-etapas.json) | [Componentes del Liche](web/src/components/lich/) |
+| Liche (archivo) | [Decisiones](knowledge/liche.md), [guía](reports/starter-1.0-verdict.json) y [etapas](reports/liche-etapas.json) | [Componentes del Liche](web/src/components/lich/) |
 | Comercio | [Método](knowledge/mercado.md), [filtros](knowledge/trade2.md), [señales](scripts/market_signals.py) y [fabricación](web/src/craft.ts) | [Componentes de comercio](web/src/components/trade/) |
 | Navegación y recursos comunes | [Rutas](web/src/nav.ts), [estado](web/src/store.ts) y [entrada](web/src/App.tsx) | [Componentes compartidos](web/src/components/shared/) |
 | Avisos | [Avisos vigentes](data/alerts.json) e [informe del radar](reports/community-radar-launch.md) | El [generador](scripts/build_dashboard_data.py) omite los caducados |

@@ -8,9 +8,10 @@ import { activeAlerts, autoUnit, exchangeTime, freshness, hideAlert, volumeDivin
 const dashboard = JSON.parse(readFileSync(new URL("../public/data/dashboard.json", import.meta.url), "utf8"));
 const clone = () => structuredClone(dashboard);
 
-test("a download is accepted only with the guide, the route, the market and its lists", () => {
+test("a download is accepted only with the market and its lists", () => {
   assert.equal(validDashboard(dashboard), true);
-  for (const broken of [null, {}, { ...clone(), guide: null }, { ...clone(), watch: "x" }, { ...clone(), alerts: undefined }]) {
+  assert.equal(validDashboard({ ...dashboard, guide: null, route: null, ladder: null }), true);
+  for (const broken of [null, {}, { ...clone(), market: null }, { ...clone(), watch: "x" }, { ...clone(), alerts: undefined }]) {
     assert.equal(validDashboard(broken), false);
   }
   const noRate = clone();

@@ -18,8 +18,7 @@ import { Coin } from "../shared/MarketUI";
 import { ago, fmtDate, onArrows } from "../shared/ui";
 import "./monkEndgame.css";
 
-const MonkTreeCanvas = lazy(() => import("./MonkTree"));
-const MonkAscendancyCanvas = lazy(() => import("./MonkTree").then(m => ({ default: m.MonkAscendancyCanvas })));
+import MonkTreeCanvas, { MonkAscendancyCanvas } from "./MonkTree";
 
 const external = { target: "_blank", rel: "noreferrer" };
 const LOCAL_ICONS = new Set(["Eventide Petals", "Shattering Palm", "Tempest Bell", "Herald of Ice", "Rapid Attacks II", "Magnified Area II",
@@ -127,6 +126,53 @@ function WhenVisible({ children, label, height }: { children: ReactNode; label: 
 
 type Props = { data: Dashboard; monk: MonkProgress };
 
+export function usePalm(level: number) {
+  const [progress] = useEndgameProgress();
+  return level >= 41 && progress.decision === "palma";
+}
+
+export function PalmShopping({ monk, data }: Props) {
+  const [progress, update] = useEndgameProgress();
+  return <div className="mk eg">
+    <Purchases data={data} level={monk.level} progress={progress} update={update}/>
+    <a href="?vista=monje#monje-equipo">Consultar el equipo de campaña</a>
+  </div>;
+}
+
+export function PalmHome({ monk }: Pick<Props, "monk">) {
+  const [progress, update] = useEndgameProgress();
+  const { tree } = useMonkTree();
+  return <div className="mk eg">
+    <Summary level={monk.level} setLevel={monk.setLevel} progress={progress} tree={tree}/>
+    <nav className="guide-links" aria-label="Ajustar la palma">
+      <a href="#monje-mapas-gemas">Gemas</a><a href="#monje-mapas-equipo">Equipo</a>
+      <a href="#monje-mapas-transicion">Revisar transición</a>
+    </nav>
+    <Fights progress={progress} update={update}/>
+  </div>;
+}
+
+export function MapBrief({ level }: { level: number }) {
+  const [progress] = useEndgameProgress();
+  const maps = progress.decision === "palma" && level >= 41;
+  const budget = BUDGETS.find(b => b.id === progress.budget) ?? BUDGETS[1];
+  const buy = nextPurchase(budget.div, level, progress.buys);
+  const title = maps ? stageForLevel(level).title : level < 41 ? "Prepara el cambio de arma" : level < 55 ? "Prueba la palma sin perder tu ballesta" : "Compara la palma con tu ballesta";
+  return <section className="next-action">
+    <div><small>{maps ? "Ruta de mapas" : "Siguiente objetivo"}</small><h2>{title}</h2>
+      <p>{maps ? stageForLevel(level).goal : level < 41 ? "Mantén la ballesta hasta el nivel 41. Revisa las mejoras de tu etapa." : level < 55
+        ? "Usa un bastón en el segundo juego de armas. Al nivel 55 prueba Pétalos del anochecer (Eventide Petals) antes de reasignar puntos."
+        : "Mide el mismo grupo y el mismo jefe con ambas armas. Conserva el equipo de campaña hasta decidir."}</p>
+    </div>
+    <a href={maps ? "#monje-mapas-arbol" : level < 41 ? "#monje-gemas" : "#monje-mapas-transicion"}>
+      <small>{maps ? progress.points + " puntos marcados" : "Guía práctica"}</small>
+      <strong>{maps ? "Continuar el árbol" : level < 41 ? "Revisar gemas" : "Probar la transición"} <ArrowRight size={16}/></strong></a>
+    <a href={level < 41 ? "?vista=comercio#comprar" : "#monje-mapas-compras"}>
+      <small>{level < 41 ? "Equipo de campaña" : "Próxima compra · " + budget.label}</small>
+      <strong>{level < 41 ? "Ver las compras" : buy?.es ?? "Revisar equipo"} <ArrowRight size={16}/></strong></a>
+  </section>;
+}
+
 export default function MonkEndgame({ data, monk }: Props) {
   const [progress, update] = useEndgameProgress();
   const { tree, error } = useMonkTree();
@@ -134,7 +180,7 @@ export default function MonkEndgame({ data, monk }: Props) {
   return <div className="mk eg">
     <Summary level={level} setLevel={monk.setLevel} progress={progress} tree={tree}/>
     <nav className="eg-jump" aria-label="Secciones de palma y mapas">
-      {SECTIONS.map(s => <a key={s.id} href={"?vista=liche#" + s.id}>{s.label}</a>)}
+      {SECTIONS.map(s => <a key={s.id} href={"?vista=monje#" + s.id}>{s.label}</a>)}
     </nav>
     <Transition progress={progress} update={update} level={level}/>
     <TreeSection tree={tree} error={error} level={level} progress={progress} update={update}/>
@@ -169,18 +215,18 @@ function Summary({ level, setLevel, progress, tree }: { level: number; setLevel:
       </div>
     </div>
     <div className="eg-tiles">
-      <a className="eg-tile" href="?vista=liche#monje-mapas-transicion">
+      <a className="eg-tile" href="?vista=monje#monje-mapas-transicion">
         <small>Decisión</small>
         <b>{decided === "palma" ? "Juegas con palma" : decided === "ballesta" ? "Sigues con ballesta" : level < 41 ? "Palma desde nivel 41" : "Prueba pendiente"}</b>
         <span>{decided ? "Puedes repetir la prueba cuando quieras." : transition.state === "missing" ? "Prueba reversible en el segundo juego de armas." : transition.title}</span>
       </a>
-      <a className="eg-tile" href="?vista=liche#monje-mapas-arbol">
+      <a className="eg-tile" href="?vista=monje#monje-mapas-arbol">
         <small>Árbol · etapa {stage.level}</small>
         <b>{route ? route.done + " de " + route.total + " puntos" : stage.title}</b>
         <span>{route && route.next.length ? "Siguiente: " + route.next.map(id => tree!.info[id]?.[1] ?? id).join(" · ")
           : points ? "A tu nivel: unos " + points + " puntos." : stage.goal}</span>
       </a>
-      <a className="eg-tile" href={"?vista=liche#" + (buy ? "monje-mapas-compra-" + buy.id : "monje-mapas-compras")}>
+      <a className="eg-tile" href={"?vista=monje#" + (buy ? "monje-mapas-compra-" + buy.id : "monje-mapas-compras")}>
         <small>Próxima compra · {budget.label}</small>
         <b>{buy ? buy.es : "Nada pendiente"}</b>
         <span>{buy ? buy.slot + (buy.where === "exchange" ? " · Mercado de divisas" : " · trade2") : "Sube el presupuesto o revisa lo marcado."}</span>
@@ -373,7 +419,7 @@ function GearSection({ level, progress, update }: { level: number; progress: End
           <div className="mk-actions">
             <button type="button" aria-pressed={done} onClick={() => update(p => ({ ...p, gear: toggle(p.gear, slot.id) }))}>
               <i>{done && <Check size={14}/>}</i>{done ? "Cubierto" : "Por cubrir"}</button>
-            {slot.buy && <a href={"?vista=liche#monje-mapas-compra-" + slot.buy}>Ver compra <ArrowRight size={14}/></a>}
+            {slot.buy && <a href={"?vista=monje#monje-mapas-compra-" + slot.buy}>Ver compra <ArrowRight size={14}/></a>}
           </div>
         </article>;
       })}
