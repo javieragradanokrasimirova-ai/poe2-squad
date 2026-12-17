@@ -4,13 +4,14 @@ import type { Dashboard, Guide, Route } from "./types";
 import { local, useRoute, useSynced } from "./route";
 import { activeAlerts, isCurrent, stale } from "./market";
 import { CharacterPage } from "./components/LichGuide";
+import { MonkBanner, MonkCampaign } from "./components/MonkCampaign";
 import { TradeBanner, TradeView } from "./components/TradeView";
 import { ProfileBanner, SyncDetails, SyncStrip } from "./components/Character";
 import { Coin } from "./components/MarketUI";
 import { ago, fmtDate } from "./components/ui";
 
 const guideTabs = [
-  ["hoy", "Hoy", Compass], ["combate", "Combate", Swords], ["gemas", "Gemas", Gem],
+  ["hoy", "Hoy", Compass], ["monje", "Monje · Campaña", Map], ["combate", "Combate", Swords], ["gemas", "Gemas", Gem],
   ["arbol", "Árbol", Network], ["equipo", "Equipo", Shield], ["etapa", "Etapas", Map], ["faq", "Guía", BookOpen],
 ] as const;
 const tradeTabs = [
@@ -54,8 +55,8 @@ function Workspace({ data, loading, error, refresh }: {
     return () => { window.removeEventListener("popstate", onBack); window.clearInterval(timer); };
   }, []);
   useEffect(() => {
-    document.title = (trade ? "Comercio" : "Mi Liche") + " · PoE2 Squad";
-    if (!hash || hash === "hoy" || hash === "resumen" || hash === "comprar") {
+    document.title = (trade ? "Comercio" : tab === "monje" ? "Campaña del monje" : "Mi Liche") + " · PoE2 Squad";
+    if (!hash || hash === "hoy" || hash === "resumen" || hash === "comprar" || tab === "monje") {
       window.scrollTo({ top: 0, behavior: "instant" });
     } else {
       const target = hash !== tab && hash !== "susurros" ? document.getElementById(hash) : null;
@@ -108,8 +109,8 @@ function Workspace({ data, loading, error, refresh }: {
       {(!live || error) && <p className="notice feed-warning" role="status">{!latest
         ? "No hay cotizaciones de la liga actual. Se han ocultado los precios de otras ligas."
         : (error ? "No se pudo actualizar. " : "") + "Última lectura de precios del " + fmtDate(market.generatedAt) + ". Confirma los importes antes de operar."}</p>}
-      {trade ? <TradeBanner data={data} state={state} /> : <ProfileBanner state={state} />}
-      {local && <SyncStrip state={state} show={showStatus} />}
+      {trade ? <TradeBanner data={data} state={state} /> : tab === "monje" ? <MonkBanner /> : <ProfileBanner state={state} />}
+      {local && tab !== "monje" && <SyncStrip state={state} show={showStatus} />}
       <div className="tab-dock">
         <nav className="subnav" aria-label={trade ? "Secciones de Comercio" : "Secciones de Mi Liche"}>
           {tabs.map(([key, title, Icon]) => <a key={key} href={href(key)} aria-current={key === tab ? "location" : undefined}
@@ -124,6 +125,7 @@ function Workspace({ data, loading, error, refresh }: {
       </div>
       <div className="workspace" ref={top}>
         {trade ? <TradeView {...{data, state, tab, hash, alerts, seen, setSeen}} /> :
+          tab === "monje" ? <MonkCampaign league={market.targetLaunchLeague} /> :
           <CharacterPage {...{data, guide, route, state, tab, hash}} />}
       </div>
     </main>
