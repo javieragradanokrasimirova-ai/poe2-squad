@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-17T21:32:00+01:00",
+  "generatedAt": "2026-12-18T08:25:00+01:00",
   "schema": "Cada aviso: id único, urgency (alta|media|baja), category (mercado|crafting|build|liga), title, why, action, opcional items[{es,en}], tradeUrl, createdAt, expiresAt (ISO). Los avisos caducados no se muestran.",
   "alerts": [
     {
       "id": "radar-caos-alza-vender-divinos",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Orbe de caos (Chaos Orb) sube +38,9 % frente al divino (22,30 caos/div) y Orbe de azar cae -60,4 %",
-      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json), Orbe de caos (Chaos Orb) pasa a 22,30 por Orbe divino (Divine Orb) (+38,9 %, 11,80 ex, vol. 41,38 M ex), confirmado en intercambio por Orbe de caos superior (Greater Chaos Orb, 32,84 ex, +34,3 %, 42.351 u.) y Orbe de caos perfecto (Perfect Chaos Orb, 1,54 div, +24,2 %, 5.494 u.); Orbe de azar (Orb of Chance) revierte cayendo un -60,4 % a 14,29 ex.",
-      "action": "Convierte excedentes de Orbe de caos (Chaos Orb), superior y perfecto a Orbe divino (Divine Orb) cerca de 22,3 caos/div y paga compras pequeñas en exaltados.",
+      "title": "Orbe de caos (Chaos Orb) sube +33,8 % a 20,97 caos/div y Orbe de fractura cae -27,1 % a 1,83 div",
+      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json), Orbe divino (Divine Orb) sube un +25,6 % a 254,95 ex y Orbe de caos (Chaos Orb) avanza a 20,97 por Orbe divino (+33,8 %, 12,16 ex, vol. 28,50 M ex), confirmado en intercambio por Orbe de caos superior (Greater Chaos Orb, 33,30 ex, +42,5 %, 29.868 u.) y Orbe de caos perfecto (Perfect Chaos Orb, 1,60 div, +34,5 %, 4.224 u.); Orbe de azar (Orb of Chance) cae un -66,0 % a 11,89 ex y Orbe de fractura (Fracturing Orb) baja un -27,1 % a 1,83 div (intercambio 1,96 div, 3.816 u.).",
+      "action": "Convierte excedentes de Orbe de caos (Chaos Orb) y exaltados a Orbe divino (Divine Orb), aprovecha Orbe de fractura (Fracturing Orb) cerca de 1,83 div si vas a fracturar raros de cuatro afijos y evita retener Orbe de azar (Orb of Chance).",
       "items": [
         {
           "es": "Orbe de caos",
           "en": "Chaos Orb"
         },
         {
-          "es": "Orbe de caos superior",
-          "en": "Greater Chaos Orb"
+          "es": "Orbe divino",
+          "en": "Divine Orb"
         },
         {
-          "es": "Orbe de caos perfecto",
-          "en": "Perfect Chaos Orb"
+          "es": "Orbe de fractura",
+          "en": "Fracturing Orb"
         },
         {
           "es": "Orbe de azar",
@@ -28,29 +28,33 @@
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-17T21:32:00+01:00",
-      "expiresAt": "2026-12-18T09:30:00+01:00"
+      "createdAt": "2026-12-18T08:25:00+01:00",
+      "expiresAt": "2026-12-18T20:25:00+01:00"
     },
     {
-      "id": "radar-monje-asedio-vorana-alza",
+      "id": "radar-monje-rigwald-alza-vorana-frena",
       "urgency": "media",
       "category": "mercado",
-      "title": "Asedio de Vorana (Vorana's Siege) sube a 24,38 div (+34,5 %) y Orbe de joyero superior baja a 3,83 ex (-25,4 %)",
-      "why": "En 24 h (25 lecturas sin huecos, vol. 3,18 M ex, intercambio 24,52 div / +0,6 %, data/market_latest.json), Asedio de Vorana (Vorana's Siege) sube un +34,5 % hasta 24,38 div, mientras Orbe de joyero superior (Greater Jeweller's Orb) cae un -25,4 % a 3,83 ex. En tu Monje (knowledge/monje.md) aún está sin verificar si los cristales de Pétalos del anochecer (Eventide Petals) anulan el bono de aislado.",
-      "action": "No compres Asedio de Vorana (Vorana's Siege) a 24+ div sin probar antes en jefes con Área magnificada II (Magnified Area II), vende excedentes y compra Orbe de joyero superior (Greater Jeweller's Orb) a 3,83 ex si te faltan huecos.",
+      "title": "Ferocidad de Rigwald (Rigwald's Ferocity) sube a 40,85 div (+42,1 %) y Asedio de Vorana frena a 21,72 div",
+      "why": "En 24 h (25 lecturas sin huecos, vol. 624,9 k ex, intercambio 37,59 div / 58 u., data/market_latest.json), Ferocidad de Rigwald (Rigwald's Ferocity) sube un +42,1 % a 40,85 div, mientras Asedio de Vorana (Vorana's Siege) revierte desde 24,38 div hasta 21,72 div (+12,3 %, intercambio 20,49 div) y Flujo de Rakiata (Rakiata's Flow) cae un -32,0 % a 22,55 div (intercambio 22,55 div, 154 u.). Según web/src/monkEndgame.ts, Ferocidad es opcional frente a Ataques rápidos II (Rapid Attacks II) y Flujo de Rakiata no asiste a Palma fragmentadora (Shattering Palm).",
+      "action": "No persigas Ferocidad de Rigwald (Rigwald's Ferocity) a 37,6–40,9 div ni compres Flujo de Rakiata (Rakiata's Flow) para Palma; vende excedentes de Ferocidad y espera con Asedio de Vorana (Vorana's Siege) hasta medir jefes.",
       "items": [
+        {
+          "es": "Ferocidad de Rigwald",
+          "en": "Rigwald's Ferocity"
+        },
         {
           "es": "Asedio de Vorana",
           "en": "Vorana's Siege"
         },
         {
-          "es": "Orbe de joyero superior",
-          "en": "Greater Jeweller's Orb"
+          "es": "Flujo de Rakiata",
+          "en": "Rakiata's Flow"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-17T21:32:00+01:00",
-      "expiresAt": "2026-12-18T09:30:00+01:00"
+      "createdAt": "2026-12-18T08:25:00+01:00",
+      "expiresAt": "2026-12-18T20:25:00+01:00"
     },
     {
       "id": "radar-parche-100c-conquistadores-expedicion",
