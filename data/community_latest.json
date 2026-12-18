@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-18T15:01:12Z",
+  "generatedAt": "2026-12-18T15:21:19Z",
   "sourcesStatus": [
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22Path+of+Exile+2%22+OR+PoE2+(1.0+OR+economy+OR+meta+OR+build+OR+divine)&hl=en-US&gl=US&ceid=US:en",
       "status": "ok",
-      "items": 93
+      "items": 94
     },
     {
       "source": "r/PathOfExile2",
       "url": "https://api.pullpush.io/reddit/search/submission/?subreddit=PathOfExile2&size=20&sort=desc&sort_type=created_utc",
-      "status": "HTTP 403",
+      "status": "TimeoutError",
       "items": 0
     },
     {
       "source": "r/PathOfExile2Builds",
       "url": "https://api.pullpush.io/reddit/search/submission/?subreddit=PathOfExile2Builds&size=20&sort=desc&sort_type=created_utc",
-      "status": "HTTP 403",
+      "status": "TimeoutError",
       "items": 0
     },
     {
@@ -104,17 +104,6 @@
       "sourceType": "youtube",
       "tags": [
         "meta"
-      ]
-    },
-    {
-      "title": "Frostbolt Eventide Petals Oracle, deleting Arbiter of Divinity (PoE2 1.0)",
-      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5udHpmMTNFZ3FvRmhFYmxFUTFzcUR4UTFMSEVEMkdsSUEyZFltRU9RWkh3UUJLZWhjcHhCQ2FlcU5Ndw?oc=5",
-      "summary": "Frostbolt Eventide Petals Oracle, deleting Arbiter of Divinity (PoE2 1.0) YouTube",
-      "publishedAt": "2026-12-18T01:36:18+00:00",
-      "source": "YouTube",
-      "sourceType": "news",
-      "tags": [
-        "patch-1.0"
       ]
     },
     {
@@ -208,19 +197,6 @@
       ]
     },
     {
-      "title": "[1.0] Alkaizer's Fangs of Agnar SSFHC - PoE 2 Duelist Build Guide",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVTR6a0NGMzRFczZFbkhUMEpCR0pHVXpXVFBZcDhqc3ZzcUthOG1BdGM5SUhEd3gtSzBZNGZmMzcxY0xVdW9aNjZhdENIaDdzay1pVHpvRjNQZ0I0UFR2Rml3QzYyRXpIcVhLcjNldXRwVS1FUjhQeWVSNUhTNjk5QWt0T2xnNmZmcmJSY1hZV0dnalZSN0Z5WkpR?oc=5",
-      "summary": "[1.0] Alkaizer's Fangs of Agnar SSFHC - PoE 2 Duelist Build Guide Mobalytics",
-      "publishedAt": "2026-12-17T14:44:16+00:00",
-      "source": "Mobalytics",
-      "sourceType": "news",
-      "tags": [
-        "meta",
-        "patch-1.0",
-        "duelist"
-      ]
-    },
-    {
       "title": "Radiant Grief Gemling. Righteous Fire in PoE2.",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPOWNjT1lmcTc4WEFaaFpvOTBwYkF1aXhLZTlPX3FPOWVwd1NfSl82aURhdkh5WUItRlJwUl80VG9oOEhCc1YxRTF2ckdPWFhBbUVMVklZRDlxX3B3bU9kQk5xaFRWX20zZzVHdDFrLW1Bcld0VVk1c3NWOVlVR1hBUUlzelZjSHRCazJ2YmVZNm1UY054dlE?oc=5",
       "summary": "Radiant Grief Gemling. Righteous Fire in PoE2. Mobalytics",
@@ -274,6 +250,19 @@
       ]
     },
     {
+      "title": "[1.0] Alkaizer's Fangs of Agnar SSFHC - PoE 2 Duelist Build Guide",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVTR6a0NGMzRFczZFbkhUMEpCR0pHVXpXVFBZcDhqc3ZzcUthOG1BdGM5SUhEd3gtSzBZNGZmMzcxY0xVdW9aNjZhdENIaDdzay1pVHpvRjNQZ0I0UFR2Rml3QzYyRXpIcVhLcjNldXRwVS1FUjhQeWVSNUhTNjk5QWt0T2xnNmZmcmJSY1hZV0dnalZSN0Z5WkpR?oc=5",
+      "summary": "[1.0] Alkaizer's Fangs of Agnar SSFHC - PoE 2 Duelist Build Guide Mobalytics",
+      "publishedAt": "2026-12-17T08:00:00+00:00",
+      "source": "Mobalytics",
+      "sourceType": "news",
+      "tags": [
+        "meta",
+        "patch-1.0",
+        "duelist"
+      ]
+    },
+    {
       "title": "🟪 24/7 SUBATHON! 🟪 POE 2 LAUNCH! 🟪",
       "url": "https://www.youtube.com/watch?v=rYOSpxTjIis",
       "summary": "Check out Starforge Systems - The best PCs in the universe: https://starforgepc.com/ZizaranSF Check out Displate at https://displate.com/@Zizaran Livestreams ► https://www.twitch.tv/zizaran Socials ► https://twitter.com/Zizaran ► https://discord.gg/Zizaran Merch Store ► https://shop.zizaran.com/ Edited by @skryah ► https://twitter.com/SkryahExists VODs channel ► https://www.youtube.com/@zizvods",
@@ -317,6 +306,28 @@
         "economy",
         "patch-1.0"
       ]
+    },
+    {
+      "title": "Path Of Exile 2 1.0 Day 6 Meta: Master At Arms Passes 20% As The Ladder Gets Its First Level 100s",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaVZjbTVmYUZhYUJNcjZMa25ONGdZNGNRY1ktSzI2RDhTUFNYMTNJeHZyWFhfbVBiTTBaRlNvRGxDM3lKNUtWbkdiUE1NdHJCZlg0WUhPVWtKaFlSbGx4ZmFOdDJmYmNyMU9Dam5LTXJEYmlFWkR0VnNkcUpMUEE4Sndwd3hUbmp6NkZuUGtfdENTcTlsQWlqTzhuUTNOR0hldFhJM2xfelRlT0p4Wkd0c0pBSzFDdlhZdDdxekk3RHU2dHgzTGlSZUlKdHNLNWwtaHNmNU5FdlhFNHlwUkVNczl4eC0?oc=5",
+      "summary": "Path Of Exile 2 1.0 Day 6 Meta: Master At Arms Passes 20% As The Ladder Gets Its First Level 100s GameFragger.com",
+      "publishedAt": "2026-12-17T00:55:00+00:00",
+      "source": "GameFragger.com",
+      "sourceType": "news",
+      "tags": [
+        "meta",
+        "patch-1.0",
+        "duelist"
+      ]
+    },
+    {
+      "title": "Path Of Exile 2's First Level 100, ResurrectEndlessFlame, Becomes The Martyr Of The First Edict",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNQ2wyaExKVFF3VnJIV0xPajNnRlNwZFF0bGQ4UjBYcHNVVXlMU04tUUlGUkdGc0lYaHFRaWFQTXk5Ql9oX0dMTFZyZ1Z6MzNpU29jWlNtWTAyX3VzTDAzZGtxblpwNy1vNWZoWVR1UkhjX0Vtc1VPUTJKN29JdEV1MEtjWTZENmVheE1YUFg3SFlISm05d0VIa21hbnMyQlJCYUNJdnAybUV4QkpITFp6V1Y2X0sycE5FS2hFcEtZTERFRHVqRElUR2dlZGZFMjYwS2RQcDNfS0RCR0ZqZzlIbDBn?oc=5",
+      "summary": "Path Of Exile 2's First Level 100, ResurrectEndlessFlame, Becomes The Martyr Of The First Edict GameFragger.com",
+      "publishedAt": "2026-12-16T22:40:00+00:00",
+      "source": "GameFragger.com",
+      "sourceType": "news",
+      "tags": []
     },
     {
       "title": "Do you NEED to use tools to be most efficient in PoE2?",
@@ -628,17 +639,6 @@
       ]
     },
     {
-      "title": "Path of Exile 2 Hits 958,000 Players at Once After Free 1.0 Launch",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1rTmNxOUp5cE9uSU4yTlpuOHZ2SExjSDcySUxSVEpjZDF4M0M2RWVia0RaYzVVRTVZdnJHM3ptQmFtZWFxaS04bWRFM1dCUTA4NFpfOWdLMFFPTUZGNTF4OFhBeXlSSHlpVHc?oc=5",
-      "summary": "Path of Exile 2 Hits 958,000 Players at Once After Free 1.0 Launch Stevivor",
-      "publishedAt": "2026-12-15T13:19:36+00:00",
-      "source": "Stevivor",
-      "sourceType": "news",
-      "tags": [
-        "patch-1.0"
-      ]
-    },
-    {
       "title": "Why BREACH is OP for Minion Crafting in PoE2",
       "url": "https://www.youtube.com/watch?v=KUCjr02v9jI",
       "summary": "Get our PoE inspired MERCH! https://ghazzytv.com/ FOLLOW GHAZZY! 💗 Subscribe: https://bit.ly/Subscribe2GhazzyTV 💗 Twitch: http://twitch.tv/GhazzyTV 💗 Discord: https://www.discord.gg/GhazzyTV 💗 Twitter: https://twitter.com/GhazzyTV 💗 Patreon: https://www.patreon.com/ghazzytv ········································­········································­···· ♬ FREQUENTLY USED MUSIC FROM EPIDEMICSOUND https://www.epidemicsound.com ···············",
@@ -713,18 +713,6 @@
       "tags": [
         "economy",
         "crafting",
-        "patch-1.0"
-      ]
-    },
-    {
-      "title": "Best Path of Exile 2 Sorceress Builds for Patch 1.0",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPTFdLM2dUaGMzNnd4Mk5oeGRET1VUY0RGY1pOX2NnZzRjTE9rSGt6aVhGNW1zTUVaUjYzSFFWSXZ3Ny04ZU5POHF4OTFDOFJyY3U2QjBleTFSMTBmY1hJZ3MtaExBVnI5WGdiR0VUeGdqR21ubnozZlNXQk1WbS1RY0RGa0hUTDU2QmpJ?oc=5",
-      "summary": "Best Path of Exile 2 Sorceress Builds for Patch 1.0 Media Mikes",
-      "publishedAt": "2026-12-14T19:06:04+00:00",
-      "source": "Media Mikes",
-      "sourceType": "news",
-      "tags": [
-        "meta",
         "patch-1.0"
       ]
     },
@@ -862,6 +850,17 @@
       ]
     },
     {
+      "title": "Path of Exile 2 has reached 958,000 concurrent players following the launch of version 1.0",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOMGV2c0I1WTZlQlAxa3ZqOU5QOFk4UG9aT2VYTzZJQ1ZQRTFQMGdaZVJEREg4MnVwVDNVTTFTbEhRa0hkUktjNXZlQmJpVmJpbks2cjBfalAzb3ZaZThra3dvVVZTVXNPb0RjSE9GWGVUS3E3dTllUFg2c2hrT2NjaFNqVEVsYzNUS1JGamdseENWY1E4RWVIYkVfbXJzZXVQX1J2cW1yV2hKMkgwbU5HSm1aM0dLM3RBSTB3dHpvU0tUamIybHVKT2ZjUGpla0hnZkpLUTMzdw?oc=5",
+      "summary": "Path of Exile 2 has reached 958,000 concurrent players following the launch of version 1.0 Instant Gaming News",
+      "publishedAt": "2026-12-14T11:05:54+00:00",
+      "source": "Instant Gaming News",
+      "sourceType": "news",
+      "tags": [
+        "patch-1.0"
+      ]
+    },
+    {
       "title": "Path of Exile 2 breaks player records as full 1.0 launch arrives, reaching nearly 1 million concurrent players across all platforms",
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5BZXUySlhJRHpHR3NYU19vTDNFM3dYYVlRWXlLQ0NYMmVwV0xSdE5BTFlSbDZSR2oyTnplWXdSbnB4RTlWYjNvQW5SOTYtVURUdGlRTGlmQVBERHppMU84dTR6MUZDQ01LbmdnZkt0RS1CTHNwbGhaZDB1VkZBQQ?oc=5",
       "summary": "Path of Exile 2 breaks player records as full 1.0 launch arrives, reaching nearly 1 million concurrent players across all platforms Eurogamer.net",
@@ -908,6 +907,19 @@
       ]
     },
     {
+      "title": "Shrapnel and Dart Trap Infiltrator Build Guide for Path of Exile 2 Conquerors of Wraeclast 1.0",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMHJySzN6aC1CTVlldFR3TXJWYzFDMHdKWVVpeTZ6c0RVSjBiTlpiaThCQkF4SWQ0dDdTUWQ4Q3ZyRWVjQ0lYeDZIOWRYVDdNd1FraFpwWnNvc1NyX1lyQlNIb2lHOUFmZzV4Qm5ZR0dBTGJaVGQtalZKMGRCZW9xTm43OTVUNVlDLV9z?oc=5",
+      "summary": "Shrapnel and Dart Trap Infiltrator Build Guide for Path of Exile 2 Conquerors of Wraeclast 1.0 Maxroll",
+      "publishedAt": "2026-12-14T05:29:36+00:00",
+      "source": "Maxroll",
+      "sourceType": "news",
+      "tags": [
+        "meta",
+        "patch-1.0",
+        "shadow"
+      ]
+    },
+    {
       "title": "Path Of Exile 2 1.0 Release Out Now",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBySzhRYWtzUURIQ0F0U05nd2hESXJhSWpLYmN5c1pfNmw4Y01rbDExWFRRWkVZTjNfM0NtT0JvVW5GWm5oRkhQa3duamROUVg5QU9ILWpOcnozNm9ydnRuNDlGTGNEdmMyN2RMQ01n?oc=5",
       "summary": "Path Of Exile 2 1.0 Release Out Now Gamer Matters",
@@ -949,6 +961,18 @@
       "source": "Insider Gaming",
       "sourceType": "news",
       "tags": [
+        "patch-1.0"
+      ]
+    },
+    {
+      "title": "Path Of Exile 2 1.0 Day 3 Top 5 Builds: What Players, The Ladder And Creators Are Running",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPcWlBVF81VmJtRkdtQ1NxVDJpVFlpZGN1M25hbDhQOUVWbkhJYUlxd29aS2h1TUl0TXkxU2hmLXhKUnlvdjVXaUFEdlBDWDhUZjM1c0hKdkF2ZTVadll5X3VuVHJNdlBrMzdsS2RubE5FUkJHWW83ZmR4MWx2YThLOXU0RDZlbERydnpGSUZQU3hhZUZXZ1NKZ0J0NEwxMEhFLVBJWlFyZlhIWV9nVUNqRTUtNVFKb0hNQi1fNW0tTVcwTFExdjJPSklwVGtXajV2bkE2VTZ0Q0lWdw?oc=5",
+      "summary": "Path Of Exile 2 1.0 Day 3 Top 5 Builds: What Players, The Ladder And Creators Are Running GameFragger.com",
+      "publishedAt": "2026-12-13T18:00:00+00:00",
+      "source": "GameFragger.com",
+      "sourceType": "news",
+      "tags": [
+        "meta",
         "patch-1.0"
       ]
     },
@@ -1048,15 +1072,6 @@
       "tags": [
         "patch-1.0"
       ]
-    },
-    {
-      "title": "Path of Exile 2 Servers Aren't Even Up Yet, but It Already Has Over 200,000 Concurrent Players",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQS2s4b2FyZ0RpcFNDRG5JeTJUbmdWZHVxbnZwZ2JNSGgxNWdxLTFFcXR3eTZ4VmFLX0lQeHNzMG1McGZuOWREZm0yWnJUal9OLUhQRWRqQ1NOX0Y1cmNMd25WbkVtbUZpdjNyOE9IZnU2TmV4cnlhMklQUGtJeVdjc3FjVGFTdU5RYVVzNkNTbEtacnZmTklOTV9JUDJBemZzM3VKLVlONUhDTG5KVUYtX3pXeHNpLU9nYjBUag?oc=5",
-      "summary": "Path of Exile 2 Servers Aren't Even Up Yet, but It Already Has Over 200,000 Concurrent Players IGN",
-      "publishedAt": "2026-12-11T18:32:18+00:00",
-      "source": "IGN",
-      "sourceType": "news",
-      "tags": []
     },
     {
       "title": "PATH OF EXILE 2’s Mega 1.0 Release Gives DIABLO a Run for Its Money",
