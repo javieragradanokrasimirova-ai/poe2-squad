@@ -1,60 +1,68 @@
 {
-  "generatedAt": "2026-12-18T08:25:00+01:00",
+  "generatedAt": "2026-12-18T21:25:00+01:00",
   "schema": "Cada aviso: id único, urgency (alta|media|baja), category (mercado|crafting|build|liga), title, why, action, opcional items[{es,en}], tradeUrl, createdAt, expiresAt (ISO). Los avisos caducados no se muestran.",
   "alerts": [
     {
-      "id": "radar-caos-alza-vender-divinos",
+      "id": "radar-abismo-mandibula-costilla-alza",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Orbe de caos (Chaos Orb) sube +33,8 % a 20,97 caos/div y Orbe de fractura cae -27,1 % a 1,83 div",
-      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json), Orbe divino (Divine Orb) sube un +25,6 % a 254,95 ex y Orbe de caos (Chaos Orb) avanza a 20,97 por Orbe divino (+33,8 %, 12,16 ex, vol. 28,50 M ex), confirmado en intercambio por Orbe de caos superior (Greater Chaos Orb, 33,30 ex, +42,5 %, 29.868 u.) y Orbe de caos perfecto (Perfect Chaos Orb, 1,60 div, +34,5 %, 4.224 u.); Orbe de azar (Orb of Chance) cae un -66,0 % a 11,89 ex y Orbe de fractura (Fracturing Orb) baja un -27,1 % a 1,83 div (intercambio 1,96 div, 3.816 u.).",
-      "action": "Convierte excedentes de Orbe de caos (Chaos Orb) y exaltados a Orbe divino (Divine Orb), aprovecha Orbe de fractura (Fracturing Orb) cerca de 1,83 div si vas a fracturar raros de cuatro afijos y evita retener Orbe de azar (Orb of Chance).",
+      "title": "Mandíbula antigua (+63,1 %) y Costilla antigua (+21,9 %) suben mientras cae Orbe exaltado superior",
+      "why": "En 24 h (25 lecturas sin huecos, corte 18 dic 20:21 UTC en data/market_latest.json e intercambio poe2scout 19:00 UTC), Orbe divino (Divine Orb) sube a 299,23 ex (+13,7 %) y Orbe exaltado superior (Greater Exalted Orb) cae -36,1 % a 10,43 ex (0,0349 div; vol. 273.193 ex; intercambio 0,0404 div / 54.942 u.). Mandíbula antigua (Ancient Jawbone) avanza +63,1 % a 5,40 div (vol. 2,63 M ex; intercambio 5,40 div / 2.923 u.) y Costilla antigua (Ancient Rib) +21,9 % a 1,56 div (vol. 784.867 ex; intercambio 1,59 div / 2.462 u.).",
+      "action": "Vende excedentes de Mandíbula antigua (Ancient Jawbone) y Costilla antigua (Ancient Rib) si no vas a profanar ya tu bastón, y convierte Orbe exaltado superior (Greater Exalted Orb) y exaltados líquidos a Orbe divino (Divine Orb).",
       "items": [
         {
-          "es": "Orbe de caos",
-          "en": "Chaos Orb"
+          "es": "Mandíbula antigua",
+          "en": "Ancient Jawbone"
+        },
+        {
+          "es": "Costilla antigua",
+          "en": "Ancient Rib"
+        },
+        {
+          "es": "Orbe exaltado superior",
+          "en": "Greater Exalted Orb"
         },
         {
           "es": "Orbe divino",
           "en": "Divine Orb"
-        },
-        {
-          "es": "Orbe de fractura",
-          "en": "Fracturing Orb"
-        },
-        {
-          "es": "Orbe de azar",
-          "en": "Orb of Chance"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-18T08:25:00+01:00",
-      "expiresAt": "2026-12-18T20:25:00+01:00"
+      "createdAt": "2026-12-18T21:25:00+01:00",
+      "expiresAt": "2026-12-19T09:25:00+01:00"
     },
     {
-      "id": "radar-monje-rigwald-alza-vorana-frena",
+      "id": "radar-expedicion-jefes-flujo-alza",
       "urgency": "media",
       "category": "mercado",
-      "title": "Ferocidad de Rigwald (Rigwald's Ferocity) sube a 40,85 div (+42,1 %) y Asedio de Vorana frena a 21,72 div",
-      "why": "En 24 h (25 lecturas sin huecos, vol. 624,9 k ex, intercambio 37,59 div / 58 u., data/market_latest.json), Ferocidad de Rigwald (Rigwald's Ferocity) sube un +42,1 % a 40,85 div, mientras Asedio de Vorana (Vorana's Siege) revierte desde 24,38 div hasta 21,72 div (+12,3 %, intercambio 20,49 div) y Flujo de Rakiata (Rakiata's Flow) cae un -32,0 % a 22,55 div (intercambio 22,55 div, 154 u.). Según web/src/monkEndgame.ts, Ferocidad es opcional frente a Ataques rápidos II (Rapid Attacks II) y Flujo de Rakiata no asiste a Palma fragmentadora (Shattering Palm).",
-      "action": "No persigas Ferocidad de Rigwald (Rigwald's Ferocity) a 37,6–40,9 div ni compres Flujo de Rakiata (Rakiata's Flow) para Palma; vende excedentes de Ferocidad y espera con Asedio de Vorana (Vorana's Siege) hasta medir jefes.",
+      "title": "Flujo perfecto (+26,5 %) y llaves de jefes suben; Saga de Uhtred (-26,4 %) y Rigwald ceden",
+      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json), Flujo perfecto (Perfect Flux) sube +26,5 % a 9,78 div (vol. 1,10 M ex; intercambio 10,19 div / 408 u.), Invitación de Kulemak (Kulemak's Invitation) +40,2 % a 2,44 div (vol. 1,04 M ex; intercambio 2,56 div / 1.922 u.) y Fragmento de crisis antiguo (Ancient Crisis Fragment) +32,5 % a 2,08 div (vol. 737.889 ex; intercambio 2,29 div / 1.432 u.). Saga de Uhtred (Uhtred's Saga) corrige -26,4 % a 0,46 div (intercambio 0,47 div / 1.174 u.) y Ferocidad de Rigwald (Rigwald's Ferocity) retrocede de 40,85 a 36,77 div (+26,2 % en 24 h; intercambio 36,46 div / 114 u.).",
+      "action": "Liquida en divinos Flujo perfecto (Perfect Flux), Invitación de Kulemak (Kulemak's Invitation) y Fragmento de crisis antiguo (Ancient Crisis Fragment) si aún no haces jefes finales, y evita perseguir Ferocidad de Rigwald (Rigwald's Ferocity) o Saga de Uhtred (Uhtred's Saga).",
       "items": [
+        {
+          "es": "Flujo perfecto",
+          "en": "Perfect Flux"
+        },
+        {
+          "es": "Invitación de Kulemak",
+          "en": "Kulemak's Invitation"
+        },
+        {
+          "es": "Fragmento de crisis antiguo",
+          "en": "Ancient Crisis Fragment"
+        },
+        {
+          "es": "Saga de Uhtred",
+          "en": "Uhtred's Saga"
+        },
         {
           "es": "Ferocidad de Rigwald",
           "en": "Rigwald's Ferocity"
-        },
-        {
-          "es": "Asedio de Vorana",
-          "en": "Vorana's Siege"
-        },
-        {
-          "es": "Flujo de Rakiata",
-          "en": "Rakiata's Flow"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-18T08:25:00+01:00",
-      "expiresAt": "2026-12-18T20:25:00+01:00"
+      "createdAt": "2026-12-18T21:25:00+01:00",
+      "expiresAt": "2026-12-19T09:25:00+01:00"
     },
     {
       "id": "radar-parche-100c-conquistadores-expedicion",
