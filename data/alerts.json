@@ -1,51 +1,72 @@
 {
-  "generatedAt": "2026-12-19T03:25:00+01:00",
+  "generatedAt": "2026-12-19T06:28:00+01:00",
   "schema": "Cada aviso: id único, urgency (alta|media|baja), category (mercado|crafting|build|liga), title, why, action, opcional items[{es,en}], tradeUrl, createdAt, expiresAt (ISO). Los avisos caducados no se muestran.",
   "alerts": [
+    {
+      "id": "radar-monje-asedio-vorana-alza",
+      "urgency": "alta",
+      "category": "mercado",
+      "title": "Asedio de Vorana (+30,4 %) sube a 28,89 div con 3,16 M ex de volumen",
+      "why": "En 24 h (25 lecturas horarias sin huecos hasta 19 dic 05:20 UTC en data/market_latest.json e intercambio poe2scout 04:00 UTC), Asedio de Vorana (Vorana's Siege) sube de 22,15 a 28,89 div (+30,4 %; últimas tres lecturas 27,43 / 28,53 / 28,89 div; 8.160,87 ex; vol. 3,16 M ex; intercambio 30,74 div / 424 u.). Es la asistencia de jefe de Palma fragmentadora (Shattering Palm) desde nivel 65 en la ruta del Monje, mientras Ferocidad de Rigwald (Rigwald's Ferocity) cede a 33,61 div (-13,0 %).",
+      "action": "Prueba primero Área magnificada II (Magnified Area II) contra el jefe antes de pagar ~29–31 div por Asedio de Vorana (Vorana's Siege), y vende si te cae un excedente.",
+      "items": [
+        {
+          "es": "Asedio de Vorana",
+          "en": "Vorana's Siege"
+        },
+        {
+          "es": "Área magnificada II",
+          "en": "Magnified Area II"
+        },
+        {
+          "es": "Ferocidad de Rigwald",
+          "en": "Rigwald's Ferocity"
+        }
+      ],
+      "tradeUrl": null,
+      "createdAt": "2026-12-19T06:28:00+01:00",
+      "expiresAt": "2026-12-19T18:28:00+01:00"
+    },
     {
       "id": "radar-abismo-mandibula-anulacion-alza",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Mandíbula antigua (+50,4 %) y Orbe de anulación (+24,8 %) suben; Legado de Aldur (+31,3 %) alcanza 48,10 div",
-      "why": "En 24 h (25 lecturas sin huecos, corte 19 dic 02:20 UTC en data/market_latest.json e intercambio poe2scout 01:00 UTC), Mandíbula antigua (Ancient Jawbone) sube +50,4 % a 5,13 div (vol. 2,05 M ex; intercambio 4,63 div / 2.225 u.), Orbe de anulación (Orb of Annulment) +24,8 % a 0,2484 div (71,44 ex; vol. 1,60 M ex; intercambio 0,2555 div / 42.291 u.) y Legado de Aldur (Aldur's Legacy) +31,3 % a 48,10 div (vol. 2,40 M ex; intercambio 49,41 div / 155 u.), mientras Orbe divino (Divine Orb) modera a 287,59 ex (+5,7 %). Costilla antigua (Ancient Rib, +11,0 %) sale del filtro y Orbe exaltado superior (Greater Exalted Orb) queda descartado por contradicción entre índice (12,85 ex) e intercambio (0,0586 div / 43.696 u.).",
-      "action": "Vende excedentes de Mandíbula antigua (Ancient Jawbone), Orbe de anulación (Orb of Annulment) y Legado de Aldur (Aldur's Legacy) si no los usas ahora, y no persigas Legado de Aldur por su alta volatilidad.",
+      "title": "Orbe de anulación (+33,2 %) y Legado de Aldur (+35,0 %) amplían subida; Mandíbula antigua modera a 4,79 div",
+      "why": "En 24 h (25 lecturas sin huecos, corte 19 dic 05:20 UTC en data/market_latest.json e intercambio poe2scout 04:00 UTC), Orbe de anulación (Orb of Annulment) sube +33,2 % a 0,2621 div (74,04 ex; vol. 1,58 M ex; intercambio 0,2585 div / 39.300 u.) y Legado de Aldur (Aldur's Legacy) +35,0 % a 49,52 div (vol. 2,26 M ex; intercambio 50,09 div / 158 u.). Mandíbula antigua (Ancient Jawbone) sigue en +37,2 % a 4,79 div tras ceder desde 5,13 div (vol. 1,62 M ex; intercambio 4,44 div / 2.087 u.) y Clavícula conservada (Preserved Collarbone) cae -26,0 % a 0,2160 div (intercambio 0,2028 div / 6.434 u.).",
+      "action": "Vende excedentes de Orbe de anulación (Orb of Annulment), Mandíbula antigua (Ancient Jawbone) y Legado de Aldur (Aldur's Legacy) si no los usas ahora, sin perseguir Legado de Aldur.",
       "items": [
-        {
-          "es": "Mandíbula antigua",
-          "en": "Ancient Jawbone"
-        },
         {
           "es": "Orbe de anulación",
           "en": "Orb of Annulment"
+        },
+        {
+          "es": "Mandíbula antigua",
+          "en": "Ancient Jawbone"
         },
         {
           "es": "Legado de Aldur",
           "en": "Aldur's Legacy"
         },
         {
-          "es": "Orbe divino",
-          "en": "Divine Orb"
+          "es": "Clavícula conservada",
+          "en": "Preserved Collarbone"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-19T03:25:00+01:00",
-      "expiresAt": "2026-12-19T15:25:00+01:00"
+      "createdAt": "2026-12-19T06:28:00+01:00",
+      "expiresAt": "2026-12-19T18:28:00+01:00"
     },
     {
       "id": "radar-expedicion-jefes-flujo-alza",
       "urgency": "media",
       "category": "mercado",
-      "title": "Flujo perfecto (+43,7 %) y llaves de jefes siguen al alza; Quietud de Tul (-46,8 %) y Tala de Medved (-39,9 %) caen",
-      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json e intercambio poe2scout 01:00 UTC), Flujo perfecto (Perfect Flux) amplía subida a +43,7 % hasta 11,61 div (vol. 1,03 M ex; intercambio 12,55 div / 333 u.), Invitación de Kulemak (Kulemak's Invitation) +32,6 % a 2,44 div (vol. 798.351 ex; intercambio 2,22 div / 1.589 u.), Fragmento de crisis antiguo (Ancient Crisis Fragment) +37,7 % a 2,30 div (intercambio 2,70 div / 1.052 u.) y Fragmento de crisis desgastado (Weathered Crisis Fragment) +29,1 % a 2,35 div (intercambio 2,48 div / 1.034 u.). Caen Quietud de Tul (Tul's Stillness) -46,8 % a 18,61 div (50 u.) y Tala de Medved (Medved's Felling) -39,9 % a 5,72 div (258 u.), mientras Saga de Uhtred (Uhtred's Saga, +0,4 %) y Ferocidad de Rigwald (Rigwald's Ferocity, +6,6 %) dejan de cumplir el umbral.",
-      "action": "Liquida en divinos Flujo perfecto (Perfect Flux), Invitación de Kulemak (Kulemak's Invitation), Fragmento de crisis antiguo (Ancient Crisis Fragment) y Fragmento de crisis desgastado (Weathered Crisis Fragment) si aún no haces jefes finales.",
+      "title": "Flujo perfecto (+47,8 %) y Crisis al alza; Diario de expedición (-21,5 %) y Audiencia (-23,8 %) bajan",
+      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json 05:20 UTC e intercambio poe2scout 04:00 UTC), Flujo perfecto (Perfect Flux) sube +47,8 % a 12,55 div (vol. 1,16 M ex; intercambio 13,59 div / 388 u.), Fragmento de crisis antiguo (Ancient Crisis Fragment) +34,9 % a 2,51 div (1.310 u.), Fragmento de crisis desgastado (Weathered Crisis Fragment) +27,1 % a 2,39 div (1.242 u.) e Invitación de Kulemak (Kulemak's Invitation) +22,0 % a 2,27 div (1.389 u.). Bajan Diario de expedición (Expedition Logbook) -21,5 % a 0,1407 div (intercambio 0,1465 div / 4.750 u.), Audiencia con el Rey (An Audience with the King) -23,8 % a 0,9673 div (intercambio 0,9460 div / 2.120 u.) y Quietud de Tul (Tul's Stillness) -23,9 % a 18,67 div (51 u.); Tala de Medved (Medved's Felling) sale por brecha de +20,1 % entre índice (6,18 div) e intercambio (7,42 div).",
+      "action": "Liquida Flujo perfecto (Perfect Flux) y llaves al alza en divinos si no haces jefes finales, y aprovecha la caída de Diario de expedición (Expedition Logbook) si vas a farmear Expedición.",
       "items": [
         {
           "es": "Flujo perfecto",
           "en": "Perfect Flux"
-        },
-        {
-          "es": "Invitación de Kulemak",
-          "en": "Kulemak's Invitation"
         },
         {
           "es": "Fragmento de crisis antiguo",
@@ -56,38 +77,21 @@
           "en": "Weathered Crisis Fragment"
         },
         {
-          "es": "Quietud de Tul",
-          "en": "Tul's Stillness"
+          "es": "Invitación de Kulemak",
+          "en": "Kulemak's Invitation"
         },
         {
-          "es": "Tala de Medved",
-          "en": "Medved's Felling"
+          "es": "Diario de expedición",
+          "en": "Expedition Logbook"
+        },
+        {
+          "es": "Audiencia con el Rey",
+          "en": "An Audience with the King"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-19T03:25:00+01:00",
-      "expiresAt": "2026-12-19T15:25:00+01:00"
-    },
-    {
-      "id": "radar-parche-100c-conquistadores-expedicion",
-      "urgency": "media",
-      "category": "liga",
-      "title": "Parche 1.0.0c: mitad de Oro en tropas, alijo de Oro y Verisio en Expedición",
-      "why": "En el parche 1.0.0c (17 dic, https://www.dsogaming.com/patches/path-of-exile-2-patch-1-0-0c-released-detailed/ y https://beebom.com/pathofexile-2-patch-notes-1-0-0c/), reclutar y mejorar tropas cuesta la mitad de Oro, cada misión de Conquistadores da un alijo de Oro al dueño del mapa y los comandantes obtienen Verisio con Tablillas de Expedición (Expedition Tablets). Se equilibran las fases 2–3 del jefe final de Acto 6 y vuelven 10 mapas de Acto 5, sin cambios al Monje ni al Liche.",
-      "action": "Aprovecha el descuento de Oro para sostener intercambios, usa Tablillas de Expedición (Expedition Tablets) con comandantes y no cambies tu build.",
-      "items": [
-        {
-          "es": "Verisio líquido",
-          "en": "Liquid Verisium"
-        },
-        {
-          "es": "Saga de Uhtred",
-          "en": "Uhtred's Saga"
-        }
-      ],
-      "tradeUrl": null,
-      "createdAt": "2026-12-17T21:32:00+01:00",
-      "expiresAt": "2026-12-19T21:35:00+01:00"
+      "createdAt": "2026-12-19T06:28:00+01:00",
+      "expiresAt": "2026-12-19T18:28:00+01:00"
     },
     {
       "id": "original-sin-rework",
