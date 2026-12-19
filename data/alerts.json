@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-18T21:25:00+01:00",
+  "generatedAt": "2026-12-19T03:25:00+01:00",
   "schema": "Cada aviso: id único, urgency (alta|media|baja), category (mercado|crafting|build|liga), title, why, action, opcional items[{es,en}], tradeUrl, createdAt, expiresAt (ISO). Los avisos caducados no se muestran.",
   "alerts": [
     {
-      "id": "radar-abismo-mandibula-costilla-alza",
+      "id": "radar-abismo-mandibula-anulacion-alza",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Mandíbula antigua (+63,1 %) y Costilla antigua (+21,9 %) suben mientras cae Orbe exaltado superior",
-      "why": "En 24 h (25 lecturas sin huecos, corte 18 dic 20:21 UTC en data/market_latest.json e intercambio poe2scout 19:00 UTC), Orbe divino (Divine Orb) sube a 299,23 ex (+13,7 %) y Orbe exaltado superior (Greater Exalted Orb) cae -36,1 % a 10,43 ex (0,0349 div; vol. 273.193 ex; intercambio 0,0404 div / 54.942 u.). Mandíbula antigua (Ancient Jawbone) avanza +63,1 % a 5,40 div (vol. 2,63 M ex; intercambio 5,40 div / 2.923 u.) y Costilla antigua (Ancient Rib) +21,9 % a 1,56 div (vol. 784.867 ex; intercambio 1,59 div / 2.462 u.).",
-      "action": "Vende excedentes de Mandíbula antigua (Ancient Jawbone) y Costilla antigua (Ancient Rib) si no vas a profanar ya tu bastón, y convierte Orbe exaltado superior (Greater Exalted Orb) y exaltados líquidos a Orbe divino (Divine Orb).",
+      "title": "Mandíbula antigua (+50,4 %) y Orbe de anulación (+24,8 %) suben; Legado de Aldur (+31,3 %) alcanza 48,10 div",
+      "why": "En 24 h (25 lecturas sin huecos, corte 19 dic 02:20 UTC en data/market_latest.json e intercambio poe2scout 01:00 UTC), Mandíbula antigua (Ancient Jawbone) sube +50,4 % a 5,13 div (vol. 2,05 M ex; intercambio 4,63 div / 2.225 u.), Orbe de anulación (Orb of Annulment) +24,8 % a 0,2484 div (71,44 ex; vol. 1,60 M ex; intercambio 0,2555 div / 42.291 u.) y Legado de Aldur (Aldur's Legacy) +31,3 % a 48,10 div (vol. 2,40 M ex; intercambio 49,41 div / 155 u.), mientras Orbe divino (Divine Orb) modera a 287,59 ex (+5,7 %). Costilla antigua (Ancient Rib, +11,0 %) sale del filtro y Orbe exaltado superior (Greater Exalted Orb) queda descartado por contradicción entre índice (12,85 ex) e intercambio (0,0586 div / 43.696 u.).",
+      "action": "Vende excedentes de Mandíbula antigua (Ancient Jawbone), Orbe de anulación (Orb of Annulment) y Legado de Aldur (Aldur's Legacy) si no los usas ahora, y no persigas Legado de Aldur por su alta volatilidad.",
       "items": [
         {
           "es": "Mandíbula antigua",
           "en": "Ancient Jawbone"
         },
         {
-          "es": "Costilla antigua",
-          "en": "Ancient Rib"
+          "es": "Orbe de anulación",
+          "en": "Orb of Annulment"
         },
         {
-          "es": "Orbe exaltado superior",
-          "en": "Greater Exalted Orb"
+          "es": "Legado de Aldur",
+          "en": "Aldur's Legacy"
         },
         {
           "es": "Orbe divino",
@@ -28,16 +28,16 @@
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-18T21:25:00+01:00",
-      "expiresAt": "2026-12-19T09:25:00+01:00"
+      "createdAt": "2026-12-19T03:25:00+01:00",
+      "expiresAt": "2026-12-19T15:25:00+01:00"
     },
     {
       "id": "radar-expedicion-jefes-flujo-alza",
       "urgency": "media",
       "category": "mercado",
-      "title": "Flujo perfecto (+26,5 %) y llaves de jefes suben; Saga de Uhtred (-26,4 %) y Rigwald ceden",
-      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json), Flujo perfecto (Perfect Flux) sube +26,5 % a 9,78 div (vol. 1,10 M ex; intercambio 10,19 div / 408 u.), Invitación de Kulemak (Kulemak's Invitation) +40,2 % a 2,44 div (vol. 1,04 M ex; intercambio 2,56 div / 1.922 u.) y Fragmento de crisis antiguo (Ancient Crisis Fragment) +32,5 % a 2,08 div (vol. 737.889 ex; intercambio 2,29 div / 1.432 u.). Saga de Uhtred (Uhtred's Saga) corrige -26,4 % a 0,46 div (intercambio 0,47 div / 1.174 u.) y Ferocidad de Rigwald (Rigwald's Ferocity) retrocede de 40,85 a 36,77 div (+26,2 % en 24 h; intercambio 36,46 div / 114 u.).",
-      "action": "Liquida en divinos Flujo perfecto (Perfect Flux), Invitación de Kulemak (Kulemak's Invitation) y Fragmento de crisis antiguo (Ancient Crisis Fragment) si aún no haces jefes finales, y evita perseguir Ferocidad de Rigwald (Rigwald's Ferocity) o Saga de Uhtred (Uhtred's Saga).",
+      "title": "Flujo perfecto (+43,7 %) y llaves de jefes siguen al alza; Quietud de Tul (-46,8 %) y Tala de Medved (-39,9 %) caen",
+      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json e intercambio poe2scout 01:00 UTC), Flujo perfecto (Perfect Flux) amplía subida a +43,7 % hasta 11,61 div (vol. 1,03 M ex; intercambio 12,55 div / 333 u.), Invitación de Kulemak (Kulemak's Invitation) +32,6 % a 2,44 div (vol. 798.351 ex; intercambio 2,22 div / 1.589 u.), Fragmento de crisis antiguo (Ancient Crisis Fragment) +37,7 % a 2,30 div (intercambio 2,70 div / 1.052 u.) y Fragmento de crisis desgastado (Weathered Crisis Fragment) +29,1 % a 2,35 div (intercambio 2,48 div / 1.034 u.). Caen Quietud de Tul (Tul's Stillness) -46,8 % a 18,61 div (50 u.) y Tala de Medved (Medved's Felling) -39,9 % a 5,72 div (258 u.), mientras Saga de Uhtred (Uhtred's Saga, +0,4 %) y Ferocidad de Rigwald (Rigwald's Ferocity, +6,6 %) dejan de cumplir el umbral.",
+      "action": "Liquida en divinos Flujo perfecto (Perfect Flux), Invitación de Kulemak (Kulemak's Invitation), Fragmento de crisis antiguo (Ancient Crisis Fragment) y Fragmento de crisis desgastado (Weathered Crisis Fragment) si aún no haces jefes finales.",
       "items": [
         {
           "es": "Flujo perfecto",
@@ -52,17 +52,21 @@
           "en": "Ancient Crisis Fragment"
         },
         {
-          "es": "Saga de Uhtred",
-          "en": "Uhtred's Saga"
+          "es": "Fragmento de crisis desgastado",
+          "en": "Weathered Crisis Fragment"
         },
         {
-          "es": "Ferocidad de Rigwald",
-          "en": "Rigwald's Ferocity"
+          "es": "Quietud de Tul",
+          "en": "Tul's Stillness"
+        },
+        {
+          "es": "Tala de Medved",
+          "en": "Medved's Felling"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-18T21:25:00+01:00",
-      "expiresAt": "2026-12-19T09:25:00+01:00"
+      "createdAt": "2026-12-19T03:25:00+01:00",
+      "expiresAt": "2026-12-19T15:25:00+01:00"
     },
     {
       "id": "radar-parche-100c-conquistadores-expedicion",
