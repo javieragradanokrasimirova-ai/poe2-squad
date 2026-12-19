@@ -69,9 +69,19 @@ export function analyse(text:string, c:Catalog) {
     }
   }
   const focus=good.length?good.slice(0,3):lines.filter(x=>x.key).map(x=>x.key!).slice(0,2);
-  const mods:Spec["mods"]=focus.map(k=>{
+  function filter(k:string): [string,number] {
     const id=c.ids[k]??k;
     return [id,["cost","defer"].includes(k)?-v(k):c.mods[id][1].includes("#")||v(k)>1?v(k):0];
-  });
-  return {label,action,sale,focus,lines,spec:{kind,uses,rare,mods}};
+  }
+  const mods=focus.map(filter);
+  const options=lines.map(m=>m.key ? filter(m.key) : null);
+  return {label,action,sale,focus,options,lines,spec:{kind,uses,rare,mods}};
+}
+
+export function manualFilters(row:NonNullable<ReturnType<typeof analyse>>) {
+  const mods=[...row.spec.mods];
+  // Pack size narrows Breach comparisons without changing the crafting decision.
+  const pack=row.options.find(m=>m?.[0]==="2017682521");
+  if(row.spec.kind==="Breach" && pack && mods.length<3 && !mods.some(([id])=>id===pack[0])) mods.push(pack);
+  return mods;
 }

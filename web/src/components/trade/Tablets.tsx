@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { analyse, comparison, type Catalog, type Spec } from "../../tablets";
+import { analyse, comparison, manualFilters, type Catalog, type Spec } from "../../tablets";
 import { local, LOCAL_URL } from "../../route";
 import { convert, tradeUrl } from "../../market";
 import type { Dashboard, Listing, Quote, Rates } from "../../types";
@@ -46,12 +46,36 @@ function Prices({result,rates,sale=false}:{result?:Result;rates:Rates;sale?:bool
   </div>;
 }
 
+function ManualSearch({row,league}:{row:Row;league:string}){
+  const [mods,setMods]=useState(()=>manualFilters(row));
+  const link=(selected:Spec["mods"])=>tradeUrl(league,"en",comparison({...row.spec,mods:selected}));
+  const main=row.spec.mods.slice(0,1);
+  return <>
+    {row.lines.map((m,i)=>{
+      const option=row.options[i];
+      if(!option)return <div key={i}>Sin reconocer · {m.line}</div>;
+      const checked=mods.some(([id])=>id===option[0]);
+      return <label key={i} className={"tablet-filter"+(checked?" selected-mod":"")}>
+        <input type="checkbox" checked={checked} onChange={()=>setMods(checked
+          ?mods.filter(([id])=>id!==option[0]):[...mods,option])}/>{m.line}
+      </label>;
+    })}
+    <div className="tablet-row">
+      <a className="tablet-search" href={link(mods)} target="_blank" rel="noreferrer">
+        {mods.length?"Ver similares en trade2":"Buscar por tipo y usos"} ↗
+      </a>
+      {main.length>0&&mods.length>1&&<a href={link(main)} target="_blank" rel="noreferrer">Ampliar · solo mod principal ↗</a>}
+      <button onClick={()=>setMods(manualFilters(row))}>Restablecer filtros</button>
+    </div>
+  </>;
+}
+
 export function Tablets({market}:{market:Dashboard["market"]}){
   const [catalog,setCatalog]=useState<Catalog>();
   const [rows,setRows]=useState<Row[]>([]);
   const [msg,message]=useState("");
   const [watch,toggle]=useState(false);
-  const [auto,setAuto]=useState(true);
+  const [auto,setAuto]=useState(false);
   const [results,setResults]=useState<Record<string,Result>>({});
   const [status,setStatus]=useState("");
   const queue=useRef(new Map<string,Job>()), counter=useRef(0), input=useRef<HTMLTextAreaElement>(null);
@@ -60,10 +84,10 @@ export function Tablets({market}:{market:Dashboard["market"]}){
   useEffect(()=>{
     const abort=new AbortController();
     fetch("./tablets.json",{signal:abort.signal}).then(r=>r.json()).then(data=>{
-      if(!abort.signal.aborted){setCatalog(data);if(local) refresh()}
+      if(!abort.signal.aborted)setCatalog(data);
     }).catch(()=>{if(!abort.signal.aborted)message("No se pudo cargar el catálogo. Recarga la página.")});
     return ()=>abort.abort();
-  },[refresh]);
+  },[]);
   useEffect(()=>{
     if(!local)return;
     let active=true, busy=false, next=0;
@@ -132,18 +156,19 @@ export function Tablets({market}:{market:Dashboard["market"]}){
     <div className="plate">
       <textarea ref={input} rows={3} disabled={!catalog} aria-label="Texto de la tablilla" placeholder="Pega una tablilla con Ctrl+V. Vuelve a copiarla tras cada cambio." onPaste={e=>{const t=e.clipboardData.getData("text");if(t){e.preventDefault();read(t)}}}/>
       <div className="tablet-row"><button disabled={!catalog} onClick={()=>read(input.current?.value??"")}>Analizar texto</button>
-        {local&&<label><input type="checkbox" checked={auto} onChange={e=>setAuto(e.target.checked)}/> Tasar al llegar a cuatro mods</label>}
+        {local&&<label><input type="checkbox" checked={auto} onChange={e=>setAuto(e.target.checked)}/> Tasación automática opcional</label>}
         <button onClick={()=>{setRows([]);queue.current.clear();message("")}}>Vaciar tanda</button></div>
       <small>Alquimia sustituye los dos modificadores. Para conservarlos, usa Regio y después Exaltado. <a href={video+414} target="_blank" rel="noreferrer">Ver fabricación ↗</a></small>
-      {local&&<small>Espera un segundo entre copias. Se compara hasta tres propiedades destacadas y los usos mínimos. Referencia de venta orientativa según el tercer anuncio. Cuota compartida de 65 s entre búsquedas y caché de 40 min.</small>}
+      <small>Los enlaces se generan al instante. Marca los modificadores que quieras comparar y abre trade2 por precio ascendente. Si salen pocos resultados, desmarca los menos importantes.</small>
+      {local&&<small>Deja un segundo entre copias. Solo las consultas del panel tienen cola de 65 s. La tasación usa los mods principales originales y el tercer anuncio, con caché de 40 min.</small>}
       <strong role="status">{msg||status}</strong>
     </div>
     {rows.map(r=><article key={r.id} className="plate">
       <div className="tablet-row"><h3>#{r.id} · {r.label} ({r.spec.kind} Tablet) · {r.spec.uses||"?"} usos</h3><strong>{r.action}</strong></div>
-      {r.lines.map((m,i)=><div key={i} className={m.key&&r.focus.includes(m.key)?"selected-mod":""}>{!m.id?"Sin reconocer · ":""}{m.line}</div>)}
+      <ManualSearch row={r} league={league}/>
       <Prices result={results[JSON.stringify(r.spec)]} rates={market.rates} sale/>
-      <div className="tablet-row"><a href={tradeUrl(league,"en",comparison(r.spec))} target="_blank" rel="noreferrer">Comparar en trade2 ↗</a>
-        {local&&r.sale&&<button onClick={()=>add(r.spec)}>Tasar</button>}
+      <div className="tablet-row">
+        {local&&r.sale&&<button onClick={()=>add(r.spec)}>Tasar en cola</button>}
         <button onClick={()=>setRows(prev=>prev.filter(x=>x.id!==r.id))}>Quitar</button></div>
     </article>)}
   </div>

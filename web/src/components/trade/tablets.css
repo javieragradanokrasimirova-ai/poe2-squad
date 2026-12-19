@@ -16,4 +16,7 @@
 .tablet-desk button { cursor:pointer; border:1px solid #57616a; padding:7px 12px; color:var(--paper); background:#202832; border-radius:7px; }
 .tablet-desk .selected-mod,.tablet-desk button[aria-pressed=true] { color:#94deca; border-color:#94deca; }
 .tablet-desk button:hover { border-color:var(--gold-bright); }
+.tablet-desk .tablet-filter { display:flex; align-items:baseline; gap:10px; cursor:pointer; padding:3px 0; }
+.tablet-desk .tablet-filter input { flex:none; accent-color:#94deca; }
+.tablet-desk .tablet-search { border:1px solid currentColor; padding:8px 14px; border-radius:7px; font-weight:650; }
 @media(max-width:850px){.tablet-desk .tablet-grid { grid-template-columns:1fr; }}

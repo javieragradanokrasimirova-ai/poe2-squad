@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { analyse, comparison } from "../src/tablets.ts";
+import { analyse, comparison, manualFilters } from "../src/tablets.ts";
 const c=JSON.parse(readFileSync(new URL("../public/tablets.json", import.meta.url),"utf8"));
 const read=(kind,mods)=>analyse("Rareza: Mágica\nTablilla de "+kind+"\n--------\n10 usos restantes\n--------\n"+mods.join("\n"),c);
 const mod=k=>c.mods[c.ids[k]][0].replace("#","12");
@@ -37,6 +37,10 @@ Se puede usar en un artefacto de mapas personal para agregar modificadores a un 
   assert.equal(row.action,"Vender");
   assert.equal(row.sale,true);
   assert.deepEqual(row.spec,{kind:"Breach",rare:true,uses:10,mods:[["3762913035",2],["2065500219",10]]});
+  const selected=manualFilters(row);
+  assert.deepEqual(selected,[...row.spec.mods,["2017682521",5]]);
+  assert.deepEqual(comparison({...row.spec,mods:selected}).stats[0].filters.map(x=>x.value.min),[2,10,5,10]);
+  assert.deepEqual(row.options[3],["267210597",73]);
   assert.equal(analyse(text.replace("2(1-2)","1(1-2)"),c).action,"Comparar antes de reforjar");
   assert.equal(analyse(text.replace("10(10-15)","13 (10–15)"),c).spec.mods[1][1],13);
 });
