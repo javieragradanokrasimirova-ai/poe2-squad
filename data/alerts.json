@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-19T21:25:00+01:00",
+  "generatedAt": "2026-12-20T00:25:00+01:00",
   "schema": "Cada aviso: id único, urgency (alta|media|baja), category (mercado|crafting|build|liga), title, why, action, opcional items[{es,en}], tradeUrl, createdAt, expiresAt (ISO). Los avisos caducados no se muestran.",
   "alerts": [
     {
       "id": "radar-monje-asedio-vorana-alza",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Asedio de Vorana (+25,6 %) sube en el intercambio a 28,86 div (+8,9 %); Flujo de Rakiata sale del alza (+7,3 %)",
-      "why": "En 24 h (25 lecturas horarias sin huecos hasta 19 dic 20:20 UTC en data/market_latest.json e intercambio poe2scout 19:00 UTC), Asedio de Vorana (Vorana's Siege) marca 26,49 div (+25,6 %, vol. 5,57 M ex) mientras su intercambio sube a 28,86 div / 538 u. (brecha +8,9 % frente a paridad previa). Flujo de Rakiata (Rakiata's Flow) sale del umbral +20 % al ceder a 24,73 div (+7,3 %; intercambio 24,53 div / 252 u.). Siguen confirmadas Comunión de Atziri (Atziri's Communion, 136,90 div, +28,2 %, vol. 5,47 M ex; intercambio 141,33 div / 114 u.) y Rejuvenecimiento de Khatal (Khatal's Rejuvenation, 21,63 div, +28,5 %, vol. 2,15 M ex; intercambio 22,48 div / 231 u.). Tala de Medved (Medved's Felling) marca 4,54 div (-22,8 % sin 3 lecturas <= -20 %; intercambio 4,57 div / 417 u.) y Ferocidad de Rigwald (Rigwald's Ferocity) sigue fuera (-12,8 % a 32,06 div; intercambio 33,90 div). Asedio de Vorana es la asistencia de jefe para Palma fragmentadora (Shattering Palm) desde nivel 65.",
-      "action": "Prueba primero Área magnificada II (Magnified Area II) contra el jefe; si compras Asedio de Vorana (Vorana's Siege), compara el listado frente al intercambio (28,86 div) y deja de seguir Flujo de Rakiata (Rakiata's Flow) como alza.",
+      "title": "Asedio de Vorana (29,15 div; intercambio 33,38 div, +14,5 %) pierde 3 lecturas >= +20 %; Tala de Medved confirma caída (-21,0 %)",
+      "why": "En 24 h (25 lecturas horarias sin huecos hasta 19 dic 23:20 UTC en data/market_latest.json e intercambio poe2scout 22:00 UTC), Asedio de Vorana (Vorana's Siege) sube a 29,15 div (+20,9 %, vol. 5,06 M ex) pero no sostiene >= +20 % en las tres últimas (+12,4 % / +16,3 % / +20,9 %), mientras su intercambio salta a 33,38 div / 402 u. (brecha +14,5 %). Tala de Medved (Medved's Felling) confirma 3 lecturas <= -20 % a 4,49 div (-21,0 %, vol. 450.009 ex; intercambio 4,62 div / 405 u.) y Comunión de Atziri (Atziri's Communion) sigue al alza en 141,60 div (+24,3 %, vol. 4,95 M ex; intercambio 143,84 div / 99 u.). Rejuvenecimiento de Khatal (Khatal's Rejuvenation, 21,97 div, +20,3 %; intercambio 21,06 div) pierde 3 lecturas >= +20 %. Asedio de Vorana es la asistencia de jefe para Palma fragmentadora (Shattering Palm) desde nivel 65.",
+      "action": "Prueba primero Área magnificada II (Magnified Area II) contra el jefe; si operas Asedio de Vorana (Vorana's Siege), compara el listado (29,15 div) frente al intercambio (33,38 div) y vigila Tala de Medved (Medved's Felling) ya confirmada a la baja.",
       "items": [
         {
           "es": "Asedio de Vorana",
@@ -19,49 +19,45 @@
           "en": "Magnified Area II"
         },
         {
-          "es": "Flujo de Rakiata",
-          "en": "Rakiata's Flow"
+          "es": "Tala de Medved",
+          "en": "Medved's Felling"
         },
         {
           "es": "Comunión de Atziri",
           "en": "Atziri's Communion"
         },
         {
-          "es": "Tala de Medved",
-          "en": "Medved's Felling"
+          "es": "Rejuvenecimiento de Khatal",
+          "en": "Khatal's Rejuvenation"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-19T21:25:00+01:00",
-      "expiresAt": "2026-12-20T09:25:00+01:00"
+      "createdAt": "2026-12-20T00:25:00+01:00",
+      "expiresAt": "2026-12-20T12:25:00+01:00"
     },
     {
       "id": "radar-abismo-mandibula-anulacion-alza",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Augurio de la luz (+34,3 %) y Legado de Aldur (+39,2 %; intercambio 70,39 div) siguen al alza; Mandíbula antigua confirma caída (-23,9 %)",
-      "why": "En 24 h (25 lecturas sin huecos hasta 19 dic 20:20 UTC en data/market_latest.json e intercambio poe2scout 19:00 UTC), Augurio de la luz (Omen of Light) marca 11,75 div (+34,3 %, vol. 11,12 M ex; intercambio 11,77 div / 3.875 u., brecha +0,1 %) y Legado de Aldur (Aldur's Legacy) sube a 61,78 div (+39,2 %, vol. 4,93 M ex; intercambio 70,39 div / 213 u., brecha +13,9 %). A la baja entra con gran liquidez Mandíbula antigua (Ancient Jawbone, 4,11 div, -23,9 % mantenido en 3 lecturas, vol. 2,83 M ex; intercambio 4,42 div / 3.310 u.) y sigue Amanamu's Gaze (-30,7 % a 6,55 div; intercambio 6,62 div / 98 u.). Salen del umbral <= -20 % Clavícula preservada (Preserved Collarbone, -13,2 % a 0,2067 div; intercambio 0,2151 div) y Augurio de nigromancia izquierdo (Omen of Sinistral Necromancy, -15,7 % a 0,2845 div; intercambio 0,3031 div).",
-      "action": "Si vendes Augurio de la luz (Omen of Light) o Legado de Aldur (Aldur's Legacy), revisa el intercambio (11,77 div y 70,39 div); si buscas Mandíbula antigua (Ancient Jawbone) para fabricación, aprovecha el retroceso a 4,11–4,42 div en lugar de perseguir Clavícula preservada (Preserved Collarbone).",
+      "title": "Legado de Aldur acelera a 70,04 div (+46,0 %; intercambio 74,20 div) con Augurio de la luz (+32,4 %); Mandíbula antigua sigue en -21,7 %",
+      "why": "En 24 h (25 lecturas sin huecos hasta 19 dic 23:20 UTC en data/market_latest.json e intercambio poe2scout 22:00 UTC), Legado de Aldur (Aldur's Legacy) acelera a 70,04 div (+46,0 %, vol. 4,77 M ex; intercambio 74,20 div / 167 u., brecha +5,9 %) y Augurio de la luz (Omen of Light) se mantiene en 11,77 div (+32,4 %, vol. 10,03 M ex; intercambio 11,74 div / 3.099 u., brecha -0,3 %). A la baja sigue confirmada Mandíbula antigua (Ancient Jawbone, 4,18 div, -21,7 % en 3 lecturas, vol. 2,49 M ex; intercambio 4,06 div / 2.674 u.) junto a Esencia de histeria (Essence of Hysteria, 0,8560 div, -22,9 %; intercambio 0,9950 div / 528 u., brecha +16,2 %) y Perfect Essence of Battle (0,1725 div, -30,5 %; intercambio 0,1993 div). Amanamu's Gaze sale de <= -20 % (-13,5 % a 6,88 div; intercambio 7,67 div).",
+      "action": "Si vendes Legado de Aldur (Aldur's Legacy) o Augurio de la luz (Omen of Light), usa el intercambio (74,20 div y 11,74 div); para fabricación abisal aprovecha Mandíbula antigua (Ancient Jawbone) en 4,06–4,18 div sin perseguir Amanamu's Gaze.",
       "items": [
-        {
-          "es": "Augurio de la luz",
-          "en": "Omen of Light"
-        },
         {
           "es": "Legado de Aldur",
           "en": "Aldur's Legacy"
+        },
+        {
+          "es": "Augurio de la luz",
+          "en": "Omen of Light"
         },
         {
           "es": "Mandíbula antigua",
           "en": "Ancient Jawbone"
         },
         {
-          "es": "Clavícula preservada",
-          "en": "Preserved Collarbone"
-        },
-        {
-          "es": "Augurio de nigromancia izquierdo",
-          "en": "Omen of Sinistral Necromancy"
+          "es": "Esencia de histeria",
+          "en": "Essence of Hysteria"
         },
         {
           "es": "Amanamu's Gaze",
@@ -69,45 +65,45 @@
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-19T21:25:00+01:00",
-      "expiresAt": "2026-12-20T09:25:00+01:00"
+      "createdAt": "2026-12-20T00:25:00+01:00",
+      "expiresAt": "2026-12-20T12:25:00+01:00"
     },
     {
       "id": "radar-expedicion-jefes-flujo-alza",
       "urgency": "media",
       "category": "mercado",
-      "title": "Flujo perfecto acelera a +42,4 % (13,93 div) junto a Fragmento desgastado (+30,9 %); Llave críptica confirma caída (-51,8 %)",
-      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json 20:20 UTC e intercambio poe2scout 19:00 UTC), Flujo perfecto (Perfect Flux) sube a 13,93 div (+42,4 %, vol. 2,39 M ex; intercambio 14,49 div / 517 u., brecha +4,0 %), Fragmento de crisis desgastado (Weathered Crisis Fragment) se mantiene en 2,71 div (+30,9 %, vol. 1,32 M ex; intercambio 2,79 div / 1.796 u.) y Esquirla tocada por el cuervo (Raven-Touched Shard) en 88,13 div (+25,6 %, vol. 1,31 M ex; intercambio 90,33 div / 40 u.). A la baja confirma 3 lecturas <= -20 % Llave críptica (Cryptic Key, 0,1750 div, -51,8 %, vol. 85.459 ex, sin intercambio), junto a Primer sello de Sevira (Sevira's First Signet, -43,2 % a 0,8925 div) e Ídolo del conejo (Rabbit Idol, -58,7 % a 0,6073 div, sin intercambio). Runa de sabiduría de Assandra, la bruja herbolaria (Hedgewitch Assandra's Rune of Wisdom) sale de +20 % (+9,5 % a 0,1386 div) y Creatividad de Astrid (Astrid's Creativity) marca 1,83 div (+3,4 %) frente a 2,84 div en intercambio (brecha +55,5 %).",
-      "action": "Liquida Flujo perfecto (Perfect Flux) o Fragmento de crisis desgastado (Weathered Crisis Fragment) en divinos si no los usas; descarta Llave críptica (Cryptic Key) como suelo estable y verifica el intercambio (2,84 div) antes de operar con Creatividad de Astrid (Astrid's Creativity).",
+      "title": "Uhtred's Omen se dispara +115,2 % (7,81 div; intercambio 9,90 div) junto a Flujo perfecto (+33,1 %); Llave críptica cae a -63,5 %",
+      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json 23:20 UTC e intercambio poe2scout 22:00 UTC), Uhtred's Omen salta a 7,81 div (+115,2 %, vol. 407.418 ex; intercambio 9,90 div / 115 u., brecha +26,7 %), Flujo perfecto (Perfect Flux) sigue en 14,37 div (+33,1 %, vol. 2,31 M ex; intercambio 14,64 div / 481 u.) y Esquirla tocada por el cuervo (Raven-Touched Shard) en 89,85 div (+23,1 %, vol. 1,22 M ex; intercambio 90,19 div / 32 u.). Fragmento de crisis desgastado (Weathered Crisis Fragment, 2,78 div, +22,5 %; intercambio 3,31 div / 1.776 u., brecha +19,0 %) pierde las 3 lecturas >= +20 % (+19,4 % / +22,5 % / +22,5 %). A la baja profundizan Llave críptica (Cryptic Key, 0,1450 div, -63,5 %, sin intercambio), Ídolo del conejo (Rabbit Idol, 0,5669 div, -55,4 %) e Ídolo de Ralakesh (Idol of Ralakesh, 0,8544 div, -35,8 %), junto a Primer sello de Sevira (Sevira's First Signet, 1,03 div, -34,0 %).",
+      "action": "Liquida Flujo perfecto (Perfect Flux) si no lo usas y contrasta Uhtred's Omen (7,81 frente a 9,90 div) o Fragmento de crisis desgastado (Weathered Crisis Fragment, 3,31 div) en el intercambio; evita buscar suelo en Llave críptica (Cryptic Key).",
       "items": [
+        {
+          "es": "Uhtred's Omen",
+          "en": "Uhtred's Omen"
+        },
         {
           "es": "Flujo perfecto",
           "en": "Perfect Flux"
-        },
-        {
-          "es": "Fragmento de crisis desgastado",
-          "en": "Weathered Crisis Fragment"
         },
         {
           "es": "Esquirla tocada por el cuervo",
           "en": "Raven-Touched Shard"
         },
         {
+          "es": "Fragmento de crisis desgastado",
+          "en": "Weathered Crisis Fragment"
+        },
+        {
           "es": "Llave críptica",
           "en": "Cryptic Key"
         },
         {
-          "es": "Creatividad de Astrid",
-          "en": "Astrid's Creativity"
-        },
-        {
-          "es": "Ídolo del conejo",
-          "en": "Rabbit Idol"
+          "es": "Primer sello de Sevira",
+          "en": "Sevira's First Signet"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-19T21:25:00+01:00",
-      "expiresAt": "2026-12-20T09:25:00+01:00"
+      "createdAt": "2026-12-20T00:25:00+01:00",
+      "expiresAt": "2026-12-20T12:25:00+01:00"
     },
     {
       "id": "original-sin-rework",
