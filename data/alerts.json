@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-19T09:25:00+01:00",
+  "generatedAt": "2026-12-19T12:25:00+01:00",
   "schema": "Cada aviso: id único, urgency (alta|media|baja), category (mercado|crafting|build|liga), title, why, action, opcional items[{es,en}], tradeUrl, createdAt, expiresAt (ISO). Los avisos caducados no se muestran.",
   "alerts": [
     {
       "id": "radar-monje-asedio-vorana-alza",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Asedio de Vorana (+35,0 %) marca 28,86 div en índice pero baja a 24,47 div en intercambio; Flujo de Rakiata (+22,6 %)",
-      "why": "En 24 h (25 lecturas horarias sin huecos hasta 19 dic 08:20 UTC en data/market_latest.json e intercambio poe2scout 07:00 UTC), Asedio de Vorana (Vorana's Siege) marca 28,86 div (+35,0 %, vol. 3,23 M ex; últimas tres 29,14 / 29,25 / 28,86), pero el intercambio cae a 24,47 div (425 u., brecha -15,2 %). Ferocidad de Rigwald (Rigwald's Ferocity) baja a 32,88 div (-18,0 %; intercambio 32,48 div / 98 u.) y Flujo de Rakiata (Rakiata's Flow) sube +22,6 % a 27,44 div (vol. 1,28 M ex; intercambio 27,30 div / 186 u.). Asedio de Vorana es la asistencia de jefe para Palma fragmentadora (Shattering Palm) desde nivel 65.",
-      "action": "Prueba primero Área magnificada II (Magnified Area II) contra el jefe; si compras Asedio de Vorana (Vorana's Siege), mira el intercambio (~24,5 div) antes que el índice (~28,9 div).",
+      "title": "Asedio de Vorana (+31,6 %) converge en ~26 div; Comunión de Atziri (+24,4 %), Flujo de Rakiata (+25,7 %) y Tala de Medved (+29,6 %) al alza",
+      "why": "En 24 h (25 lecturas horarias sin huecos hasta 19 dic 11:20 UTC en data/market_latest.json e intercambio poe2scout 10:00 UTC), Asedio de Vorana (Vorana's Siege) modera el índice a 26,38 div (+31,6 %, vol. 3,42 M ex; últimas tres 28,07 / 27,29 / 26,38) mientras el intercambio remonta a 25,77 div (563 u., brecha -2,3 % frente al -15,2 % previo). Comunión de Atziri (Atziri's Communion) sube +24,4 % a 137,30 div (vol. 3,66 M ex; intercambio 143,89 div / 91 u.), Flujo de Rakiata (Rakiata's Flow) +25,7 % a 27,26 div (intercambio 25,99 div / 165 u.) y Tala de Medved (Medved's Felling) vuelve sobre +20 % a 6,97 div (+29,6 %, vol. 667.380 ex; intercambio 5,88 div / 578 u., brecha -15,6 %). Ferocidad de Rigwald (Rigwald's Ferocity) sigue fuera en -15,7 % (32,40 div). Asedio de Vorana es la asistencia de jefe para Palma fragmentadora (Shattering Palm) desde nivel 65.",
+      "action": "Prueba primero Área magnificada II (Magnified Area II) contra el jefe; Asedio de Vorana (Vorana's Siege) ya converge entre índice (26,38 div) e intercambio (25,77 div), y si compras Tala de Medved (Medved's Felling) mira el intercambio (5,88 div) antes que el índice (6,97 div).",
       "items": [
         {
           "es": "Asedio de Vorana",
@@ -19,41 +19,41 @@
           "en": "Magnified Area II"
         },
         {
-          "es": "Ferocidad de Rigwald",
-          "en": "Rigwald's Ferocity"
+          "es": "Comunión de Atziri",
+          "en": "Atziri's Communion"
         },
         {
           "es": "Flujo de Rakiata",
           "en": "Rakiata's Flow"
+        },
+        {
+          "es": "Tala de Medved",
+          "en": "Medved's Felling"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-19T09:25:00+01:00",
-      "expiresAt": "2026-12-19T21:25:00+01:00"
+      "createdAt": "2026-12-19T12:25:00+01:00",
+      "expiresAt": "2026-12-20T00:25:00+01:00"
     },
     {
       "id": "radar-abismo-mandibula-anulacion-alza",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Augurios de anulación derecha (+42,1 %) y siniestra (+24,9 %) se suman al Orbe de anulación (+34,8 %); Clavícula conservada cae -34,4 %",
-      "why": "En 24 h (25 lecturas sin huecos hasta 19 dic 08:20 UTC en data/market_latest.json e intercambio poe2scout 07:00 UTC), Augurio de anulación derecha (Omen of Dextral Annulment) sube +42,1 % a 4,52 div (vol. 885.450 ex; intercambio 5,22 div / 1.350 u.), Augurio de anulación siniestra (Omen of Sinistral Annulment) +24,9 % a 3,76 div (vol. 647.147 ex; intercambio 3,76 div / 1.527 u.), Orbe de anulación (Orb of Annulment) +34,8 % a 0,2675 div (75,53 ex; vol. 1,59 M ex; intercambio 0,2738 div / 43.511 u.), Mandíbula antigua (Ancient Jawbone) +26,2 % a 4,48 div (intercambio 4,68 div / 2.560 u.) y Legado de Aldur (Aldur's Legacy) +28,3 % a 49,25 div (intercambio cede a 44,56 div / 195 u.). Clavícula conservada (Preserved Collarbone) cae -34,4 % a 0,1996 div (intercambio 0,1978 div / 6.609 u.).",
-      "action": "Vende excedentes de Orbe de anulación (Orb of Annulment), Augurio de anulación derecha (Omen of Dextral Annulment), Augurio de anulación siniestra (Omen of Sinistral Annulment) y Mandíbula antigua (Ancient Jawbone) si no crafteas ahora.",
+      "title": "Augurio de anulación derecha (+52,0 %) y de borrado diestro (+26,2 %) al alza; salen anulación siniestra y Mandíbula antigua",
+      "why": "En 24 h (25 lecturas sin huecos hasta 19 dic 11:20 UTC en data/market_latest.json e intercambio poe2scout 10:00 UTC), Augurio de anulación derecha (Omen of Dextral Annulment) sube +52,0 % a 4,97 div (vol. 993.235 ex; intercambio cede a 4,25 div / 1.676 u., brecha -14,4 %), Augurio de borrado diestro (Omen of Dextral Erasure) entra con +26,2 % a 4,24 div (vol. 998.262 ex; intercambio 3,99 div / 1.528 u.), Orbe de anulación (Orb of Annulment) marca +26,7 % a 0,2758 div (81,55 ex; vol. 1,74 M ex; intercambio 0,2568 div / 50.813 u.) y Legado de Aldur (Aldur's Legacy) +25,1 % a 47,25 div (intercambio converge a 47,48 div / 187 u.). Salen de ±20 % Augurio de anulación siniestra (Omen of Sinistral Annulment, +10,2 %) y Mandíbula antigua (Ancient Jawbone, +15,9 %); Clavícula conservada (Preserved Collarbone) cae -40,4 % a 0,2041 div (intercambio 0,1997 div / 5.345 u.).",
+      "action": "Vende excedentes de Orbe de anulación (Orb of Annulment), Augurio de anulación derecha (Omen of Dextral Annulment) y Augurio de borrado diestro (Omen of Dextral Erasure) si no crafteas ahora, comprobando antes la tasa real del intercambio.",
       "items": [
         {
           "es": "Augurio de anulación derecha",
           "en": "Omen of Dextral Annulment"
         },
         {
-          "es": "Augurio de anulación siniestra",
-          "en": "Omen of Sinistral Annulment"
+          "es": "Augurio de borrado diestro",
+          "en": "Omen of Dextral Erasure"
         },
         {
           "es": "Orbe de anulación",
           "en": "Orb of Annulment"
-        },
-        {
-          "es": "Mandíbula antigua",
-          "en": "Ancient Jawbone"
         },
         {
           "es": "Legado de Aldur",
@@ -65,16 +65,16 @@
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-19T09:25:00+01:00",
-      "expiresAt": "2026-12-19T21:25:00+01:00"
+      "createdAt": "2026-12-19T12:25:00+01:00",
+      "expiresAt": "2026-12-20T00:25:00+01:00"
     },
     {
       "id": "radar-expedicion-jefes-flujo-alza",
       "urgency": "media",
       "category": "mercado",
-      "title": "Flujo perfecto (+52,1 %) y Creatividad de Astrid (+130,3 %) lideran; Audiencia con el Rey (-25,7 %) sigue a la baja",
-      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json 08:20 UTC e intercambio poe2scout 07:00 UTC), Flujo perfecto (Perfect Flux) sube +52,1 % a 13,22 div (vol. 1,31 M ex; intercambio 12,85 div / 390 u.), Creatividad de Astrid (Astrid's Creativity) +130,3 % a 1,97 div (vol. 318.491 ex; intercambio converge a 1,80 div / 935 u., brecha -8,5 %) y Fragmento de crisis antiguo (Ancient Crisis Fragment) +31,4 % a 2,72 div (intercambio 2,73 div / 1.530 u.). Sigue a la baja Audiencia con el Rey (An Audience with the King) -25,7 % a 1,01 div (intercambio 1,14 div / 3.083 u.). Salen del umbral ±20 % Diario de expedición (Expedition Logbook, -15,3 %), Fragmento de crisis desgastado (Weathered Crisis Fragment, +18,7 %), Invitación de Kulemak (Kulemak's Invitation, +13,6 %) y Quietud de Tul (Tul's Stillness, +8,1 %).",
-      "action": "Liquida Flujo perfecto (Perfect Flux) y Fragmento de crisis antiguo (Ancient Crisis Fragment) en divinos si no haces jefes; no persigas Creatividad de Astrid (Astrid's Creativity) tras ceder de 2,28 a 1,97 div.",
+      "title": "Flujo perfecto (+47,8 %) y Creatividad de Astrid (+106,1 %) siguen altos; Ídolo del conejo cae -47,6 % y sale Fragmento antiguo",
+      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json 11:20 UTC e intercambio poe2scout 10:00 UTC), Flujo perfecto (Perfect Flux) sube +47,8 % a 12,99 div (vol. 1,39 M ex; intercambio 11,96 div / 416 u.), Creatividad de Astrid (Astrid's Creativity) +106,1 % a 1,74 div (vol. 348.327 ex; intercambio 1,76 div / 1.028 u., brecha +1,1 %) y Llave críptica (Cryptic Key) +260,2 % a 0,3566 div (vol. 111.831 ex; intercambio 0,4075 div / 1.232 u., brecha +14,3 %). A la baja destacan Ídolo del conejo (Rabbit Idol) -47,6 % a 0,9428 div (intercambio 0,9257 div / 581 u.) y Audiencia con el Rey (An Audience with the King) -20,0 % a 1,16 div (rebote desde 1,04 div; intercambio 1,31 div / 3.025 u.). Sale de ±20 % Fragmento de crisis antiguo (Ancient Crisis Fragment, +18,1 %).",
+      "action": "Liquida Flujo perfecto (Perfect Flux) en divinos si no haces Expedición; no persigas Creatividad de Astrid (Astrid's Creativity, 1,74 div) ni compres Ídolo del conejo (Rabbit Idol) sin comprobar suelo en el intercambio.",
       "items": [
         {
           "es": "Flujo perfecto",
@@ -85,17 +85,21 @@
           "en": "Astrid's Creativity"
         },
         {
-          "es": "Fragmento de crisis antiguo",
-          "en": "Ancient Crisis Fragment"
+          "es": "Ídolo del conejo",
+          "en": "Rabbit Idol"
         },
         {
           "es": "Audiencia con el Rey",
           "en": "An Audience with the King"
+        },
+        {
+          "es": "Llave críptica",
+          "en": "Cryptic Key"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-19T09:25:00+01:00",
-      "expiresAt": "2026-12-19T21:25:00+01:00"
+      "createdAt": "2026-12-19T12:25:00+01:00",
+      "expiresAt": "2026-12-20T00:25:00+01:00"
     },
     {
       "id": "original-sin-rework",
