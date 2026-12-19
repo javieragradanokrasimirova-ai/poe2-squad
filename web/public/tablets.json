@@ -1,0 +1,567 @@
+{
+  "buys": [
+    {
+      "status": {
+        "option": "securable"
+      },
+      "stats": [
+        {
+          "type": "and",
+          "filters": []
+        }
+      ],
+      "filters": {
+        "map_filters": {
+          "filters": {
+            "map_magic_monsters": {
+              "min": 29
+            },
+            "map_bonus": {
+              "min": 110
+            },
+            "map_rare_monsters": {
+              "min": 10
+            },
+            "map_tier": {
+              "min": 15
+            },
+            "map_iir": {
+              "min": 20
+            }
+          }
+        }
+      }
+    },
+    {
+      "status": {
+        "option": "securable"
+      },
+      "stats": [
+        {
+          "type": "and",
+          "filters": []
+        }
+      ],
+      "filters": {
+        "map_filters": {
+          "filters": {
+            "map_magic_monsters": {
+              "min": 29
+            },
+            "map_bonus": {
+              "min": 120
+            },
+            "map_rare_monsters": {
+              "min": 10
+            },
+            "map_tier": {
+              "min": 15
+            }
+          }
+        }
+      }
+    },
+    {
+      "status": {
+        "option": "securable"
+      },
+      "type": "Irradiated Tablet",
+      "stats": [
+        {
+          "type": "and",
+          "filters": [
+            {
+              "id": "explicit.stat_2777224821"
+            },
+            {
+              "id": "pseudo.pseudo_number_of_uses_remaining",
+              "value": {
+                "min": 10
+              },
+              "disabled": false
+            },
+            {
+              "id": "explicit.stat_2065500219"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "types": {
+    "abismo": "Abyss",
+    "fisura": "Breach",
+    "delirio": "Delirium",
+    "expedición": "Expedition",
+    "irradiada": "Irradiated",
+    "templo": "Temple",
+    "capataz": "Overseer",
+    "ritual": "Ritual"
+  },
+  "ids": {
+    "extra": "588512487",
+    "exile": "3550168289",
+    "stones": "2777224821",
+    "effect": "2065500219",
+    "rares": "3793155082",
+    "rarity": "4142653832",
+    "loot": "2306002879",
+    "reroll": "120737942",
+    "omen": "4219853180",
+    "defer": "1345835998",
+    "cost": "2282052746",
+    "tribute": "159726667",
+    "shards": "3836551197",
+    "mirrors": "551040294",
+    "boss": "3962960008",
+    "fog": "900933517",
+    "pair": "3762913035",
+    "strong": "2895378479",
+    "blood": "2778285247",
+    "gifts": "472809816",
+    "crystal": "1940774881",
+    "unique": "3371085671",
+    "beacon": "3937291366",
+    "depths": "2722831300",
+    "pits": "664606484",
+    "four": "2890355696",
+    "abyss": "2789248444",
+    "verisium": "3653794255",
+    "runic": "3871299443"
+  },
+  "groups": {
+    "Ritual": "reroll omen defer cost tribute",
+    "Delirium": "shards mirrors boss fog effect rares",
+    "Breach": "pair blood gifts strong effect loot",
+    "Temple": "crystal unique beacon",
+    "Abyss": "depths pits rares rarity effect loot four abyss",
+    "Expedition": "verisium runic effect loot rarity rares",
+    "Irradiated": "stones effect"
+  },
+  "mods": {
+    "1276056105": [
+      "Oro que cae en el mapa aumentado un #% (Pilas de oro)",
+      "#% increased Gold found in Map (Gold Piles)"
+    ],
+    "57434274": [
+      "Experiencia ganada en el mapa aumentada un #%",
+      "#% increased Experience gain in Map"
+    ],
+    "2306002879": [
+      "La rareza de los objetos que caen en el mapa está aumentada un #%",
+      "#% increased Rarity of Items found in Map"
+    ],
+    "2777224821": [
+      "Cantidad de las piedras guía que encuentras en el mapa aumentada un #%",
+      "#% increased Quantity of Waystones found in Map"
+    ],
+    "3793155082": [
+      "El mapa tiene la cantidad de monstruos raros aumentada un #%",
+      "Map has #% increased number of Rare Monsters"
+    ],
+    "3873704640": [
+      "El mapa tiene la cantidad de monstruos mágicos aumentada un #%",
+      "Map has #% increased Magic Monsters"
+    ],
+    "2390685262": [
+      "La cantidad de objetos que caen en el mapa está aumentada un #%",
+      "#% increased Quantity of Items found in Map"
+    ],
+    "2017682521": [
+      "Tamaño de los grupos de monstruos del mapa aumentado un #%",
+      "#% increased Pack Size in Map"
+    ],
+    "1825943485": [
+      "El mapa tiene la probabilidad de contener esencias aumentada un #%",
+      "Map has #% increased chance to contain Essences"
+    ],
+    "689816330": [
+      "El mapa tiene la probabilidad de contener santuarios aumentada un #%",
+      "Map has #% increased chance to contain Shrines"
+    ],
+    "4279535856": [
+      "El mapa tiene la probabilidad de contener cajas fuertes aumentada un #%",
+      "Map has #% increased chance to contain Strongboxes"
+    ],
+    "3732878551": [
+      "Los monstruos raros del mapa tienen un #% de probabilidad sobrepasante de tener un modificador adicional",
+      "Rare Monsters in Map have a #% Surpassing chance to have an additional Modifier"
+    ],
+    "1210760818": [
+      "Las fisuras del mapa tienen el tamaño de los grupos de monstruos aumentado un #%",
+      "Breaches in Map have #% increased Pack Size"
+    ],
+    "2065500219": [
+      "Los monstruos tienen su efectividad aumentada un #%",
+      "Monsters have #% increased Effectiveness"
+    ],
+    "395808938": [
+      "El mapa contiene una esencia adicional",
+      "Map contains an additional Essence"
+    ],
+    "3240183538": [
+      "El mapa contiene # cajas fuertes adicionales",
+      "Map contains # additional Strongboxes"
+    ],
+    "1468737867": [
+      "El mapa contiene un santuario adicional",
+      "Map contains an additional Shrine"
+    ],
+    "231864447": [
+      "El mapa contiene un cofre raro adicional",
+      "Map contains an additional Rare Chest"
+    ],
+    "624534143": [
+      "La cantidad de astillas de fisura que arrojan los monstruos del mapa está aumentada un #%",
+      "#% increased Quantity of Breach Splinters dropped by Breach Monsters in Map"
+    ],
+    "3049505189": [
+      "El mapa tiene un #% de probabilidad de contener una fisura adicional",
+      "Map has #% chance to contain an additional Breach"
+    ],
+    "4142653832": [
+      "El mapa tiene la rareza de los monstruos aumentada un #%",
+      "Map has #% increased Monster Rarity"
+    ],
+    "3836551197": [
+      "Los tamaños de las pilas de fragmentos de simulacro que encuentras en los mapas están aumentados un #%",
+      "#% increased Stack size of Simulacrum Splinters found in Map"
+    ],
+    "3465791711": [
+      "Los monstruos de delirio de los monstruos del mapa tienen el tamaño de los grupos de monstruos aumentado un #%",
+      "Delirium Monsters in Map have #% increased Pack Size"
+    ],
+    "3962960008": [
+      "Es un #% más probable que los encuentros de Delirium del mapa generen jefes únicos",
+      "Delirium Encounters in Map are #% more likely to spawn Unique Bosses"
+    ],
+    "1090596078": [
+      "La cantidad de monstruos mágicos que generan las fisuras del mapa está aumentada un #%",
+      "Breaches in Map spawn #% increased Magic Monsters"
+    ],
+    "1653625239": [
+      "Las fisuras del mapa generan un monstruo raro adicional",
+      "Breaches in Map spawn an additional Rare Monster"
+    ],
+    "3815617979": [
+      "El mapa tiene la probabilidad de contener espíritus azmerianos aumentada un #%",
+      "Map has #% increased chance to contain Azmeri Spirits"
+    ],
+    "2440265466": [
+      "El mapa tiene un #% de probabilidad de contener tres fisuras adicionales",
+      "Map has #% chance to contain three additional Breaches"
+    ],
+    "1769611692": [
+      "La niebla del delirio del mapa aplica delirio aumentado un #% a los jugadores",
+      "Delirium Fog in Map applies #% increased Deliriousness to Players"
+    ],
+    "267210597": [
+      "El mapa tiene la probabilidad de contener un círculo de invocación aumentada un #%",
+      "Map has #% increased chance to contain a Summoning Circle"
+    ],
+    "2282052746": [
+      "Aleatorizar favores en los altares de ritual en el mapa cuesta tributo aumentado un #%",
+      "Rerolling Favours at Ritual Altars in Map costs #% increased Tribute"
+    ],
+    "159726667": [
+      "Los monstruos sacrificados en los altares de ritual del mapa otorgan tributo aumentado un #%",
+      "Monsters Sacrificed at Ritual Altars in Map grant #% increased Tribute"
+    ],
+    "3039133122": [
+      "Área de efecto de los explosivos de las expediciones aumentada un #% en el mapa",
+      "#% increased Expedition Explosive Area of Effect in Map"
+    ],
+    "3350944114": [
+      "La niebla de delirio del mapa se disipa un #% más rápido",
+      "Delirium Fog in Map dissipates #% faster"
+    ],
+    "551040294": [
+      "La niebla de delirio del mapa genera una cantidad de espejos fracturantes aumentada un #%",
+      "Delirium Fog in Map spawns #% increased Fracturing Mirrors"
+    ],
+    "1640965354": [
+      "El mapa tiene la cantidad de marcadores de monstruos rúnicos aumentada un #%",
+      "Map contains #% increased number of Runic Monster Markers"
+    ],
+    "2504358770": [
+      "Las fisuras del mapa se abren y cierran un #% más rápido",
+      "Breaches in Map open and close #% faster"
+    ],
+    "588512487": [
+      "El mapa tiene # modificador aleatorio adicional",
+      "Map has # additional random Modifier"
+    ],
+    "3762913035": [
+      "Las fisuras inestables del mapa generan un monstruo raro adicional cuando se estabilizan",
+      "Unstable Breaches in Map spawn an additional Rare Monster when Stabilised"
+    ],
+    "28208665": [
+      "Los favores que reservas en los altares de ritual reaparecen un #% antes",
+      "Favours Deferred at Ritual Altars in Map reappear #% sooner"
+    ],
+    "3979184174": [
+      "Los monstruos revividos de los altares de ritual del mapa tienen la probabilidad de ser raros aumentada un #%",
+      "Revived Monsters from Ritual Altars in Map have #% increased chance to be Rare"
+    ],
+    "4104094246": [
+      "Las fisuras inestables del mapa tardan un segundo adicional en colapsar después de que se llene el contador",
+      "Unstable Breaches in Map take an additional second to collapse after timer is filled"
+    ],
+    "1031644647": [
+      "Los monstruos que reviven de los altares de ritual del mapa tienen la probabilidad de ser mágicos aumentada un #%",
+      "Revived Monsters from Ritual Altars in Map have #% increased chance to be Magic"
+    ],
+    "1084853859": [
+      "La niebla del delirio de tus mapas nunca se disipa",
+      "Delirium Fog in your Maps never dissipates"
+    ],
+    "1345835998": [
+      "Reservar favores en los altares de ritual del mapa cuesta tributo aumentado un #%",
+      "Deferring Favours at Ritual Altars in Map costs #% increased Tribute"
+    ],
+    "2500154144": [
+      "Puedes aleatorizar los favores de los altares de ritual de tus mapas el doble de veces",
+      "Can Reroll Favours at Ritual Altars in your Maps twice as many times"
+    ],
+    "2323782229": [
+      "matar monstruos raros en el mapa pausa el contador del espejo de delirio durante 1 segundo",
+      "Slaying Rare Monsters in Map pauses the Delirium Mirror Timer for 1 second"
+    ],
+    "1183698646": [
+      "Las expediciones contienen 1 jefe adicional recubierto con hielo en el mapa",
+      "Expeditions contain 1 Additional Boss encased in ice in Map"
+    ],
+    "4219853180": [
+      "Los favores de ritual del mapa tienen la probabilidad de ser augurios aumentada un #%",
+      "Ritual Favours in Map have #% increased chance to be Omens"
+    ],
+    "779964546": [
+      "Las expediciones tienen +#% de probabilidad sobrepasante de duplicar a los monstruos rúnicos del mapa",
+      "Expeditions have +#% Surpassing chance to Duplicate Runic Monsters in Map"
+    ],
+    "3963944561": [
+      "El primer monstruo rúnico exhumado en el mapa será un monstruo raro",
+      "The first unearthed Runic Monster will be a Rare Monster in Map"
+    ],
+    "1710200734": [
+      "Probabilidad de que caigan objetos monetarios profanados en los abismos del mapa aumentada un #%",
+      "#% increased chance for Desecrated Currency from Abysses in Map"
+    ],
+    "2722831300": [
+      "Los abismos del mapa tienen la probabilidad de conducir a unas profundidades abisales aumentada un #%",
+      "Abysses in Map have #% increased chance to lead to an Abyssal Depths"
+    ],
+    "2839545956": [
+      "El mapa contiene un círculo de invocación adicional",
+      "Map contains an additional Summoning Circle"
+    ],
+    "358129101": [
+      "El mapa contiene # espíritu azmeriano adicional",
+      "Map contains # additional Azmeri Spirit"
+    ],
+    "243380454": [
+      "Los abismos del mapa generan # monstruos raros adicionales",
+      "# additional Rare Monsters are spawned from Abysses in Map"
+    ],
+    "944630113": [
+      "Los abismos del mapa generan la cantidad de monstruos aumentada un #%",
+      "Abysses in Map spawn #% increased Monsters"
+    ],
+    "1352729973": [
+      "El mapa tiene la probabilidad de contener exiliados renegados aumentada un #%",
+      "Map has #% increased chance to contain Rogue Exiles"
+    ],
+    "2905096233": [
+      "Rareza de los monstruos de las expediciones del mapa aumentada un #%",
+      "#% increased Expedition Monster Rarity in Map"
+    ],
+    "2734787892": [
+      "Las colmenas de fisura del mapa tienen una oleada adicional de monstruos nacidos de la colmena",
+      "Breach Hives in Map have an additional wave of Hiveborn Monsters"
+    ],
+    "1083387327": [
+      "Cantidad de registros de expedición que arrojan los monstruos rúnicos en el mapa aumentada un #%",
+      "#% increased Quantity of Expedition Logbooks dropped by Runic Monsters in Map"
+    ],
+    "2789248444": [
+      "Probabilidad de que los monstruos abisales del mapa tengan modificadores abisales aumentada un #%",
+      "#% increased chance for Abyssal monsters in Map to have Abyssal Modifiers"
+    ],
+    "2778285247": [
+      "La cantidad de sangre de colmena que cae en el mapa está aumentada un #%",
+      "#% increased Quantity of Hiveblood found in Map"
+    ],
+    "2852112245": [
+      "Las expediciones contienen 1 reliquia vaal en el mapa",
+      "Expeditions contain 1 Vaal Relic in Map"
+    ],
+    "472809816": [
+      "La cantidad de regalos del vientre que cae en el mapa está aumentada un #%",
+      "#% increased Quantity of Wombgifts found in Map"
+    ],
+    "890040946": [
+      "Tamaño de los grupos de monstruos aumentado un #% alrededor de los focos vaal del mapa",
+      "#% increased Pack Size for Monsters around Vaal Beacons in Map"
+    ],
+    "181823691": [
+      "Las expediciones contienen 1 caja fuerte enterrada en el mapa",
+      "Expeditions contain 1 buried Strongbox in Map"
+    ],
+    "2890355696": [
+      "El mapa tiene un #% de probabilidad de contener cuatro abismos adicionales",
+      "Map has #% chance to contain four additional Abysses"
+    ],
+    "3042527515": [
+      "El mapa contiene un santuario adicional",
+      "Map contains an additional Shrine"
+    ],
+    "2162684861": [
+      "El mapa contiene una esencia adicional",
+      "Map contains an additional Essence"
+    ],
+    "632698321": [
+      "Probabilidad de que los focos vaal invoquen monstruos adicionales aumentada un #% en el mapa",
+      "#% increased chance Vaal Beacons summon additional Monsters in Map"
+    ],
+    "3371085671": [
+      "Los monstruos únicos tienen # modificador adicional",
+      "Unique Monsters have # additional Rare Modifier"
+    ],
+    "3653794255": [
+      "Las expediciones tienen +#% de probabilidad sobrepasante de contener un remanente de verisium adicional",
+      "Expeditions have +#% Surpassing chance to contain an additional Verisium Remnant"
+    ],
+    "1359775981": [
+      "#% de probabilidad de que haya grupos adicionales de monstruos alrededor de los focos vaal en el mapa",
+      "#% chance for an extra packs of Monsters around Vaal Beacons in Map"
+    ],
+    "3040603554": [
+      "El mapa contiene una caja fuerte adicional",
+      "Map contains an additional Strongbox"
+    ],
+    "664606484": [
+      "Los monstruos abisales tienen su efectividad aumentada un #% por cada foso cerrado, hasta un 100%",
+      "Abyssal Monsters have #% increased Effectiveness for each closed Pit, up to 100%"
+    ],
+    "937291386": [
+      "Los favores que aleatorizas en los altares de ritual del mapa tienen un #% de probabilidad de no costar tributo",
+      "Favours Rerolled at Ritual Altars in Map have #% chance to cost no Tribute"
+    ],
+    "2889272422": [
+      "Los regalos del vientre tienen un #% de probabilidad de caer de un nivel más alto en el mapa",
+      "Wombgifts have #% chance to drop one Level higher in Map"
+    ],
+    "3226351972": [
+      "La niebla de delirio del mapa dura # segundos adicionales antes de disiparse",
+      "Delirium Fog in Map lasts # additional seconds before dissipating"
+    ],
+    "3550168289": [
+      "El mapa está habitado por # exiliado renegado adicional",
+      "Map is inhabited by # additional Rogue Exile"
+    ],
+    "4256531808": [
+      "Los fosos de los abismos del mapa tienen el doble de probabilidad de tener recompensas",
+      "Abyss Pits in Map are twice as likely to have Rewards"
+    ],
+    "3490187949": [
+      "El mapa contiene # abismos adicionales",
+      "Map contains # additional Abysses"
+    ],
+    "2433436306": [
+      "Las fisuras inestables del mapa tienen la probabilidad de contener a Vruun, Mariscal de Xesht aumentada un #%",
+      "Unstable Breaches in Map have #% increased chance to contain Vruun, Marshal of Xesht"
+    ],
+    "2895378479": [
+      "Efectividad de los monstruos de fisura raros del mapa aumentada un #%",
+      "#% increased Effectiveness of Rare Breach Monsters in Map"
+    ],
+    "1109460697": [
+      "Las expediciones contienen 1 centinela de verisium adicional en el mapa",
+      "Expeditions contain 1 Additional Verisium Sentry in Map"
+    ],
+    "3937291366": [
+      "#% de probabilidad de agregar un monstruo único de focos vaal al mapa",
+      "#% chance to add a Vaal Beacon Unique Monster to the Map"
+    ],
+    "360553763": [
+      "Los monstruos abisales del mapa tienen la dificultad y las recompensas aumentadas por cada foso cerrado",
+      "Abyssal Monsters in Map have increased Difficulty and Reward for each closed Pit"
+    ],
+    "3871299443": [
+      "Los remanentes de verisium tienen +#% de probabilidad de agregar un modificador rúnico adicional al mapa",
+      "Verisium Remnants have +#% chance to add an additional Runic Modifier in Map"
+    ],
+    "120737942": [
+      "Los altares de ritual del mapa te permiten aleatorizar los favores una vez adicional",
+      "Ritual Altars in Map allow rerolling Favours an additional time"
+    ],
+    "1940774881": [
+      "#% de probabilidad de ganar un cristal adicional de los focos vaal del mapa",
+      "#% chance to gain an additional Crystal from Vaal Beacons in Map"
+    ],
+    "900933517": [
+      "La niebla del delirio del mapa genera una cantidad de esquirlas de espejo aumentada un #%",
+      "Delirium Fog in Map spawns #% increased Mirror Shards"
+    ],
+    "2514439422": [
+      "Probabilidad de que los cofres de los focos vaal sean raros aumentada un #% en el mapa",
+      "#% increased chance Vaal Beacon Chests are Rare in Map"
+    ],
+    "3294218801": [
+      "Hay # grupo de monstruos adicional alrededor de los focos vaal del mapa",
+      "# extra pack of Monsters around Vaal Beacons in Map"
+    ],
+    "775597083": [
+      "El mapa contiene un espíritu azmeriano adicional",
+      "Map contains an additional Azmeri Spirit"
+    ],
+    "1070816711": [
+      "El mapa contiene un abismo adicional",
+      "Map contains an additional Abyss"
+    ],
+    "2816104578": [
+      "Los monstruos rúnicos de tus mapas están duplicados",
+      "Runic Monsters in your Maps are Duplicated"
+    ],
+    "144770454": [
+      "Los monstruos de expedición de tus mapas se generan sin la mitad de la vida",
+      "Expedition Monsters in your Maps spawn with half of their Life missing"
+    ],
+    "1539368271": [
+      "Alcance de colocación de los explosivos de las expediciones en el mapa aumentado un #%",
+      "#% increased Expedition Explosive Placement Range in Map"
+    ],
+    "4219583418": [
+      "La cantidad de artefactos de expedición que arrojan los monstruos del mapa está aumentada un #%",
+      "#% increased quantity of Expedition Artifacts dropped by Monsters in Map"
+    ],
+    "2694800111": [
+      "Cantidad de monstruos raros de expedición en el mapa aumentada un #%",
+      "#% increased number of Rare Expedition Monsters in Map"
+    ],
+    "3078574625": [
+      "Efecto de los remanentes de expedición del mapa aumentado un #%",
+      "#% increased Effect of Expedition Remnants in Map"
+    ],
+    "3753446846": [
+      "Las expediciones del mapa tienen # remanente",
+      "Expeditions in Map have # Remnant"
+    ],
+    "2224050171": [
+      "Las fisuras del mapa contienen # puño cerrado adicional",
+      "Breaches in Map contain # additional Clasped Hand"
+    ],
+    "3428124128": [
+      "Los monstruos de delirio que mueren en los mapas otorgan el progreso de las recompensas aumentado un #%",
+      "Delirious Monsters Killed in Map provide #% increased Reward Progress"
+    ],
+    "1174954559": [
+      "La niebla de delirio del mapa dura # segundos adicionales antes de disiparse",
+      "Delirium Fog in Map lasts # additional seconds before dissipating"
+    ],
+    "3289828378": [
+      "Radio explosivo de las expediciones aumentado un #% en el mapa",
+      "#% increased Expedition Explosive Radius in Map"
+    ]
+  }
+}

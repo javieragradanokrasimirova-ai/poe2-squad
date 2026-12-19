@@ -24,7 +24,7 @@ const icons: Record<string, typeof Compass> = {
   monje: Compass, "monje-armamento": Shield, "monje-habilidades": Gem, "monje-arbol": Network,
   "monje-guia": BookOpen, "monje-compras": ShoppingBag,
   comprar: ShoppingBag, precios: ChartNoAxesCombined, tasas: Calculator, avisos: Bell,
-  seguimiento: Star, senales: Activity, patrimonio: Wallet,
+  seguimiento: Star, senales: Activity, patrimonio: Wallet, tablillas: ScrollText,
 };
 /** Retry the current section without discarding the dashboard. */
 class ViewBoundary extends Component<{ children: ReactNode; reset: string }, { failed: boolean }> {

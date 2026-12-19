@@ -16,12 +16,14 @@ import { PriceBook } from "./PriceBook";
 import "./market.css";
 import { MarketSignals } from "./MarketSignals";
 import { CraftCalc } from "./CraftCalc";
+import { Tablets } from "./Tablets";
 
 type AlertsProps = { alerts: Alert[]; seen: string[]; hide: (id: string) => void; restore: () => void };
 type TradeProps = AlertsProps & { data: Dashboard; build: Journey; tab: string; hash: string };
 
 export function TradeView(props: TradeProps) {
   const { tab, data, hash, build } = props;
+  if (tab === "tablillas") return <Tablets market={data.market}/>;
   if (tab === "comprar") return <Purchases key={hash} build={build} palm={build.palm} hash={hash}/>;
   if (tab === "avisos") return <div className="market-room">
     <PageHead title="Avisos" eyebrow="Mercado y liga"><TextLink href="#seguimiento">Mi seguimiento</TextLink></PageHead>

@@ -8,7 +8,8 @@ export const monkTabs: Tab[] = [
 export const tradeTabs: Tab[] = [
   { key: "precios", label: "Precios" }, { key: "seguimiento", label: "Seguimiento" },
   { key: "patrimonio", label: "Patrimonio" }, { key: "senales", label: "Señales" },
-  { key: "comprar", label: "Compras" }, { key: "tasas", label: "Calculadora" }, { key: "avisos", label: "Avisos" },
+  { key: "comprar", label: "Compras" }, { key: "tablillas", label: "Tablillas" },
+  { key: "tasas", label: "Calculadora" }, { key: "avisos", label: "Avisos" },
 ];
 const legacy = new Map(Object.entries({
   equipo:"monje-equipo", unicos:"monje-equipo", defensa:"monje-equipo", gemas:"monje-gemas",

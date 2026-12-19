@@ -133,6 +133,8 @@ class Server(ThreadingHTTPServer):
 
 
 def make_handler(panel):
+    from local_tablets import TabletDesk
+    tablets = TabletDesk(panel)
     # Enumerate built assets once. There is no filesystem path derived from the URL.
     allowed = {".html", ".js", ".css", ".svg", ".png", ".webp", ".woff2", ".json"}
     files = {"/" + p.relative_to(panel.dist).as_posix(): p for p in panel.dist.rglob("*")
@@ -206,6 +208,7 @@ def make_handler(panel):
             if not self.permitted(True) or not self.headers.get("Origin"):
                 return self.reply(403)
             accepted = {"/importar": ("text/plain", MAX_CODE), "/ajustes": ("application/json", MAX_SETTINGS)}
+            accepted["/tablillas"] = ("application/json", 1024)
             if self.path not in accepted:
                 return self.reply(404)
             content_type, limit = accepted[self.path]
@@ -216,6 +219,8 @@ def make_handler(panel):
                     self.rfile.read(min(max(length, 0), 2 * limit))
                     return self.reply(400)
                 body = self.rfile.read(length)
+                if self.path == "/tablillas":
+                    return self.send_json(tablets.request(json.loads(body)))
                 if self.path == "/importar":
                     panel.import_code(body.decode("ascii"))
                 else:

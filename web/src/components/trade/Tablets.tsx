@@ -1,0 +1,150 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { analyse, comparison, type Catalog, type Spec } from "../../tablets";
+import { local, LOCAL_URL } from "../../route";
+import { convert, tradeUrl } from "../../market";
+import type { Dashboard, Listing, Quote, Rates } from "../../types";
+import { PageHead, TextLink } from "../monk/Common";
+import "./tablets.css";
+
+const video="https://youtu.be/QBpjmvO_3sw?t=";
+const shopping=[
+  ["T15+ · Rareza","110 % de piedras guía y 20 % de rareza de objetos."],
+  ["T15+ · Cantidad","120 % de piedras guía, sin mínimo de rareza de objetos."],
+  ["Irradiada · 10 usos","Cantidad de piedras guía y efectividad de monstruos. Compra tres."]
+];
+const tips=[
+  [490,"Todas","Modificador aleatorio extra o exiliado renegado adicional."],
+  [514,"Ritual","Repeticiones de favores, augurios y ahorro o ganancia de tributo."],
+  [557,"Delirio","Compara sin fabricar. Si ya es rara, busca esquirlas, espejos, jefes o efectividad."],
+  [603,"Fisura","Dos raros al estabilizar con efectividad. Sangre de colmena o regalos desde 50 %, o ambos juntos."],
+  [660,"Templo","Cristal extra del 5 al 10 %. También único de foco con modificador raro adicional."],
+  [704,"Abismo","Profundidades, efectividad por foso o cantidad de raros junto a rareza de monstruos."],
+  [752,"Expedición","Remanente de verisium adicional con modificador rúnico o efectividad."]
+] as const;
+type Job=Spec|{buy:number};
+type Row=NonNullable<ReturnType<typeof analyse>>&{id:number};
+type Result=Quote|{error:string};
+async function request(body:unknown){
+  const res=await fetch("/tablillas",{method:"POST",headers:{"X-Panel-Local":"1","Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!res.ok) throw Error("Panel no disponible");
+  return res.json();
+}
+const price=(l:Listing)=>l.price+" "+({divine:"div",chaos:"caos",exalted:"ex"}[l.unit]);
+function Prices({result,rates,sale=false}:{result?:Result;rates:Rates;sale?:boolean}){
+  if(!result) return null;
+  if(!("sample" in result)) return <small>{result.error}</small>;
+  const amount=(x:Listing)=>convert(x.price,rates,x.unit,"divine");
+  const mixed=new Set(result.sample.map(x=>x.unit)).size>1;
+  const ok=!mixed||result.sample.every(x=>amount(x)!=null);
+  const items=[...result.sample];
+  if(ok)items.sort((a,b)=>(mixed?amount(a)!-amount(b)!:a.price-b.price)||((a.gold??Infinity)-(b.gold??Infinity)));
+  const old=Date.now()-Date.parse(result.observedAt)>2400000;
+  return <div className="tablet-price">
+    <strong>{!items.length?"Sin ofertas":!ok||old?"Revisar ofertas":sale?items.length<3?"Pocas referencias":"Publicar a "+price(items[2]):"Desde "+price(items[0])}</strong>
+    <small>{items.slice(0,5).map(price).join(" · ")}</small>
+    <small>{result.total} anuncios · {new Date(result.observedAt).toLocaleTimeString("es-ES")}{!sale&&items[0]?.gold!=null?" · "+items[0].gold.toLocaleString("es-ES")+" oro":""}</small>
+  </div>;
+}
+
+export function Tablets({market}:{market:Dashboard["market"]}){
+  const [catalog,setCatalog]=useState<Catalog>();
+  const [rows,setRows]=useState<Row[]>([]);
+  const [msg,message]=useState("");
+  const [watch,toggle]=useState(false);
+  const [auto,setAuto]=useState(true);
+  const [results,setResults]=useState<Record<string,Result>>({});
+  const [status,setStatus]=useState("");
+  const queue=useRef(new Map<string,Job>()), counter=useRef(0), input=useRef<HTMLTextAreaElement>(null);
+  const add=useCallback((job:Job)=>{queue.current.set(JSON.stringify(job),job)},[]);
+  const refresh=useCallback(()=>[2,0,1].forEach(buy=>add({buy})),[add]);
+  useEffect(()=>{
+    const abort=new AbortController();
+    fetch("./tablets.json",{signal:abort.signal}).then(r=>r.json()).then(data=>{
+      if(!abort.signal.aborted){setCatalog(data);if(local) refresh()}
+    }).catch(()=>{if(!abort.signal.aborted)message("No se pudo cargar el catálogo. Recarga la página.")});
+    return ()=>abort.abort();
+  },[refresh]);
+  useEffect(()=>{
+    if(!local)return;
+    let active=true, busy=false, next=0;
+    async function tick(){
+      if(busy)return;
+      const jobs=queue.current;
+      if(!jobs.size){setStatus("");return}
+      const seconds=Math.ceil((next-Date.now())/1000);
+      setStatus(jobs.size+" en cola · "+(seconds>0?"Próxima comprobación en "+seconds+" s":"Consultando trade2…"));
+      if(seconds>0)return;
+      const [key,job]=jobs.entries().next().value!;
+      busy=true;
+      try{
+        const r=await request(job);
+        if(!active)return;
+        if(r.wait){next=Date.now()+1000*r.wait;return}
+        setResults(prev=>({...prev,[key]:r}));jobs.delete(key);
+      }catch{if(active){jobs.delete(key);message("No se pudo tasar. Comprueba que el panel está actualizado.")}}
+      finally{busy=false}
+    }
+    const timer=setInterval(tick,1000);
+    return ()=>{active=false;clearInterval(timer)};
+  },[]);
+  const read=useCallback((raw:string)=>{
+    const row=catalog&&analyse(raw,catalog);
+    if(!row){message("Copia una sola tablilla en español o inglés con su tipo y rareza.");return}
+    message("");
+    const id=++counter.current;
+    setRows(prev=>[{...row,id},...prev]);
+    if(local&&auto&&row.sale)add(row.spec);
+    if(input.current)input.current.value="";
+  },[catalog,auto,add]);
+  useEffect(()=>{
+    if(!local||!watch)return;
+    let seq:number|null=null, active=true, timer:ReturnType<typeof setTimeout>;
+    async function poll(){
+      try{
+        const data=await request({seq});
+        if(!active)return;
+        seq=data.seq;
+        if(data.text)read(data.text);
+        timer=setTimeout(poll,700);
+      }catch{if(active){toggle(false);message("No se pudo leer el portapapeles. Usa el cuadro para pegar.")}}
+    }
+    poll();
+    return ()=>{active=false;clearTimeout(timer)};
+  },[watch,read]);
+  const league=market.targetLaunchLeague;
+  return <div className="market-room tablet-desk">
+    <PageHead title="Tablillas" eyebrow="Comercio · Conquistadores de Wraeclast"><a href={video+0} target="_blank" rel="noreferrer">Vídeo de Bawloch ↗</a></PageHead>
+    {!local&&<div className="plate tablet-row"><span>Pega aquí para clasificar. Para leer Ctrl+C mientras juegas y tasar automáticamente, usa el panel instalado en este PC.</span>
+      <TextLink href={LOCAL_URL+"?vista=comercio#tablillas"}>Abrir panel local</TextLink></div>}
+    <div className="tablet-row"><h2>Preparar la tanda</h2>{local&&<button onClick={refresh}>Actualizar ofertas</button>}</div>
+    <p>Elige una variante de piedra guía. Ambas piden 29 % de efectividad y 10 % de rareza de monstruos.</p>
+    <div className="tablet-grid">{catalog&&[2,0,1].map(i=><article className="plate" key={i}>
+      <h3>{shopping[i][0]}</h3><p>{shopping[i][1]}</p>
+      <Prices result={results[JSON.stringify({buy:i})]} rates={market.rates}/>
+      <a target="_blank" rel="noreferrer" href={tradeUrl(league,"en",catalog.buys[i])}>Ver más baratas en trade2 ↗</a>
+    </article>)}</div>
+    <details className="plate"><summary>Ruta, Atlas y mejores combinaciones</summary>
+      <p>Usa tres tablillas irradiadas (Irradiated Tablets) en mapas con tres huecos. Prioriza Montaña (Mountain) en zonas 75+ con la maestría de +60 % de tablillas. Con Jado, potencia las tablillas. Misiones inesperadas (Unexpected Missions) añade un modificador a piedras corruptas y puede cambiar el área de los mapas básicos.</p>
+      <p>Busca fortalezas de Fisura o barrancos de Abismo. Completa fisuras y colmenas, abre cofres de focos vaal, cubre las banderas rúnicas en Expedición y mata los grupos de altares en Ritual. <a href={video+819} target="_blank" rel="noreferrer">Ver Atlas ↗</a> · <a href="https://maxroll.gg/poe2/currency/tablet-farming-strategy" target="_blank" rel="noreferrer">Guía ↗</a></p>
+      {tips.map(([t,k,v])=><p key={t}><a href={video+t} target="_blank" rel="noreferrer">{k} ↗</a> · {v}</p>)}
+    </details>
+    <div className="tablet-row"><h2>Clasificar y tasar</h2>{local&&<button disabled={!catalog} aria-pressed={watch} onClick={()=>toggle(!watch)}>{watch?"Detener lectura de Ctrl+C":"Activar lectura de Ctrl+C"}</button>}</div>
+    <div className="plate">
+      <textarea ref={input} rows={3} disabled={!catalog} aria-label="Texto de la tablilla" placeholder="Pega una tablilla con Ctrl+V. Vuelve a copiarla tras cada cambio." onPaste={e=>{const t=e.clipboardData.getData("text");if(t){e.preventDefault();read(t)}}}/>
+      <div className="tablet-row"><button disabled={!catalog} onClick={()=>read(input.current?.value??"")}>Analizar texto</button>
+        {local&&<label><input type="checkbox" checked={auto} onChange={e=>setAuto(e.target.checked)}/> Tasar al llegar a cuatro mods</label>}
+        <button onClick={()=>{setRows([]);queue.current.clear();message("")}}>Vaciar tanda</button></div>
+      <small>Alquimia sustituye los dos modificadores. Para conservarlos, usa Regio y después Exaltado. <a href={video+414} target="_blank" rel="noreferrer">Ver fabricación ↗</a></small>
+      {local&&<small>Espera un segundo entre copias. Se compara hasta tres propiedades destacadas y los usos mínimos. Referencia de venta orientativa según el tercer anuncio. Cuota compartida de 65 s entre búsquedas y caché de 40 min.</small>}
+      <strong role="status">{msg||status}</strong>
+    </div>
+    {rows.map(r=><article key={r.id} className="plate">
+      <div className="tablet-row"><h3>#{r.id} · {r.label} ({r.spec.kind} Tablet) · {r.spec.uses||"?"} usos</h3><strong>{r.action}</strong></div>
+      {r.lines.map((m,i)=><div key={i} className={m.key&&r.focus.includes(m.key)?"selected-mod":""}>{!m.id?"Sin reconocer · ":""}{m.line}</div>)}
+      <Prices result={results[JSON.stringify(r.spec)]} rates={market.rates} sale/>
+      <div className="tablet-row"><a href={tradeUrl(league,"en",comparison(r.spec))} target="_blank" rel="noreferrer">Comparar en trade2 ↗</a>
+        {local&&r.sale&&<button onClick={()=>add(r.spec)}>Tasar</button>}
+        <button onClick={()=>setRows(prev=>prev.filter(x=>x.id!==r.id))}>Quitar</button></div>
+    </article>)}
+  </div>
+}
