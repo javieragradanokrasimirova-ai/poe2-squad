@@ -15,6 +15,9 @@ export function comparison(s: Spec): TradeQuery {
 }
 
 const norm=(s:string)=>s.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").trim().replace(/\s+/g," ");
+// Advanced copy shows the rolled value followed by its tier range, e.g. 13(10-15)%.
+// Remove only numeric ranges, keeping the original line for display.
+const tierRange=/(?<=\d)\s*\(\s*[+−-]?\d+(?:[.,]\d+)?%?\s*[-–—−]\s*[+−-]?\d+(?:[.,]\d+)?%?\s*\)/g;
 const shape=(s:string)=>norm(s.split(" (")[0]).replace(/[+−-]?(?:\d+(?:[.,]\d+)?|#)/g,"#")
   .replace("reduced","increased").replace("reducido","aumentado");
 const usesPattern=/(\d+) (?:uses? remaining|usos? restantes?|remaining uses?)|(?:usos? restantes?|uses? remaining|remaining uses?):\s*(\d+)|quedan? (\d+) usos?/;
@@ -27,7 +30,7 @@ export function analyse(text:string, c:Catalog) {
   const keys=new Map(Object.entries(c.ids).map(([k,id])=>[id,k]));
   const patterns=new Map(Object.entries(c.mods).flatMap(([id,strings])=>strings.map(t=>[shape(t),id] as const)));
   function match(line:string) {
-    const t=norm(line.split(" (")[0]);
+    const t=norm(line.replace(tierRange,"").split(" (")[0]);
     let id=patterns.get(shape(t));
     if(/unstable breaches|fisuras inestables/.test(t) && /rare monster|monstruo.*raro/.test(t) && t.includes("stabil")) id=c.ids.pair;
     if(/rerolling favours|aleatorizar/.test(t) && /additional|adicional/.test(t) && t.includes("ritual")) id=c.ids.reroll;
