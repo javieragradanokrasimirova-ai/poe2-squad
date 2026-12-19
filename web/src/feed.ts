@@ -18,7 +18,7 @@ export function validDashboard(json: unknown): json is Ready {
 
 /** Two downloads with the same signature render the same page. */
 export function signature(d: Dashboard) {
-  return [d.generatedAt, d.market.generatedAt, d.market.exchangeAt ?? "", d.alerts.map(a => a.id + (a.expiresAt ?? "")).join(",")].join("|");
+  return JSON.stringify([d.generatedAt, d.market.generatedAt, d.market.exchangeAt, d.alerts, d.signals]);
 }
 
 /** Wait after a failed download: 15 s, 30 s, 60 s... never longer than a normal poll. */

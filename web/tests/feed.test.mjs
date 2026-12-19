@@ -8,6 +8,14 @@ import { activeAlerts, autoUnit, exchangeTime, freshness, hideAlert, volumeDivin
 const dashboard = JSON.parse(readFileSync(new URL("../public/data/dashboard.json", import.meta.url), "utf8"));
 const clone = () => structuredClone(dashboard);
 
+test("signal corrections and withdrawals redraw even with unchanged timestamps", () => {
+  const first = { ...dashboard, signals: { rising: [{ id: "a", movePct: 12 }] } };
+  const corrected = structuredClone(first);
+  corrected.signals.rising[0].movePct = 14;
+  assert.notEqual(signature(first), signature(corrected));
+  assert.notEqual(signature(first), signature({ ...first, signals: null }));
+});
+
 test("a download is accepted only with the market and its lists", () => {
   assert.equal(validDashboard(dashboard), true);
   assert.equal(validDashboard({ ...dashboard, guide: null, route: null, ladder: null }), true);

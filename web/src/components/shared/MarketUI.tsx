@@ -1,3 +1,5 @@
+import { catalogIcon } from "../../art/catalog";
+import { priceArt } from "../../art";
 import { useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Check, Copy, ExternalLink, Minus } from "lucide-react";
 import { bestObserved, change, liveQuote, coinNames, currencies, mapQuery, units, type Options } from "../../market";
@@ -41,6 +43,10 @@ export function itemIcon(id: string) {
 export function MarketIcon({ item, size = 38 }: { item: MarketItem; size?: number }) {
   const icon = itemIcon(item.id);
   const [unavailable, setUnavailable] = useState<string>();
+  const source = priceArt(item.id);
+  if (source) return <img loading="lazy" decoding="async" width={size} height={size} src={source} alt="" />;
+  const tile = catalogIcon(item.id,size);
+  if (tile) return <span aria-hidden="true" className="catalog-icon" style={tile}/>;
   if (icon || !item.iconUrl || unavailable === item.iconUrl) return <GameIcon slug={icon} size={size} />;
   return <img loading="lazy" decoding="async" width={size} height={size} src={item.iconUrl}
     onError={() => setUnavailable(item.iconUrl ?? undefined)} alt="" />;

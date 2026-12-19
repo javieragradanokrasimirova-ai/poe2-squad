@@ -1,3 +1,4 @@
+import { scopedKey, profileId } from "./profiles.ts";
 import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import type { LocalState } from "./types";
 
@@ -57,6 +58,7 @@ export const isLevel = (value: unknown): value is number =>
 type Update<T> = T | ((previous: T) => T);
 
 export function useStored<T>(key: string, initial: T, valid?: (value: unknown) => value is T) {
+  key = scopedKey(key, profileId);
   const fallback = useRef(initial).current;
   const subscribe = useCallback((notify: () => void) => {
     const set = listeners.get(key) ?? new Set();
@@ -96,9 +98,10 @@ function share(key: string, value: unknown, delay: number) {
 export function useSynced<T>(key: string, initial: T, snapshot: LocalState | null,
   valid?: (value: unknown) => value is T, delay = 0) {
   const [value, setValue] = useStored<T>(key, initial, valid);
-  const remote = snapshot?.settings?.[key];
+  const isolated = scopedKey(key, profileId) !== key;
+  const remote = isolated ? undefined : snapshot?.settings?.[key];
   const incoming = remote === undefined || (valid && !valid(remote)) ? undefined : JSON.stringify(remote);
-  const local = isPanel();
+  const local = !isolated && isPanel();
 
   const save = useCallback((next: Update<T>) => {
     const value = setValue(next);

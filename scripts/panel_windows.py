@@ -16,7 +16,7 @@ RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 VALUE = "PoE2 Squad"
 URL = f"http://127.0.0.1:{PORT}/"
 MODULES = ("level_server", "local_panel", "local_character", "local_plan", "local_trade", "local_sync",
-           "local_update", "collect_market", "stage_searches")
+           "local_update", "collect_market", "market_signals", "stage_searches")
 READER = Path("scripts/lector/bin/Release/net8.0-windows")
 PYTHONW = Path(sys.executable).with_name("pythonw.exe")
 

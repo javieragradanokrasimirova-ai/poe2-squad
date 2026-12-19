@@ -70,6 +70,7 @@ test("signals show only for the same, fresh download, each item once", () => {
   assert.equal(signalView({ market }, now).state, "off");
   assert.equal(signalView({ market, signals: { ...signals, status: "caducada", reason: "x" } }, now).reason, "x");
   assert.equal(signalView({ market, signals: { ...signals, marketAt: at(-20) } }, now).state, "off");
+  assert.equal(signalView({ market, signals: { ...signals, exchangeAt: at(-100) } }, now).state, "off");
   // Two hours after the download the source is stale: no signals.
   const late = signalView({ market, signals }, Date.parse(at(125)));
   assert.equal(late.state, "off");

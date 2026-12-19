@@ -1,3 +1,4 @@
+import { art } from "../../art";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 /** Compact PoE2DB card produced by scripts/build_tooltips.py (keys are lower-case English names). */
@@ -43,20 +44,25 @@ export function TooltipProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const close = () => setActive(null);
+    const close = () => { if (timer.current) window.clearTimeout(timer.current); setActive(null); };
     const escape = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
-    window.addEventListener("scroll", close, { passive: true });
+    window.addEventListener("scroll", close, { passive: true, capture: true });
     window.addEventListener("resize", close);
+    window.addEventListener("pointerdown",close,true);
+    window.addEventListener("popstate",close);
     window.addEventListener("keydown", escape);
     return () => {
-      window.removeEventListener("scroll", close); window.removeEventListener("resize", close); window.removeEventListener("keydown", escape);
+      window.removeEventListener("scroll", close, true);
+      window.removeEventListener("pointerdown",close,true);
+      window.removeEventListener("popstate",close);
+      if (timer.current) window.clearTimeout(timer.current); window.removeEventListener("resize", close); window.removeEventListener("keydown", escape);
     };
   }, []);
 
   const show = useCallback((el: HTMLElement, en: string) => {
     if (timer.current) window.clearTimeout(timer.current);
     const key = en.toLowerCase();
-    timer.current = window.setTimeout(() => setActive({ key, rect: el.getBoundingClientRect() }), 90);
+    timer.current = window.setTimeout(() => { if (el.isConnected) setActive({ key, rect: el.getBoundingClientRect() }); }, 140);
   }, []);
   const hide = useCallback(() => {
     if (timer.current) window.clearTimeout(timer.current);
@@ -97,7 +103,7 @@ const RARITY: Record<string, string> = {
   unique: "r-unique", skill: "r-gem", support: "r-gem", passive: "r-passive", ascendancy: "r-passive", base: "r-base", currency: "r-base",
 };
 
-function Line({ text }: { text: string }) {
+export function Line({ text }: { text: string }) {
   return <>{text.split(/(\{\{v\|[^}]*\}\})/g).map((part, i) => {
     const m = part.match(/^\{\{v\|([^}]*)\}\}$/);
     return m ? <span key={i} className="v">{m[1]}</span> : part;
@@ -146,7 +152,7 @@ function FloatingCard({ card, rect }: { card: TooltipCard; rect: DOMRect }) {
             {card.changes.map((c, i) => <p key={i}>{c}</p>)}
           </div>
         )}
-        {card.iconUrl && <img className="ic-art" src={card.iconUrl} alt="" />}
+        {art(card.nameEn) && <img className="ic-art" src={art(card.nameEn)} alt="" />}
         {group(card.properties, "props")}
         {group(card.requirements, "reqs")}
         {card.grants && group([card.grants], "grants")}

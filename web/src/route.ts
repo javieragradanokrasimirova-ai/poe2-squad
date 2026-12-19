@@ -1,3 +1,4 @@
+import { profileId } from "./profiles";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { LocalState, Route, Stage } from "./types";
 import { stale, type TradeLang } from "./market";
@@ -58,6 +59,7 @@ export function usePanelState() {
           // The panel updated itself and restarted: load its new page.
           if (startedAt && value.startedAt !== startedAt) return window.location.reload();
           startedAt = value.startedAt;
+          if (profileId) { delete value.monk; value.detector = { ...value.detector, area: null }; }
           setSnapshot(value);
           previous = raw;
         }
@@ -107,7 +109,7 @@ export type RouteState = ReturnType<typeof useRoute>;
 export function useMonkProgress(snapshot: LocalState | null) {
   const [manualLevel, saveLevel] = useSynced("monk-level", 1, snapshot, isLevel, 800);
   const [manual, setManual] = useStored("monk-manual-view", false);
-  const auto = snapshot?.monk;
+  const auto = profileId ? undefined : snapshot?.monk;
   const live = !manual ? auto?.sheet : undefined;
   const [preview, setPreview] = useState<number | null>(null);
   const level = live ? preview ?? live.level : manualLevel;
@@ -119,7 +121,11 @@ export function useMonkProgress(snapshot: LocalState | null) {
   }, [live, saveLevel]);
   const toggle = useCallback((key: string) =>
     saveMarks(previous => previous.includes(key) ? previous.filter(k => k !== key) : [...previous, key]), [saveMarks]);
-  const showManual = useCallback((value: boolean) => { setPreview(null); setManual(value); }, [setManual]);
+  const showManual = useCallback((value: boolean, importedLevel?: number) => {
+    setPreview(null);
+    if (value && importedLevel !== undefined) saveLevel(clampLevel(importedLevel));
+    setManual(value);
+  }, [setManual, saveLevel]);
   return useMemo(() => ({ level, setLevel, owned, toggle, live, auto, showManual, preview }),
     [level, setLevel, owned, toggle, live, auto, showManual, preview]);
 }

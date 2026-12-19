@@ -52,7 +52,9 @@ export function signalView(data: Pick<Dashboard, "market"> & { signals?: MarketS
   const signals = data.signals;
   if (!signals) return { state: "off", reason: "Aún no hay señales calculadas." };
   if (signals.status !== "ok") return { state: "off", reason: signals.reason ?? "Fuente caducada.", signals };
-  if (signals.marketAt !== data.market.generatedAt) {
+  if (signals.marketAt !== data.market.generatedAt || !signals.exchangeAt
+    || signals.exchangeAt !== data.market.exchangeAt || !Number.isFinite(Date.parse(signals.exchangeAt))
+    || Date.parse(signals.exchangeAt) > Date.parse(signals.marketAt)) {
     return { state: "off", reason: "Las señales no corresponden a la última descarga de precios.", signals };
   }
   const fresh = freshness(data.market, now);

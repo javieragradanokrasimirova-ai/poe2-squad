@@ -124,6 +124,18 @@ def main():
         for name, name_es in WATCHLIST if name in by_name
     ]
 
+    # Keep the homepage list short. The portfolio also needs untracked quotes.
+    labels = spanish_names(WATCHLIST)
+    translations = read_json(ROOT / "scripts" / "market_names.json")
+    catalog = []
+    watched = {row["id"] for row in watch}
+    for item in market["items"]:
+        if item["id"] in watched:
+            continue
+        row = quote(item, labels.get(item["name"]) or translations.get(item["id"]))
+        row.pop("iconUrl", None)
+        catalog.append(row)
+
     guide = optional_report("starter-1.0-verdict.json")
     exchange_at = exchange_time(market)
 
@@ -136,6 +148,7 @@ def main():
             "history": history,
         },
         "watch": watch,
+        "catalog": catalog,
         "signals": build_signals(market, history, prices, spanish_names(WATCHLIST), exchange_at),
         "ladder": public_ladder(optional_report("liche-liga.json")),
         "alerts": active_alerts(feed, now),

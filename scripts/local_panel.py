@@ -1,5 +1,6 @@
 """Local-only data and refresh loop. All snapshots live outside the checkout."""
 import json
+import math
 import threading
 import time
 from datetime import datetime
@@ -10,6 +11,7 @@ from collect_market import ROOT, TARGET_LEAGUE, USER_AGENT, read_json, write_jso
 from local_character import character_page, iso, parse_export, profile_config, read_ladder
 from local_plan import attach_prices, currency_queries, make_plan, previous_gear, quote_queue
 from local_trade import CYCLE, NoRedirect, Quota, lookup, signature
+from market_signals import TOP, stale_reason
 
 DASHBOARD = "https://javieragradanokrasimirova-ai.github.io/poe2-squad/data/dashboard.json"
 PROFILE_INTERVAL = 30 * 60
@@ -49,6 +51,58 @@ def load_cache(path, default):
     return default
 
 
+def _numbers(record, keys):
+    out = {k: record[k] for k in keys.split()}
+    if any(type(n) not in (int, float) or not math.isfinite(n) for n in out.values()):
+        raise ValueError("number")
+    return out
+
+
+def _signal_row(row):
+    text = {k: row[k] for k in ("id", "name", "nameEs", "source", "category")}
+    if any(type(v) is not str and not (k in ("source", "category") and v is None)
+           for k, v in text.items()):
+        raise ValueError("name")
+    risks = row["risks"]
+    allowed = ("lecturas", "volumen", "salto", "sinIntercambio", "indiceDistinto", "barato")
+    if (row["confidence"] not in ("media", "baja") or not isinstance(risks, list)
+            or any(r not in allowed for r in risks)):
+        raise ValueError("risks")
+    exchange = row["exchange"]
+    return {**text, **_numbers(row, "priceDivine startDivine movePct readings volumeDivine largestJumpPct"),
+            "confidence": row["confidence"], "risks": risks,
+            "exchange": None if exchange is None else _numbers(exchange, "units priceDivine gapPct")}
+
+
+def public_signals(block, market):
+    """Keep only public signal fields. A bad optional block must not stall prices."""
+    if not isinstance(block, dict):
+        return None
+    try:
+        status, photo, pattern = block["status"], block["exchangeAt"], block["hourPattern"]
+        if (block["marketAt"] != market["generatedAt"] or photo != market.get("exchangeAt")
+                or status not in ("ok", "caducada") or (status == "ok" and stale_reason(market, photo))
+                or not isinstance(block["exchangeWindow"], str) or not isinstance(pattern["reason"], str)
+                or type(pattern["available"]) is not bool or not isinstance(block["discarded"], dict)
+                or any(v is not None and not isinstance(v, str) for v in (photo, block["reason"], block["from"]))):
+            return None
+        out = {k: block[k] for k in ("status", "reason", "marketAt", "exchangeAt", "from", "exchangeWindow")}
+        out.update(_numbers(block, "hours scanned" if "scanned" in block else "hours"))
+        out["hourPattern"] = {k: pattern[k] for k in ("available", "reason")}
+        out["rules"] = _numbers(block["rules"], "minReadings minVolumeDivine minMovePct minPriceDivine maxExchangeAgeHours")
+        known = ("sinTraduccion", "pocoVolumen", "precioBajo", "muestraPequena", "sinMovimiento",
+                 "noSostenido", "saltoSinConfirmar", "sinLectura")
+        out["discarded"] = {k: n for k, n in block["discarded"].items() if k in known and type(n) is int}
+        for side in ("rising", "falling"):
+            rows = block[side]
+            if not isinstance(rows, list) or len(rows) > TOP:
+                return None
+            out[side] = [_signal_row(row) for row in rows] if status == "ok" else []
+        return out
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return None
+
+
 def public_feed(data):
     market = data["market"]
     if (market["league"] != TARGET_LEAGUE or market["targetLaunchLeague"] != TARGET_LEAGUE
@@ -56,7 +110,17 @@ def public_feed(data):
             or not market["history"] or not data["watch"] or not isinstance(data["alerts"], list)
             or not 0 < timestamp(market["generatedAt"]) <= time.time() + 300):
         raise ValueError("feed")
-    return {k: data[k] for k in ("market", "watch", "alerts", "generatedAt")}
+    feed = {k: data[k] for k in ("market", "watch", "alerts", "generatedAt")}
+    # Never price holdings from an older catalog using the new exchange rates.
+    catalog = data.get("catalog")
+    feed["catalog"] = [
+        row for row in catalog
+        if isinstance(row, dict) and isinstance(row.get("id"), str)
+        and isinstance(row.get("name"), str) and isinstance(row.get("history"), list)
+    ] if isinstance(catalog, list) else []
+    # Explicit null also clears signals inherited from the installed dashboard.
+    feed["signals"] = public_signals(data.get("signals"), market)
+    return feed
 
 
 def fetch_feed():
@@ -138,8 +202,9 @@ class Panel:
         self.base = read_json(self.dist / "data/dashboard.json")
         self.tree = read_json(self.dist / "data/tree-1.0.json")
         self.feed = {}
+        cached_feed = load_cache(self.feed_path, {})
         try:
-            self.set_feed(public_feed(load_cache(self.feed_path, {})))
+            self.set_feed(public_feed(cached_feed))
         except (KeyError, ValueError, TypeError, OverflowError, OSError):
             pass
         self.profile, self.ladder, self.plan = None, None, None
@@ -152,6 +217,10 @@ class Panel:
                 self.profile, self.ladder, self.plan = None, None, None
                 self.prior, self.quotes, self.status = [], {}, {}
                 self.level = None
+        # Older installations cached only prices. Refresh once when active.
+        feed_status = self.status.get("feed", {})
+        if self.feed and "signals" not in cached_feed and not feed_status.get("error"):
+            feed_status.pop("next", None)
         if not self.config:
             self.status["profile"] = {"error": "Falta la configuración privada de este PC"}
 

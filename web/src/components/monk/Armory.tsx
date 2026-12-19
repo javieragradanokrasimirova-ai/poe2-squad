@@ -1,106 +1,143 @@
 import { useState } from "react";
-import { ArrowUpRight, Check, Circle, Footprints, Gem, Hand, HardHat, Shirt, Swords, Upload, X } from "lucide-react";
-import { MONK_GEAR, icon, monkQuery } from "../../monk";
-import { GEAR_SLOTS, PURCHASES, ENDGAME_STAGES, toggle } from "../../monkEndgame";
-import { readMonk, gaps, defenses, type Sheet } from "../../monkProfile";
-import { useStored } from "../../store";
+import { Upgrade } from "../../Upgrade";
+import { ArrowRight, ArrowUpRight, Check, ChevronRight, Shield, ShoppingBag } from "lucide-react";
+import { MONK_GEAR, kindLabel, monkQuery } from "../../monk";
+import { ENDGAME_STAGES, GEAR_SLOTS, PURCHASES } from "../../monkEndgame";
 import { tradeUrl } from "../../market";
-import type { MonkProgress } from "../../route";
-import { useEndgameProgress } from "./MonkEndgame";
+import { PageHead, Picture, WeaponSwitch, Mark, Entity, SheetStats, TextLink } from "./Common";
+import { external, itemLink, sectionLink, type Journey, type WithBuild } from "./journey";
+import { PaperDoll } from "./PaperDoll";
+import { outfit, type Outfit } from "./loadout";
+import { alternatives, buyImage } from "./upgrades";
 import "./armory.css";
 
-const slots = [
-  ["Weapon 1","Arma","weapon",Swords],["Helmet","Casco","boots",HardHat],
-  ["Body Armour","Pecho","chest",Shirt],["Gloves","Guantes","gloves",Hand],
-  ["Amulet","Amuleto","amulet",Gem],["Ring 1","Anillos","rings",Circle],
-  ["Belt","Cinturón","rings",Circle],["Boots","Botas","boots",Footprints]
-] as const;
-const campaigns = [
-  ["Makeshift Crossbow","Rampart Raptor"],["Greymake","Thrillsteel"],["The Wanderer"],["Painter's Servant"],
-  ["Surefooted Sigil"],["Blackheart"],["Midnight Braid"],["Seven-League Step"]
-];
+type Props = WithBuild & { hash: string; palm: boolean };
+const buyCampaign = (build: Journey, g: typeof MONK_GEAR[number]) => tradeUrl(build.league, "en", monkQuery(g), g.level);
 
-export function Armory({monk,palm,league}:{monk:MonkProgress; palm:boolean; league:string}) {
-  const [manual,save] = useStored<Sheet|null>("monk-sheet-v1",null);
-  const sheet = monk.live ?? manual;
-  const sync = monk.auto;
-  const note = sync && ({
-    ok: "Cada 15 min mientras juegas", busy: "En pausa mientras PoB2 esté abierto", idle: "Juego cerrado",
-    auth: "Vuelve a autorizar PoB2", limited: "El servidor ha pedido una pausa", failed: "No se pudo actualizar",
-    version: "Actualización pausada por cambio de versión de PoB2", edited: "La copia automática se modificó a mano"
-  })[sync.status];
-  const [error,setError] = useState("");
-  const [progress,update] = useEndgameProgress();
-  const [pick,select] = useState(0);
-  const {level} = monk;
-  const rows = slots.map(([key,label,id,Icon],i)=>{
-    const goal = GEAR_SLOTS.find(s=>s.id===id)!;
-    const piece = MONK_GEAR.find(g=>campaigns[i].includes(g.en) && level>=g.level && (!g.until || level<g.until));
-    const actual = key==="Ring 1" ? [sheet?.items[key],sheet?.items["Ring 2"]].filter(Boolean).join(" · ") : sheet?.items[key];
-    const buy = PURCHASES.find(p=>p.id===goal.buy && key!=="Helmet" && key!=="Belt");
-    const variant = buy?.variants[id==="weapon" && level>=65 ? 1 : 0];
-    const image = palm ? (id==="amulet" ? "Eventide Petals" : null) : piece?.en;
-    const marked = palm ? progress.gear.includes(id) : !!piece && monk.owned.includes(piece.key);
-    const target = palm ? goal.es : piece ? piece.es + (piece.variant ? " · "+piece.variant : "") : "Sin pieza obligatoria";
-    const step = goal.steps.filter(([n])=>(ENDGAME_STAGES.find(s=>s.id===n)?.level??100)<=Math.max(level,55)).at(-1);
-    const text = palm ? (step??goal.steps[0])[1] : piece?.note ?? "Puedes conservar tu equipo actual.";
-    const href = palm ? buy && level>=buy.level && variant && tradeUrl(league,"en",variant.query,level) : piece && tradeUrl(league,"en",monkQuery(piece),piece.level);
-    return {key,label,Icon,actual,image,marked,target,text,href,action:palm ?
-      ()=>update(p=>({...p,gear:toggle(p.gear,id)})) : piece ? ()=>monk.toggle(piece.key) : null};
-  });
-  const selected = rows[pick];
-  const missing = gaps(sheet?.stats??{});
-  return <section className="armory" aria-label="Ficha y equipo del monje">
-    <div className="arm-loadout">
-      <div className="arm-title"><h2>{sheet ? "Mi personaje" : "Equipo recomendado"}</h2><span>{sheet ? "PoB2 · Nv. "+sheet.level : "Nv. "+level}</span></div>
-      <div className="arm-slots">
-        {rows.map(({key,label,image,marked,Icon,actual,target},i)=>
-          <button type="button" key={key} aria-pressed={pick===i} onClick={()=>select(i)} title={actual || target}>
-            <span>{image ? <img src={icon(image)} alt=""/> : <Icon size={24}/>}</span>
-            <b>{label}</b>{marked && <Check size={15} aria-label="Marcado"/>}
-          </button>)}
-      </div>
-      <div className="arm-file">
-        <label><Upload size={15}/>{sheet ? "Actualizar XML" : "Importar Monje de PoB2"}
-          <input type="file" accept=".xml" onChange={async e=>{
-            const file=e.target.files?.[0]; e.target.value="";
-            if(!file) return;
-            try {
-              if(file.size>5000000) throw Error("El XML supera 5 MB.");
-              save(readMonk(await file.text())); monk.showManual(true); setError("");
-            } catch(err){setError(err instanceof Error ? err.message : "No se pudo leer el XML.");}
-          }}/>
-        </label>
-        {monk.live ? <button type="button" onClick={()=>monk.showManual(true)}>Ver manual</button> : manual && <button type="button" onClick={()=>{save(null);setError("");}}><X size={15}/>Quitar ficha</button>}
-      </div>
-      {sync && <div className="arm-sync">
-        {monk.live ? <><b>PoB2 automático · {sync.updatedAt && new Date(sync.updatedAt).toLocaleString("es-ES",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</b>
-          <span>{note}</span>
-          {monk.preview != null && <button className="link" onClick={()=>monk.setLevel(monk.live!.level)}>Salir de la vista previa · nivel {monk.live.level}</button>}</>
-          : sync.sheet ? <button className="link" onClick={()=>monk.showManual(false)}>Volver a la ficha automática</button> : note}
-      </div>}
-      {error && <p role="alert">{error}</p>}
+export default function Armory({ build, hash, palm: first }: Props) {
+  const [palm, setPalm] = useState(first);
+  const rows = outfit(build,palm);
+  const [picked, pick] = useState(() => rows.find(s => hash.endsWith("-" + s.key.replaceAll(" ", "-").toLowerCase()))?.key ?? rows[0].key);
+  const selected = rows.find(s => s.key === picked) ?? rows[0];
+  const { sheet, progress, missing } = build;
+  return <div className="kit">
+    <PageHead title="Equipo objetivo" eyebrow={palm ? "Palma y mapas" : "Campaña · Nivel " + build.level}>
+      <WeaponSwitch palm={palm} set={setPalm}/>
+      <a className="quiet" href={sectionLink(palm, "compras")}><ShoppingBag size={16}/>Lista de compras</a>
+    </PageHead>
+    <div className="kit-grid">
+      <section className="folio kit-visual">
+        <div className="row-head"><h2><Shield/>Objetivo de la guía</h2>
+          <button type="button" className="link" onClick={() => build.showProfile(true)}>{sheet ? "Ficha · Nv. " + sheet.level : "Comparar con PoB2"}</button></div>
+        <PaperDoll rows={rows} palm={palm} selected={picked} pick={pick}/>
+        <div className="kit-foot">{sheet ? <SheetStats build={build}/> : <p>Selecciona una pieza para ver sus requisitos y alternativas. Las marcas son manuales.</p>}</div>
+      </section>
+      <section className="folio folio-pad item-inspector" aria-live="polite">
+        <div className="item-head">
+          {selected.icon && <Picture name={selected.icon} size={70} slot/>}
+          <div><small className="overline">{selected.label} · {palm ? "Palma" : "Ballesta"}</small>
+            <h2>{selected.name}</h2><span className="en">{selected.english && "(" + selected.english + ")"}</span></div>
+        </div>
+        {sheet && <p className="gear-equipped"><span>Equipado en PoB2</span> <b>{selected.actual || "Sin dato"}</b></p>}
+        {palm && missing.length > 0 && ["rings","boots","chest","gloves"].includes(selected.group) &&
+          <p className="small-note">Compara las resistencias de la pieza que sale con la nueva. La ficha solo confirma el total del personaje.</p>}
+        {palm ? <PalmItem build={build} slot={selected}/> : <CampaignItem build={build} slot={selected}/>}
+        <Upgrade key={selected.key + String(palm)} sheet={sheet}/>
+      </section>
     </div>
-    <div className="arm-detail" aria-live="polite">
-      <small>{selected.label} · {palm ? "Palma" : "Campaña"}</small>
-      <h2>{selected.target}</h2>
-      <p>{selected.text}</p>
-      {sheet && <p className="arm-real">Equipado en PoB2 · <b>{selected.actual || "Sin dato"}</b></p>}
-      <div className="arm-actions">
-        {selected.href && <a className="btn" target="_blank" rel="noreferrer" href={selected.href}>Buscar en trade2 <ArrowUpRight size={15}/></a>}
-        {selected.action && <button type="button" className="btn ghost" aria-pressed={selected.marked} onClick={selected.action}>
-          {selected.marked && <Check size={15}/>}{palm ? "Grupo revisado" : "Lo tengo"}</button>}
-      </div>
-      {sheet ? <>
-        <div className="arm-stats">{[["Life","Vida"],["EnergyShield","Escudo"],...defenses,["ChaosResist","Caos"]].map(([key,label])=>
-          <div key={key}><small>{label}</small><b>{sheet.stats[key]==null ? "—" : sheet.stats[key]+(key.endsWith("Resist")?"%":"")}</b></div>)}</div>
-        {missing.length>0 && <p>Para llegar al 75 % · {missing.map(x=>x.label+" +"+x.missing+"%").join(" · ")}</p>}
-        {sheet.nodes?.length ? <a className="link" href="#monje-mapas-arbol">Comparar pasivas en el árbol 1.0</a> : <p>Sin árbol 1.0 compatible en el XML.</p>}
-        {sheet.level!==level && <button className="link" onClick={()=>monk.setLevel(sheet.level)}>Usar nivel {sheet.level} de la ficha</button>}
-        <details><summary>Habilidades y asistencias del XML</summary><p>{sheet.skills.join(" · ") || "Sin gemas guardadas"}</p></details>
-      </> : <div className="arm-tip"><strong>Compara con tu equipo</strong>
-        <p>Guarda el personaje en Path of Building 2 e importa su XML. Verás las piezas equipadas, las gemas y las resistencias que te faltan.</p></div>}
-      <p className="arm-note">{monk.live ? "Ficha privada de este PC. Cambiar el nivel solo modifica la vista previa." : "Solo en este navegador. La ficha conserva los valores guardados en PoB2 y no cambia tus marcas."}</p>
+    <div className="kit-bottom">
+      <Improvements build={build} palm={palm}/>
+      <section className="folio folio-pad kit-extras">
+        {palm ? <>
+          <h2>Runas y joyas</h2>
+          {GEAR_SLOTS.filter(g => ["runes","jewels"].includes(g.id)).map(g => <article key={g.id}>
+            <Picture name={g.id === "runes" ? "Iron Rune" : "Diamond"} size={42} slot/>
+            <div><h3>{g.es}</h3><p>Nv. {g.steps[0][0].slice(1)} · {g.steps[0][1]}</p></div>
+            <Mark name={g.es} active={progress.gear.includes(g.id)} compact onClick={() => build.mark("gear",g.id)}/>
+          </article>)}
+          <TextLink href="#monje-mapas-ascendencia">Consultar ascendencia</TextLink>
+        </> : <>
+          <h2>Antes de cambiar una pieza</h2>
+          <p>Revisa los atributos sin el objeto que quitas. Confirma la base de la ballesta, los requisitos de las gemas y el Oro del anuncio.</p>
+          <p>Guarda la ballesta al probar el bastón. Compara tus tiempos antes de devolver pasivas.</p>
+          <TextLink href="#monje-mapas-transicion">Comparar las armas</TextLink>
+        </>}
+      </section>
     </div>
+  </div>;
+}
+
+function CampaignItem({ build, slot }: WithBuild & { slot: Outfit[number] }) {
+  const piece = slot.piece;
+  const sequence = MONK_GEAR.filter(g => slot.campaign.includes(g.en));
+  return <>
+    <p>{piece?.note ?? "Puedes conservar tu equipo actual. El siguiente objetivo se indica por nivel."}</p>
+    <div className="kit-sequence">
+      {sequence.map(g => <article key={g.key} data-current={piece?.key === g.key}>
+        <Picture name={g.en} size={42} slot/>
+        <div><small>Nv. {g.level}{g.until && "–" + (g.until-1)} · {g.variant ?? kindLabel(g.kind)}</small>
+          <Entity en={g.en} es={g.es}/>{g.base && g.en !== g.base && <p>{g.base}</p>}</div>
+        <Mark compact active={build.monk.owned.includes(g.key)} name={g.es + " nivel " + g.level} onClick={() => build.monk.toggle(g.key)}/>
+        <a className="square" title="Buscar en trade2" aria-label={"Buscar " + g.es + " nivel " + g.level} {...external} href={buyCampaign(build,g)}><ArrowUpRight size={17}/></a>
+      </article>)}
+    </div>
+    {piece && <div className="controls">
+      <a className="action" href={buyCampaign(build,piece)} {...external}>Buscar en trade2 <ArrowUpRight size={16}/></a>
+      <Mark active={slot.marked} name={piece.es} onClick={slot.toggle!} on="En el alijo"/>
+    </div>}
+    <p className="small-note">La búsqueda usa el nivel de requisito de cada pieza. Confirma los filtros y el coste en el anuncio.</p>
+  </>;
+}
+
+function PalmItem({ build, slot }: WithBuild & { slot: Outfit[number] }) {
+  const { level, budget, league } = build;
+  const steps = slot.groupData.steps;
+  const step = steps.filter(([id]) => level >= ENDGAME_STAGES.find(s => s.id === id)!.level).at(-1) ?? steps[0];
+  const alts = alternatives(slot);
+  const suggested = slot.key === "Amulet" ? (budget.div >= 10 && level >= 65 ? 2 : budget.div === 1 ? 0 : 1)
+    : budget.div < 10 || level < 55 ? 0 : budget.div >= 30 && level >= 65 ? 2 : 1;
+  return <>
+    <p className="slot-tip">Nv. {step[0].slice(1)} · {step[1]}</p>
+    <div className="row-head"><h3>Alternativas</h3><TextLink href="#monje-mapas-compras">Presupuesto · {budget.label}</TextLink></div>
+    <div className="kit-lanes">{alts.map((a,i) => {
+      const early = a.purchase && a.purchase.level > level;
+      const outside = a.purchase && a.purchase.tier > budget.div;
+      return <article key={a.tier} data-suggested={i === suggested && !outside && !early}>
+        <div><small>{a.tier}{early ? " · Nivel " + a.purchase!.level : outside ? " · Otra franja" :
+          i===suggested ? " · Para comparar" : ""}</small>
+          <strong>{a.title}</strong><p>{a.reason}</p></div>
+        {a.variant && a.purchase ? early ? <a href={itemLink(a.purchase.id)} className="link">Ver ficha</a> :
+          <a className="link" {...external} href={tradeUrl(league,"en",a.variant.query,level)} aria-label={"Buscar " + a.title + " en trade2"}>trade2 <ArrowUpRight size={15}/></a>
+          : <span className="manual-lane">A mano</span>}
+      </article>;
+    })}</div>
+    <div className="controls">
+      {slot.buy && <a className="action" href={itemLink(slot.buy)}>Ver búsquedas y costes <ArrowRight size={16}/></a>}
+      {slot.toggle && <Mark active={slot.marked} name={slot.groupData.es} off="Marcar grupo" on="Grupo revisado" onClick={slot.toggle}/>}
+    </div>
+    <p className="small-note">Ruta orientativa según el presupuesto, sin precio garantizado.
+      {slot.group === "rings" ? " La marca abarca anillos y cinturón." : slot.group === "boots" ? " La marca abarca casco y botas." : ""}</p>
+    {steps.length>1 && <details><summary>Todos los cambios por nivel</summary>
+      {steps.map(([id,text]) => <p key={id}><b>Nv. {id.slice(1)}</b> · {text}</p>)}</details>}
+    {slot.key === "Gloves" && <TextLink href={itemLink("maligaro")}>Alternativa · El virtuosismo de Maligaro (Maligaro's Virtuosity)</TextLink>}
+  </>;
+}
+
+function Improvements({ build, palm }: WithBuild & { palm: boolean }) {
+  const { plan, list, progress, level } = build;
+  const goals = palm ? list.filter(g => !g.avoid && !progress.buys.includes(g.id) && !build.detected(g.id)
+    && g.level <= level && g.id !== "maligaro" && !(g.id === "gloves" && progress.buys.includes("maligaro"))).map(p => ({
+      key:p.id, es:p.es, en:p.en, reason:p.why, image:buyImage(p), href:itemLink(p.id),
+    })) : [...plan.now,...plan.next].map(p => ({
+      key:p.key, es:p.es, en:p.en, reason:p.note, image:p.en, href:sectionLink(false,"compras",p.key.replaceAll(" ","-")),
+    }));
+  const shown = goals.slice(0,4);
+  return <section className="folio folio-pad kit-order">
+    <div className="row-head"><h2>Prioridad de mejoras</h2><TextLink href={sectionLink(palm,"compras")}>Ver compras</TextLink></div>
+    {shown.map((g,i) => <a href={g.href} key={g.key}>
+      <b>{i+1}</b><Picture name={g.image} size={43} slot/>
+      <span><strong>{g.es}</strong> <span className="en">({g.en})</span><small>{g.reason}</small></span><ChevronRight size={17}/>
+    </a>)}
+    {!shown.length && <p className="small-note"><Check size={16}/> Sin mejoras pendientes en la selección. Revisa las marcas o cambia de presupuesto.</p>}
   </section>;
 }

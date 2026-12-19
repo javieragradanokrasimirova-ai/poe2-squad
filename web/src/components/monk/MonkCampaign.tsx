@@ -1,320 +1,185 @@
-import { useEffect, useState } from "react";
-import { ArrowRight, Check, ChevronRight, ExternalLink, Minus, Network, Play, Plus, ShoppingBag } from "lucide-react";
-import type { Dashboard, LocalState } from "../../types";
-import type { MonkProgress } from "../../route";
-import { findItem, isCurrent, stale, tradeUrl } from "../../market";
+import { lazy, useLayoutEffect, useRef, useState } from "react";
+import { ArrowRight, BookOpen, Check, ChevronRight, Crosshair, Gem, HelpCircle, MapPin, Network, Shield, ShoppingBag, Swords } from "lucide-react";
 import {
-  MAX_LEVEL, MONK_GEAR, MONK_GEMS, MONK_LINKS, MONK_SKILLS, MONK_STAGES, MONK_SUPPLIES, gearPlan, icon, kindLabel,
-  monkQuery, nextChange, stageIndex, type GearStatus, type MonkGear, type MonkSkill,
+  MONK_GEAR, MONK_LINKS, MONK_SKILLS, MONK_STAGES, changeAt, nextChange, stageIndex,
 } from "../../monk";
-import { CampaignXp } from "./CampaignXp";
-import { Coin } from "../shared/MarketUI";
+import { ENDGAME_STAGES, fieldVerdict, stageForLevel, transitionVerdict } from "../../monkEndgame";
 import { Hover } from "../shared/ItemTooltip";
 import { onArrows } from "../shared/ui";
-import MonkEndgameView, { MapBrief, PalmHome, PalmShopping, usePalm } from "./MonkEndgame";
+import { CampaignXp } from "./CampaignXp";
+import { external, itemLink, modeFor, sectionLink, type Journey, type WithBuild } from "./journey";
+import { CombatSwitch, Picture, TextLink } from "./Common";
+import { outfit, setups } from "./loadout";
+import { PaperDoll } from "./PaperDoll";
+import { TreePreview } from "./TreePreview";
+import { MonkEndgameView } from "./MonkEndgameLazy";
 import "./monk.css";
-import { Armory } from "./Armory";
 
-const external = { target: "_blank", rel: "noreferrer" };
-type Props = { data: Dashboard; monk: MonkProgress };
+const Armory = lazy(() => import("./Armory"));
+const Tree = lazy(() => import("./MonkTree"));
+const GemRoom = lazy(() => import("./GemRoom"));
+const Purchases = lazy(() => import("./Purchases"));
 
-export function MonkBanner({ level, tab }: { level: number; tab: string }) {
-  const palm = usePalm(level);
-  const maps = tab === "monje-mapas" || (tab === "monje" && palm);
+export function MonkCampaign({ tab, hash, build }: WithBuild & { tab: string; hash: string }) {
+  const palm = modeFor(hash, build.palm);
+  const props = { build, hash, palm };
+  switch (tab) {
+    case "monje-arbol": return <Tree build={build} hash={hash}/>;
+    case "monje-habilidades": return <GemRoom key={hash} {...props}/>;
+    case "monje-armamento": return <Armory key={hash} {...props}/>;
+    case "monje-compras": return <Purchases key={hash} {...props}/>;
+    case "monje-guia": return <MonkEndgameView build={build} hash={hash}/>;
+    default: return <Home build={build}/>;
+  }
+}
+
+const milestones = [...MONK_STAGES.filter(s => s.level !== 55), { level: 41, short: "Prueba" }, ...ENDGAME_STAGES];
+type Tip = { title: string; body: string; url: string; action: string };
+
+function recommendation(build: Journey): Tip {
+  const { level, palm, progress, sheet, missing, nextBuy, plan } = build;
   const stage = MONK_STAGES[stageIndex(level)];
-  return <section className="monk-banner" aria-label="Ficha del monje" data-maps={maps}>
-    <div className="monk-art" aria-hidden="true"><img src={icon(maps ? "Shattering Palm" : "Rampart Raptor")} alt=""/></div>
-    <div><small>Artista marcial · Nivel {level}</small>
-      <h1>{maps ? "Palma fragmentadora" : "Ballesta de hielo"}</h1>
-      <p>{maps ? "Salta entre grupos y prepara el combate contra jefes." : stage.title}</p>
-    </div>
-    <nav aria-label="Recursos del monje">
-      <a href={maps ? "#monje-mapas-arbol" : MONK_LINKS.tree} {...(maps ? {} : external)}><Network size={17}/>Árbol</a>
-      {maps ? <a href="#monje-mapas-compras"><ShoppingBag size={17}/>Equipo</a> : <a {...external} href={MONK_LINKS.video}><Play size={16}/>Ver vídeo</a>}
-    </nav>
-  </section>;
+  const compare = transitionVerdict(progress.transition, level);
+  const field = fieldVerdict(progress.field);
+  if (!palm && level >= 41 && progress.decision !== "ballesta") {
+    return { title: level < 55 ? "Prueba la palma" : compare.state === "missing" ? "Compara las dos armas" : compare.title,
+      body: level < 55 ? "Pon el bastón en el segundo juego de armas. Prueba Palma fragmentadora (Shattering Palm) sin cambiar las pasivas."
+        : compare.state === "missing" ? "Equipa Pétalos del anochecer (Eventide Petals). Mide tres grupos y el mismo jefe con cada arma antes de devolver puntos." : compare.text,
+      url: "#monje-mapas-transicion", action: "Comparar armas" };
+  }
+  if (!palm) {
+    const weapon = plan.now.find(g => g.base);
+    if (level >= 55 && progress.decision === "ballesta") return { title: "Termina con ballesta",
+      body: "Conserva el equipo de campaña. Cuando tengas el amuleto y el bastón, repite la prueba contra el mismo jefe.",
+      url: "#monje-mapas-transicion", action: "Repetir la prueba" };
+    return { title: stage.title, body: stage.text, url: weapon ? "#monje-equipo-weapon-1" : "#monje-gemas",
+      action: weapon ? "Revisar ballesta" : "Ver las gemas" };
+  }
+  if (level < 55) return { title: "Prueba sin reasignar", body: compare.text, action: "Revisar transición", url: "#monje-mapas-transicion" };
+  if (missing.length && sheet?.level === level) return { title: "Revisa las resistencias",
+    body: "Según PoB2, para llegar al 75 % te falta " + missing.map(g => g.label.toLowerCase() + " +" + g.missing + " %").join(" y ") + ". Compara los dos anillos antes de cambiar una pieza.",
+    url: "#monje-mapas-equipo-ring-1", action: "Comparar equipo" };
+  if (field.advice.length) return { title: progress.field.manaEmpty ? "Ajusta el maná" : "Repite la prueba de campo",
+    body: field.advice[0], url: "#monje-mapas-jefes", action: "Ver tus mediciones" };
+  const milestone = stageForLevel(level);
+  if (nextBuy && level >= 55 && !progress.points && !sheet?.nodes.length) return { title: "Revisa tu siguiente mejora",
+    body: nextBuy.es + " (" + nextBuy.en + "). " + nextBuy.why, url: itemLink(nextBuy.id), action: "Ver alternativas" };
+  return { title: milestone.title, body: milestone.goal, url: "#monje-arbol", action: "Continuar el árbol" };
+}
+function previewTip(level: number): Tip {
+  if (level === 41) return { title: "Prueba la palma", body: MONK_SKILLS[2].note, url: "#monje-mapas-transicion", action: "Ver la transición" };
+  if (level >= 55) {
+    const stage = stageForLevel(level);
+    return { title: stage.title, body: stage.goal, url: "#monje-mapas-arbol-" + stage.level, action: "Ver etapa del árbol" };
+  }
+  const stage = MONK_STAGES[stageIndex(level)];
+  return { title: stage.title, body: stage.text, url: "#monje-guia-campana-" + level, action: "Ver etapa de campaña" };
 }
 
-export function MonkCampaign({ tab, hash, data, monk, area }: Props & { tab: string; hash: string; area?: LocalState["detector"]["area"] }) {
-  const palm = usePalm(monk.level);
-  if (tab === "monje-equipo") return <div className="desk-stack">
-    <nav className="guide-links" aria-label="Campaña"><a href="#monje-equipo">Equipo</a><a href="#monje-gemas">Gemas y pasivas</a></nav>
-    <GearTab data={data} monk={monk}/>
-    <div id="monje-gemas"><SkillsTab level={monk.level}/></div>
+export function Milestones({ level, value, set, campaign = false }: {
+  level: number; value: number; set: (level: number) => void; campaign?: boolean;
+}) {
+  const items = campaign ? milestones.filter(m => m.level <= 55) : milestones;
+  const here = items.filter(s => s.level <= level).at(-1)?.level ?? 1;
+  const track = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const rail = track.current, active = rail?.querySelector<HTMLElement>("[aria-pressed=true]");
+    if (!rail || !active) return;
+    if (active.offsetLeft < rail.scrollLeft + 12 || active.offsetLeft + active.offsetWidth > rail.scrollLeft + rail.clientWidth - 12)
+      rail.scrollLeft = active.offsetLeft - (rail.clientWidth-active.offsetWidth)/2;
+  }, [value]);
+  return <div className="milestones" ref={track} role="group" aria-label="Vista previa de etapas" data-arrows onKeyDown={onArrows}>
+    {items.map(s => <button key={s.level} type="button" data-past={s.level < here} aria-current={here === s.level ? "step" : undefined}
+      aria-label={"Nivel " + s.level + " · " + s.short} aria-pressed={s.level === value} onClick={() => set(s.level)}>
+      <b>{s.level}</b><span>{s.short}</span>
+    </button>)}
   </div>;
-  if (tab === "monje-mapas") return <MonkEndgameView hash={hash} data={data} monk={monk}/>;
-  return <div className="desk-stack">
-    <MapBrief level={monk.level} />
-    <Armory monk={monk} palm={palm} league={data.market.targetLaunchLeague}/>
-    <details className="quick-help">
-      <summary>¿Qué reviso si me falta daño?</summary>
-      {palm ? <p>Separa el tiempo por grupo del tiempo contra un jefe. Comprueba las <a href="#monje-mapas-gemas">asistencias de cada configuración</a> y mide los intervalos entre tandas de cristales en la <a href="#monje-mapas-jefes">prueba de combate</a> antes de cambiar equipo.</p>
-        : <p>Compara la ballesta con la de <a href="#monje-equipo">tu etapa</a>. Revisa el nivel de las saetas, sus <a href="#monje-gemas">asistencias y pasivas</a> y prueba un grupo normal antes de gastar más. Si también subes despacio, introduce el nivel de zona en el panel inferior.</p>}
-    </details>
-    {palm ? <PalmHome monk={monk}/> : <NowTab data={data} monk={monk} area={area}/>}
-  </div>;
 }
 
-function LevelStepper({ level, set }: { level: number; set: (n: number) => void }) {
-  const [draft, setDraft] = useState<string | null>(null); // lets the field be emptied while typing
-  return <div className="stepper mk-stepper">
-    <button type="button" className="icon-btn" aria-label="Bajar un nivel" disabled={level <= 1}
-      onClick={() => { setDraft(null); set(level - 1); }}><Minus size={15}/></button>
-    <input type="number" inputMode="numeric" min={1} max={MAX_LEVEL} aria-label="Nivel del monje" value={draft ?? level}
-      onFocus={e => e.target.select()} onBlur={() => setDraft(null)}
-      onChange={e => {
-        setDraft(e.target.value);
-        const n = Number(e.target.value);
-        if (Number.isInteger(n) && n >= 1 && n <= MAX_LEVEL) set(n);
-      }}/>
-    <button type="button" className="icon-btn" aria-label="Subir un nivel" disabled={level >= MAX_LEVEL}
-      onClick={() => { setDraft(null); set(level + 1); }}><Plus size={15}/></button>
-  </div>;
-}
-
-const statusText: Record<GearStatus, string> = {
-  owned: "En el alijo", now: "Para tu nivel", next: "Próximo cambio", later: "Más adelante", past: "Ya sustituida",
-};
-
-function buyLink(item: MonkGear, league: string) {
-  return tradeUrl(league, "en", monkQuery(item), item.level);
-}
-
-/** One piece: what it is, whether it is a priority, buy it, mark it. */
-function GearRow({ item, league, monk, note = false }: { item: MonkGear; league: string; monk: MonkProgress; note?: boolean }) {
-  const done = monk.owned.includes(item.key);
-  return <li className="mk-row" data-kind={item.kind} data-owned={done}>
-    <span className="mk-thumb"><img src={icon(item.en)} alt="" loading="lazy" decoding="async"/></span>
-    <div className="mk-row-text">
-      <Hover en={item.en}><b>{item.es}</b></Hover> <span className="en">({item.en}{item.base && item.variant ? " · " + item.base : ""})</span>
-      <small>Nv. {item.level}{item.variant ? " · " + item.variant : ""} · <span className={"mk-kind " + item.kind}>{kindLabel(item.kind)}</span>
-        {item.until ? " · hasta nv. " + item.until : ""}</small>
-      {note && <p>{item.note}</p>}
-    </div>
-    <div className="mk-row-actions">
-      <a {...external} href={buyLink(item, league)} aria-label={"Comprar " + item.es + " nivel " + item.level + " en trade2"}>Comprar <ExternalLink size={13}/></a>
-      <button type="button" aria-pressed={done} onClick={() => monk.toggle(item.key)}
-        aria-label={(done ? "Quitar la marca de " : "Marcar como conseguido: ") + item.es + " nivel " + item.level}>
-        <i>{done && <Check size={13}/>}</i>{done ? "En el alijo" : "Lo tengo"}</button>
-    </div>
-  </li>;
-}
-
-function SkillRow({ skill }: { skill: MonkSkill }) {
-  return <li className="mk-row" data-kind={skill.kind}>
-    <span className="mk-thumb"><img src={icon(skill.en)} alt="" loading="lazy" decoding="async"/></span>
-    <div className="mk-row-text">
-      <Hover en={skill.en}><b>{skill.es}</b></Hover> <span className="en">({skill.en})</span>
-      <small>Gema · nv. {skill.level} · <span className={"mk-kind " + skill.kind}>{kindLabel(skill.kind)}</span></small>
-      <p>{skill.note}</p>
-    </div>
-  </li>;
-}
-
-function NowTab({ data, monk, area }: Props & { area?: LocalState["detector"]["area"] }) {
-  const { level, setLevel, owned } = monk;
-  const league = data.market.targetLaunchLeague;
-  const here = stageIndex(level);
+function Hero({ build }: WithBuild) {
+  const { level, palm } = build;
   const [preview, setPreview] = useState<number | null>(null);
-  useEffect(() => setPreview(null), [here]);
-  const shown = preview ?? here;
-  const stage = MONK_STAGES[shown];
+  const here = milestones.filter(s => s.level <= level).at(-1)!.level;
+  const tip = preview ? previewTip(preview) : recommendation(build);
+  const maps = preview ? preview >= 41 : palm || (level >= 41 && build.progress.decision !== "ballesta");
+  return <section className="journey-hero" data-palm={maps} aria-label="Tu siguiente paso">
+    <div className="hero-scene">
+      <div className="scene-art" aria-hidden="true"/>
+      <div className="hero-copy" aria-live="polite">
+        <p className="overline"><span>{preview ? "Vista previa" : "Siguiente paso"}</span><i/>
+          {maps ? (preview || palm ? "Palma" : "Transición") : "Campaña"} · Nivel {preview ?? level}</p>
+        <h1>{tip.title}</h1><p className="hero-line">{tip.body}</p>
+        <div className="controls">
+          <a className="action" href={tip.url}>{tip.action}<ArrowRight size={17}/></a>
+          {preview ? <button className="quiet" type="button" onClick={() => setPreview(null)}>Volver al nivel {level}</button> :
+            <TextLink href="#monje-guia-consejo">Necesito consejo</TextLink>}
+        </div>
+      </div>
+    </div>
+    <Milestones level={level} value={preview ?? here} set={n => setPreview(n === here || n === preview ? null : n)}/>
+  </section>;
+}
+function GemsPreview({ build }: WithBuild) {
+  const { level, palm, boss, sheet } = build;
+  const available = setups(palm, boss, level);
+  const chosen = palm ? ["palm", "bell", boss ? "thunder" : "staff", "zenith"]
+    : ["freeze", "rounds", "ice", "mark"];
+  const rows = chosen.map(id => available.find(g => g.id === id)!);
+  return <section className="folio build-card gem-glance">
+    <div className="row-head"><h2><Gem/>Gemas</h2><CombatSwitch build={build}/></div>
+    <div className="small-skills">
+      {rows.map(g => <a href={sectionLink(palm, "gemas", g.id)} key={g.id} data-early={g.level > level}>
+        <Hover en={g.en} childFocusable><Picture name={g.en} size={42}/></Hover>
+        <span><b>{g.es}</b><small>{g.level > level ? "Desde el nivel " + g.level : g.role}
+          {sheet?.skills.includes(g.en) && " · En PoB2"}</small></span>
+        <span className="small-links">{g.links.map(s => <Hover key={s.en} en={s.en} childFocusable>
+          <Picture name={s.en} size={29}/></Hover>)}</span>
+      </a>)}
+    </div>
+    <div className="glance-foot"><TextLink href={sectionLink(palm, "gemas")}>Ver gemas y asistencias</TextLink></div>
+  </section>;
+}
+
+function EquipmentPreview({ build }: WithBuild) {
+  const { palm, nextBuy, level, plan } = build;
+  const purchase = palm ? nextBuy : level >= 55 && build.progress.decision !== "ballesta" ?
+    MONK_GEAR.find(g => g.key === "Eventide Petals" && !build.monk.owned.includes(g.key) && !build.detected("petals")) : plan.now[0] ?? plan.next[0];
+  const target = purchase && "id" in purchase ? itemLink(purchase.id) : sectionLink(palm, "compras",purchase?.key.replaceAll(" ","-"));
+  return <section className="folio build-card gear-glance">
+    <div className="row-head"><h2><Shield/>Equipo objetivo</h2><TextLink href="#monje-armamento">Ver equipo</TextLink></div>
+    <PaperDoll rows={outfit(build, palm)} palm={palm}/>
+    <a className="glance-foot purchase-link" href={target}>
+      <ShoppingBag size={18}/><span><small>{purchase ? "Próxima compra" : "Compras"}</small>
+        <b>{purchase?.es ?? "Revisar la lista"}</b></span><ChevronRight size={18}/>
+    </a>
+  </section>;
+}
+function Home({ build }: WithBuild) {
+  const { level, palm, area, sheet } = build;
   const next = nextChange(level);
-  const plan = gearPlan(level, owned);
-  const left = next ? next.level - level : 0;
-
-  return <div className="mk mk-now">
-    <section className="mk-card mk-level">
-      <div className="mk-bar">
-        <h2>Tu nivel</h2>
-        <LevelStepper level={level} set={setLevel}/>
-      </div>
-      <CampaignXp level={level} area={area}/>
-      <div className="mk-steps" role="group" aria-label="Etapas de la campaña" data-arrows onKeyDown={onArrows}>
-        {MONK_STAGES.map((s, i) => <button key={s.level} type="button" aria-pressed={shown === i} data-past={here > i} data-here={here === i}
-          onClick={() => setPreview(i === here ? null : i)} title={s.title}>
-          <b>{s.level}</b><span>{s.short}</span></button>)}
-      </div>
-      <div className="mk-stage" aria-live="polite">
-        <small>{shown === here ? "Tu etapa · desde nivel " + stage.level : "Vista previa · nivel " + stage.level}</small>
-        <h3>{stage.title}</h3>
-        <p>{stage.text}</p>
-        {shown !== here && <button type="button" className="link" onClick={() => setPreview(null)}>Volver a tu etapa</button>}
-      </div>
-    </section>
-
-    <section className="mk-card mk-next-change">
-      <div className="mk-bar"><h2>Próximo cambio</h2>
-        {next && <span className="mk-when"><b>Nivel {next.level}</b> · {left === 1 ? "falta 1 nivel" : "faltan " + left + " niveles"}</span>}
-      </div>
-      {next ? <>
-        {next.stage && <p className="mk-lead">{next.stage.title}</p>}
-        <ul className="mk-list">
-          {next.gear.map(item => <GearRow key={item.key} item={item} league={league} monk={monk}/>)}
-          {next.skills.map(skill => <SkillRow key={skill.en} skill={skill}/>)}
-        </ul>
-        {next.replaces.length > 0 && <p className="mk-replaces">Deja de usar: {next.replaces.map(g => g.es + (g.variant ? " (" + g.variant.toLowerCase() + ")" : "")).join(", ")}.</p>}
-        {!next.gear.length && !next.skills.length && <p>Sin compras nuevas: cambia la forma de jugar.</p>}
-      </> : <p>Has llegado al final de la ruta de campaña.</p>}
-    </section>
-
-    <section className="mk-card mk-gear-now">
-      <div className="mk-bar"><h2>Equipo para tu nivel</h2>
-        <a className="link" href="#monje-equipo">Todo el equipo <ArrowRight size={14}/></a></div>
-      {plan.now.length > 0
-        ? <ul className="mk-list">{plan.now.map(item => <GearRow key={item.key} item={item} league={league} monk={monk}/>)}</ul>
-        : <p className="mk-done"><Check size={16}/>Tienes en el alijo todo lo de tu nivel.</p>}
-      {plan.owned.length > 0 && <p className="mk-owned">En el alijo: {plan.owned.map((item, i) => <span key={item.key}>{i > 0 && " · "}
-        <button type="button" className="link" onClick={() => monk.toggle(item.key)} title="Quitar la marca">{item.es}</button></span>)}</p>}
-      <p className="small">Enlaces de compra instantánea en trade2 (inglés), con el nivel de requisito de cada pieza. Las marcas se guardan en este navegador{" "}
-        y, con el panel local, en tu otro PC.</p>
-    </section>
-
-    <Rotation level={level}/>
-  </div>;
-}
-
-function Rotation({level}: {level: number}) {
-  const [boss, setBoss] = useState(false);
-  const combo = [
-    ...(boss && level >= 22 ? [["Freezing Mark", "Señal", "Marca al jefe"]] : []),
-    ["Permafrost Bolts", "Escarcha", boss ? "Hasta congelar" : "Dispara al grupo"],
-    ...(boss ? [["Fragmentation Rounds", "Fragmentación", "Hasta 3 consumos"]] :
-      level >= 10 ? [["Herald of Ice", "Heraldo", "Explosión pasiva"]] :
-      [["Fragmentation Rounds", "Fragmentación", "Si sobreviven"]]),
-  ];
-  return <section className="mk-card mk-rotation">
-    <div className="mk-bar"><h2>Rotación</h2><div className="mk-toggle" role="group" aria-label="Tipo de combate" data-arrows onKeyDown={onArrows}>
-      <button type="button" aria-pressed={!boss} onClick={() => setBoss(false)}>Grupos</button>
-      <button type="button" aria-pressed={boss} onClick={() => setBoss(true)}>Jefes</button>
-    </div></div>
-    <div className="mk-combo">{combo.map(([en, name, hint], i) =>
-      <div key={en}>{i > 0 && <ChevronRight className="mk-arrow" size={18}/>}
-        <img src={icon(en)} alt={en}/><b>{name}</b><span>{hint}</span>
-      </div>)}</div>
-    <p>{boss ? "Acércate cuando sea seguro. Consume el congelamiento hasta tres veces en únicos o dos en raros. Vuelve a escarcha al descongelarse." :
-      level >= 10 ? "Con 30 de espíritu, activa Heraldo de hielo una vez. Haz añicos a los congelados y sigue avanzando." :
-      "Dispara hacia la salida mientras avanzas. Cambia de munición para rematar a los congelados resistentes."}</p>
-  </section>;
-}
-
-type Filter = "pending" | "level" | "all";
-const filters: [Filter, string][] = [["pending", "Pendiente"], ["level", "Mi nivel"], ["all", "Todo"]];
-
-function GearTab({ data, monk }: Props) {
-  const { level, owned } = monk;
-  const league = data.market.targetLaunchLeague;
-  const [filter, setFilter] = useState<Filter>("pending");
-  const plan = gearPlan(level, owned);
-  const status = new Map(Object.entries(plan).flatMap(([key, list]) => list.map(item => [item, key as GearStatus])));
-  const visible = filter === "pending" ? [...plan.now, ...plan.next, ...plan.later]
-    : filter === "level" ? [...plan.now, ...plan.owned] : MONK_GEAR;
-  const have = MONK_GEAR.filter(g => owned.includes(g.key)).length;
-  return <div className="mk">
-    <div className="mk-tools">
-      <h2>Equipo del monje <span className="mk-count">{have}/{MONK_GEAR.length}</span></h2>
-      <div className="mk-toggle" role="group" aria-label="Qué piezas mostrar" data-arrows onKeyDown={onArrows}>
-        {filters.map(([key, label]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}
-      </div>
-    </div>
-    <progress aria-label="Piezas en el alijo" max={MONK_GEAR.length} value={have}/>
-    <div className="mk-grid">
-      {visible.map(item => {
-        const done = owned.includes(item.key), state = status.get(item) ?? "later";
-        return <article key={item.key} data-owned={done} data-weapon={!!item.base} data-kind={item.kind} data-status={state}>
-          <div className="mk-portrait"><img src={icon(item.en)} alt="" loading="lazy" decoding="async"/></div>
-          <div className="mk-copy"><small>Nv. {item.level} · {item.variant ?? kindLabel(item.kind)} · {statusText[state]}</small>
-            <h3><Hover en={item.en}>{item.es}</Hover></h3><span>{item.en}{item.base && item.variant ? " · " + item.base : ""}</span></div>
-          <p>{item.note}{state === "past" && item.replacedBy ? " Sustituida desde el nivel " + item.until + "." : ""}</p>
-          <div className="mk-actions">
-            <button type="button" aria-pressed={done} aria-label={"Marcar " + item.es + " nivel " + item.level} onClick={() => monk.toggle(item.key)}>
-              <i>{done && <Check size={14}/>}</i>{done ? "En el alijo" : "Lo tengo"}</button>
-            <a {...external} aria-label={"Comprar " + item.es + " nivel " + item.level} href={buyLink(item, league)}>Comprar <ExternalLink size={14}/></a>
-          </div>
-        </article>;
-      })}
-    </div>
-    {!visible.length && <p className="mk-empty">Nada pendiente. <button type="button" onClick={() => setFilter("all")}>Ver todo el equipo</button></p>}
-    <p>Prioritario: lo que la ruta necesita. Opcional: solo si te faltan atributos o daño. Transición: para el cambio a palma. Comprueba los requisitos tras añadir runas.</p>
-    <Supplies data={data}/>
-  </div>;
-}
-
-/** Materials for the stash, with the league price when it is current. */
-function Supplies({ data }: { data: Dashboard }) {
-  const fresh = isCurrent(data.market) && !stale(data.market.generatedAt);
-  return <section className="mk-card mk-stock"><h2>Materiales para el alijo</h2>
-    <div>{MONK_SUPPLIES.map(s => {
-      const item = s.id && fresh ? findItem(data, s.id) : undefined;
-      const total = item && s.count ? s.count * item.valueExalted : null;
-      return <div key={s.en}>
-        <img src={icon(s.en)} alt=""/>
-        <div><Hover en={s.en}><b>{item?.nameEs ?? s.es}</b></Hover><span className="en">{s.en}</span><span>{s.amount}</span>
-          {s.id ? <a href={"?vista=comercio#precio-" + s.id}>{total != null ? <>≈ <Coin unit="exalted" value={total} size={16}/> en total</> : "Ver precio"}</a>
-            : <span>Mercado de Divisas (Currency Exchange)</span>}</div>
-      </div>;
-    })}</div>
-  </section>;
-}
-
-function SkillsTab({ level }: { level: number }) {
-  return <div className="mk">
-    <div className="mk-skills">
-      <p>Coloca las asistencias de izquierda a derecha por prioridad. Empieza con dos, usa versiones I si te faltan grados y deja la quinta para cuando tengas hueco.</p>
-      {MONK_GEMS.map(gem => <section key={gem.en}>
-        <div className="mk-skill"><img src={icon(gem.en)} alt=""/><div><small>{gem.role} · Nv. {gem.level}</small>
-          <h3><Hover en={gem.en}>{gem.es}</Hover></h3><span>{gem.en}</span></div></div>
-        <ol>{gem.links.map((link, i) => {
-          const [name, english] = link.slice(0, -1).split(" (");
-          return <li key={link}><Hover en={english} as="div" className="mk-support" childFocusable><a {...external} href={"https://poe2db.tw/sp/" + english.replaceAll(" ", "_")}>
-            <img src={icon(english)} alt=""/><small>{i + 1}{i === 4 ? " · Opcional" : ""}</small>
-            <b>{name}</b><span>{english}</span></a></Hover></li>;
-        })}</ol>
-      </section>)}
-      <section className="mk-extra">
-        {MONK_SKILLS.filter(s => s.en !== "Herald of Ice").map(s =>
-          <div key={s.en}><img src={icon(s.en)} alt=""/><small>{level >= s.level ? "Disponible" : "Próximo"} · Ruta nv. {s.level}</small>
-            <h3><Hover en={s.en}>{s.es}</Hover></h3><span>{s.en}</span><p>{s.note}</p></div>)}
+  const changes = next && changeAt(next.level);
+  return <div className="journey-home">
+    <Hero key={level + String(palm)} build={build}/>
+    <div className="glances">
+      <section className="folio build-card tree-glance">
+        <div className="row-head"><h2><Network/>Pasivas</h2>
+          <span className="glance-meta">{palm ? sheet?.nodes.length ? "PoB2" : "Manual" : "Palma · Nv. 55"}</span></div>
+        <TreePreview build={build}/>
       </section>
-      <p>Concentración elemental impide congelar con la habilidad asistida. Déjala en fragmentación. Si peleas a distancia, sustituye Combate cercano por Ataques rápidos.</p>
+      <GemsPreview build={build}/><EquipmentPreview build={build}/>
     </div>
-    <details><summary>Pasivas, ascensión y cambio a bastón</summary>
-      <p>Sigue el <a href={MONK_LINKS.tree} {...external}>árbol del monje</a>. Asegura los atributos de la próxima ballesta y después prioriza velocidad de ataque, daño elemental de ataques y proyectiles. Mejora el frasco de maná en cada acto y revisa los anillos por daño añadido a ataques.</p>
-      <p>Elige Artista marcial (Martial Artist) para terminar con palma. Reserva oro para sustituir los nodos exclusivos de ballesta. Mantén el heraldo, prueba primero el bastón contra un jefe y cambia a crítico cuando tengas equipo.</p>
-    </details>
-    <footer>Ruta adaptada de <a href={MONK_LINKS.guide} {...external}>Redviles</a> · <a href={MONK_LINKS.items} {...external}>Objetos e iconos de PoE2DB</a> · <a href={MONK_LINKS.freeze} {...external}>Congelamiento en 1.0</a></footer>
-  </div>;
-}
-
-/** Monk purchases inside Comercio: what to buy now and for the next change. */
-export function MonkShopping({ data, monk }: Props) {
-  const palm = usePalm(monk.level);
-  if (palm) return <PalmShopping data={data} monk={monk}/>;
-  const league = data.market.targetLaunchLeague;
-  const plan = gearPlan(monk.level, monk.owned);
-  const next = nextChange(monk.level);
-  return <div className="columns shop">
-    <section className="plate mk-shop">
-      <div className="plate-head"><h2><ShoppingBag/>Compras del monje</h2>
-        <a className="link" href="?vista=monje#monje">Nivel {monk.level} <ArrowRight size={14}/></a></div>
-      <p className="subtext">Compra instantánea en trade2, en inglés, con el nivel de requisito de cada pieza. Prioritario primero.</p>
-      <div className="panel-body">
-        {plan.now.length > 0
-          ? <ul className="mk-list">{plan.now.map(item => <GearRow key={item.key} item={item} league={league} monk={monk} note/>)}</ul>
-          : <p className="mk-done"><Check size={16}/>Nada pendiente para tu nivel.</p>}
-        {next && plan.next.length > 0 && <>
-          <p className="kicker mk-sub">Para el nivel {next.level}</p>
-          <ul className="mk-list">{plan.next.map(item => <GearRow key={item.key} item={item} league={league} monk={monk} note/>)}</ul>
-        </>}
-        {plan.later.length > 0 && <details className="faq"><summary>Más adelante ({plan.later.length})</summary>
-          <ul className="mk-list">{plan.later.map(item => <GearRow key={item.key} item={item} league={league} monk={monk}/>)}</ul>
-        </details>}
-      </div>
-    </section>
-    <aside className="side">
-      <div className="mk"><Supplies data={data}/></div>
-      <p className="small muted">Compara el Oro de cada anuncio y la moneda antes de pagar. Las marcas «Lo tengo» son las mismas que en <a href="?vista=monje#monje-equipo">Mi Monje</a>.</p>
-      <p className="small"><a className="link" href="?vista=monje#monje-mapas-compras">Compras de palma y mapas <ArrowRight size={14}/></a></p>
-    </aside>
+    <div className="support-row">
+      <a href={palm ? "#monje-mapas-jefes" : "#monje-guia-campana"}>
+        {palm ? <Swords/> : <MapPin/>}<span><b>{palm ? "Mapas y jefes" : next ? "Próximo cambio · Nivel " + next.level : "Campaña"}</b>
+          <small>{palm ? "Rotación y prueba de campo" : changes ? [...changes.gear, ...changes.skills].map(i => i.es).join(" · ") || changes.stage?.title : "Repasar las etapas"}</small></span><ChevronRight/>
+      </a>
+      <a href="#monje-mapas-transicion"><Crosshair/><span><b>De ballesta a palma</b><small>Comparar grupos y jefe</small></span><ChevronRight/></a>
+      <a href="#monje-guia-consejo"><HelpCircle/><span><b>¿Qué te cuesta?</b><small>Limpieza, jefes o movilidad</small></span><ChevronRight/></a>
+    </div>
+    {level <= 65 && !palm && <div className="xp-panel"><CampaignXp level={level} area={area}/></div>}
+    <div className="source-row"><BookOpen size={16}/>Monje (Monk) · Artista marcial (Martial Artist)
+      <a href={MONK_LINKS.guide} {...external}>Guía de campaña</a><a href={MONK_LINKS.video} {...external}>Vídeo</a>
+      {sheet && <button className="link" onClick={() => build.showProfile(true)}><Check size={14}/>Ficha de nivel {sheet.level}</button>}
+    </div>
   </div>;
 }

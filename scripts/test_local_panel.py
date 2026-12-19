@@ -7,7 +7,9 @@ from pathlib import Path
 import base64
 import json
 import secrets
+import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -17,6 +19,7 @@ from urllib.error import HTTPError
 import zlib
 
 from build_dashboard_data import public_ladder
+from market_signals import build_signals
 from collect_market import ROOT, TARGET_LEAGUE, read_json, write_json
 from level_server import State, Server, follow, make_handler
 from local_character import (SLUG, iso, parse_export, parse_item, read_ladder,
@@ -532,6 +535,66 @@ class PanelTests(unittest.TestCase):
     def new_panel(self):
         return Panel(self.directory, self.state, self.stop, self.dist)
 
+    def test_catalog_tracks_prices_across_restart(self):
+        data = deepcopy(self.panel.base)
+        data["catalog"] = [{"id": "test", "name": "Test", "history": [], "valueDivine": 3}]
+        self.panel.update_market(public_feed(data))
+        self.assertEqual(self.new_panel().dashboard()["catalog"], data["catalog"])
+        del data["catalog"]
+        self.panel.update_market(public_feed(data))
+        self.assertEqual(self.new_panel().dashboard()["catalog"], [])
+
+    def test_signals_follow_refresh_correction_and_restart(self):
+        data = deepcopy(self.panel.base)
+        market = data["market"]
+        at = market["generatedAt"]
+        market["exchangeAt"] = at
+        data["signals"] = build_signals({**market, "items": []}, [], {}, {}, at)
+        self.panel.base["market"]["generatedAt"] = "2020-01-01T00:00:00Z"
+        self.panel.base["signals"] = {"marketAt": "old"}
+        self.panel.update_market(public_feed(data))
+        self.assertEqual(self.panel.dashboard()["signals"], data["signals"])
+        data["signals"]["discarded"] = {"pocoVolumen": 3}
+        self.panel.update_market(public_feed(data))
+        self.assertEqual(self.new_panel().dashboard()["signals"], data["signals"])
+        del data["signals"]
+        self.panel.update_market(public_feed(data))
+        self.assertIsNone(self.new_panel().dashboard().get("signals"))
+
+    def test_legacy_feed_refreshes_on_first_use_but_respects_failure_backoff(self):
+        legacy = public_feed(self.panel.base)
+        del legacy["signals"]
+        write_json(self.panel.feed_path, legacy)
+        self.panel.status["feed"] = {"ok": iso(time.time()), "next": iso(time.time() + 200)}
+        self.panel.persist()
+        restored = self.new_panel()
+        self.assertIsNone(restored.dashboard().get("signals"))
+        self.assertNotIn("next", restored.status.get("feed", {}))
+        self.panel.status["feed"]["error"] = "HTTP 429"
+        self.panel.persist()
+        self.assertIn("next", self.new_panel().status["feed"])
+
+    def test_bad_signals_never_replace_prices_or_expose_extra_fields(self):
+        data = deepcopy(self.panel.base)
+        market = data["market"]
+        market["exchangeAt"] = market["generatedAt"]
+        signals = build_signals({**market, "items": []}, [], {}, {}, market["exchangeAt"])
+        row = dict(id="test", name="Test", nameEs="Prueba", source=None, category=None,
+                   priceDivine=2, startDivine=1, movePct=100, readings=24, volumeDivine=51,
+                   largestJumpPct=8, risks=[], confidence="media",
+                   exchange=dict(units=25, priceDivine=2, gapPct=0))
+        signals["rising"] = [row]
+        extra = deepcopy(signals)
+        for obj in (extra, extra["rules"], extra["rising"][0], extra["rising"][0]["exchange"]):
+            obj["privateTest"] = "hidden"
+        self.assertEqual(public_feed({**data, "signals": extra}).get("signals"), signals)
+        for bad in (None, {}, {**signals, "marketAt": "old"}, {**signals, "exchangeAt": None},
+                    {**signals, "rising": [None]}, {**signals, "rules": []},
+                    {**signals, "falling": [{**row, "priceDivine": {"privateTest": 1}}]}):
+            feed = public_feed({**data, "signals": bad})
+            self.assertEqual(feed["market"], market)
+            self.assertIsNone(feed.get("signals"))
+
     def test_freshness_offline_recovery_and_anonymous_public_data(self):
         self.panel.update_profile(player())
         before = self.panel.snapshot()
@@ -712,6 +775,16 @@ class SharingTests(unittest.TestCase):
                            ("monk-level", 0), ("monk-level", 101), ("monk-level", 7.5), ("monk-level", True),
                            ("monk-level", "23"), ("monk-gear", ["x" * 121]), ("monk-gear", ["x"] * 301)):
             self.assertFalse(valid_setting(key, value))
+
+    def test_installed_server_imports_without_checkout(self):
+        from panel_windows import MODULES
+        with tempfile.TemporaryDirectory() as folder:
+            for name in MODULES:
+                shutil.copyfile(ROOT / "scripts" / (name + ".py"), Path(folder) / (name + ".py"))
+            result = subprocess.run([sys.executable, "-I", "-B", "-c",
+                                     "import sys; sys.path.insert(0, '.'); import level_server"],
+                                    cwd=folder, capture_output=True, timeout=15)
+            self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_price_commits_do_not_trigger_a_reinstall(self):
         base = b"100644 blob aaa\tscripts/x.py\n100644 blob bbb\tweb/public/data/dashboard.json\n"

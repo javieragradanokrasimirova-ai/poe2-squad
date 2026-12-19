@@ -1,7 +1,7 @@
-import { Component, memo, Suspense, useCallback, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
+import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import {
-  Backpack, BookOpen, ChartNoAxesCombined, CircleAlert, Coins, Compass, Crosshair, Gem, Map as MapIcon, Network, RefreshCw,
-  Scale, Shield, ShoppingBag, Skull, Swords, TrendingUp,
+  Activity, BookOpen, Calculator, Bell, ChartNoAxesCombined, Compass, Gem, Network, RefreshCw, Scale, ScrollText,
+  Shield, ShoppingBag, Star, Swords, Wallet,
 } from "lucide-react";
 import type { Alert, Dashboard } from "./types";
 import { useDashboard, type Feed, type Ready } from "./feed";
@@ -10,17 +10,21 @@ import { href, monkTabs, tradeTabs, pageTitle, parsePlace, scrollPage, type Plac
 import { local, useMonkProgress, usePanelState, useSynced } from "./route";
 import { activeAlerts, exchangeTime, freshness, hideAlert, isCurrent, type Freshness as Tier } from "./market";
 import { isStringList } from "./store";
-import { MonkBanner, MonkCampaign } from "./components/monk/MonkCampaign";
-import { TradeBanner, TradeView } from "./components/trade/TradeView";
+import { MonkCampaign } from "./components/monk/MonkCampaign";
+import { Counter, PageHead, Profile, TextLink } from "./components/monk/Common";
+import { useJourney } from "./components/monk/journey";
+import { CharacterPicker } from "./CharacterPicker";
+import { Portfolio } from "./Portfolio";
 import { Coin } from "./components/shared/MarketUI";
-import { ago, fmtDate, onArrows } from "./components/shared/ui";
+import { ago, fmtDate } from "./components/shared/ui";
 
-const Monk = memo(MonkCampaign);
+const TradeView = lazy(() => import("./components/trade/TradeView").then(m => ({ default: m.TradeView })));
 
 const icons: Record<string, typeof Compass> = {
-  hoy: Compass, combate: Swords, gemas: Gem, arbol: Network, equipo: Shield, etapa: MapIcon, faq: BookOpen,
-  monje: Compass, "monje-equipo": Backpack, "monje-gemas": Gem, "monje-mapas": MapIcon,
-  comprar: ShoppingBag, vender: TrendingUp, precios: ChartNoAxesCombined, tasas: Coins, avisos: CircleAlert,
+  monje: Compass, "monje-armamento": Shield, "monje-habilidades": Gem, "monje-arbol": Network,
+  "monje-guia": BookOpen, "monje-compras": ShoppingBag,
+  comprar: ShoppingBag, precios: ChartNoAxesCombined, tasas: Calculator, avisos: Bell,
+  seguimiento: Star, senales: Activity, patrimonio: Wallet,
 };
 /** Retry the current section without discarding the dashboard. */
 class ViewBoundary extends Component<{ children: ReactNode; reset: string }, { failed: boolean }> {
@@ -68,22 +72,30 @@ function Freshness({ market, error, checkedAt }: { market: Dashboard["market"]; 
   </span>;
 }
 
+function OldRate({ market }: { market: Dashboard["market"] }) {
+  const now = useNow(60_000);
+  return freshness(market,now)==="fresh" ? null :
+    <small className="old-rate">{ago(exchangeTime(market),now)}</small>;
+}
+
 function FeedWarning({ market, error }: { market: Dashboard["market"]; error: string }) {
   const now = useNow(60_000);
   const tier = freshness(market, now);
   if (tier === "fresh" && !error) return null;
   const text = tier === "other" ? "No hay cotizaciones de " + market.targetLaunchLeague + ". Se han ocultado los precios de otras ligas."
-    : error ? "No se pudo actualizar (" + error + "). Se muestran los precios descargados " + ago(market.generatedAt, now) + "; se reintentará solo."
+    : error ? "No se pudo actualizar (" + error + "). Se muestran los precios descargados " + ago(market.generatedAt, now) + ". Se reintentará automáticamente."
     : "Tasas del intercambio del " + fmtDate(exchangeTime(market)) + ". Confirma los importes en el juego antes de operar.";
   return <p className="notice feed-warning" role="status">{text}</p>;
 }
 
-function ScrollTo({ place, tab }: { place: Place; tab: string }) {
-  const { hash, trade } = place;
+/** Detail pages keep the market list and its scroll position when the selected item changes. */
+function ScrollTo({ place }: { place: Place }) {
+  const { hash, section, trade } = place;
+  const anchor = trade && (section === "precios" || section === "seguimiento") ? "" : hash;
   useEffect(() => {
-    const target = hash && hash !== tab ? document.getElementById(hash) : null;
-    scrollPage(target || null);
-  }, [hash, tab, trade]);
+    const target = anchor === "vender" ? document.getElementById("vender") : null;
+    scrollPage(target);
+  }, [trade, section, anchor]);
   return null;
 }
 
@@ -91,10 +103,14 @@ export function Workspace({ feed }: { feed: Feed & { data: Ready } }) {
   const { data, loading, error, refresh, checkedAt } = feed;
   const { market } = data;
   const [place, setPlace] = useState(() => parsePlace(location.search, location.hash));
-  const { tab } = place;
+  const { section: tab } = place;
   const tabs = place.trade ? tradeTabs : monkTabs;
   const state = usePanelState();
   const monk = useMonkProgress(state.snapshot);
+  const area = !state.lost && state.snapshot?.detector.available ? state.snapshot.detector.area : null;
+  const build = useJourney(monk, data, area, state.lost);
+  const { showProfile } = build;
+  useEffect(() => { showProfile(false); }, [place, showProfile]);
   const [seen, setSeen] = useSynced<string[]>("hidden-alerts", [], state.snapshot, isStringList);
   const alerts = useActiveAlerts(data.alerts);
   const unread = useMemo(() => alerts.filter(a => !seen.includes(a.id)), [alerts, seen]);
@@ -103,13 +119,14 @@ export function Workspace({ feed }: { feed: Feed & { data: Ready } }) {
   useEffect(() => {
     const onBack = () => setPlace(parsePlace(location.search, location.hash));
     window.addEventListener("popstate", onBack);
-    return () => window.removeEventListener("popstate", onBack);
+    window.addEventListener("hashchange", onBack);
+    return () => { window.removeEventListener("popstate", onBack); window.removeEventListener("hashchange", onBack); };
   }, []);
   useEffect(() => { document.title = pageTitle(place); }, [place]);
   const go = useCallback((url: string) => {
     const target = new URL(url, location.href);
     if (target.href !== location.href) window.history.pushState(null, "", target.href);
-    else scrollPage(document.getElementById(parsePlace(target.search, target.hash).hash));
+    else scrollPage(null);
     setPlace(parsePlace(location.search, location.hash));
   }, []);
   // Keep the same download when switching views.
@@ -120,70 +137,89 @@ export function Workspace({ feed }: { feed: Feed & { data: Ready } }) {
     event.preventDefault();
     go(link.href);
   };
-  const guideName = "Mi Monje";
-  const GuideIcon = Crosshair;
-  const area = !state.lost && state.snapshot?.detector.available ? state.snapshot.detector.area : null;
-
-
-  return <div onClick={followLink}>
-    <a className="skip-link" href="#contenido">Saltar al contenido</a>
-    <header className="site-header">
-      <div className="wrap header-row">
-        <a className="brand" href="?vista=monje">
-          <img src="./sigil.svg" alt="" width="44" height="48" />
+  const showLevel = !place.trade || tab === "comprar";
+  return <div onClick={followLink} className="squad">
+    <a className="skip-link" href="#contenido" onClick={event => {
+      event.preventDefault();
+      const content = document.getElementById("contenido");
+      content?.focus({preventScroll:true}); scrollPage(content);
+    }}>Saltar al contenido</a>
+    <div className="mast">
+      <header className="crest-row frame">
+        <a className="crest" href="?vista=monje">
+          <img src="./sigil.svg" alt="" width="40" height="45"/>
           <span><strong>PoE2 Squad</strong><small>Conquistadores de Wraeclast · 1.0</small></span>
         </a>
-        <nav className="views" aria-label="Vistas">
-          <a className="view-btn" href="?vista=monje" aria-current={!place.trade ? "page" : undefined}><GuideIcon size={20} />{guideName}</a>
-          <a className="view-btn" href="?vista=comercio" aria-current={place.trade ? "page" : undefined}><Scale size={20} />Comercio
-            {unread.some(a => a.urgency === "alta") && <i className="urgent-dot" title="Avisos prioritarios" />}
+        <nav className="primary-nav" aria-label="Vistas">
+          <a href="?vista=monje" aria-current={!place.trade ? "page" : undefined}><Swords size={19}/>Mi build</a>
+          <a href="?vista=comercio" aria-current={place.trade ? "page" : undefined}><Scale size={19}/>Mercado
+            {unread.some(a => a.urgency === "alta") && <i className="urgent-dot" title="Avisos prioritarios"/>}
           </a>
         </nav>
-        <div className="header-meta">
-          {isCurrent(market) && <a className="exchange" href="?vista=comercio#tasas" title="Abrir conversor">
-            <Coin unit="divine" value={1} label={false}/><i>=</i><Coin unit="exalted" value={market.rates.divineToExalted} label={false}/>
-            {market.rates.divineToChaos && <><i>=</i><Coin unit="chaos" value={market.rates.divineToChaos} label={false}/></>}
+        <div className="account">
+          {isCurrent(market) && <a className="quick-rate" href="?vista=comercio#tasas"
+            title={"Abrir conversor · Intercambio del " + fmtDate(exchangeTime(market))}>
+            <Coin unit="divine" value={1} label={false}/><i>≈</i><Coin unit="exalted" value={market.rates.divineToExalted} label={false}/>
+            {market.rates.divineToChaos && <><i>≈</i><Coin unit="chaos" value={market.rates.divineToChaos} label={false}/></>}
+            {!place.trade && <OldRate market={market}/>}
           </a>}
-          <Freshness market={market} error={error} checkedAt={checkedAt} />
-          <button type="button" className="refresh" onClick={refresh} disabled={loading} title="Buscar precios nuevos" aria-label="Buscar precios nuevos">
-            <RefreshCw size={16} className={loading ? "spinning" : ""} />
-          </button>
+          <div className="character-slot"><CharacterPicker/></div>
+        </div>
+      </header>
+      <div className="wayfinding">
+        <div className="frame way-row">
+          <nav className="section-nav" aria-label={place.trade ? "Secciones de Mercado" : "Secciones de Mi build"}>
+            {tabs.map(({ key, label }) => {
+              const Icon = icons[key] ?? Compass;
+              return <a key={key} href={href(place.trade ? "comercio" : "monje", key)}
+                aria-current={key === tab ? "location" : undefined}
+                ref={el => {
+                  if (!el || key !== tab || !el.parentElement) return;
+                  const rail = el.parentElement;
+                  if (el.offsetLeft < rail.scrollLeft || el.offsetLeft + el.offsetWidth > rail.scrollLeft + rail.clientWidth)
+                    rail.scrollLeft = el.offsetLeft - 16;
+                }}>
+                <Icon size={17}/>{label}{key === "avisos" && unread.length > 0 && <span className="nav-count">{unread.length}</span>}
+              </a>;
+            })}
+          </nav>
+          {showLevel ? <div className="level-tools">
+            <button type="button" className="profile-link" onClick={() => showProfile(true)} aria-haspopup="dialog">
+              <ScrollText size={16}/>{monk.live ? "PoB2 automático" : build.sheet ? "Ficha de PoB2" : "Importar PoB2"}
+              {monk.live && <i className="league-dot" data-tier={state.lost ? "late" : "fresh"}/>}
+            </button>
+            {monk.preview != null && monk.live ?
+              <button className="preview-link" title="Volver al nivel de la ficha" onClick={() => monk.setLevel(monk.live!.level)}>Volver al {monk.live.level}</button> :
+              <span>Nivel</span>}
+            <Counter label="Nivel del monje" value={monk.level} min={1} max={100} set={monk.setLevel}/>
+          </div> : <div className="feed-tools">
+            <Freshness market={market} error={error} checkedAt={checkedAt}/>
+            <button type="button" className="refresh" onClick={refresh} disabled={loading} title="Buscar precios nuevos" aria-label="Buscar precios nuevos">
+              <RefreshCw size={16} className={loading ? "spinning" : ""}/>
+            </button>
+          </div>}
         </div>
       </div>
-    </header>
-    <main id="contenido" className="wrap">
-      <FeedWarning market={market} error={error} />
-      <ViewBoundary reset={place.trade ? "trade" : tab}>
-        {place.trade ? <TradeBanner data={data} monkLevel={monk.level} />
-          : <MonkBanner level={monk.level} tab={tab} />}
+    </div>
+    <main id="contenido" tabIndex={-1} className="frame stage-body">
+      {place.trade && <FeedWarning market={market} error={error}/>}
+      {monk.preview != null && monk.live && showLevel && <p className="preview-note" role="status">Vista previa de nivel {monk.level} · Ficha de nivel {monk.live.level} sin cambios.</p>}
+      <ViewBoundary reset={place.trade + ":" + tab}>
+        <Suspense fallback={<p className="loading-view" role="status">Cargando…</p>}>
+          {place.trade ? tab === "patrimonio" ? <div className="portfolio-page">
+            <PageHead title="Patrimonio y objetivos" eyebrow={"Mercado · " + data.market.league}>
+              <TextLink href="#seguimiento">Ver seguimiento</TextLink>
+            </PageHead>
+            <div className="folio folio-pad"><Portfolio data={data}/></div>
+          </div> :
+            <TradeView data={data} tab={tab} hash={place.hash} alerts={alerts} seen={seen} hide={hide} restore={restore} build={build}/>
+            : <MonkCampaign hash={place.hash} tab={tab} build={build}/>}
+          <ScrollTo place={place}/>
+        </Suspense>
       </ViewBoundary>
-      <div className="tab-dock">
-        <nav className="subnav" aria-label={place.trade ? "Secciones de Comercio" : "Secciones de " + guideName}>
-          {tabs.map(({ key, label }) => {
-            const Icon = icons[key] ?? Compass;
-            return <a key={key} href={href(place.trade ? "comercio" : "monje", key)} aria-current={key === tab ? "location" : undefined}
-              ref={el => { if (el && key === tab && el.parentElement) {
-                const rail = el.parentElement;
-                if (el.offsetLeft < rail.scrollLeft || el.offsetLeft + el.offsetWidth > rail.scrollLeft + rail.clientWidth)
-                  rail.scrollLeft = el.offsetLeft - 16;
-              } }}>
-              <Icon size={17} />{label}{key === "avisos" && unread.length > 0 && <span className="count">{unread.length}</span>}
-            </a>;
-          })}
-        </nav>
-      </div>
-      <div className="workspace" id="vista">
-        <ViewBoundary reset={place.trade + ":" + tab}>
-          <Suspense fallback={<p role="status">Cargando…</p>}>
-            {place.trade
-              ? <TradeView data={data} tab={tab} hash={place.hash} alerts={alerts} seen={seen} hide={hide} restore={restore} monk={monk} />
-              : <Monk hash={place.hash} tab={tab} data={data} monk={monk} area={area} />}
-            <ScrollTo place={place} tab={tab} />
-          </Suspense>
-        </ViewBoundary>
-      </div>
     </main>
-    <footer className="site-footer"><div className="wrap">
+    {build.profileOpen && <Profile build={build}/>}
+    <footer className="site-footer"><div className="frame">
       <span>PoE2 Squad · Proyecto independiente, sin afiliación ni respaldo de Grinding Gear Games.</span>
       <span>Precios de <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency" target="_blank" rel="noreferrer">poe.ninja</a> y <a href="https://poe2scout.com/" target="_blank" rel="noreferrer">poe2scout</a> · {fmtDate(market.generatedAt)}</span>
     </div></footer>

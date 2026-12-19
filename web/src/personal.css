@@ -1,0 +1,32 @@
+.squad-personal {min-width:0;color:#e4dccb;font:inherit}
+.squad-personal :is(input,select,button){border:1px solid #524536;background:#191a1b;color:inherit;padding:.45rem .7rem;border-radius:6px;max-width:100%;font:inherit}
+.squad-personal :is(button,summary){cursor:pointer}
+.squad-personal button:is(:hover,[aria-pressed=true]){background:#30271b;border-color:#c49b58;color:#ffdfa6}
+.squad-personal :focus-visible{outline:2px solid #edc680;outline-offset:2px}
+.squad-personal .sq-picker,.sq-line{display:flex;align-items:center;gap:.55rem}
+.sq-picker span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:15ch}
+.squad-personal dialog{margin:auto;padding:1.5rem;background:#121417;color:#e5dfd2;width:min(34rem,94vw);max-height:90dvh;border:1px solid #796043;border-radius:12px;box-shadow:0 12px 64px #000b}
+.squad-personal dialog::backdrop{background:#050607cc}
+.squad-personal h2{color:#ebc88e;font-size:1.25rem;font-weight:600}
+.squad-personal p,.squad-personal small{display:block;color:#bfb8ab;line-height:1.45;margin:.45rem 0}
+.squad-personal [role=alert]{color:#ffb09d}
+.sq-line{flex-wrap:wrap;margin:.6rem 0}
+.sq-line strong{color:#eac085}
+.squad-personal .sq-row{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;gap:.6rem;overflow-wrap:anywhere;margin:.32rem 0}
+.sq-row small{margin:0}
+.sq-scroll{max-height:22rem;overflow:auto;overscroll-behavior:contain}
+.sq-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));gap:.8rem}
+.sq-fields label{min-width:0;display:grid;gap:.25rem}
+.sq-portfolio summary{padding:.75rem 0;color:#ebc88e}
+.sq-portfolio input[type=search]{width:100%}
+.sq-trend{display:flex;align-items:center;gap:.4rem;font-variant-numeric:tabular-nums;color:#9dd7cf;white-space:nowrap}
+.sq-trend svg{width:90px}
+.sq-portfolio .sq-row>span:first-child{flex:1}
+.sq-portfolio .sq-row>:last-child{text-align:right;min-width:7rem}
+@media(max-width:680px){
+.sq-trend svg{width:54px}
+.sq-portfolio .sq-row{flex-wrap:wrap}
+.sq-portfolio .sq-row>span:first-child{flex-basis:100%}
+.squad-personal .sq-picker span{display:none}
+.squad-personal .sq-picker{padding:.55rem}
+}

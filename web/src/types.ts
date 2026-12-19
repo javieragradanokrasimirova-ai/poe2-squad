@@ -175,6 +175,7 @@ export type Dashboard = {
     history: ((Rates & { at: string }) | null)[];
   };
   watch: MarketItem[];
+  catalog?: MarketItem[];
   /** Market signals in divines (scripts/market_signals.py); absent in older dashboards. */
   signals?: MarketSignals | null;
   ladder: Ladder;
