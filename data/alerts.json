@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-20T06:25:00+01:00",
+  "generatedAt": "2026-12-20T09:25:00+01:00",
   "schema": "Cada aviso: id único, urgency (alta|media|baja), category (mercado|crafting|build|liga), title, why, action, opcional items[{es,en}], tradeUrl, createdAt, expiresAt (ISO). Los avisos caducados no se muestran.",
   "alerts": [
     {
       "id": "radar-monje-asedio-vorana-alza",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Asedio de Vorana cae a 30,71 div en intercambio (índice 35,02 div); Tala de Medved confirma caída (-24,9 %) junto a Infamia de Zerphi (-25,0 %)",
-      "why": "En 24 h (25 lecturas horarias sin huecos hasta 20 dic 05:21 UTC en data/market_latest.json e intercambio poe2scout 04:00 UTC), Asedio de Vorana (Vorana's Siege) marca 35,02 div (+21,2 %, vol. 4,20 M ex) sin sostener 3 lecturas >= +20 % (+16,3 / +19,7 / +21,2 %) y su intercambio cede a 30,71 div / 469 u. (brecha -12,3 %). Tala de Medved (Medved's Felling, 4,64 div, -24,9 %, vol. 341.598 ex; intercambio 4,62 div / 310 u.) e Infamia de Zerphi (Zerphi's Infamy, 7,58 div, -25,0 %, vol. 880.088 ex; intercambio 7,61 div / 534 u.) confirman 3 lecturas <= -20 %. Comunión de Atziri (Atziri's Communion, 140,80 div, +14,7 %; intercambio 141,27 div / 111 u.) pierde el umbral de +20 %. Asedio de Vorana es la asistencia de jefe para Palma fragmentadora (Shattering Palm) desde nivel 65.",
-      "action": "Prueba primero Área magnificada II (Magnified Area II) contra el jefe; si compras o vendes Asedio de Vorana (Vorana's Siege), mira antes el intercambio (30,71 div frente a 35,02 div) y evita sostener Tala de Medved (Medved's Felling) o Infamia de Zerphi (Zerphi's Infamy) en caída.",
+      "title": "Asedio de Vorana sale de +20 % al bajar a 31,97 div (intercambio 29,34 div); Tala de Medved (-32,9 %) e Infamia de Zerphi (-23,8 %) confirman caída",
+      "why": "En 24 h (25 lecturas horarias sin huecos hasta 20 dic 08:20 UTC en data/market_latest.json e intercambio poe2scout 07:00 UTC), Asedio de Vorana (Vorana's Siege) cede a 31,97 div (+10,8 %; últimas tres +19,3 / +15,0 / +10,8 %, vol. 4,42 M ex; intercambio 29,34 div / 474 u., brecha -8,2 %). Ferocidad de Rigwald (Rigwald's Ferocity) sube a 42,42 div (+29,0 %, vol. 1,45 M ex) sin sostener 3 lecturas >= +20 % (+14,4 / +20,3 / +29,0 %) pero con intercambio en 57,59 div / 104 u. (brecha +35,8 %). Confirman 3 lecturas <= -20 % Tala de Medved (Medved's Felling, 4,74 div, -32,9 %, vol. 300.802 ex; intercambio 4,53 div / 363 u., brecha -4,4 %) e Infamia de Zerphi (Zerphi's Infamy, 7,86 div, -23,8 %, vol. 873.559 ex; intercambio 8,36 div / 517 u., brecha +6,3 %). Asedio de Vorana es la asistencia de jefe para Palma fragmentadora (Shattering Palm) desde nivel 65.",
+      "action": "Prueba primero Área magnificada II (Magnified Area II) contra jefes y no pagues prima en Asedio de Vorana (Vorana's Siege) (31,97 div frente a 29,34 div en intercambio); si miras Ferocidad de Rigwald (Rigwald's Ferocity), comprueba el intercambio (57,59 div) y evita sostener Tala de Medved (Medved's Felling) o Infamia de Zerphi (Zerphi's Infamy) en caída.",
       "items": [
         {
           "es": "Asedio de Vorana",
@@ -19,59 +19,67 @@
           "en": "Magnified Area II"
         },
         {
+          "es": "Ferocidad de Rigwald",
+          "en": "Rigwald's Ferocity"
+        },
+        {
           "es": "Tala de Medved",
           "en": "Medved's Felling"
         },
         {
           "es": "Infamia de Zerphi",
           "en": "Zerphi's Infamy"
-        },
-        {
-          "es": "Comunión de Atziri",
-          "en": "Atziri's Communion"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-20T06:25:00+01:00",
-      "expiresAt": "2026-12-20T18:25:00+01:00"
+      "createdAt": "2026-12-20T09:25:00+01:00",
+      "expiresAt": "2026-12-20T21:25:00+01:00"
     },
     {
       "id": "radar-abismo-mandibula-anulacion-alza",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Legado de Aldur sube a 81,25 div (+64,1 %, intercambio 92,53 div); Augurio de la luz iguala intercambio (11,26 div) y Mandíbula antigua rebota a 4,12 div",
-      "why": "En 24 h (25 lecturas sin huecos hasta 20 dic 05:21 UTC en data/market_latest.json e intercambio poe2scout 04:00 UTC), Legado de Aldur (Aldur's Legacy) acelera a 81,25 div (+64,1 %, vol. 3,95 M ex; intercambio 92,53 div / 160 u., brecha +13,9 %). Augurio de la luz (Omen of Light, 11,22 div, +24,1 %, vol. 8,17 M ex) converge con el intercambio en 11,26 div / 2.872 u. (brecha +0,4 %). Mandíbula antigua (Ancient Jawbone, 3,93 div, -18,0 %; intercambio 4,12 div / 2.678 u., brecha +4,8 %) sale de <= -20 % y Esencia de histeria (Essence of Hysteria, 0,9059 div, -18,4 %) sigue moderando caída; bajan en 3 lecturas Perfect Essence of Battle (-31,2 %, 0,2027 div) y Esencia de la fisura (Essence of the Breach, -22,8 %, 0,1275 div, sin intercambio).",
-      "action": "Si vendes Legado de Aldur (Aldur's Legacy), prioriza el intercambio (92,53 div frente a 81,25 div); en Augurio de la luz (Omen of Light, 11,22–11,26 div) y Mandíbula antigua (Ancient Jawbone, 3,93–4,12 div) ya no hay descuento en intercambio frente al índice.",
+      "title": "Legado de Aldur alcanza 90,32 div (+83,4 %) y pierde la prima en intercambio (88,07 div); suben Runa de hierro perfecta (+31,7 %) y Orbe del arquitecto (+39,9 %)",
+      "why": "En 24 h (25 lecturas sin huecos hasta 20 dic 08:20 UTC en data/market_latest.json e intercambio poe2scout 07:00 UTC), Legado de Aldur (Aldur's Legacy) sube a 90,32 div (+83,4 %, vol. 4,08 M ex) y queda por encima del intercambio en 88,07 div / 177 u. (brecha -2,5 % frente al +13,9 % anterior). Confirman 3 lecturas >= +20 % con intercambio Orbe de aumento perfecto (Perfect Orb of Augmentation, 0,2348 div, +33,1 %, vol. 1,37 M ex; intercambio 0,2297 div / 42.438 u.), Orbe del arquitecto (Architect's Orb, 0,8356 div, +39,9 %, vol. 330.586 ex; intercambio 0,8753 div / 2.471 u., brecha +4,8 %), Infusor vaal de catalización (Vaal Catalysing Infuser, 2,24 div, +47,4 %; intercambio 2,27 div / 647 u.) y Runa de hierro perfecta (Perfect Iron Rune, 1,25 div, +31,7 %; intercambio 1,36 div / 366 u., brecha +8,6 %). Augurio de la luz (Omen of Light, 11,24 div, +16,1 %) y Mandíbula antigua (Ancient Jawbone, 4,06 div, -9,4 %) salen de ±20 %. Confirman caída Orbe de cultivación vaal (Vaal Cultivation Orb, 0,7562 div, -33,7 %; intercambio 0,7861 div / 2.168 u.), Orbe exaltado superior (Greater Exalted Orb, 0,0347 div, -31,7 %; intercambio 0,0348 div / 45.873 u.) y Esencia de batalla perfecta (Perfect Essence of Battle, 0,2081 div, -26,7 %; intercambio 0,2054 div / 2.271 u.).",
+      "action": "En Legado de Aldur (Aldur's Legacy) ya no hay prima en el intercambio (88,07 div frente a 90,32 div de índice); aprovecha la demanda en Runa de hierro perfecta (Perfect Iron Rune, 1,36 div en intercambio) u Orbe del arquitecto (Architect's Orb, 0,8753 div) y evita acumular Orbe de cultivación vaal (Vaal Cultivation Orb) o Esencia de batalla perfecta (Perfect Essence of Battle) en caída.",
       "items": [
         {
           "es": "Legado de Aldur",
           "en": "Aldur's Legacy"
         },
         {
-          "es": "Augurio de la luz",
-          "en": "Omen of Light"
+          "es": "Runa de hierro perfecta",
+          "en": "Perfect Iron Rune"
         },
         {
-          "es": "Mandíbula antigua",
-          "en": "Ancient Jawbone"
+          "es": "Orbe del arquitecto",
+          "en": "Architect's Orb"
         },
         {
-          "es": "Esencia de la fisura",
-          "en": "Essence of the Breach"
+          "es": "Orbe de cultivación vaal",
+          "en": "Vaal Cultivation Orb"
+        },
+        {
+          "es": "Esencia de batalla perfecta",
+          "en": "Perfect Essence of Battle"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-20T06:25:00+01:00",
-      "expiresAt": "2026-12-20T18:25:00+01:00"
+      "createdAt": "2026-12-20T09:25:00+01:00",
+      "expiresAt": "2026-12-20T21:25:00+01:00"
     },
     {
       "id": "radar-expedicion-jefes-flujo-alza",
       "urgency": "media",
       "category": "mercado",
-      "title": "Uhtred's Omen (7,88 div) y Creatividad de Astrid (2,65 div) ceden ~20 % en intercambio frente al índice; Fragmento de crisis desgastado sube a +39,7 % e Ídolo de Sirrius confirma caída (-27,9 %)",
-      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json 05:21 UTC e intercambio poe2scout 04:00 UTC), Uhtred's Omen (9,69 div, +139,9 %, vol. 291.495 ex; intercambio 7,88 div / 108 u., brecha -18,7 %), Creatividad de Astrid (Astrid's Creativity, 3,33 div, +42,3 %, vol. 678.714 ex; intercambio 2,65 div / 886 u., brecha -20,6 %) y Uhtred's Exodus (44,49 div, +46,8 %, vol. 211.298 ex; intercambio 38,85 div / 20 u., brecha -12,7 %) cotizan en intercambio por debajo del índice, mientras Fragmento de crisis desgastado (Weathered Crisis Fragment, 3,34 div, +39,7 %, vol. 1,14 M ex; intercambio 3,66 div / 1.840 u., brecha +9,7 %) mantiene prima. Flujo perfecto (Perfect Flux, 14,58 div, +16,2 %; intercambio 14,69 div / 494 u.) sale de +20 %. Confirman caída Ídolo de Sirrius (Idol of Sirrius, 1,58 div, -27,9 %; intercambio 1,56 div / 359 u.), Llave críptica (Cryptic Key, 0,1490 div, -47,9 %), Ídolo del conejo (Rabbit Idol, 0,5901 div, -34,4 %), Ídolo de Ralakesh (Idol of Ralakesh, 0,8412 div, -34,3 %) y Devoción de Sevira (Sevira's Devotion, 6,21 div, -22,8 %).",
-      "action": "No compres Uhtred's Omen ni Creatividad de Astrid (Astrid's Creativity) al precio del índice (9,69 y 3,33 div) sin mirar el intercambio (7,88 y 2,65 div); prioriza vender Fragmento de crisis desgastado (Weathered Crisis Fragment) en intercambio (3,66 div) y evita buscar suelo en Ídolo de Sirrius (Idol of Sirrius) o Llave críptica (Cryptic Key).",
+      "title": "Uhtred's Omen (7,91 div) y Creatividad de Astrid (2,75 div) convergen con el intercambio; Flujo perfecto marca +10,7 % en intercambio (17,06 div) e Ídolo de Sirrius cae a -36,1 %",
+      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json 08:20 UTC e intercambio poe2scout 07:00 UTC), los índices de Uhtred's Omen (7,91 div, +82,3 %, vol. 302.455 ex; intercambio 7,63 div / 178 u., brecha -3,5 %) y Creatividad de Astrid (Astrid's Creativity, 2,75 div, +39,6 %, vol. 534.864 ex; intercambio 2,54 div / 1.298 u., brecha -7,7 %) corrigen hacia su intercambio, mientras Fragmento de crisis desgastado (Weathered Crisis Fragment, 3,60 div, +45,2 %, vol. 1,28 M ex; intercambio 3,67 div / 2.189 u., brecha +2,0 %) converge. Uhtred's Augury confirma alza (18,36 div, +30,4 %; intercambio 16,88 div / 57 u., brecha -8,1 %), Uhtred's Exodus sale de +20 % (41,17 div, +12,9 %; intercambio 36,29 div / 21 u.) y Flujo perfecto (Perfect Flux, 15,42 div, +16,6 %) cotiza en intercambio a 17,06 div / 498 u. (brecha +10,7 %). Confirman caída Ídolo de Sirrius (Idol of Sirrius, 1,54 div, -36,1 %; intercambio 1,53 div / 308 u.), Llave críptica (Cryptic Key, 0,1513 div, -49,0 %), Ídolo de Ralakesh (Idol of Ralakesh, 0,7923 div, -39,5 %) y Devoción de Sevira (Sevira's Devotion, 6,06 div, -22,7 %).",
+      "action": "Si vendes Flujo perfecto (Perfect Flux), prioriza el intercambio (17,06 div frente a 15,42 div); en Uhtred's Omen (7,63–7,91 div), Creatividad de Astrid (Astrid's Creativity, 2,54–2,75 div) y Fragmento de crisis desgastado (Weathered Crisis Fragment, 3,60–3,67 div) ya hay convergencia, y evita buscar suelo en Ídolo de Sirrius (Idol of Sirrius) o Llave críptica (Cryptic Key).",
       "items": [
+        {
+          "es": "Flujo perfecto",
+          "en": "Perfect Flux"
+        },
         {
           "es": "Uhtred's Omen",
           "en": "Uhtred's Omen"
@@ -85,10 +93,6 @@
           "en": "Weathered Crisis Fragment"
         },
         {
-          "es": "Flujo perfecto",
-          "en": "Perfect Flux"
-        },
-        {
           "es": "Ídolo de Sirrius",
           "en": "Idol of Sirrius"
         },
@@ -98,8 +102,8 @@
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-20T06:25:00+01:00",
-      "expiresAt": "2026-12-20T18:25:00+01:00"
+      "createdAt": "2026-12-20T09:25:00+01:00",
+      "expiresAt": "2026-12-20T21:25:00+01:00"
     },
     {
       "id": "original-sin-rework",
