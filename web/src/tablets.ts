@@ -116,3 +116,13 @@ export function manualFilters(row:NonNullable<ReturnType<typeof analyse>>) {
   if(!row.spec.unique && row.spec.kind==="Breach" && pack && mods.length<3 && !mods.some(([id])=>id===pack[0])) mods.push(pack);
   return mods;
 }
+
+// Only relax high percentages on user-opened links. Keep the roll for crafting and panel quotes.
+export function tradeRoll(n:number, line:string, relaxed:boolean) {
+  if(!relaxed || Math.abs(n)<20 || !line.replace(tierRange,"").includes("%")) return n;
+  const tier=line.match(/\d\s*\(\s*(\d+)\s*[-–—−]\s*\d+\s*\)/);
+  const magnitude=Math.abs(n);
+  const margin=Math.min(5,Math.round(magnitude*0.15));
+  const floor=tier ? Math.min(magnitude,Number(tier[1])) : 0;
+  return Math.sign(n)*Math.max(floor,magnitude-margin);
+}

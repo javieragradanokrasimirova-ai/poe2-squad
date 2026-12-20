@@ -22,3 +22,11 @@
 .tablet-desk .tablet-repair :is(input,select) { width:100%; min-width:0; border:1px solid var(--line); padding:7px; border-radius:6px; }
 .tablet-desk .tablet-search { border:1px solid currentColor; padding:8px 14px; border-radius:7px; font-weight:650; }
 @media(max-width:850px){.tablet-desk .tablet-grid { grid-template-columns:1fr; }}
+
+.tablet-desk .tablet-filter { padding:8px 0; border-bottom:1px solid var(--line); }
+.tablet-desk .tablet-filter span { flex:1; }
+.tablet-desk .tablet-filter b { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.tablet-desk .tablet-filter:not(.selected-mod) { color:var(--muted); }
+.tablet-desk .tablet-action { background:#31291c; color:var(--gold-bright); padding:6px 12px; border-radius:6px; }
+.tablet-desk .tablet-search { background:var(--gold-bright); color:#17130d; }
+.tablet-desk summary { cursor:pointer; }

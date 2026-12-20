@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { analyse, comparison, manualFilters } from "../src/tablets.ts";
+import { analyse, comparison, manualFilters, tradeRoll } from "../src/tablets.ts";
 const c=JSON.parse(readFileSync(new URL("../public/tablets.json", import.meta.url),"utf8"));
 const read=(kind,mods)=>analyse("Rareza: Mágica\nTablilla de "+kind+"\n--------\n10 usos restantes\n--------\n"+mods.join("\n"),c);
 const mod=k=>c.mods[c.ids[k]][0].replace("#","12");
@@ -102,4 +102,13 @@ test("Recognise valuable combinations and refuse ambiguous crafts",()=>{
   assert.match(read("fisura",[mod("loot"),"Sin identificar"]).action,/Revisar/);
   assert.match(read("fisura",[mod("loot"),"Línea desconocida"]).action,/Revisar/);
   assert.equal(analyse("un objeto cualquiera",c),null);
+});
+
+test("Only high percentages get a margin within the displayed tier",()=>{
+  for(const [roll,line,want] of [[35,"35(10-40)%",30],[35,"35 %",30],[73,"73(70-100)%",70],
+    [100,"100%",95],[19,"19%",19],[2,"2(1-2) additional Rare Monsters",2],[35,"35 additional",35],
+    [-30,"30% reduced",-25],[20,"20(20-40)%",20],[1,"1 additional Modifier",1]]){
+    assert.equal(tradeRoll(roll,line,true),want);
+    assert.equal(tradeRoll(roll,line,false),roll);
+  }
 });

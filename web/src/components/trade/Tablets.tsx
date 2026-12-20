@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { analyse, comparison, manualFilters, type Catalog, type Spec } from "../../tablets";
+import { analyse, comparison, manualFilters, tradeRoll, type Catalog, type Spec } from "../../tablets";
 import { local, LOCAL_URL } from "../../route";
 import { convert, tradeUrl } from "../../market";
 import type { Dashboard, Listing, Quote, Rates } from "../../types";
@@ -49,14 +49,24 @@ function Prices({result,rates,sale=false}:{result?:Result;rates:Rates;sale?:bool
 function ManualSearch({row,league,catalog}:{row:Row;league:string;catalog:Catalog}){
   const [mods,setMods]=useState(()=>manualFilters(row));
   const [fixes,setFixes]=useState<Record<number,[string,number]>>({});
-  const selected=new Map(mods);
+  const [relaxed,setRelaxed]=useState(true);
+  const selected=new Map<string,number>();
+  mods.forEach(([id,n])=>{
+    const i=row.options.findIndex(option=>option?.[0]===id);
+    selected.set(id,tradeRoll(n,row.lines[i].line,relaxed));
+  });
   for(const [id,n] of Object.values(fixes))if(id)selected.set(id,n);
   const link=(filters:Spec["mods"])=>tradeUrl(league,"en",comparison({...row.spec,mods:filters}));
-  const main=row.spec.mods.slice(0,1);
+  const main=[...selected].slice(0,1);
+  const adjustable=row.options.some((m,i)=>m&&tradeRoll(m[1],row.lines[i].line,true)!==m[1]);
   return <>
     {row.spec.unique&&<small>Comparación por {row.spec.unique==="unknown"?"tipo y rareza única":row.spec.unique} y usos disponibles.</small>}
     {!row.spec.uses&&<small>Usos desconocidos. Comprueba los usos en cada anuncio.</small>}
-    {row.lines.map((m,i)=>{
+    {!row.spec.unique&&<div className="tablet-row">
+      <b>{selected.size} filtros de modificadores · {row.spec.uses ? "mínimo "+row.spec.uses+" usos" : "sin mínimo de usos"}</b>
+      {adjustable&&<label><input type="checkbox" checked={relaxed} onChange={e=>setRelaxed(e.target.checked)}/> Dar margen a porcentajes altos</label>}
+    </div>}
+    {!row.spec.unique&&row.lines.map((m,i)=>{
       const option=row.options[i];
       if(!option){
         const [id,n]=fixes[i]??["",m.value];
@@ -75,15 +85,17 @@ function ManualSearch({row,league,catalog}:{row:Row;league:string;catalog:Catalo
       const checked=mods.some(([id])=>id===option[0]);
       return <label key={i} className={"tablet-filter"+(checked?" selected-mod":"")}>
         <input type="checkbox" checked={checked} onChange={()=>setMods(checked
-          ?mods.filter(([id])=>id!==option[0]):[...mods,option])}/>{m.line}
+          ?mods.filter(([id])=>id!==option[0]):[...mods,option])}/><span>{m.line}</span>
+        <b>{!checked?"Fuera":!selected.get(option[0])?"Presente":
+          ((selected.get(option[0])!<0?"≤ ":"≥ ")+selected.get(option[0])+(m.line.includes("%")?"%":""))}</b>
       </label>;
     })}
     <div className="tablet-row">
       <a className="tablet-search" href={link([...selected])} target="_blank" rel="noreferrer">
         {selected.size||row.spec.unique?"Ver similares en trade2":"Buscar por tipo y usos"} ↗
       </a>
-      {main.length>0&&mods.length>1&&<a href={link(main)} target="_blank" rel="noreferrer">Ampliar · solo mod principal ↗</a>}
-      <button onClick={()=>{setMods(manualFilters(row));setFixes({})}}>Restablecer filtros</button>
+      {selected.size>1&&<a href={link(main)} target="_blank" rel="noreferrer">Ampliar · solo primer filtro ↗</a>}
+      <button onClick={()=>{setMods(manualFilters(row));setFixes({});setRelaxed(true)}}>Restablecer filtros</button>
     </div>
   </>;
 }
@@ -158,6 +170,7 @@ export function Tablets({market}:{market:Dashboard["market"]}){
     <PageHead title="Tablillas" eyebrow="Comercio · Conquistadores de Wraeclast"><a href={video+0} target="_blank" rel="noreferrer">Vídeo de Bawloch ↗</a></PageHead>
     {!local&&<div className="plate tablet-row"><span>Pega aquí para clasificar. Para leer Ctrl+C mientras juegas y tasar automáticamente, usa el panel instalado en este PC.</span>
       <TextLink href={LOCAL_URL+"?vista=comercio#tablillas"}>Abrir panel local</TextLink></div>}
+    <details className="plate"><summary>Comprar mapas y tablillas irradiadas · Ver filtros de preparación</summary>
     <div className="tablet-row"><h2>Preparar la tanda</h2>{local&&<button onClick={refresh}>Actualizar ofertas</button>}</div>
     <p>Elige una variante de piedra guía. Ambas piden 29 % de efectividad y 10 % de rareza de monstruos.</p>
     <div className="tablet-grid">{catalog&&[2,0,1].map(i=><article className="plate" key={i}>
@@ -165,24 +178,25 @@ export function Tablets({market}:{market:Dashboard["market"]}){
       <Prices result={results[JSON.stringify({buy:i})]} rates={market.rates}/>
       <a target="_blank" rel="noreferrer" href={tradeUrl(league,"en",catalog.buys[i])}>Ver más baratas en trade2 ↗</a>
     </article>)}</div>
+    </details>
     <details className="plate"><summary>Ruta, Atlas y mejores combinaciones</summary>
       <p>Usa tres tablillas irradiadas (Irradiated Tablets) en mapas con tres huecos. Prioriza Montaña (Mountain) en zonas 75+ con la maestría de +60 % de tablillas. Con Jado, potencia las tablillas. Misiones inesperadas (Unexpected Missions) añade un modificador a piedras corruptas y puede cambiar el área de los mapas básicos.</p>
       <p>Busca fortalezas de Fisura o barrancos de Abismo. Completa fisuras y colmenas, abre cofres de focos vaal, cubre las banderas rúnicas en Expedición y mata los grupos de altares en Ritual. <a href={video+819} target="_blank" rel="noreferrer">Ver Atlas ↗</a> · <a href="https://maxroll.gg/poe2/currency/tablet-farming-strategy" target="_blank" rel="noreferrer">Guía ↗</a></p>
       {tips.map(([t,k,v])=><p key={t}><a href={video+t} target="_blank" rel="noreferrer">{k} ↗</a> · {v}</p>)}
     </details>
-    <div className="tablet-row"><h2>Clasificar y tasar</h2>{local&&<button disabled={!catalog} aria-pressed={watch} onClick={()=>toggle(!watch)}>{watch?"Detener lectura de Ctrl+C":"Activar lectura de Ctrl+C"}</button>}</div>
+    <div className="tablet-row"><h2>Clasificar y comparar · {rows.length} en la tanda</h2>{local&&<button disabled={!catalog} aria-pressed={watch} onClick={()=>toggle(!watch)}>{watch?"Detener lectura de Ctrl+C":"Activar lectura de Ctrl+C"}</button>}</div>
     <div className="plate">
       <textarea ref={input} rows={3} disabled={!catalog} aria-label="Texto de la tablilla" placeholder="Pega una tablilla con Ctrl+V. Vuelve a copiarla tras cada cambio." onPaste={e=>{const t=e.clipboardData.getData("text");if(t){e.preventDefault();read(t)}}}/>
       <div className="tablet-row"><button disabled={!catalog} onClick={()=>read(input.current?.value??"")}>Analizar texto</button>
         {local&&<label><input type="checkbox" checked={auto} onChange={e=>setAuto(e.target.checked)}/> Tasación automática opcional</label>}
         <button onClick={()=>{setRows([]);queue.current.clear();message("")}}>Vaciar tanda</button></div>
       <small>Alquimia sustituye los dos modificadores. Para conservarlos, usa Regio y después Exaltado. <a href={video+414} target="_blank" rel="noreferrer">Ver fabricación ↗</a></small>
-      <small>Los enlaces se generan al instante. Marca los modificadores que quieras comparar y abre trade2 por precio ascendente. Si salen pocos resultados, desmarca los menos importantes.</small>
+      <small>Marca los mods que quieras comparar. Desde 20 %, el filtro baja hasta 5 puntos sin salir del rango visible. Los usos y las cantidades se mantienen. Trade2 muestra anuncios, no ventas cerradas.</small>
       {local&&<small>Deja un segundo entre copias. Solo las consultas del panel tienen cola de 65 s. La tasación usa los mods principales originales y el tercer anuncio, con caché de 40 min.</small>}
-      <strong role="status">{msg||status}</strong>
+      <strong role="status">{msg||status||(watch?"Lectura activa · Copia una tablilla en el juego":"Pega con Ctrl+V para ver la recomendación y los filtros")}</strong>
     </div>
     {rows.map(r=><article key={r.id} className="plate">
-      <div className="tablet-row"><h3>#{r.id} · {r.label} ({r.spec.kind} Tablet) · {r.spec.uses||"?"} usos</h3><strong>{r.action}</strong></div>
+      <div className="tablet-row"><h3>#{r.id} · {r.label} ({r.spec.kind} Tablet) · {r.spec.uses||"?"} usos</h3><strong className="tablet-action">{r.action}</strong></div>
       {catalog&&<ManualSearch row={r} league={league} catalog={catalog}/>}
       <Prices result={results[JSON.stringify(r.spec)]} rates={market.rates} sale/>
       <div className="tablet-row">
