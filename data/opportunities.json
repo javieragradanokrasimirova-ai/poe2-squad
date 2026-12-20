@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-20T01:00:59Z",
+  "generatedAt": "2026-12-20T01:21:16Z",
   "league": "Conquerors of Wraeclast",
   "isPreLaunchFallback": false,
   "summary": {
     "pairsAnalyzed": 150,
-    "directSpreads": 67,
+    "directSpreads": 78,
     "triangularPaths": 30,
     "momentumMovers": 30,
     "minPairVolumeDivine": 1,
@@ -14,78 +14,28 @@
   "directSpreads": [
     {
       "currencyOne": {
-        "id": "astrids-creativity",
-        "name": "Astrid's Creativity",
-        "category": "runes",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lMSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/96e9eecf72/GameWarpRune1.png"
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
       },
       "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
+        "id": "perfect-exalted-orb",
+        "name": "Perfect Exalted Orb",
         "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
       },
-      "pair": "Astrid's Creativity / Divine Orb",
-      "directRate": 4.13519814,
-      "impliedRate": 3.13,
-      "directValueExalted": 1368.52781972,
-      "impliedValueExalted": 1035.8613869673623,
-      "divergencePct": 32.11,
-      "volumeExalted": 587098.43465818,
-      "stockValue": 322308.75827857,
+      "pair": "Exalted Orb / Perfect Exalted Orb",
+      "directRate": 0.00228003,
+      "impliedRate": 0.00166667,
+      "directValueExalted": 1.36801236,
+      "impliedValueExalted": 1,
+      "divergencePct": 36.8,
+      "volumeExalted": 152191.0,
+      "stockValue": 23765.0,
       "goldEfficiency": "Alta",
-      "score": 88.17,
-      "actionHint": "Compara una venta de Astrid's Creativity por Divine Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "currencyTwo": {
-        "id": "uhtreds-exodus",
-        "name": "Uhtred's Exodus",
-        "category": "lineagesupportgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VVaHRyZWRMZXNzZXIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b286006915/LineageUhtredLesser.png"
-      },
-      "pair": "Divine Orb / Uhtred's Exodus",
-      "directRate": 0.01964286,
-      "impliedRate": 0.02820874,
-      "directValueExalted": 230.45079179,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -30.37,
-      "volumeExalted": 185329.83281205,
-      "stockValue": 235874.33266988,
-      "goldEfficiency": "Alta",
-      "score": 85.55,
-      "actionHint": "Compara una compra de Divine Orb con Uhtred's Exodus frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "architects-orb",
-        "name": "Architect's Orb",
-        "category": "incursion",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkdyZWF0ZXJWYWFsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7ba6f79f63/IncursionGreaterVaalOrb.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Architect's Orb / Divine Orb",
-      "directRate": 0.88164894,
-      "impliedRate": 0.687,
-      "directValueExalted": 291.77830346,
-      "impliedValueExalted": 227.35999132478526,
-      "divergencePct": 28.33,
-      "volumeExalted": 219417.28420427,
-      "stockValue": 538780.29967504,
-      "goldEfficiency": "Alta",
-      "score": 82.5,
-      "actionHint": "Compara una venta de Architect's Orb por Divine Orb con el coste de recompra."
+      "score": 89.4,
+      "actionHint": "Compara una venta de Exalted Orb por Perfect Exalted Orb con el coste de recompra."
     },
     {
       "currencyOne": {
@@ -101,1216 +51,41 @@
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
       },
       "pair": "Vorana's Siege / Divine Orb",
-      "directRate": 38.31879195,
+      "directRate": 38.03003003,
       "impliedRate": 30.6,
-      "directValueExalted": 12681.45590173,
-      "impliedValueExalted": 10126.951578658558,
-      "divergencePct": 25.22,
-      "volumeExalted": 3779073.85871575,
-      "stockValue": 681966.05394979,
+      "directValueExalted": 12747.44524037,
+      "impliedValueExalted": 10256.942317614868,
+      "divergencePct": 24.28,
+      "volumeExalted": 4244899.26504166,
+      "stockValue": 1032217.86207396,
       "goldEfficiency": "Alta",
-      "score": 77.84,
+      "score": 76.42,
       "actionHint": "Compara una venta de Vorana's Siege por Divine Orb con el coste de recompra."
     },
     {
       "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
+        "id": "divine",
+        "name": "Divine Orb",
         "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
       },
       "currencyTwo": {
-        "id": "perfect-exalted-orb",
-        "name": "Perfect Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Exalted Orb / Perfect Exalted Orb",
-      "directRate": 0.00215788,
-      "impliedRate": 0.00168807,
-      "directValueExalted": 1.27831667,
-      "impliedValueExalted": 1,
-      "divergencePct": 27.83,
-      "volumeExalted": 153391.0,
-      "stockValue": 16699.0,
-      "goldEfficiency": "Alta",
-      "score": 73.27,
-      "actionHint": "Compara una venta de Exalted Orb por Perfect Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "omen-of-abyssal-echoes",
-        "name": "Omen of Abyssal Echoes",
-        "category": "ritual",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NSZXJvbGxPcHRpb25zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9690f99016/OmenOnAbyssRerollOptions.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Omen of Abyssal Echoes / Exalted Orb",
-      "directRate": 651.77393617,
-      "impliedRate": 824.05586375,
-      "directValueExalted": 651.77393617,
-      "impliedValueExalted": 824.0558637535885,
-      "divergencePct": -20.91,
-      "volumeExalted": 245067.0,
-      "stockValue": 47288.1379858,
-      "goldEfficiency": "Alta",
-      "score": 71.11,
-      "actionHint": "Compara una compra de Omen of Abyssal Echoes con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "uhtreds-omen",
-        "name": "Uhtred's Omen",
+        "id": "uhtreds-exodus",
+        "name": "Uhtred's Exodus",
         "category": "lineagesupportgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VVaHRyZWRTdGFuZGFyZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2e603483a5/LineageUhtredStandard.png"
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VVaHRyZWRMZXNzZXIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b286006915/LineageUhtredLesser.png"
       },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Uhtred's Omen / Divine Orb",
-      "directRate": 10.22580645,
-      "impliedRate": 8.48,
-      "directValueExalted": 3384.19107151,
-      "impliedValueExalted": 2806.4231825825022,
-      "divergencePct": 20.59,
-      "volumeExalted": 314729.76965047,
-      "stockValue": 386545.07986514,
+      "pair": "Divine Orb / Uhtred's Exodus",
+      "directRate": 0.02163833,
+      "impliedRate": 0.02820874,
+      "directValueExalted": 257.12036813,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": -23.29,
+      "volumeExalted": 216870.64312081,
+      "stockValue": 230237.62032464,
       "goldEfficiency": "Alta",
-      "score": 70.88,
-      "actionHint": "Compara una venta de Uhtred's Omen por Divine Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "preserved-collarbone",
-        "name": "Preserved Collarbone",
-        "category": "abyss",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkQ2FsdmljbGUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/6f63f7462d/PreservedCalvicle.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Preserved Collarbone / Divine Orb",
-      "directRate": 0.28271605,
-      "impliedRate": 0.2347,
-      "directValueExalted": 93.56378244,
-      "impliedValueExalted": 77.6730567160511,
-      "divergencePct": 20.46,
-      "volumeExalted": 151573.32754986,
-      "stockValue": 88693.56284577,
-      "goldEfficiency": "Alta",
-      "score": 70.69,
-      "actionHint": "Compara una venta de Preserved Collarbone por Divine Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "opilotis-soul-core-of-assault",
-        "name": "Opiloti's Soul Core of Assault",
-        "category": "ultimatum",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlRnJlbnp5Q2hhcmdlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ce5c1bdfdc/NewSoulCoreFrenzyCharge.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Opiloti's Soul Core of Assault / Divine Orb",
-      "directRate": 6.57534247,
-      "impliedRate": 8.23,
-      "directValueExalted": 2176.08414261,
-      "impliedValueExalted": 2723.6866500771216,
-      "divergencePct": -20.11,
-      "volumeExalted": 158854.14241033,
-      "stockValue": 93657.75479609,
-      "goldEfficiency": "Alta",
-      "score": 70.16,
-      "actionHint": "Compara una compra de Opiloti's Soul Core of Assault con Divine Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "annul",
-        "name": "Orb of Annulment",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQW5udWxsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2daba8ccca/AnnullOrb.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Orb of Annulment / Exalted Orb",
-      "directRate": 69.5700309,
-      "impliedRate": 87.0388322,
-      "directValueExalted": 69.5700309,
-      "impliedValueExalted": 87.03883219566015,
-      "divergencePct": -20.07,
-      "volumeExalted": 270210.0,
-      "stockValue": 32525.04794383,
-      "goldEfficiency": "Alta",
-      "score": 66.89,
-      "actionHint": "Compara una compra de Orb of Annulment con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "ancient-jawbone",
-        "name": "Ancient Jawbone",
-        "category": "abyss",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudEphd2JvbmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/bff68187a6/AncientJawbone.png"
-      },
-      "pair": "Chaos Orb / Ancient Jawbone",
-      "directRate": 0.01263275,
-      "impliedRate": 0.01076422,
-      "directValueExalted": 17.6009947,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": 17.36,
-      "volumeExalted": 1594411.01467577,
-      "stockValue": 157804.86211604,
-      "goldEfficiency": "Alta",
-      "score": 66.04,
-      "actionHint": "Compara una venta de Chaos Orb por Ancient Jawbone con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "astrids-creativity",
-        "name": "Astrid's Creativity",
-        "category": "runes",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lMSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/96e9eecf72/GameWarpRune1.png"
-      },
-      "currencyTwo": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "pair": "Astrid's Creativity / Chaos Orb",
-      "directRate": 78.43867244,
-      "impliedRate": 69.06842646,
-      "directValueExalted": 1176.39269043,
-      "impliedValueExalted": 1035.8613869673623,
-      "divergencePct": 13.57,
-      "volumeExalted": 815240.13447099,
-      "stockValue": 113816.86928328,
-      "goldEfficiency": "Alta",
-      "score": 60.35,
-      "actionHint": "Compara una venta de Astrid's Creativity por Chaos Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "breachlord-sac",
-        "name": "Breachlord Sac",
-        "category": "fragments",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9CcmVhY2hsb3JkU2FjIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/07670f51fe/BreachlordSac.png"
-      },
-      "currencyTwo": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "pair": "Breachlord Sac / Chaos Orb",
-      "directRate": 108.15129151,
-      "impliedRate": 124.89689896,
-      "directValueExalted": 1622.01099077,
-      "impliedValueExalted": 1873.1550959218116,
-      "divergencePct": -13.41,
-      "volumeExalted": 439564.97849829,
-      "stockValue": 119261.00204778,
-      "goldEfficiency": "Alta",
-      "score": 60.11,
-      "actionHint": "Compara una compra de Breachlord Sac con Chaos Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "currencyTwo": {
-        "id": "perfect-jewellers-orb",
-        "name": "Perfect Jeweller's Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png"
-      },
-      "pair": "Divine Orb / Perfect Jeweller's Orb",
-      "directRate": 1.27675988,
-      "impliedRate": 1.46864444,
-      "directValueExalted": 287.70662988,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -13.07,
-      "volumeExalted": 1372764.54732927,
-      "stockValue": 1582915.33989294,
-      "goldEfficiency": "Alta",
-      "score": 59.6,
-      "actionHint": "Compara una compra de Divine Orb con Perfect Jeweller's Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "uncut-spirit-gem-20",
-        "name": "Uncut Spirit Gem (Level 20)",
-        "category": "uncutgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Uncut Spirit Gem (Level 20) / Divine Orb",
-      "directRate": 2.89545455,
-      "impliedRate": 2.57,
-      "directValueExalted": 958.23947647,
-      "impliedValueExalted": 850.5315541553101,
-      "divergencePct": 12.66,
-      "volumeExalted": 210812.68482371,
-      "stockValue": 409380.36283662,
-      "goldEfficiency": "Alta",
-      "score": 59.0,
-      "actionHint": "Compara una venta de Uncut Spirit Gem (Level 20) por Divine Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "weathered-crisis-fragment",
-        "name": "Weathered Crisis Fragment",
-        "category": "fragments",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9QaW5uYWNsZUtleTMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/32e6544250/PinnacleKey3.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Weathered Crisis Fragment / Divine Orb",
-      "directRate": 3.29411765,
-      "impliedRate": 2.93,
-      "directValueExalted": 1090.17548713,
-      "impliedValueExalted": 969.672160963058,
-      "divergencePct": 12.43,
-      "volumeExalted": 648654.41484218,
-      "stockValue": 233901.31164064,
-      "goldEfficiency": "Alta",
-      "score": 58.64,
-      "actionHint": "Compara una venta de Weathered Crisis Fragment por Divine Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "currencyTwo": {
-        "id": "vaal-blacksmiths-infuser",
-        "name": "Vaal Blacksmith's Infuser",
-        "category": "vaal",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL1ZhYWxCbGFja3NtaXRoc1doZXRzdG9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/193a2f8085/VaalBlacksmithsWhetstone.png"
-      },
-      "pair": "Divine Orb / Vaal Blacksmith's Infuser",
-      "directRate": 1.86538462,
-      "impliedRate": 2.12585034,
-      "directValueExalted": 290.39759188,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -12.25,
-      "volumeExalted": 137673.59008895,
-      "stockValue": 51958.54241338,
-      "goldEfficiency": "Alta",
-      "score": 58.38,
-      "actionHint": "Compara una compra de Divine Orb con Vaal Blacksmith's Infuser frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "crystallised-corruption",
-        "name": "Crystallised Corruption",
-        "category": "incursion",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkNyeXN0YWxsaXNlZENvcnJ1cHRpb24iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7bb759396f/IncursionCrystallisedCorruption.png"
-      },
-      "pair": "Chaos Orb / Crystallised Corruption",
-      "directRate": 0.08917197,
-      "impliedRate": 0.07953208,
-      "directValueExalted": 16.8154361,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": 12.12,
-      "volumeExalted": 162469.11911263,
-      "stockValue": 62285.078157,
-      "goldEfficiency": "Alta",
-      "score": 58.18,
-      "actionHint": "Compara una venta de Chaos Orb por Crystallised Corruption con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "amanamus-gaze",
-        "name": "Amanamu's Gaze",
-        "category": "abyss",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3NhbEV5ZVNvY2tldGFibGVzL0FtYW5hbXVzR2F6ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/53ba66a7d4/AmanamusGaze.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Amanamu's Gaze / Divine Orb",
-      "directRate": 7.875,
-      "impliedRate": 7.04,
-      "directValueExalted": 2606.20077392,
-      "impliedValueExalted": 2329.860755351511,
-      "divergencePct": 11.86,
-      "volumeExalted": 166796.84953085,
-      "stockValue": 135154.04653438,
-      "goldEfficiency": "Alta",
-      "score": 57.79,
-      "actionHint": "Compara una venta de Amanamu's Gaze por Divine Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "currencyTwo": {
-        "id": "ancient-crisis-fragment",
-        "name": "Ancient Crisis Fragment",
-        "category": "fragments",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9QaW5uYWNsZUtleTEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ef329c74d1/PinnacleKey1.png"
-      },
-      "pair": "Divine Orb / Ancient Crisis Fragment",
-      "directRate": 0.40521978,
-      "impliedRate": 0.456621,
-      "directValueExalted": 293.69196058,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -11.26,
-      "volumeExalted": 481857.56531134,
-      "stockValue": 592393.57273852,
-      "goldEfficiency": "Alta",
-      "score": 56.89,
-      "actionHint": "Compara una compra de Divine Orb con Ancient Crisis Fragment frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "simulacrum",
-        "name": "Simulacrum",
-        "category": "fragments",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI4LDE0LHsiZiI6IjJESXRlbXMvTWFwcy9EZWxpcml1bUZyYWdtZW50Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cce2c7e1b3/DeliriumFragment.png"
-      },
-      "pair": "Chaos Orb / Simulacrum",
-      "directRate": 0.00566325,
-      "impliedRate": 0.00509184,
-      "directValueExalted": 16.68064456,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": 11.22,
-      "volumeExalted": 463441.17508532,
-      "stockValue": 68014.16552901,
-      "goldEfficiency": "Alta",
-      "score": 56.83,
-      "actionHint": "Compara una venta de Chaos Orb por Simulacrum con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "zerphis-infamy",
-        "name": "Zerphi's Infamy",
-        "category": "lineagesupportgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1plcnBoaXNMZWdhY3kiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/3b039ea679/ZerphisLegacy.png"
-      },
-      "pair": "Chaos Orb / Zerphi's Infamy",
-      "directRate": 0.00662161,
-      "impliedRate": 0.00594716,
-      "directValueExalted": 16.69844512,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": 11.34,
-      "volumeExalted": 219700.00238908,
-      "stockValue": 47137.49112628,
-      "goldEfficiency": "Alta",
-      "score": 56.74,
-      "actionHint": "Compara una venta de Chaos Orb por Zerphi's Infamy con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "currencyTwo": {
-        "id": "concentrated-liquid-suffering",
-        "name": "Concentrated Liquid Suffering",
-        "category": "delirium",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkU3VmZmVyaW5nIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/10b12c3875/ConcentratedDistilledSuffering.png"
-      },
-      "pair": "Divine Orb / Concentrated Liquid Suffering",
-      "directRate": 0.34936351,
-      "impliedRate": 0.3875969,
-      "directValueExalted": 298.30089225,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -9.86,
-      "volumeExalted": 233978.91392522,
-      "stockValue": 336572.21423189,
-      "goldEfficiency": "Alta",
-      "score": 54.8,
-      "actionHint": "Compara una compra de Divine Orb con Concentrated Liquid Suffering frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "uhtreds-augury",
-        "name": "Uhtred's Augury",
-        "category": "lineagesupportgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VVaHRyZWRHcmVhdGVyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/207f49bf94/LineageUhtredGreater.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Uhtred's Augury / Divine Orb",
-      "directRate": 15.10169492,
-      "impliedRate": 13.77,
-      "directValueExalted": 4997.84748897,
-      "impliedValueExalted": 4557.12821039635,
-      "divergencePct": 9.67,
-      "volumeExalted": 294873.00184918,
-      "stockValue": 239896.67947052,
-      "goldEfficiency": "Alta",
-      "score": 54.51,
-      "actionHint": "Compara una venta de Uhtred's Augury por Divine Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "vaal-catalysing-infuser",
-        "name": "Vaal Catalysing Infuser",
-        "category": "vaal",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL1ZhYWxDYXRhbHlzdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1c9f7be28c/VaalCatalyst.png"
-      },
-      "currencyTwo": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "pair": "Vaal Catalysing Infuser / Chaos Orb",
-      "directRate": 29.91325301,
-      "impliedRate": 33.09988488,
-      "directValueExalted": 448.62733007,
-      "impliedValueExalted": 496.41919503228223,
-      "divergencePct": -9.63,
-      "volumeExalted": 186180.34197952,
-      "stockValue": 81946.94607509,
-      "goldEfficiency": "Alta",
-      "score": 54.44,
-      "actionHint": "Compara una compra de Vaal Catalysing Infuser con Chaos Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "uncut-skill-gem-20",
-        "name": "Uncut Skill Gem (Level 20)",
-        "category": "uncutgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Uncut Skill Gem (Level 20) / Divine Orb",
-      "directRate": 3.28854167,
-      "impliedRate": 3.0,
-      "directValueExalted": 1088.330138,
-      "impliedValueExalted": 992.8383900645645,
-      "divergencePct": 9.62,
-      "volumeExalted": 1044796.93247794,
-      "stockValue": 1123345.99894394,
-      "goldEfficiency": "Alta",
-      "score": 54.43,
-      "actionHint": "Compara una venta de Uncut Skill Gem (Level 20) por Divine Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "idol-of-sirrius",
-        "name": "Idol of Sirrius",
-        "category": "idol",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvVG9ybWVudGVkU3Bpcml0U29ja2V0YWJsZXMvQXptZXJpU29ja2V0YWJsZVdvbGZTcGVjaWFsIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/53db9f9ba3/AzmeriSocketableWolfSpecial.png"
-      },
-      "currencyTwo": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "pair": "Idol of Sirrius / Chaos Orb",
-      "directRate": 37.39296188,
-      "impliedRate": 41.48518905,
-      "directValueExalted": 560.80509343,
-      "impliedValueExalted": 622.1787244404603,
-      "divergencePct": -9.86,
-      "volumeExalted": 191234.53686007,
-      "stockValue": 46267.62969283,
-      "goldEfficiency": "Alta",
-      "score": 54.38,
-      "actionHint": "Compara una compra de Idol of Sirrius con Chaos Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "orb-of-extraction",
-        "name": "Orb of Extraction",
-        "category": "incursion",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvblNvY2tldGFibGVFeHRyYWN0b3JDdXJyZW5jeSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/dae9dfbb5e/IncursionSocketableExtractorCurrency.png"
-      },
-      "currencyTwo": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "pair": "Orb of Extraction / Chaos Orb",
-      "directRate": 23.78417266,
-      "impliedRate": 26.25924201,
-      "directValueExalted": 356.70576767,
-      "impliedValueExalted": 393.8258947256105,
-      "divergencePct": -9.43,
-      "volumeExalted": 148746.30511945,
-      "stockValue": 48712.24027304,
-      "goldEfficiency": "Alta",
-      "score": 54.13,
-      "actionHint": "Compara una compra de Orb of Extraction con Chaos Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "perfect-iron-rune",
-        "name": "Perfect Iron Rune",
-        "category": "runes",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvUGVyZmVjdFJ1bmVFbmhhbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4e46d225f8/PerfectRuneEnhance.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Perfect Iron Rune / Divine Orb",
-      "directRate": 1.21130221,
-      "impliedRate": 1.09,
-      "directValueExalted": 400.87577912,
-      "impliedValueExalted": 360.73128172345844,
-      "divergencePct": 11.13,
-      "volumeExalted": 163156.44210061,
-      "stockValue": 33425.55913217,
-      "goldEfficiency": "Alta",
-      "score": 53.69,
-      "actionHint": "Compara una venta de Perfect Iron Rune por Divine Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "currencyTwo": {
-        "id": "faded-crisis-fragment",
-        "name": "Faded Crisis Fragment",
-        "category": "fragments",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9QaW5uYWNsZUtleTIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5709c39ee7/PinnacleKey2.png"
-      },
-      "pair": "Divine Orb / Faded Crisis Fragment",
-      "directRate": 0.53964401,
-      "impliedRate": 0.59171598,
-      "directValueExalted": 301.82233507,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -8.8,
-      "volumeExalted": 409049.4167066,
-      "stockValue": 756873.79935922,
-      "goldEfficiency": "Alta",
-      "score": 53.2,
-      "actionHint": "Compara una compra de Divine Orb con Faded Crisis Fragment frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "greater-exalted-orb",
-        "name": "Greater Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Greater Exalted Orb / Exalted Orb",
-      "directRate": 16.08044861,
-      "impliedRate": 11.08338589,
-      "directValueExalted": 16.08044861,
-      "impliedValueExalted": 11.083385894420754,
-      "divergencePct": 45.09,
-      "volumeExalted": 149114.0,
-      "stockValue": 10713.0,
-      "goldEfficiency": "Media",
-      "score": 52.84,
-      "actionHint": "Compara una venta de Greater Exalted Orb por Exalted Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "perfect-flux",
-        "name": "Perfect Flux",
-        "category": "expedition",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRXhwZWRpdGlvbkdlbUN1cnJlbmN5UG93ZXJmdWwiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/43be23e971/ExpeditionGemCurrencyPowerful.png"
-      },
-      "pair": "Chaos Orb / Perfect Flux",
-      "directRate": 0.00336499,
-      "impliedRate": 0.00310819,
-      "directValueExalted": 16.23674701,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": 8.26,
-      "volumeExalted": 276330.98122867,
-      "stockValue": 128780.52612166,
-      "goldEfficiency": "Alta",
-      "score": 52.39,
-      "actionHint": "Compara una venta de Chaos Orb por Perfect Flux con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "currencyTwo": {
-        "id": "ancient-jawbone",
-        "name": "Ancient Jawbone",
-        "category": "abyss",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudEphd2JvbmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/bff68187a6/AncientJawbone.png"
-      },
-      "pair": "Divine Orb / Ancient Jawbone",
-      "directRate": 0.25681285,
-      "impliedRate": 0.23752969,
-      "directValueExalted": 357.81303088,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": 8.12,
-      "volumeExalted": 1833772.50644925,
-      "stockValue": 2261685.85256708,
-      "goldEfficiency": "Alta",
-      "score": 52.18,
-      "actionHint": "Compara una venta de Divine Orb por Ancient Jawbone con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "currencyTwo": {
-        "id": "ancient-collarbone",
-        "name": "Ancient Collarbone",
-        "category": "abyss",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudENsYXZpY2xlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/86b2c7a29a/AncientClavicle.png"
-      },
-      "pair": "Divine Orb / Ancient Collarbone",
-      "directRate": 0.52207792,
-      "impliedRate": 0.56818182,
-      "directValueExalted": 304.09221547,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -8.11,
-      "volumeExalted": 382242.78017486,
-      "stockValue": 845149.50884169,
-      "goldEfficiency": "Alta",
-      "score": 52.17,
-      "actionHint": "Compara una compra de Divine Orb con Ancient Collarbone frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "architects-orb",
-        "name": "Architect's Orb",
-        "category": "incursion",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkdyZWF0ZXJWYWFsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7ba6f79f63/IncursionGreaterVaalOrb.png"
-      },
-      "currencyTwo": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "pair": "Architect's Orb / Chaos Orb",
-      "directRate": 16.35314092,
-      "impliedRate": 15.15974728,
-      "directValueExalted": 245.25804481,
-      "impliedValueExalted": 227.35999132478526,
-      "divergencePct": 7.87,
-      "volumeExalted": 288913.97679181,
-      "stockValue": 83523.61021117,
-      "goldEfficiency": "Alta",
-      "score": 51.81,
-      "actionHint": "Compara una venta de Architect's Orb por Chaos Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "currencyTwo": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "pair": "Divine Orb / Exalted Orb",
-      "directRate": 305.75617284,
-      "impliedRate": 330.94613002,
-      "directValueExalted": 305.75617284,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -7.61,
-      "volumeExalted": 4259795.0,
-      "stockValue": 441044.0,
-      "goldEfficiency": "Alta",
-      "score": 51.42,
-      "actionHint": "Compara una compra de Divine Orb con Exalted Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "origin-core",
-        "name": "Origin Core",
-        "category": "fragments",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yU2VlZEVnZ0NvbWJpbmVkIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/789160e327/PrecursorSeedEggCombined.png"
-      },
-      "currencyTwo": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "pair": "Origin Core / Chaos Orb",
-      "directRate": 60.38150289,
-      "impliedRate": 65.31710617,
-      "directValueExalted": 905.5782872,
-      "impliedValueExalted": 979.6005448637036,
-      "divergencePct": -7.56,
-      "volumeExalted": 156665.04368601,
-      "stockValue": 49290.68708294,
-      "goldEfficiency": "Alta",
-      "score": 51.33,
-      "actionHint": "Compara una compra de Origin Core con Chaos Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "concentrated-liquid-isolation",
-        "name": "Concentrated Liquid Isolation",
-        "category": "delirium",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkSXNvbGF0aW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/44ca2d19b9/ConcentratedDistilledIsolation.png"
-      },
-      "pair": "Chaos Orb / Concentrated Liquid Isolation",
-      "directRate": 0.00553896,
-      "impliedRate": 0.00516143,
-      "directValueExalted": 16.09459329,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": 7.31,
-      "volumeExalted": 722944.83686007,
-      "stockValue": 90956.00979795,
-      "goldEfficiency": "Alta",
-      "score": 50.97,
-      "actionHint": "Compara una venta de Chaos Orb por Concentrated Liquid Isolation con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "head-of-the-king",
-        "name": "Head of the King",
-        "category": "ritual",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9LaW5nb2Z0aGVNaXN0SGVhZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/254e341ba3/KingoftheMistHead.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Head of the King / Divine Orb",
-      "directRate": 1.69313305,
-      "impliedRate": 1.58,
-      "directValueExalted": 560.33582959,
-      "impliedValueExalted": 522.894885434004,
-      "divergencePct": 7.16,
-      "volumeExalted": 261116.49658698,
-      "stockValue": 303532.59137857,
-      "goldEfficiency": "Alta",
-      "score": 50.74,
-      "actionHint": "Compara una venta de Head of the King por Divine Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "vaal-blacksmiths-infuser",
-        "name": "Vaal Blacksmith's Infuser",
-        "category": "vaal",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL1ZhYWxCbGFja3NtaXRoc1doZXRzdG9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/193a2f8085/VaalBlacksmithsWhetstone.png"
-      },
-      "pair": "Chaos Orb / Vaal Blacksmith's Infuser",
-      "directRate": 0.10590406,
-      "impliedRate": 0.09633796,
-      "directValueExalted": 16.48683251,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": 9.93,
-      "volumeExalted": 162574.10238908,
-      "stockValue": 25135.99590444,
-      "goldEfficiency": "Alta",
-      "score": 49.64,
-      "actionHint": "Compara una venta de Chaos Orb por Vaal Blacksmith's Infuser con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "perfect-jewellers-orb",
-        "name": "Perfect Jeweller's Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png"
-      },
-      "pair": "Chaos Orb / Perfect Jeweller's Orb",
-      "directRate": 0.06243853,
-      "impliedRate": 0.06655512,
-      "directValueExalted": 14.06997344,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": -6.19,
-      "volumeExalted": 3019049.07372014,
-      "stockValue": 803004.23863366,
-      "goldEfficiency": "Alta",
-      "score": 49.28,
-      "actionHint": "Compara una compra de Chaos Orb con Perfect Jeweller's Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "currencyTwo": {
-        "id": "chance",
-        "name": "Orb of Chance",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/93c6cc8d5b/CurrencyUpgradeToUnique.png"
-      },
-      "pair": "Divine Orb / Orb of Chance",
-      "directRate": 20.85681818,
-      "impliedRate": 30.15681544,
-      "directValueExalted": 228.88634496,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -30.84,
-      "volumeExalted": 145616.29720947,
-      "stockValue": 25813.79814168,
-      "goldEfficiency": "Media",
-      "score": 48.73,
-      "actionHint": "Compara una compra de Divine Orb con Orb of Chance frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "origin-cradle",
-        "name": "Origin Cradle",
-        "category": "fragments",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yRWdnIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c386e361d1/PrecursorEgg.png"
-      },
-      "pair": "Chaos Orb / Origin Cradle",
-      "directRate": 0.06574217,
-      "impliedRate": 0.07060981,
-      "directValueExalted": 13.96371698,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": -6.89,
-      "volumeExalted": 175202.09078498,
-      "stockValue": 39416.75753503,
-      "goldEfficiency": "Alta",
-      "score": 48.65,
-      "actionHint": "Compara una compra de Chaos Orb con Origin Cradle frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "ancient-rib",
-        "name": "Ancient Rib",
-        "category": "abyss",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudFJpYnMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/0c779c5d3f/AncientRibs.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Ancient Rib / Divine Orb",
-      "directRate": 1.78651685,
-      "impliedRate": 1.69,
-      "directValueExalted": 591.24083903,
-      "impliedValueExalted": 559.2989597363712,
-      "divergencePct": 5.71,
-      "volumeExalted": 473583.9120608,
-      "stockValue": 800629.80582405,
-      "goldEfficiency": "Alta",
-      "score": 48.57,
-      "actionHint": "Compara una venta de Ancient Rib por Divine Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "currencyTwo": {
-        "id": "omen-of-chance",
-        "name": "Omen of Chance",
-        "category": "ritual",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhbmNlTm90RGVzdHJveSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/461b794959/OmenOnChanceNotDestroy.png"
-      },
-      "pair": "Divine Orb / Omen of Chance",
-      "directRate": 0.1268091,
-      "impliedRate": 0.1344086,
-      "directValueExalted": 312.23433091,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -5.65,
-      "volumeExalted": 480202.83466123,
-      "stockValue": 665931.93182449,
-      "goldEfficiency": "Alta",
-      "score": 48.48,
-      "actionHint": "Compara una compra de Divine Orb con Omen of Chance frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "tuls-stillness",
-        "name": "Tul's Stillness",
-        "category": "lineagesupportgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VUdWwiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/cff647542b/LineageTul.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Tul's Stillness / Divine Orb",
-      "directRate": 19.40384615,
-      "impliedRate": 20.53,
-      "directValueExalted": 6421.62779215,
-      "impliedValueExalted": 6794.324049341836,
-      "divergencePct": -5.49,
-      "volumeExalted": 333924.64519172,
-      "stockValue": 276129.99506238,
-      "goldEfficiency": "Alta",
-      "score": 48.23,
-      "actionHint": "Compara una compra de Tul's Stillness con Divine Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "currencyTwo": {
-        "id": "seraphs-heart",
-        "name": "Seraph's Heart",
-        "category": "lineagesupportgems",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1NlcmFwaHNIZWFydCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b24b182f0b/SeraphsHeart.png"
-      },
-      "pair": "Divine Orb / Seraph's Heart",
-      "directRate": 0.01394586,
-      "impliedRate": 0.01472104,
-      "directValueExalted": 313.5191964,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -5.27,
-      "volumeExalted": 403423.33249624,
-      "stockValue": 403423.33249624,
-      "goldEfficiency": "Alta",
-      "score": 47.9,
-      "actionHint": "Compara una compra de Divine Orb con Seraph's Heart frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "currencyTwo": {
-        "id": "kulemaks-invitation",
-        "name": "Kulemak's Invitation",
-        "category": "fragments",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvS3VsZW1ha3NJbnZpdGF0aW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c7e6e86681/KulemaksInvitation.png"
-      },
-      "pair": "Divine Orb / Kulemak's Invitation",
-      "directRate": 0.42916957,
-      "impliedRate": 0.45248869,
-      "directValueExalted": 313.89074153,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -5.15,
-      "volumeExalted": 474245.80432084,
-      "stockValue": 815451.26437303,
-      "goldEfficiency": "Alta",
-      "score": 47.73,
-      "actionHint": "Compara una compra de Divine Orb con Kulemak's Invitation frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "exalted",
-        "name": "Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "perfect-jewellers-orb",
-        "name": "Perfect Jeweller's Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png"
-      },
-      "pair": "Exalted Orb / Perfect Jeweller's Orb",
-      "directRate": 0.0047383,
-      "impliedRate": 0.00443771,
-      "directValueExalted": 1.06773341,
-      "impliedValueExalted": 1,
-      "divergencePct": 6.77,
-      "volumeExalted": 273305.0,
-      "stockValue": 23374.28954179,
-      "goldEfficiency": "Alta",
-      "score": 44.33,
-      "actionHint": "Compara una venta de Exalted Orb por Perfect Jeweller's Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "omen-of-amelioration",
-        "name": "Omen of Amelioration",
-        "category": "ritual",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMzQmx1ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b5ee965352/VoodooOmens3Blue.png"
-      },
-      "currencyTwo": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "pair": "Omen of Amelioration / Chaos Orb",
-      "directRate": 3.77767857,
-      "impliedRate": 3.12242247,
-      "directValueExalted": 56.6561534,
-      "impliedValueExalted": 46.828877398045286,
-      "divergencePct": 20.99,
-      "volumeExalted": 380729.35085324,
-      "stockValue": 157235.12819219,
-      "goldEfficiency": "Media",
-      "score": 42.89,
-      "actionHint": "Compara una venta de Omen of Amelioration por Chaos Orb con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "xophs-catalyst",
-        "name": "Xoph's Catalyst",
-        "category": "breach",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0RmlyZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/05b1999374/BreachCatalystFire.png"
-      },
-      "pair": "Chaos Orb / Xoph's Catalyst",
-      "directRate": 0.77162602,
-      "impliedRate": 0.64435345,
-      "directValueExalted": 17.95993607,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": 19.75,
-      "volumeExalted": 184470.61433447,
-      "stockValue": 81212.06313993,
-      "goldEfficiency": "Media",
-      "score": 41.78,
-      "actionHint": "Compara una venta de Chaos Orb por Xoph's Catalyst con el coste de recompra."
-    },
-    {
-      "currencyOne": {
-        "id": "greater-exalted-orb",
-        "name": "Greater Exalted Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
-      },
-      "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
-      },
-      "pair": "Greater Exalted Orb / Divine Orb",
-      "directRate": 0.03995817,
-      "impliedRate": 0.03349,
-      "directValueExalted": 13.22400189,
-      "impliedValueExalted": 11.083385894420754,
-      "divergencePct": 19.31,
-      "volumeExalted": 240266.89039563,
-      "stockValue": 54275.16532353,
-      "goldEfficiency": "Media",
-      "score": 41.38,
-      "actionHint": "Compara una venta de Greater Exalted Orb por Divine Orb con el coste de recompra."
+      "score": 74.94,
+      "actionHint": "Compara una compra de Divine Orb con Uhtred's Exodus frente a otras cotizaciones."
     },
     {
       "currencyOne": {
@@ -1326,16 +101,116 @@
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
       },
       "pair": "Perfect Orb of Augmentation / Exalted Orb",
-      "directRate": 51.94547951,
-      "impliedRate": 62.94595393,
-      "directValueExalted": 51.94547951,
-      "impliedValueExalted": 62.94595393009339,
-      "divergencePct": -17.48,
-      "volumeExalted": 264870.0,
-      "stockValue": 43584.18573529,
-      "goldEfficiency": "Media",
-      "score": 39.19,
+      "directRate": 47.68873555,
+      "impliedRate": 63.75393558,
+      "directValueExalted": 47.68873555,
+      "impliedValueExalted": 63.75393558203751,
+      "divergencePct": -25.2,
+      "volumeExalted": 255707.0,
+      "stockValue": 32876.0,
+      "goldEfficiency": "Alta",
+      "score": 74.57,
       "actionHint": "Compara una compra de Perfect Orb of Augmentation con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "architects-orb",
+        "name": "Architect's Orb",
+        "category": "incursion",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkdyZWF0ZXJWYWFsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7ba6f79f63/IncursionGreaterVaalOrb.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Architect's Orb / Divine Orb",
+      "directRate": 0.83928571,
+      "impliedRate": 0.687,
+      "directValueExalted": 281.32369802,
+      "impliedValueExalted": 230.2784108562554,
+      "divergencePct": 22.17,
+      "volumeExalted": 267820.1605155,
+      "stockValue": 501785.707499,
+      "goldEfficiency": "Alta",
+      "score": 73.25,
+      "actionHint": "Compara una venta de Architect's Orb por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "opilotis-soul-core-of-assault",
+        "name": "Opiloti's Soul Core of Assault",
+        "category": "ultimatum",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlRnJlbnp5Q2hhcmdlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ce5c1bdfdc/NewSoulCoreFrenzyCharge.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Opiloti's Soul Core of Assault / Divine Orb",
+      "directRate": 6.47692308,
+      "impliedRate": 8.23,
+      "directValueExalted": 2171.02700639,
+      "impliedValueExalted": 2758.648211567659,
+      "divergencePct": -21.3,
+      "volumeExalted": 141116.75541555,
+      "stockValue": 105250.97672324,
+      "goldEfficiency": "Alta",
+      "score": 71.95,
+      "actionHint": "Compara una compra de Opiloti's Soul Core of Assault con Divine Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "jiquanis-thesis",
+        "name": "Jiquani's Thesis",
+        "category": "incursion",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUGVyZmVjdFNvdWxDb3Jlcy9Tb3VsQ29yZVNvdWwiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a45ab2bca2/SoulCoreSoul.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Jiquani's Thesis / Divine Orb",
+      "directRate": 64.66666667,
+      "impliedRate": 53.59,
+      "directValueExalted": 21675.8911723,
+      "impliedValueExalted": 17963.056823561466,
+      "divergencePct": 20.67,
+      "volumeExalted": 195083.02055071,
+      "stockValue": 216758.91172302,
+      "goldEfficiency": "Alta",
+      "score": 71.0,
+      "actionHint": "Compara una venta de Jiquani's Thesis por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "omen-of-abyssal-echoes",
+        "name": "Omen of Abyssal Echoes",
+        "category": "ritual",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NSZXJvbGxPcHRpb25zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9690f99016/OmenOnAbyssRerollOptions.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Omen of Abyssal Echoes / Exalted Orb",
+      "directRate": 670.0178117,
+      "impliedRate": 841.3374254,
+      "directValueExalted": 670.0178117,
+      "impliedValueExalted": 841.337425399128,
+      "divergencePct": -20.36,
+      "volumeExalted": 263317.0,
+      "stockValue": 50417.60782565,
+      "goldEfficiency": "Alta",
+      "score": 70.54,
+      "actionHint": "Compara una compra de Omen of Abyssal Echoes con Exalted Orb frente a otras cotizaciones."
     },
     {
       "currencyOne": {
@@ -1351,16 +226,1291 @@
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0QXR0YWNrIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ccc363f502/BreachCatalystAttack.png"
       },
       "pair": "Chaos Orb / Reaver Catalyst",
-      "directRate": 0.20102965,
-      "impliedRate": 0.17771521,
-      "directValueExalted": 16.96514582,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": 13.12,
-      "volumeExalted": 422407.7116041,
-      "stockValue": 119875.90409556,
-      "goldEfficiency": "Media",
-      "score": 35.81,
+      "directRate": 0.20800304,
+      "impliedRate": 0.17376169,
+      "directValueExalted": 17.7789599,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 19.71,
+      "volumeExalted": 547095.52475599,
+      "stockValue": 206801.98954019,
+      "goldEfficiency": "Alta",
+      "score": 69.56,
       "actionHint": "Compara una venta de Chaos Orb por Reaver Catalyst con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "crystallised-corruption",
+        "name": "Crystallised Corruption",
+        "category": "incursion",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkNyeXN0YWxsaXNlZENvcnJ1cHRpb24iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7bb759396f/IncursionCrystallisedCorruption.png"
+      },
+      "pair": "Chaos Orb / Crystallised Corruption",
+      "directRate": 0.09212045,
+      "impliedRate": 0.07776278,
+      "directValueExalted": 17.59442093,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 18.46,
+      "volumeExalted": 141556.28858859,
+      "stockValue": 56215.56524056,
+      "goldEfficiency": "Alta",
+      "score": 67.7,
+      "actionHint": "Compara una venta de Chaos Orb por Crystallised Corruption con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "annul",
+        "name": "Orb of Annulment",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQW5udWxsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2daba8ccca/AnnullOrb.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Orb of Annulment / Exalted Orb",
+      "directRate": 69.88382627,
+      "impliedRate": 88.15607286,
+      "directValueExalted": 69.88382627,
+      "impliedValueExalted": 88.15607286054609,
+      "divergencePct": -20.73,
+      "volumeExalted": 262274.0,
+      "stockValue": 30426.72226433,
+      "goldEfficiency": "Alta",
+      "score": 67.25,
+      "actionHint": "Compara una compra de Orb of Annulment con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "uhtreds-omen",
+        "name": "Uhtred's Omen",
+        "category": "lineagesupportgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VVaHRyZWRTdGFuZGFyZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2e603483a5/LineageUhtredStandard.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Uhtred's Omen / Divine Orb",
+      "directRate": 10.01428571,
+      "impliedRate": 8.48,
+      "directValueExalted": 3356.73042234,
+      "impliedValueExalted": 2842.446759914186,
+      "divergencePct": 18.09,
+      "volumeExalted": 234971.12956366,
+      "stockValue": 364356.0882107,
+      "goldEfficiency": "Alta",
+      "score": 67.14,
+      "actionHint": "Compara una venta de Uhtred's Omen por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "ancient-jawbone",
+        "name": "Ancient Jawbone",
+        "category": "abyss",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudEphd2JvbmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/bff68187a6/AncientJawbone.png"
+      },
+      "pair": "Chaos Orb / Ancient Jawbone",
+      "directRate": 0.01230365,
+      "impliedRate": 0.01052476,
+      "directValueExalted": 17.36250517,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 16.9,
+      "volumeExalted": 1592214.91573302,
+      "stockValue": 126347.63897001,
+      "goldEfficiency": "Alta",
+      "score": 65.35,
+      "actionHint": "Compara una venta de Chaos Orb por Ancient Jawbone con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "astrids-creativity",
+        "name": "Astrid's Creativity",
+        "category": "runes",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lMSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/96e9eecf72/GameWarpRune1.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Astrid's Creativity / Divine Orb",
+      "directRate": 3.65148064,
+      "impliedRate": 3.13,
+      "directValueExalted": 1223.95510706,
+      "impliedValueExalted": 1049.1578252985144,
+      "divergencePct": 16.66,
+      "volumeExalted": 537316.29199793,
+      "stockValue": 416981.57657232,
+      "goldEfficiency": "Alta",
+      "score": 64.99,
+      "actionHint": "Compara una venta de Astrid's Creativity por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "vaal-blacksmiths-infuser",
+        "name": "Vaal Blacksmith's Infuser",
+        "category": "vaal",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL1ZhYWxCbGFja3NtaXRoc1doZXRzdG9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/193a2f8085/VaalBlacksmithsWhetstone.png"
+      },
+      "pair": "Chaos Orb / Vaal Blacksmith's Infuser",
+      "directRate": 0.11487941,
+      "impliedRate": 0.09419479,
+      "directValueExalted": 18.11365169,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 21.96,
+      "volumeExalted": 137947.20474356,
+      "stockValue": 17941.45384692,
+      "goldEfficiency": "Alta",
+      "score": 64.93,
+      "actionHint": "Compara una venta de Chaos Orb por Vaal Blacksmith's Infuser con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "concentrated-liquid-fear",
+        "name": "Concentrated Liquid Fear",
+        "category": "delirium",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkRmVhciIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2c3300fcdf/ConcentratedDistilledFear.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Concentrated Liquid Fear / Divine Orb",
+      "directRate": 0.98501071,
+      "impliedRate": 0.8643,
+      "directValueExalted": 330.16986929,
+      "impliedValueExalted": 289.7083413436121,
+      "divergencePct": 13.97,
+      "volumeExalted": 154189.32895761,
+      "stockValue": 178993.69926818,
+      "goldEfficiency": "Alta",
+      "score": 60.95,
+      "actionHint": "Compara una venta de Concentrated Liquid Fear por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "uncut-spirit-gem-20",
+        "name": "Uncut Spirit Gem (Level 20)",
+        "category": "uncutgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Uncut Spirit Gem (Level 20) / Divine Orb",
+      "directRate": 2.90506329,
+      "impliedRate": 2.57,
+      "directValueExalted": 973.76034661,
+      "impliedValueExalted": 861.4490770022944,
+      "divergencePct": 13.04,
+      "volumeExalted": 307708.26952845,
+      "stockValue": 397540.31335592,
+      "goldEfficiency": "Alta",
+      "score": 59.56,
+      "actionHint": "Compara una venta de Uncut Spirit Gem (Level 20) por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "vaal-catalysing-infuser",
+        "name": "Vaal Catalysing Infuser",
+        "category": "vaal",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL1ZhYWxDYXRhbHlzdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1c9f7be28c/VaalCatalyst.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Vaal Catalysing Infuser / Divine Orb",
+      "directRate": 1.69471624,
+      "impliedRate": 1.5,
+      "directValueExalted": 568.05904398,
+      "impliedValueExalted": 502.7912900791602,
+      "divergencePct": 12.98,
+      "volumeExalted": 290278.17147237,
+      "stockValue": 327819.92113161,
+      "goldEfficiency": "Alta",
+      "score": 59.47,
+      "actionHint": "Compara una venta de Vaal Catalysing Infuser por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "breachlord-sac",
+        "name": "Breachlord Sac",
+        "category": "fragments",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9CcmVhY2hsb3JkU2FjIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/07670f51fe/BreachlordSac.png"
+      },
+      "currencyTwo": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "pair": "Breachlord Sac / Chaos Orb",
+      "directRate": 111.31365314,
+      "impliedRate": 127.73861996,
+      "directValueExalted": 1653.25229328,
+      "impliedValueExalted": 1897.1991345653646,
+      "divergencePct": -12.86,
+      "volumeExalted": 448031.3714787,
+      "stockValue": 83142.59820784,
+      "goldEfficiency": "Alta",
+      "score": 59.29,
+      "actionHint": "Compara una compra de Breachlord Sac con Chaos Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "preserved-collarbone",
+        "name": "Preserved Collarbone",
+        "category": "abyss",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkQ2FsdmljbGUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/6f63f7462d/PreservedCalvicle.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Preserved Collarbone / Exalted Orb",
+      "directRate": 65.1910058,
+      "impliedRate": 78.67007719,
+      "directValueExalted": 65.1910058,
+      "impliedValueExalted": 78.67007718771926,
+      "divergencePct": -17.13,
+      "volumeExalted": 134815.0,
+      "stockValue": 21040.09282534,
+      "goldEfficiency": "Alta",
+      "score": 58.94,
+      "actionHint": "Compara una compra de Preserved Collarbone con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "idol-of-sirrius",
+        "name": "Idol of Sirrius",
+        "category": "idol",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvVG9ybWVudGVkU3Bpcml0U29ja2V0YWJsZXMvQXptZXJpU29ja2V0YWJsZVdvbGZTcGVjaWFsIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/53db9f9ba3/AzmeriSocketableWolfSpecial.png"
+      },
+      "currencyTwo": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "pair": "Idol of Sirrius / Chaos Orb",
+      "directRate": 36.38858696,
+      "impliedRate": 42.42908225,
+      "directValueExalted": 540.45045814,
+      "impliedValueExalted": 630.1650835658808,
+      "divergencePct": -14.24,
+      "volumeExalted": 198885.76859614,
+      "stockValue": 35481.89837773,
+      "goldEfficiency": "Alta",
+      "score": 58.73,
+      "actionHint": "Compara una compra de Idol of Sirrius con Chaos Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "uhtreds-augury",
+        "name": "Uhtred's Augury",
+        "category": "lineagesupportgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VVaHRyZWRHcmVhdGVyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/207f49bf94/LineageUhtredGreater.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Uhtred's Augury / Divine Orb",
+      "directRate": 15.44642857,
+      "impliedRate": 13.77,
+      "directValueExalted": 5177.5531657,
+      "impliedValueExalted": 4615.624042926691,
+      "divergencePct": 12.17,
+      "volumeExalted": 289942.97727898,
+      "stockValue": 284765.42411329,
+      "goldEfficiency": "Alta",
+      "score": 58.26,
+      "actionHint": "Compara una venta de Uhtred's Augury por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "currencyTwo": {
+        "id": "ancient-jawbone",
+        "name": "Ancient Jawbone",
+        "category": "abyss",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudEphd2JvbmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/bff68187a6/AncientJawbone.png"
+      },
+      "pair": "Divine Orb / Ancient Jawbone",
+      "directRate": 0.26473902,
+      "impliedRate": 0.23752969,
+      "directValueExalted": 373.59110991,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": 11.46,
+      "volumeExalted": 1785244.2739744,
+      "stockValue": 2243119.54213983,
+      "goldEfficiency": "Alta",
+      "score": 57.18,
+      "actionHint": "Compara una venta de Divine Orb por Ancient Jawbone con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "currencyTwo": {
+        "id": "concentrated-liquid-suffering",
+        "name": "Concentrated Liquid Suffering",
+        "category": "delirium",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkU3VmZmVyaW5nIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/10b12c3875/ConcentratedDistilledSuffering.png"
+      },
+      "pair": "Divine Orb / Concentrated Liquid Suffering",
+      "directRate": 0.34513274,
+      "impliedRate": 0.3875969,
+      "directValueExalted": 298.47114813,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": -10.96,
+      "volumeExalted": 227261.66311578,
+      "stockValue": 312400.98823585,
+      "goldEfficiency": "Alta",
+      "score": 56.43,
+      "actionHint": "Compara una compra de Divine Orb con Concentrated Liquid Suffering frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "weathered-crisis-fragment",
+        "name": "Weathered Crisis Fragment",
+        "category": "fragments",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9QaW5uYWNsZUtleTMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/32e6544250/PinnacleKey3.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Weathered Crisis Fragment / Divine Orb",
+      "directRate": 3.23640167,
+      "impliedRate": 2.93,
+      "directValueExalted": 1084.82304847,
+      "impliedValueExalted": 982.118986621293,
+      "divergencePct": 10.46,
+      "volumeExalted": 518545.41716831,
+      "stockValue": 295267.22292527,
+      "goldEfficiency": "Alta",
+      "score": 55.69,
+      "actionHint": "Compara una venta de Weathered Crisis Fragment por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "currencyTwo": {
+        "id": "perfect-jewellers-orb",
+        "name": "Perfect Jeweller's Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png"
+      },
+      "pair": "Exalted Orb / Perfect Jeweller's Orb",
+      "directRate": 0.00498348,
+      "impliedRate": 0.00438147,
+      "directValueExalted": 1.13739855,
+      "impliedValueExalted": 1,
+      "divergencePct": 13.74,
+      "volumeExalted": 250628.0,
+      "stockValue": 25485.0,
+      "goldEfficiency": "Alta",
+      "score": 55.36,
+      "actionHint": "Compara una venta de Exalted Orb por Perfect Jeweller's Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "currencyTwo": {
+        "id": "seraphs-heart",
+        "name": "Seraph's Heart",
+        "category": "lineagesupportgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1NlcmFwaHNIZWFydCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b24b182f0b/SeraphsHeart.png"
+      },
+      "pair": "Divine Orb / Seraph's Heart",
+      "directRate": 0.01329305,
+      "impliedRate": 0.01472104,
+      "directValueExalted": 302.67934396,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": -9.7,
+      "volumeExalted": 554746.39005401,
+      "stockValue": 403451.92003928,
+      "goldEfficiency": "Alta",
+      "score": 54.55,
+      "actionHint": "Compara una compra de Divine Orb con Seraph's Heart frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "currencyTwo": {
+        "id": "ancient-crisis-fragment",
+        "name": "Ancient Crisis Fragment",
+        "category": "fragments",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9QaW5uYWNsZUtleTEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ef329c74d1/PinnacleKey1.png"
+      },
+      "pair": "Divine Orb / Ancient Crisis Fragment",
+      "directRate": 0.41285211,
+      "impliedRate": 0.456621,
+      "directValueExalted": 303.06453166,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": -9.59,
+      "volumeExalted": 380780.60368662,
+      "stockValue": 600667.9945479,
+      "goldEfficiency": "Alta",
+      "score": 54.38,
+      "actionHint": "Compara una compra de Divine Orb con Ancient Crisis Fragment frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "aldurs-legacy",
+        "name": "Aldur's Legacy",
+        "category": "runes",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lVW5pcXVlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/0eca412563/GameWarpRuneUnique.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Aldur's Legacy / Divine Orb",
+      "directRate": 79.0,
+      "impliedRate": 72.14,
+      "directValueExalted": 26480.3412775,
+      "impliedValueExalted": 24180.909110873745,
+      "divergencePct": 9.51,
+      "volumeExalted": 4104452.89801288,
+      "stockValue": 2033290.73091493,
+      "goldEfficiency": "Alta",
+      "score": 54.26,
+      "actionHint": "Compara una venta de Aldur's Legacy por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "architects-orb",
+        "name": "Architect's Orb",
+        "category": "incursion",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkdyZWF0ZXJWYWFsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7ba6f79f63/IncursionGreaterVaalOrb.png"
+      },
+      "currencyTwo": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "pair": "Architect's Orb / Chaos Orb",
+      "directRate": 16.92203986,
+      "impliedRate": 15.50466995,
+      "directValueExalted": 251.32946782,
+      "impliedValueExalted": 230.2784108562554,
+      "divergencePct": 9.14,
+      "volumeExalted": 428768.07210829,
+      "stockValue": 157837.54281479,
+      "goldEfficiency": "Alta",
+      "score": 53.71,
+      "actionHint": "Compara una venta de Architect's Orb por Chaos Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "uncut-skill-gem-20",
+        "name": "Uncut Skill Gem (Level 20)",
+        "category": "uncutgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Uncut Skill Gem (Level 20) / Divine Orb",
+      "directRate": 3.2735939,
+      "impliedRate": 3.0,
+      "directValueExalted": 1097.28966643,
+      "impliedValueExalted": 1005.5825801583204,
+      "divergencePct": 9.12,
+      "volumeExalted": 1151056.86008789,
+      "stockValue": 1052162.58164129,
+      "goldEfficiency": "Alta",
+      "score": 53.68,
+      "actionHint": "Compara una venta de Uncut Skill Gem (Level 20) por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "currencyTwo": {
+        "id": "perfect-jewellers-orb",
+        "name": "Perfect Jeweller's Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png"
+      },
+      "pair": "Divine Orb / Perfect Jeweller's Orb",
+      "directRate": 1.34175561,
+      "impliedRate": 1.46864444,
+      "directValueExalted": 306.23388235,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": -8.64,
+      "volumeExalted": 1538876.54183562,
+      "stockValue": 1563010.52375942,
+      "goldEfficiency": "Alta",
+      "score": 52.96,
+      "actionHint": "Compara una compra de Divine Orb con Perfect Jeweller's Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "perfect-flux",
+        "name": "Perfect Flux",
+        "category": "expedition",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRXhwZWRpdGlvbkdlbUN1cnJlbmN5UG93ZXJmdWwiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/43be23e971/ExpeditionGemCurrencyPowerful.png"
+      },
+      "pair": "Chaos Orb / Perfect Flux",
+      "directRate": 0.00329012,
+      "impliedRate": 0.00303904,
+      "directValueExalted": 16.07926347,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 8.26,
+      "volumeExalted": 225708.83618517,
+      "stockValue": 139612.98156009,
+      "goldEfficiency": "Alta",
+      "score": 52.39,
+      "actionHint": "Compara una venta de Chaos Orb por Perfect Flux con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "omen-of-whittling",
+        "name": "Omen of Whittling",
+        "category": "ritual",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMxRGFyayIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2dea0999d5/VoodooOmens1Dark.png"
+      },
+      "currencyTwo": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "pair": "Omen of Whittling / Chaos Orb",
+      "directRate": 54.10030395,
+      "impliedRate": 58.90420461,
+      "directValueExalted": 803.50836626,
+      "impliedValueExalted": 874.8568447377387,
+      "divergencePct": -8.16,
+      "volumeExalted": 3172251.03001366,
+      "stockValue": 664190.24506157,
+      "goldEfficiency": "Alta",
+      "score": 52.23,
+      "actionHint": "Compara una compra de Omen of Whittling con Chaos Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "vaal-cultivation-orb",
+        "name": "Vaal Cultivation Orb",
+        "category": "incursion",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkhpc3RvcmljVmFhbE9yYiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/07d4d75931/IncursionHistoricVaalOrb.png"
+      },
+      "pair": "Chaos Orb / Vaal Cultivation Orb",
+      "directRate": 0.05434682,
+      "impliedRate": 0.05024862,
+      "directValueExalted": 16.06351865,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 8.16,
+      "volumeExalted": 319470.75517161,
+      "stockValue": 218490.6684951,
+      "goldEfficiency": "Alta",
+      "score": 52.23,
+      "actionHint": "Compara una venta de Chaos Orb por Vaal Cultivation Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "zerphis-infamy",
+        "name": "Zerphi's Infamy",
+        "category": "lineagesupportgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1plcnBoaXNMZWdhY3kiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/3b039ea679/ZerphisLegacy.png"
+      },
+      "pair": "Chaos Orb / Zerphi's Infamy",
+      "directRate": 0.00628531,
+      "impliedRate": 0.00581486,
+      "directValueExalted": 16.05379907,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 8.09,
+      "volumeExalted": 186677.26274998,
+      "stockValue": 52101.50670116,
+      "goldEfficiency": "Alta",
+      "score": 52.14,
+      "actionHint": "Compara una venta de Chaos Orb por Zerphi's Infamy con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "currencyTwo": {
+        "id": "faded-crisis-fragment",
+        "name": "Faded Crisis Fragment",
+        "category": "fragments",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9QaW5uYWNsZUtleTIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5709c39ee7/PinnacleKey2.png"
+      },
+      "pair": "Divine Orb / Faded Crisis Fragment",
+      "directRate": 0.5444664,
+      "impliedRate": 0.59171598,
+      "directValueExalted": 308.42834085,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": -7.99,
+      "volumeExalted": 339216.52370674,
+      "stockValue": 737427.22544944,
+      "goldEfficiency": "Alta",
+      "score": 51.98,
+      "actionHint": "Compara una compra de Divine Orb con Faded Crisis Fragment frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "orb-of-extraction",
+        "name": "Orb of Extraction",
+        "category": "incursion",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvblNvY2tldGFibGVFeHRyYWN0b3JDdXJyZW5jeSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/dae9dfbb5e/IncursionSocketableExtractorCurrency.png"
+      },
+      "currencyTwo": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "pair": "Orb of Extraction / Chaos Orb",
+      "directRate": 24.72065728,
+      "impliedRate": 26.85670632,
+      "directValueExalted": 367.15606921,
+      "impliedValueExalted": 398.88109012946705,
+      "divergencePct": -7.95,
+      "volumeExalted": 156408.48548174,
+      "stockValue": 59661.27491977,
+      "goldEfficiency": "Alta",
+      "score": 51.93,
+      "actionHint": "Compara una compra de Orb of Extraction con Chaos Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "xophs-catalyst",
+        "name": "Xoph's Catalyst",
+        "category": "breach",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0RmlyZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/05b1999374/BreachCatalystFire.png"
+      },
+      "pair": "Chaos Orb / Xoph's Catalyst",
+      "directRate": 0.82523798,
+      "impliedRate": 0.63001892,
+      "directValueExalted": 19.45433145,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 30.99,
+      "volumeExalted": 182548.35201368,
+      "stockValue": 71854.92856905,
+      "goldEfficiency": "Media",
+      "score": 51.89,
+      "actionHint": "Compara una venta de Chaos Orb por Xoph's Catalyst con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "currencyTwo": {
+        "id": "exalted",
+        "name": "Exalted Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+      },
+      "pair": "Divine Orb / Exalted Orb",
+      "directRate": 308.7684873,
+      "impliedRate": 335.19419339,
+      "directValueExalted": 308.7684873,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": -7.88,
+      "volumeExalted": 4121133.0,
+      "stockValue": 290613.36566576,
+      "goldEfficiency": "Alta",
+      "score": 51.83,
+      "actionHint": "Compara una compra de Divine Orb con Exalted Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "simulacrum",
+        "name": "Simulacrum",
+        "category": "fragments",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI4LDE0LHsiZiI6IjJESXRlbXMvTWFwcy9EZWxpcml1bUZyYWdtZW50Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cce2c7e1b3/DeliriumFragment.png"
+      },
+      "pair": "Chaos Orb / Simulacrum",
+      "directRate": 0.00536492,
+      "impliedRate": 0.00497857,
+      "directValueExalted": 16.00476779,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 7.76,
+      "volumeExalted": 440174.55932222,
+      "stockValue": 89900.34779422,
+      "goldEfficiency": "Alta",
+      "score": 51.64,
+      "actionHint": "Compara una venta de Chaos Orb por Simulacrum con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "khatals-rejuvenation",
+        "name": "Khatal's Rejuvenation",
+        "category": "lineagesupportgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VLaGF0YWwiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e67d6a908e/LineageKhatal.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Khatal's Rejuvenation / Divine Orb",
+      "directRate": 20.13247863,
+      "impliedRate": 21.82,
+      "directValueExalted": 6748.28993608,
+      "impliedValueExalted": 7313.937299684851,
+      "divergencePct": -7.73,
+      "volumeExalted": 1579099.84504195,
+      "stockValue": 1043459.52401095,
+      "goldEfficiency": "Alta",
+      "score": 51.6,
+      "actionHint": "Compara una compra de Khatal's Rejuvenation con Divine Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "potent-liquid-ferocity",
+        "name": "Potent Liquid Ferocity",
+        "category": "delirium",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVW5pcXVlQ29uc3RydWN0c0Vtb3Rpb24iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c4ddf1e927/UniqueConstructsEmotion.png"
+      },
+      "pair": "Chaos Orb / Potent Liquid Ferocity",
+      "directRate": 0.02778192,
+      "impliedRate": 0.02576118,
+      "directValueExalted": 16.01721933,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 7.84,
+      "volumeExalted": 199405.5954874,
+      "stockValue": 47111.16854506,
+      "goldEfficiency": "Alta",
+      "score": 51.39,
+      "actionHint": "Compara una venta de Chaos Orb por Potent Liquid Ferocity con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "concentrated-liquid-isolation",
+        "name": "Concentrated Liquid Isolation",
+        "category": "delirium",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkSXNvbGF0aW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/44ca2d19b9/ConcentratedDistilledIsolation.png"
+      },
+      "pair": "Chaos Orb / Concentrated Liquid Isolation",
+      "directRate": 0.00542771,
+      "impliedRate": 0.00504661,
+      "directValueExalted": 15.97376995,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 7.55,
+      "volumeExalted": 741555.33867798,
+      "stockValue": 106845.4426315,
+      "goldEfficiency": "Alta",
+      "score": 51.33,
+      "actionHint": "Compara una venta de Chaos Orb por Concentrated Liquid Isolation con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "ancient-collarbone",
+        "name": "Ancient Collarbone",
+        "category": "abyss",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudENsYXZpY2xlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/86b2c7a29a/AncientClavicle.png"
+      },
+      "pair": "Chaos Orb / Ancient Collarbone",
+      "directRate": 0.0270191,
+      "impliedRate": 0.0251757,
+      "directValueExalted": 15.93969827,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 7.32,
+      "volumeExalted": 607959.82762411,
+      "stockValue": 72523.27742924,
+      "goldEfficiency": "Alta",
+      "score": 50.98,
+      "actionHint": "Compara una venta de Chaos Orb por Ancient Collarbone con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "weathered-crisis-fragment",
+        "name": "Weathered Crisis Fragment",
+        "category": "fragments",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9QaW5uYWNsZUtleTMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/32e6544250/PinnacleKey3.png"
+      },
+      "currencyTwo": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "pair": "Weathered Crisis Fragment / Chaos Orb",
+      "directRate": 70.79280156,
+      "impliedRate": 66.12617606,
+      "directValueExalted": 1051.42862733,
+      "impliedValueExalted": 982.118986621293,
+      "divergencePct": 7.06,
+      "volumeExalted": 1080868.62889883,
+      "stockValue": 141812.93144081,
+      "goldEfficiency": "Alta",
+      "score": 50.59,
+      "actionHint": "Compara una venta de Weathered Crisis Fragment por Chaos Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "kulemaks-invitation",
+        "name": "Kulemak's Invitation",
+        "category": "fragments",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvS3VsZW1ha3NJbnZpdGF0aW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c7e6e86681/KulemaksInvitation.png"
+      },
+      "pair": "Chaos Orb / Kulemak's Invitation",
+      "directRate": 0.02136521,
+      "impliedRate": 0.02004943,
+      "directValueExalted": 15.82690013,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 6.56,
+      "volumeExalted": 795260.8826436,
+      "stockValue": 96568.98419925,
+      "goldEfficiency": "Alta",
+      "score": 49.84,
+      "actionHint": "Compara una venta de Chaos Orb por Kulemak's Invitation con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "currencyTwo": {
+        "id": "rigwalds-ferocity",
+        "name": "Rigwald's Ferocity",
+        "category": "lineagesupportgems",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1JpZ3dhbGQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a053a2b077/Rigwald.png"
+      },
+      "pair": "Divine Orb / Rigwald's Ferocity",
+      "directRate": 0.02829655,
+      "impliedRate": 0.03023889,
+      "directValueExalted": 313.66360994,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": -6.42,
+      "volumeExalted": 1184576.2794265,
+      "stockValue": 319835.59544516,
+      "goldEfficiency": "Alta",
+      "score": 49.63,
+      "actionHint": "Compara una compra de Divine Orb con Rigwald's Ferocity frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "raven-touched-shard",
+        "name": "Raven-Touched Shard",
+        "category": "ritual",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGVsaXJpdW0vRGVsaXJpdW1FbmRnYW1lU29ja2V0YWJsZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8ad4972b7b/DeliriumEndgameSocketable.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Raven-Touched Shard / Divine Orb",
+      "directRate": 96.4,
+      "impliedRate": 90.76,
+      "directValueExalted": 32312.72024242,
+      "impliedValueExalted": 30422.224991723055,
+      "divergencePct": 6.21,
+      "volumeExalted": 1292508.80969683,
+      "stockValue": 710879.84533326,
+      "goldEfficiency": "Alta",
+      "score": 49.32,
+      "actionHint": "Compara una venta de Raven-Touched Shard por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "amanamus-gaze",
+        "name": "Amanamu's Gaze",
+        "category": "abyss",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3NhbEV5ZVNvY2tldGFibGVzL0FtYW5hbXVzR2F6ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/53ba66a7d4/AmanamusGaze.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Amanamu's Gaze / Divine Orb",
+      "directRate": 7.45762712,
+      "impliedRate": 7.04,
+      "directValueExalted": 2499.75330661,
+      "impliedValueExalted": 2359.767121438192,
+      "divergencePct": 5.93,
+      "volumeExalted": 147485.44508989,
+      "stockValue": 148097.56832802,
+      "goldEfficiency": "Alta",
+      "score": 48.9,
+      "actionHint": "Compara una venta de Amanamu's Gaze por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "perfect-iron-rune",
+        "name": "Perfect Iron Rune",
+        "category": "runes",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvUGVyZmVjdFJ1bmVFbmhhbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4e46d225f8/PerfectRuneEnhance.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Perfect Iron Rune / Divine Orb",
+      "directRate": 1.0,
+      "impliedRate": 1.09,
+      "directValueExalted": 335.19419339,
+      "impliedValueExalted": 365.36167079085646,
+      "divergencePct": -8.26,
+      "volumeExalted": 145809.47412296,
+      "stockValue": 31173.05998491,
+      "goldEfficiency": "Alta",
+      "score": 48.73,
+      "actionHint": "Compara una compra de Perfect Iron Rune con Divine Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "omen-of-sinistral-annulment",
+        "name": "Omen of Sinistral Annulment",
+        "category": "ritual",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMyUHVycGxlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b9eaf38592/VoodooOmens2Purple.png"
+      },
+      "pair": "Chaos Orb / Omen of Sinistral Annulment",
+      "directRate": 0.0130014,
+      "impliedRate": 0.01230812,
+      "directValueExalted": 15.68878193,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 5.63,
+      "volumeExalted": 1005270.94671271,
+      "stockValue": 72883.50398813,
+      "goldEfficiency": "Alta",
+      "score": 48.45,
+      "actionHint": "Compara una venta de Chaos Orb por Omen of Sinistral Annulment con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "head-of-the-king",
+        "name": "Head of the King",
+        "category": "ritual",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9LaW5nb2Z0aGVNaXN0SGVhZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/254e341ba3/KingoftheMistHead.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Head of the King / Divine Orb",
+      "directRate": 1.66513761,
+      "impliedRate": 1.58,
+      "directValueExalted": 558.14445963,
+      "impliedValueExalted": 529.6068255500488,
+      "divergencePct": 5.39,
+      "volumeExalted": 365026.47659747,
+      "stockValue": 283096.98124844,
+      "goldEfficiency": "Alta",
+      "score": 48.08,
+      "actionHint": "Compara una venta de Head of the King por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "omen-of-chance",
+        "name": "Omen of Chance",
+        "category": "ritual",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhbmNlTm90RGVzdHJveSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/461b794959/OmenOnChanceNotDestroy.png"
+      },
+      "pair": "Chaos Orb / Omen of Chance",
+      "directRate": 0.00616645,
+      "impliedRate": 0.00584554,
+      "directValueExalted": 15.6675461,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 5.49,
+      "volumeExalted": 344422.4459521,
+      "stockValue": 48466.72930654,
+      "goldEfficiency": "Alta",
+      "score": 48.08,
+      "actionHint": "Compara una venta de Chaos Orb por Omen of Chance con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "omen-of-whittling",
+        "name": "Omen of Whittling",
+        "category": "ritual",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMxRGFyayIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2dea0999d5/VoodooOmens1Dark.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Omen of Whittling / Divine Orb",
+      "directRate": 2.46980425,
+      "impliedRate": 2.61,
+      "directValueExalted": 827.86404281,
+      "impliedValueExalted": 874.8568447377387,
+      "divergencePct": -5.37,
+      "volumeExalted": 3975403.13355923,
+      "stockValue": 3798755.79364475,
+      "goldEfficiency": "Alta",
+      "score": 48.06,
+      "actionHint": "Compara una compra de Omen of Whittling con Divine Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "origin-spark",
+        "name": "Origin Spark",
+        "category": "fragments",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yU2VlZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/550527bcd4/PrecursorSeed.png"
+      },
+      "currencyTwo": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "pair": "Origin Spark / Chaos Orb",
+      "directRate": 37.64524104,
+      "impliedRate": 39.72084296,
+      "directValueExalted": 559.11453199,
+      "impliedValueExalted": 589.941780359548,
+      "divergencePct": -5.23,
+      "volumeExalted": 452323.65638082,
+      "stockValue": 90845.14720713,
+      "goldEfficiency": "Alta",
+      "score": 47.84,
+      "actionHint": "Compara una compra de Origin Spark con Chaos Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "ancient-rib",
+        "name": "Ancient Rib",
+        "category": "abyss",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudFJpYnMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/0c779c5d3f/AncientRibs.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Ancient Rib / Divine Orb",
+      "directRate": 1.77752809,
+      "impliedRate": 1.69,
+      "directValueExalted": 595.81709431,
+      "impliedValueExalted": 566.4781868225205,
+      "divergencePct": 5.18,
+      "volumeExalted": 530277.21393682,
+      "stockValue": 745608.97379468,
+      "goldEfficiency": "Alta",
+      "score": 47.77,
+      "actionHint": "Compara una venta de Ancient Rib por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "currencyTwo": {
+        "id": "ancient-collarbone",
+        "name": "Ancient Collarbone",
+        "category": "abyss",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudENsYXZpY2xlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/86b2c7a29a/AncientClavicle.png"
+      },
+      "pair": "Divine Orb / Ancient Collarbone",
+      "directRate": 0.53945946,
+      "impliedRate": 0.56818182,
+      "directValueExalted": 318.24967395,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": -5.06,
+      "volumeExalted": 310054.62888215,
+      "stockValue": 729700.21492821,
+      "goldEfficiency": "Alta",
+      "score": 47.58,
+      "actionHint": "Compara una compra de Divine Orb con Ancient Collarbone frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "currencyTwo": {
+        "id": "chance",
+        "name": "Orb of Chance",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/93c6cc8d5b/CurrencyUpgradeToUnique.png"
+      },
+      "pair": "Divine Orb / Orb of Chance",
+      "directRate": 22.17761557,
+      "impliedRate": 30.15681544,
+      "directValueExalted": 246.50507205,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": -26.46,
+      "volumeExalted": 137764.81348169,
+      "stockValue": 20782.03998994,
+      "goldEfficiency": "Media",
+      "score": 43.7,
+      "actionHint": "Compara una compra de Divine Orb con Orb of Chance frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "sibilant-catalyst",
+        "name": "Sibilant Catalyst",
+        "category": "breach",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q2FzdGVyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/51dc6bc317/BreachCatalystCaster.png"
+      },
+      "pair": "Chaos Orb / Sibilant Catalyst",
+      "directRate": 0.46413219,
+      "impliedRate": 0.39526522,
+      "directValueExalted": 17.43989181,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 17.42,
+      "volumeExalted": 221119.50734519,
+      "stockValue": 60656.37211162,
+      "goldEfficiency": "Media",
+      "score": 39.68,
+      "actionHint": "Compara una venta de Chaos Orb por Sibilant Catalyst con el coste de recompra."
     },
     {
       "currencyOne": {
@@ -1376,41 +1526,41 @@
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/93c6cc8d5b/CurrencyUpgradeToUnique.png"
       },
       "pair": "Chaos Orb / Orb of Chance",
-      "directRate": 1.2202381,
-      "impliedRate": 1.36662781,
-      "directValueExalted": 13.39110478,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": -10.71,
-      "volumeExalted": 178891.50307167,
-      "stockValue": 116246.48225256,
+      "directRate": 1.13812929,
+      "impliedRate": 1.3362253,
+      "directValueExalted": 12.65035201,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": -14.83,
+      "volumeExalted": 211822.03209007,
+      "stockValue": 125991.18624457,
       "goldEfficiency": "Media",
-      "score": 33.64,
+      "score": 37.34,
       "actionHint": "Compara una compra de Chaos Orb con Orb of Chance frente a otras cotizaciones."
     },
     {
       "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
+        "id": "greater-exalted-orb",
+        "name": "Greater Exalted Orb",
         "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
       },
       "currencyTwo": {
-        "id": "perfect-essence-of-battle",
-        "name": "Perfect Essence of Battle",
-        "category": "essences",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9BdHRhY2tFc3NlbmNlUGVyZmVjdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4e86ee5d8d/AttackEssencePerfect.png"
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
       },
-      "pair": "Chaos Orb / Perfect Essence of Battle",
-      "directRate": 0.22223349,
-      "impliedRate": 0.25037225,
-      "directValueExalted": 13.31206387,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": -11.24,
-      "volumeExalted": 147861.44607509,
-      "stockValue": 42493.13146021,
+      "pair": "Greater Exalted Orb / Divine Orb",
+      "directRate": 0.0384912,
+      "impliedRate": 0.03349,
+      "directValueExalted": 12.90202556,
+      "impliedValueExalted": 11.225653536500717,
+      "divergencePct": 14.93,
+      "volumeExalted": 200781.32183828,
+      "stockValue": 45921.6044939,
       "goldEfficiency": "Media",
-      "score": 33.46,
-      "actionHint": "Compara una compra de Chaos Orb con Perfect Essence of Battle frente a otras cotizaciones."
+      "score": 37.09,
+      "actionHint": "Compara una venta de Greater Exalted Orb por Divine Orb con el coste de recompra."
     },
     {
       "currencyOne": {
@@ -1426,15 +1576,15 @@
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUNoYW9zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cd9c4fb0a7/GreaterSoulCoreChaos.png"
       },
       "pair": "Chaos Orb / Soul Core of Tacati",
-      "directRate": 0.18306715,
-      "impliedRate": 0.16618034,
-      "directValueExalted": 16.52162876,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": 10.16,
-      "volumeExalted": 174662.17679181,
-      "stockValue": 104953.28122867,
+      "directRate": 0.18472846,
+      "impliedRate": 0.16248343,
+      "directValueExalted": 16.88555873,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 13.69,
+      "volumeExalted": 181865.1509566,
+      "stockValue": 117050.1637149,
       "goldEfficiency": "Media",
-      "score": 33.15,
+      "score": 36.32,
       "actionHint": "Compara una venta de Chaos Orb por Soul Core of Tacati con el coste de recompra."
     },
     {
@@ -1451,41 +1601,66 @@
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
       },
       "pair": "Greater Chaos Orb / Exalted Orb",
-      "directRate": 37.48717949,
-      "impliedRate": 43.15537535,
-      "directValueExalted": 37.48717949,
-      "impliedValueExalted": 43.155375354806395,
-      "divergencePct": -13.13,
-      "volumeExalted": 245616.0,
-      "stockValue": 23909.41272661,
+      "directRate": 37.38083121,
+      "impliedRate": 43.70932282,
+      "directValueExalted": 37.38083121,
+      "impliedValueExalted": 43.709322817548326,
+      "divergencePct": -14.48,
+      "volumeExalted": 220360.0,
+      "stockValue": 31448.51331639,
       "goldEfficiency": "Media",
-      "score": 32.43,
+      "score": 34.88,
       "actionHint": "Compara una compra de Greater Chaos Orb con Exalted Orb frente a otras cotizaciones."
     },
     {
       "currencyOne": {
-        "id": "divine",
-        "name": "Divine Orb",
+        "id": "chaos",
+        "name": "Chaos Orb",
         "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
       },
       "currencyTwo": {
-        "id": "reaver-catalyst",
-        "name": "Reaver Catalyst",
-        "category": "breach",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0QXR0YWNrIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ccc363f502/BreachCatalystAttack.png"
+        "id": "perfect-essence-of-battle",
+        "name": "Perfect Essence of Battle",
+        "category": "essences",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9BdHRhY2tFc3NlbmNlUGVyZmVjdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4e86ee5d8d/AttackEssencePerfect.png"
       },
-      "pair": "Divine Orb / Reaver Catalyst",
-      "directRate": 3.56127285,
-      "impliedRate": 3.92156863,
-      "directValueExalted": 300.54031428,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -9.19,
-      "volumeExalted": 488807.43404179,
-      "stockValue": 180034.69473171,
+      "pair": "Chaos Orb / Perfect Essence of Battle",
+      "directRate": 0.21788486,
+      "impliedRate": 0.24480238,
+      "directValueExalted": 13.21910695,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": -11.0,
+      "volumeExalted": 128219.01577855,
+      "stockValue": 47890.38163244,
       "goldEfficiency": "Media",
-      "score": 32.27,
-      "actionHint": "Compara una compra de Divine Orb con Reaver Catalyst frente a otras cotizaciones."
+      "score": 33.75,
+      "actionHint": "Compara una compra de Chaos Orb con Perfect Essence of Battle frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "perfect-regal-orb",
+        "name": "Perfect Regal Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png"
+      },
+      "pair": "Chaos Orb / Perfect Regal Orb",
+      "directRate": 0.48805768,
+      "impliedRate": 0.44344707,
+      "directValueExalted": 16.34632263,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 10.06,
+      "volumeExalted": 131828.09962358,
+      "stockValue": 80513.75935775,
+      "goldEfficiency": "Media",
+      "score": 33.05,
+      "actionHint": "Compara una venta de Chaos Orb por Perfect Regal Orb con el coste de recompra."
     },
     {
       "currencyOne": {
@@ -1501,91 +1676,41 @@
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
       },
       "pair": "Preserved Collarbone / Chaos Orb",
-      "directRate": 5.5738948,
-      "impliedRate": 5.17902865,
-      "directValueExalted": 83.5951056,
-      "impliedValueExalted": 77.6730567160511,
-      "divergencePct": 7.62,
-      "volumeExalted": 518122.46450512,
-      "stockValue": 98948.17928274,
+      "directRate": 5.85367335,
+      "impliedRate": 5.29686468,
+      "directValueExalted": 86.93990908,
+      "impliedValueExalted": 78.67007718771926,
+      "divergencePct": 10.51,
+      "volumeExalted": 429570.09074052,
+      "stockValue": 36312.43819662,
       "goldEfficiency": "Media",
-      "score": 30.86,
+      "score": 31.99,
       "actionHint": "Compara una venta de Preserved Collarbone por Chaos Orb con el coste de recompra."
     },
     {
       "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "liquid-verisium",
-        "name": "Liquid Verisium",
-        "category": "verisium",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvTGlxdWlkTWV0YWxWZXJpc2l1bSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/af9a074e38/LiquidMetalVerisium.png"
-      },
-      "pair": "Chaos Orb / Liquid Verisium",
-      "directRate": 0.58633047,
-      "impliedRate": 0.62694293,
-      "directValueExalted": 14.02608739,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": -6.48,
-      "volumeExalted": 234352.66825939,
-      "stockValue": 58715.64675768,
-      "goldEfficiency": "Media",
-      "score": 29.83,
-      "actionHint": "Compara una compra de Chaos Orb con Liquid Verisium frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "liquid-verisium",
-        "name": "Liquid Verisium",
-        "category": "verisium",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvTGlxdWlkTWV0YWxWZXJpc2l1bSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/af9a074e38/LiquidMetalVerisium.png"
-      },
-      "currencyTwo": {
         "id": "divine",
         "name": "Divine Orb",
         "category": "currency",
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
       },
-      "pair": "Liquid Verisium / Divine Orb",
-      "directRate": 0.06767033,
-      "impliedRate": 0.0722831,
-      "directValueExalted": 22.39523316,
-      "impliedValueExalted": 23.921812,
-      "divergencePct": -6.38,
-      "volumeExalted": 291563.54054896,
-      "stockValue": 50303.81176327,
-      "goldEfficiency": "Media",
-      "score": 29.74,
-      "actionHint": "Compara una compra de Liquid Verisium con Divine Orb frente a otras cotizaciones."
-    },
-    {
-      "currencyOne": {
-        "id": "perfect-orb-of-transmutation",
-        "name": "Perfect Orb of Transmutation",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9NYWdpYyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f8e1ff9f8/CurrencyUpgradeToMagic.png"
-      },
       "currencyTwo": {
-        "id": "divine",
-        "name": "Divine Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+        "id": "vaal-blacksmiths-infuser",
+        "name": "Vaal Blacksmith's Infuser",
+        "category": "vaal",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL1ZhYWxCbGFja3NtaXRoc1doZXRzdG9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/193a2f8085/VaalBlacksmithsWhetstone.png"
       },
-      "pair": "Perfect Orb of Transmutation / Divine Orb",
-      "directRate": 0.08896635,
-      "impliedRate": 0.08136,
-      "directValueExalted": 29.44307037,
-      "impliedValueExalted": 26.925777138550988,
-      "divergencePct": 9.35,
-      "volumeExalted": 194265.37832263,
-      "stockValue": 27137.58266176,
+      "pair": "Divine Orb / Vaal Blacksmith's Infuser",
+      "directRate": 1.97727273,
+      "impliedRate": 2.12585034,
+      "directValueExalted": 311.76716649,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": -6.99,
+      "volumeExalted": 176982.53410786,
+      "stockValue": 85139.32512007,
       "goldEfficiency": "Media",
-      "score": 29.62,
-      "actionHint": "Compara una venta de Perfect Orb of Transmutation por Divine Orb con el coste de recompra."
+      "score": 30.29,
+      "actionHint": "Compara una compra de Divine Orb con Vaal Blacksmith's Infuser frente a otras cotizaciones."
     },
     {
       "currencyOne": {
@@ -1595,22 +1720,22 @@
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
       },
       "currencyTwo": {
-        "id": "sibilant-catalyst",
-        "name": "Sibilant Catalyst",
+        "id": "reaver-catalyst",
+        "name": "Reaver Catalyst",
         "category": "breach",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q2FzdGVyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/51dc6bc317/BreachCatalystCaster.png"
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0QXR0YWNrIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ccc363f502/BreachCatalystAttack.png"
       },
-      "pair": "Divine Orb / Sibilant Catalyst",
-      "directRate": 8.27950311,
-      "impliedRate": 8.9206066,
-      "directValueExalted": 307.16179222,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -7.19,
-      "volumeExalted": 159846.9808004,
-      "stockValue": 37065.96656241,
+      "pair": "Divine Orb / Reaver Catalyst",
+      "directRate": 3.66494465,
+      "impliedRate": 3.92156863,
+      "directValueExalted": 313.25938222,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": -6.54,
+      "volumeExalted": 454188.13203818,
+      "stockValue": 166926.70830628,
       "goldEfficiency": "Media",
-      "score": 29.16,
-      "actionHint": "Compara una compra de Divine Orb con Sibilant Catalyst frente a otras cotizaciones."
+      "score": 29.89,
+      "actionHint": "Compara una compra de Divine Orb con Reaver Catalyst frente a otras cotizaciones."
     },
     {
       "currencyOne": {
@@ -1626,16 +1751,191 @@
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQW5udWxsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2daba8ccca/AnnullOrb.png"
       },
       "pair": "Chaos Orb / Orb of Annulment",
-      "directRate": 0.18101792,
-      "impliedRate": 0.17230942,
-      "directValueExalted": 15.75558854,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": 5.05,
-      "volumeExalted": 1943945.33481229,
-      "stockValue": 557703.97930485,
+      "directRate": 0.17892317,
+      "impliedRate": 0.16847616,
+      "directValueExalted": 15.77316395,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": 6.2,
+      "volumeExalted": 1705581.73461842,
+      "stockValue": 536771.69977796,
       "goldEfficiency": "Media",
-      "score": 28.55,
+      "score": 29.58,
       "actionHint": "Compara una venta de Chaos Orb por Orb of Annulment con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "omen-of-amelioration",
+        "name": "Omen of Amelioration",
+        "category": "ritual",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMzQmx1ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b5ee965352/VoodooOmens3Blue.png"
+      },
+      "currencyTwo": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "pair": "Omen of Amelioration / Chaos Orb",
+      "directRate": 3.51333456,
+      "impliedRate": 3.3130794,
+      "directValueExalted": 52.18073663,
+      "impliedValueExalted": 49.20650758908048,
+      "divergencePct": 6.04,
+      "volumeExalted": 283706.66505291,
+      "stockValue": 173863.43664268,
+      "goldEfficiency": "Media",
+      "score": 29.44,
+      "actionHint": "Compara una venta de Omen of Amelioration por Chaos Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "masterwork-rune",
+        "name": "Masterwork Rune",
+        "category": "runes",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvVXBncmFkZVJ1bmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/3f224b0821/UpgradeRune.png"
+      },
+      "pair": "Chaos Orb / Masterwork Rune",
+      "directRate": 0.11226496,
+      "impliedRate": 0.11933539,
+      "directValueExalted": 13.97222851,
+      "impliedValueExalted": 14.852196893147825,
+      "divergencePct": -5.92,
+      "volumeExalted": 430490.92694789,
+      "stockValue": 173191.4582406,
+      "goldEfficiency": "Media",
+      "score": 29.33,
+      "actionHint": "Compara una compra de Chaos Orb con Masterwork Rune frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "perfect-orb-of-transmutation",
+        "name": "Perfect Orb of Transmutation",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9NYWdpYyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f8e1ff9f8/CurrencyUpgradeToMagic.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Perfect Orb of Transmutation / Divine Orb",
+      "directRate": 0.09034942,
+      "impliedRate": 0.08136,
+      "directValueExalted": 30.28460017,
+      "impliedValueExalted": 27.27139957389365,
+      "divergencePct": 11.05,
+      "volumeExalted": 182010.44700866,
+      "stockValue": 16089.32128253,
+      "goldEfficiency": "Media",
+      "score": 28.62,
+      "actionHint": "Compara una venta de Perfect Orb of Transmutation por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "greater-chaos-orb",
+        "name": "Greater Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Greater Chaos Orb / Divine Orb",
+      "directRate": 0.13703864,
+      "impliedRate": 0.1304,
+      "directValueExalted": 45.93455606,
+      "impliedValueExalted": 43.709322817548326,
+      "divergencePct": 5.09,
+      "volumeExalted": 637204.16162699,
+      "stockValue": 498628.40622523,
+      "goldEfficiency": "Media",
+      "score": 28.58,
+      "actionHint": "Compara una venta de Greater Chaos Orb por Divine Orb con el coste de recompra."
+    },
+    {
+      "currencyOne": {
+        "id": "liquid-verisium",
+        "name": "Liquid Verisium",
+        "category": "verisium",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvTGlxdWlkTWV0YWxWZXJpc2l1bSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/af9a074e38/LiquidMetalVerisium.png"
+      },
+      "currencyTwo": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "pair": "Liquid Verisium / Divine Orb",
+      "directRate": 0.06937276,
+      "impliedRate": 0.07329328,
+      "directValueExalted": 23.25334576,
+      "impliedValueExalted": 24.567482,
+      "divergencePct": -5.35,
+      "volumeExalted": 265808.99535518,
+      "stockValue": 32513.83675845,
+      "goldEfficiency": "Media",
+      "score": 26.82,
+      "actionHint": "Compara una compra de Liquid Verisium con Divine Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "uhtreds-saga",
+        "name": "Uhtred's Saga",
+        "category": "expedition",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvU3BlY2lhbEV4cGVkaXRpb25QYWdlNCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/0470c24911/SpecialExpeditionPage4.png"
+      },
+      "currencyTwo": {
+        "id": "chaos",
+        "name": "Chaos Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+      },
+      "pair": "Uhtred's Saga / Chaos Orb",
+      "directRate": 8.53401678,
+      "impliedRate": 9.24186659,
+      "directValueExalted": 126.74889744,
+      "impliedValueExalted": 137.26202219161073,
+      "divergencePct": -7.66,
+      "volumeExalted": 136001.56695056,
+      "stockValue": 20703.96246905,
+      "goldEfficiency": "Media",
+      "score": 26.76,
+      "actionHint": "Compara una compra de Uhtred's Saga con Chaos Orb frente a otras cotizaciones."
+    },
+    {
+      "currencyOne": {
+        "id": "divine",
+        "name": "Divine Orb",
+        "category": "currency",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+      },
+      "currencyTwo": {
+        "id": "sibilant-catalyst",
+        "name": "Sibilant Catalyst",
+        "category": "breach",
+        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q2FzdGVyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/51dc6bc317/BreachCatalystCaster.png"
+      },
+      "pair": "Divine Orb / Sibilant Catalyst",
+      "directRate": 8.27586207,
+      "impliedRate": 8.9206066,
+      "directValueExalted": 310.9677441,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": -7.23,
+      "volumeExalted": 155530.10573115,
+      "stockValue": 19106.06902301,
+      "goldEfficiency": "Media",
+      "score": 25.99,
+      "actionHint": "Compara una compra de Divine Orb con Sibilant Catalyst frente a otras cotizaciones."
     },
     {
       "currencyOne": {
@@ -1651,84 +1951,19 @@
         "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBcm1vdXJRdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d5868f596d/CurrencyArmourQuality.png"
       },
       "pair": "Divine Orb / Armourer's Scrap",
-      "directRate": 105.74473068,
+      "directRate": 108.47085202,
       "impliedRate": 125.07817386,
-      "directValueExalted": 279.79149606,
-      "impliedValueExalted": 330.94613002152147,
-      "divergencePct": -15.46,
-      "volumeExalted": 141313.99751919,
-      "stockValue": 23497.17523153,
+      "directValueExalted": 290.68860399,
+      "impliedValueExalted": 335.1941933861068,
+      "divergencePct": -13.28,
+      "volumeExalted": 149496.6102502,
+      "stockValue": 22793.20515026,
       "goldEfficiency": "Baja",
-      "score": 14.35,
+      "score": 13.45,
       "actionHint": "Compara una compra de Divine Orb con Armourer's Scrap frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
-    },
-    {
-      "currencyOne": {
-        "id": "chaos",
-        "name": "Chaos Orb",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
-      },
-      "currencyTwo": {
-        "id": "scrap",
-        "name": "Armourer's Scrap",
-        "category": "currency",
-        "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBcm1vdXJRdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d5868f596d/CurrencyArmourQuality.png"
-      },
-      "pair": "Chaos Orb / Armourer's Scrap",
-      "directRate": 5.21504763,
-      "impliedRate": 5.6682149,
-      "directValueExalted": 13.79856915,
-      "impliedValueExalted": 14.997610921501707,
-      "divergencePct": -7.99,
-      "volumeExalted": 262923.11706485,
-      "stockValue": 42923.16380155,
-      "goldEfficiency": "Baja",
-      "score": 12.74,
-      "actionHint": "Compara una compra de Chaos Orb con Armourer's Scrap frente a otras cotizaciones. Evita órdenes pequeñas si el Oro consume el margen."
     }
   ],
   "triangularPaths": [
-    {
-      "path": [
-        "Divine Orb",
-        "Chaos Orb",
-        "Reaver Catalyst",
-        "Divine Orb"
-      ],
-      "currencyIds": [
-        "divine",
-        "chaos",
-        "reaver-catalyst",
-        "divine"
-      ],
-      "grossEdgePct": 25.26,
-      "minLiquidityExalted": 119875.90409556,
-      "minStockValue": 119875.90409556,
-      "goldEfficiency": "Alta",
-      "score": 77.89,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Exalted Orb",
-        "Omen of Abyssal Echoes",
-        "Chaos Orb",
-        "Exalted Orb"
-      ],
-      "currencyIds": [
-        "exalted",
-        "omen-of-abyssal-echoes",
-        "chaos",
-        "exalted"
-      ],
-      "grossEdgePct": 24.93,
-      "minLiquidityExalted": 47288.1379858,
-      "minStockValue": 47288.1379858,
-      "goldEfficiency": "Alta",
-      "score": 77.15,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
     {
       "path": [
         "Exalted Orb",
@@ -1742,11 +1977,71 @@
         "chaos",
         "exalted"
       ],
-      "grossEdgePct": 29.88,
-      "minLiquidityExalted": 16699.0,
-      "minStockValue": 16699.0,
+      "grossEdgePct": 40.4,
+      "minLiquidityExalted": 23765.0,
+      "minStockValue": 23765.0,
       "goldEfficiency": "Alta",
-      "score": 76.35,
+      "score": 94.2,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Exalted Orb",
+        "Preserved Collarbone",
+        "Chaos Orb",
+        "Exalted Orb"
+      ],
+      "currencyIds": [
+        "exalted",
+        "preserved-collarbone",
+        "chaos",
+        "exalted"
+      ],
+      "grossEdgePct": 33.36,
+      "minLiquidityExalted": 21040.09282534,
+      "minStockValue": 21040.09282534,
+      "goldEfficiency": "Alta",
+      "score": 83.28,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Divine Orb",
+        "Chaos Orb",
+        "Reaver Catalyst",
+        "Divine Orb"
+      ],
+      "currencyIds": [
+        "divine",
+        "chaos",
+        "reaver-catalyst",
+        "divine"
+      ],
+      "grossEdgePct": 28.84,
+      "minLiquidityExalted": 166926.70830628,
+      "minStockValue": 166926.70830628,
+      "goldEfficiency": "Alta",
+      "score": 83.26,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Exalted Orb",
+        "Perfect Exalted Orb",
+        "Divine Orb",
+        "Exalted Orb"
+      ],
+      "currencyIds": [
+        "exalted",
+        "perfect-exalted-orb",
+        "divine",
+        "exalted"
+      ],
+      "grossEdgePct": 31.56,
+      "minLiquidityExalted": 23765.0,
+      "minStockValue": 23765.0,
+      "goldEfficiency": "Alta",
+      "score": 81.54,
       "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
     },
     {
@@ -1762,111 +2057,51 @@
         "vaal-blacksmiths-infuser",
         "divine"
       ],
-      "grossEdgePct": 25.98,
-      "minLiquidityExalted": 25135.99590444,
-      "minStockValue": 25135.99590444,
+      "grossEdgePct": 31.89,
+      "minLiquidityExalted": 17941.45384692,
+      "minStockValue": 17941.45384692,
       "goldEfficiency": "Alta",
-      "score": 73.71,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Divine Orb",
-        "Chaos Orb",
-        "Architect's Orb",
-        "Divine Orb"
-      ],
-      "currencyIds": [
-        "divine",
-        "chaos",
-        "architects-orb",
-        "divine"
-      ],
-      "grossEdgePct": 19.63,
-      "minLiquidityExalted": 83523.61021117,
-      "minStockValue": 83523.61021117,
-      "goldEfficiency": "Alta",
-      "score": 69.45,
+      "score": 79.82,
       "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
     },
     {
       "path": [
         "Exalted Orb",
         "Omen of Abyssal Echoes",
-        "Divine Orb",
+        "Chaos Orb",
         "Exalted Orb"
       ],
       "currencyIds": [
         "exalted",
         "omen-of-abyssal-echoes",
-        "divine",
+        "chaos",
         "exalted"
       ],
-      "grossEdgePct": 17.81,
-      "minLiquidityExalted": 47288.1379858,
-      "minStockValue": 47288.1379858,
+      "grossEdgePct": 23.29,
+      "minLiquidityExalted": 50417.60782565,
+      "minStockValue": 50417.60782565,
       "goldEfficiency": "Alta",
-      "score": 66.47,
+      "score": 74.93,
       "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
     },
     {
       "path": [
         "Divine Orb",
         "Chaos Orb",
-        "Astrid's Creativity",
+        "Vaal Catalysing Infuser",
         "Divine Orb"
       ],
       "currencyIds": [
         "divine",
         "chaos",
-        "astrids-creativity",
+        "vaal-catalysing-infuser",
         "divine"
       ],
-      "grossEdgePct": 16.98,
-      "minLiquidityExalted": 113816.86928328,
-      "minStockValue": 113816.86928328,
+      "grossEdgePct": 18.34,
+      "minLiquidityExalted": 99064.1532773,
+      "minStockValue": 99064.1532773,
       "goldEfficiency": "Alta",
-      "score": 65.47,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Exalted Orb",
-        "Perfect Exalted Orb",
-        "Divine Orb",
-        "Exalted Orb"
-      ],
-      "currencyIds": [
-        "exalted",
-        "perfect-exalted-orb",
-        "divine",
-        "exalted"
-      ],
-      "grossEdgePct": 22.56,
-      "minLiquidityExalted": 16699.0,
-      "minStockValue": 16699.0,
-      "goldEfficiency": "Alta",
-      "score": 65.37,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Divine Orb",
-        "Chaos Orb",
-        "Ancient Collarbone",
-        "Divine Orb"
-      ],
-      "currencyIds": [
-        "divine",
-        "chaos",
-        "ancient-collarbone",
-        "divine"
-      ],
-      "grossEdgePct": 13.31,
-      "minLiquidityExalted": 59045.59419795,
-      "minStockValue": 59045.59419795,
-      "goldEfficiency": "Alta",
-      "score": 59.96,
+      "score": 67.51,
       "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
     },
     {
@@ -1882,97 +2117,117 @@
         "uncut-spirit-gem-20",
         "divine"
       ],
-      "grossEdgePct": 12.8,
-      "minLiquidityExalted": 57926.16800166,
-      "minStockValue": 57926.16800166,
+      "grossEdgePct": 16.36,
+      "minLiquidityExalted": 63571.74558811,
+      "minStockValue": 63571.74558811,
       "goldEfficiency": "Alta",
-      "score": 59.19,
+      "score": 64.54,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Exalted Orb",
+        "Omen of Abyssal Echoes",
+        "Divine Orb",
+        "Exalted Orb"
+      ],
+      "currencyIds": [
+        "exalted",
+        "omen-of-abyssal-echoes",
+        "divine",
+        "exalted"
+      ],
+      "grossEdgePct": 15.72,
+      "minLiquidityExalted": 50417.60782565,
+      "minStockValue": 50417.60782565,
+      "goldEfficiency": "Alta",
+      "score": 63.59,
       "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
     },
     {
       "path": [
         "Divine Orb",
         "Chaos Orb",
-        "Breachlord Sac",
+        "Ancient Collarbone",
         "Divine Orb"
       ],
       "currencyIds": [
         "divine",
         "chaos",
-        "breachlord-sac",
+        "ancient-collarbone",
         "divine"
       ],
-      "grossEdgePct": 12.56,
-      "minLiquidityExalted": 119261.00204778,
-      "minStockValue": 119261.00204778,
+      "grossEdgePct": 13.7,
+      "minLiquidityExalted": 72523.27742924,
+      "minStockValue": 72523.27742924,
       "goldEfficiency": "Alta",
-      "score": 58.84,
+      "score": 60.55,
       "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
     },
     {
       "path": [
         "Divine Orb",
         "Chaos Orb",
-        "Simulacrum",
+        "Astrid's Creativity",
         "Divine Orb"
       ],
       "currencyIds": [
         "divine",
         "chaos",
-        "simulacrum",
+        "astrids-creativity",
         "divine"
       ],
-      "grossEdgePct": 12.22,
-      "minLiquidityExalted": 68014.16552901,
-      "minStockValue": 68014.16552901,
+      "grossEdgePct": 13.39,
+      "minLiquidityExalted": 146130.76523168,
+      "minStockValue": 146130.76523168,
       "goldEfficiency": "Alta",
-      "score": 58.33,
+      "score": 60.09,
       "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
     },
     {
       "path": [
         "Divine Orb",
         "Chaos Orb",
-        "Zerphi's Infamy",
+        "Architect's Orb",
         "Divine Orb"
       ],
       "currencyIds": [
         "divine",
         "chaos",
-        "zerphis-infamy",
+        "architects-orb",
         "divine"
       ],
-      "grossEdgePct": 11.48,
-      "minLiquidityExalted": 47137.49112628,
-      "minStockValue": 47137.49112628,
+      "grossEdgePct": 12.59,
+      "minLiquidityExalted": 157837.54281479,
+      "minStockValue": 157837.54281479,
       "goldEfficiency": "Alta",
-      "score": 56.95,
+      "score": 58.88,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Divine Orb",
+        "Chaos Orb",
+        "Perfect Jeweller's Orb",
+        "Divine Orb"
+      ],
+      "currencyIds": [
+        "divine",
+        "chaos",
+        "perfect-jewellers-orb",
+        "divine"
+      ],
+      "grossEdgePct": 11.75,
+      "minLiquidityExalted": 801396.5046615,
+      "minStockValue": 801396.5046615,
+      "goldEfficiency": "Alta",
+      "score": 57.62,
       "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
     },
     {
       "path": [
         "Exalted Orb",
         "Perfect Jeweller's Orb",
-        "Chaos Orb",
-        "Exalted Orb"
-      ],
-      "currencyIds": [
-        "exalted",
-        "perfect-jewellers-orb",
-        "chaos",
-        "exalted"
-      ],
-      "grossEdgePct": 13.81,
-      "minLiquidityExalted": 23374.28954179,
-      "minStockValue": 23374.28954179,
-      "goldEfficiency": "Alta",
-      "score": 54.89,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Exalted Orb",
-        "Perfect Jeweller's Orb",
         "Divine Orb",
         "Exalted Orb"
       ],
@@ -1982,231 +2237,11 @@
         "divine",
         "exalted"
       ],
-      "grossEdgePct": 13.47,
-      "minLiquidityExalted": 23374.28954179,
-      "minStockValue": 23374.28954179,
+      "grossEdgePct": 14.68,
+      "minLiquidityExalted": 25485.0,
+      "minStockValue": 25485.0,
       "goldEfficiency": "Alta",
-      "score": 54.38,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Divine Orb",
-        "Chaos Orb",
-        "Origin Core",
-        "Divine Orb"
-      ],
-      "currencyIds": [
-        "divine",
-        "chaos",
-        "origin-core",
-        "divine"
-      ],
-      "grossEdgePct": 9.23,
-      "minLiquidityExalted": 49290.68708294,
-      "minStockValue": 49290.68708294,
-      "goldEfficiency": "Alta",
-      "score": 53.85,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Divine Orb",
-        "Chaos Orb",
-        "Ancient Jawbone",
-        "Divine Orb"
-      ],
-      "currencyIds": [
-        "divine",
-        "chaos",
-        "ancient-jawbone",
-        "divine"
-      ],
-      "grossEdgePct": 9.15,
-      "minLiquidityExalted": 157804.86211604,
-      "minStockValue": 157804.86211604,
-      "goldEfficiency": "Alta",
-      "score": 53.73,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Divine Orb",
-        "Chaos Orb",
-        "Concentrated Liquid Isolation",
-        "Divine Orb"
-      ],
-      "currencyIds": [
-        "divine",
-        "chaos",
-        "concentrated-liquid-isolation",
-        "divine"
-      ],
-      "grossEdgePct": 8.94,
-      "minLiquidityExalted": 90956.00979795,
-      "minStockValue": 90956.00979795,
-      "goldEfficiency": "Alta",
-      "score": 53.41,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Exalted Orb",
-        "Divine Orb",
-        "Chaos Orb",
-        "Exalted Orb"
-      ],
-      "currencyIds": [
-        "exalted",
-        "divine",
-        "chaos",
-        "exalted"
-      ],
-      "grossEdgePct": 8.84,
-      "minLiquidityExalted": 136162.0,
-      "minStockValue": 136162.0,
-      "goldEfficiency": "Alta",
-      "score": 53.27,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Divine Orb",
-        "Chaos Orb",
-        "Perfect Flux",
-        "Divine Orb"
-      ],
-      "currencyIds": [
-        "divine",
-        "chaos",
-        "perfect-flux",
-        "divine"
-      ],
-      "grossEdgePct": 8.56,
-      "minLiquidityExalted": 128780.52612166,
-      "minStockValue": 128780.52612166,
-      "goldEfficiency": "Alta",
-      "score": 52.84,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Exalted Orb",
-        "Chaos Orb",
-        "Greater Exalted Orb",
-        "Exalted Orb"
-      ],
-      "currencyIds": [
-        "exalted",
-        "chaos",
-        "greater-exalted-orb",
-        "exalted"
-      ],
-      "grossEdgePct": 40.33,
-      "minLiquidityExalted": 10713.0,
-      "minStockValue": 10713.0,
-      "goldEfficiency": "Media",
-      "score": 52.84,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Divine Orb",
-        "Chaos Orb",
-        "Ancient Crisis Fragment",
-        "Divine Orb"
-      ],
-      "currencyIds": [
-        "divine",
-        "chaos",
-        "ancient-crisis-fragment",
-        "divine"
-      ],
-      "grossEdgePct": 8.47,
-      "minLiquidityExalted": 90551.41025762,
-      "minStockValue": 90551.41025762,
-      "goldEfficiency": "Alta",
-      "score": 52.71,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Divine Orb",
-        "Chaos Orb",
-        "Uncut Skill Gem (Level 20)",
-        "Divine Orb"
-      ],
-      "currencyIds": [
-        "divine",
-        "chaos",
-        "uncut-skill-gem-20",
-        "divine"
-      ],
-      "grossEdgePct": 8.41,
-      "minLiquidityExalted": 76070.74018823,
-      "minStockValue": 76070.74018823,
-      "goldEfficiency": "Alta",
-      "score": 52.61,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Divine Orb",
-        "Chaos Orb",
-        "Head of the King",
-        "Divine Orb"
-      ],
-      "currencyIds": [
-        "divine",
-        "chaos",
-        "head-of-the-king",
-        "divine"
-      ],
-      "grossEdgePct": 7.99,
-      "minLiquidityExalted": 190649.63003413,
-      "minStockValue": 190649.63003413,
-      "goldEfficiency": "Alta",
-      "score": 51.98,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Divine Orb",
-        "Chaos Orb",
-        "Concentrated Liquid Suffering",
-        "Divine Orb"
-      ],
-      "currencyIds": [
-        "divine",
-        "chaos",
-        "concentrated-liquid-suffering",
-        "divine"
-      ],
-      "grossEdgePct": 7.8,
-      "minLiquidityExalted": 134448.29757836,
-      "minStockValue": 134448.29757836,
-      "goldEfficiency": "Alta",
-      "score": 51.69,
-      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
-    },
-    {
-      "path": [
-        "Divine Orb",
-        "Chaos Orb",
-        "Weathered Crisis Fragment",
-        "Divine Orb"
-      ],
-      "currencyIds": [
-        "divine",
-        "chaos",
-        "weathered-crisis-fragment",
-        "divine"
-      ],
-      "grossEdgePct": 7.79,
-      "minLiquidityExalted": 172567.18992154,
-      "minStockValue": 172567.18992154,
-      "goldEfficiency": "Alta",
-      "score": 51.68,
+      "score": 56.78,
       "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
     },
     {
@@ -2222,11 +2257,211 @@
         "kulemaks-invitation",
         "divine"
       ],
-      "grossEdgePct": 7.65,
-      "minLiquidityExalted": 154400.40443686,
-      "minStockValue": 154400.40443686,
+      "grossEdgePct": 10.91,
+      "minLiquidityExalted": 96568.98419925,
+      "minStockValue": 96568.98419925,
       "goldEfficiency": "Alta",
-      "score": 51.47,
+      "score": 56.36,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Divine Orb",
+        "Chaos Orb",
+        "Head of the King",
+        "Divine Orb"
+      ],
+      "currencyIds": [
+        "divine",
+        "chaos",
+        "head-of-the-king",
+        "divine"
+      ],
+      "grossEdgePct": 10.72,
+      "minLiquidityExalted": 121178.04363402,
+      "minStockValue": 121178.04363402,
+      "goldEfficiency": "Alta",
+      "score": 56.08,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Divine Orb",
+        "Chaos Orb",
+        "Omen of Chance",
+        "Divine Orb"
+      ],
+      "currencyIds": [
+        "divine",
+        "chaos",
+        "omen-of-chance",
+        "divine"
+      ],
+      "grossEdgePct": 10.74,
+      "minLiquidityExalted": 48466.72930654,
+      "minStockValue": 48466.72930654,
+      "goldEfficiency": "Alta",
+      "score": 55.96,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Divine Orb",
+        "Chaos Orb",
+        "Concentrated Liquid Fear",
+        "Divine Orb"
+      ],
+      "currencyIds": [
+        "divine",
+        "chaos",
+        "concentrated-liquid-fear",
+        "divine"
+      ],
+      "grossEdgePct": 10.56,
+      "minLiquidityExalted": 102035.85106157,
+      "minStockValue": 102035.85106157,
+      "goldEfficiency": "Alta",
+      "score": 55.84,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Divine Orb",
+        "Chaos Orb",
+        "Vaal Cultivation Orb",
+        "Divine Orb"
+      ],
+      "currencyIds": [
+        "divine",
+        "chaos",
+        "vaal-cultivation-orb",
+        "divine"
+      ],
+      "grossEdgePct": 10.06,
+      "minLiquidityExalted": 207820.39989939,
+      "minStockValue": 218490.6684951,
+      "goldEfficiency": "Alta",
+      "score": 55.09,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Divine Orb",
+        "Chaos Orb",
+        "Concentrated Liquid Suffering",
+        "Divine Orb"
+      ],
+      "currencyIds": [
+        "divine",
+        "chaos",
+        "concentrated-liquid-suffering",
+        "divine"
+      ],
+      "grossEdgePct": 10.02,
+      "minLiquidityExalted": 63074.36970501,
+      "minStockValue": 63074.36970501,
+      "goldEfficiency": "Alta",
+      "score": 55.03,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Divine Orb",
+        "Chaos Orb",
+        "Breachlord Sac",
+        "Divine Orb"
+      ],
+      "currencyIds": [
+        "divine",
+        "chaos",
+        "breachlord-sac",
+        "divine"
+      ],
+      "grossEdgePct": 9.68,
+      "minLiquidityExalted": 83142.59820784,
+      "minStockValue": 83142.59820784,
+      "goldEfficiency": "Alta",
+      "score": 54.52,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Divine Orb",
+        "Chaos Orb",
+        "Concentrated Liquid Isolation",
+        "Divine Orb"
+      ],
+      "currencyIds": [
+        "divine",
+        "chaos",
+        "concentrated-liquid-isolation",
+        "divine"
+      ],
+      "grossEdgePct": 9.58,
+      "minLiquidityExalted": 106845.4426315,
+      "minStockValue": 106845.4426315,
+      "goldEfficiency": "Alta",
+      "score": 54.38,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Exalted Orb",
+        "Divine Orb",
+        "Chaos Orb",
+        "Exalted Orb"
+      ],
+      "currencyIds": [
+        "exalted",
+        "divine",
+        "chaos",
+        "exalted"
+      ],
+      "grossEdgePct": 9.19,
+      "minLiquidityExalted": 144072.0,
+      "minStockValue": 144072.0,
+      "goldEfficiency": "Alta",
+      "score": 53.79,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Divine Orb",
+        "Chaos Orb",
+        "Zerphi's Infamy",
+        "Divine Orb"
+      ],
+      "currencyIds": [
+        "divine",
+        "chaos",
+        "zerphis-infamy",
+        "divine"
+      ],
+      "grossEdgePct": 8.75,
+      "minLiquidityExalted": 52101.50670116,
+      "minStockValue": 52101.50670116,
+      "goldEfficiency": "Alta",
+      "score": 53.12,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Exalted Orb",
+        "Perfect Jeweller's Orb",
+        "Chaos Orb",
+        "Exalted Orb"
+      ],
+      "currencyIds": [
+        "exalted",
+        "perfect-jewellers-orb",
+        "chaos",
+        "exalted"
+      ],
+      "grossEdgePct": 12.06,
+      "minLiquidityExalted": 25485.0,
+      "minStockValue": 25485.0,
+      "goldEfficiency": "Alta",
+      "score": 52.85,
       "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
     },
     {
@@ -2242,51 +2477,91 @@
         "ancient-rib",
         "divine"
       ],
-      "grossEdgePct": 7.42,
-      "minLiquidityExalted": 148015.59435403,
-      "minStockValue": 148015.59435403,
+      "grossEdgePct": 8.32,
+      "minLiquidityExalted": 165377.31212857,
+      "minStockValue": 165377.31212857,
       "goldEfficiency": "Alta",
-      "score": 51.13,
+      "score": 52.48,
       "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
     },
     {
       "path": [
         "Divine Orb",
         "Chaos Orb",
-        "Faded Crisis Fragment",
+        "Perfect Flux",
         "Divine Orb"
       ],
       "currencyIds": [
         "divine",
         "chaos",
-        "faded-crisis-fragment",
+        "perfect-flux",
         "divine"
       ],
-      "grossEdgePct": 7.13,
-      "minLiquidityExalted": 79950.26527037,
-      "minStockValue": 79950.26527037,
+      "grossEdgePct": 8.19,
+      "minLiquidityExalted": 139612.98156009,
+      "minStockValue": 139612.98156009,
       "goldEfficiency": "Alta",
-      "score": 50.69,
+      "score": 52.29,
       "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
     },
     {
       "path": [
         "Divine Orb",
         "Chaos Orb",
-        "Fracturing Orb",
+        "Simulacrum",
         "Divine Orb"
       ],
       "currencyIds": [
         "divine",
         "chaos",
-        "fracturing-orb",
+        "simulacrum",
         "divine"
       ],
-      "grossEdgePct": 5.8,
-      "minLiquidityExalted": 124195.21604096,
-      "minStockValue": 124195.21604096,
+      "grossEdgePct": 7.98,
+      "minLiquidityExalted": 89900.34779422,
+      "minStockValue": 89900.34779422,
       "goldEfficiency": "Alta",
-      "score": 48.7,
+      "score": 51.98,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Divine Orb",
+        "Chaos Orb",
+        "Ancient Crisis Fragment",
+        "Divine Orb"
+      ],
+      "currencyIds": [
+        "divine",
+        "chaos",
+        "ancient-crisis-fragment",
+        "divine"
+      ],
+      "grossEdgePct": 7.69,
+      "minLiquidityExalted": 75698.83995292,
+      "minStockValue": 75698.83995292,
+      "goldEfficiency": "Alta",
+      "score": 51.53,
+      "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
+    },
+    {
+      "path": [
+        "Exalted Orb",
+        "Perfect Orb of Augmentation",
+        "Chaos Orb",
+        "Exalted Orb"
+      ],
+      "currencyIds": [
+        "exalted",
+        "perfect-orb-of-augmentation",
+        "chaos",
+        "exalted"
+      ],
+      "grossEdgePct": 30.34,
+      "minLiquidityExalted": 32876.0,
+      "minStockValue": 32876.0,
+      "goldEfficiency": "Media",
+      "score": 49.37,
       "notes": "Tres tipos históricos. Verifica las tres cotizaciones y el Oro de cada orden antes de operar."
     }
   ],
@@ -2297,8 +2572,8 @@
       "category": "ritual",
       "iconUrl": "https://web.poecdn.com//gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnM0R3JlZW4iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/4800eedd0e/VoodooOmens4Green.png",
       "valueExalted": 15469.314,
-      "valueDivine": 46.74269494855259,
-      "valueChaos": 1031.451881300776,
+      "valueDivine": 46.15030422732011,
+      "valueChaos": 1041.5505605865544,
       "volumeExalted": 15469.314,
       "sparklineChange7d": 8710.915698091996,
       "sparklineData": [
@@ -2314,10 +2589,10 @@
       "name": "Ritualistic Reliquary Key",
       "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyritual.webp",
-      "valueExalted": 483.18134983142136,
+      "valueExalted": 489.3835223437159,
       "valueDivine": 1.46,
-      "valueChaos": 32.21722128680483,
-      "volumeExalted": 7969.182810918236,
+      "valueChaos": 32.9502447257144,
+      "volumeExalted": 8071.476176737451,
       "sparklineChange7d": 3106,
       "sparklineData": [
         0,
@@ -2336,10 +2611,10 @@
       "name": "Emergent Protection",
       "category": "expedition",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/expeditionvalorancientaugment.webp",
-      "valueExalted": 463.32458203013005,
+      "valueExalted": 469.2718707405495,
       "valueDivine": 1.4,
-      "valueChaos": 30.893225891456684,
-      "volumeExalted": 12701.712470225995,
+      "valueChaos": 31.596125079452165,
+      "volumeExalted": 12864.75314215878,
       "sparklineChange7d": 2967,
       "sparklineData": [
         402.4,
@@ -2358,19 +2633,19 @@
       "name": "Omen of Chaotic Quantity",
       "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/omen/omenonchaosmappacksize.webp",
-      "valueExalted": 5295.1380803443435,
-      "valueDivine": 16.0,
-      "valueChaos": 353.06543875950496,
-      "volumeExalted": 7942.707120516516,
-      "sparklineChange7d": 1820,
+      "valueExalted": 5399.97845545018,
+      "valueDivine": 16.11,
+      "valueChaos": 363.58112502141023,
+      "volumeExalted": 8101.643654142202,
+      "sparklineChange7d": 1833,
       "sparklineData": [
         0,
         140.0,
         null,
         560.0,
-        586.1,
-        983.3,
-        1820
+        470.0,
+        860.0,
+        1833
       ],
       "source": "poe.ninja",
       "signal": "Spike"
@@ -2380,10 +2655,10 @@
       "name": "Emergent Vigour",
       "category": "expedition",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/expeditionreligionancientaugment.webp",
-      "valueExalted": 4871.527033916796,
-      "valueDivine": 14.72,
-      "valueChaos": 324.82020365874456,
-      "volumeExalted": 123442.90649802751,
+      "valueExalted": 4934.058526643493,
+      "valueDivine": 14.720000000000002,
+      "valueChaos": 332.21068654966854,
+      "volumeExalted": 125027.43413301784,
       "sparklineChange7d": 1372,
       "sparklineData": [
         252.3,
@@ -2402,10 +2677,10 @@
       "name": "Kalisa's Crescendo",
       "category": "lineagesupportgems",
       "iconUrl": "https://assets.poe.ninja/poe2/items/supportskillgem/lineagekalisachorus.webp",
-      "valueExalted": 15.514754575408926,
+      "valueExalted": 15.713903785940687,
       "valueDivine": 0.04688,
-      "valueChaos": 1.0344817355653495,
-      "volumeExalted": 936.5775479609058,
+      "valueChaos": 1.0580188169462268,
+      "volumeExalted": 948.5995672826823,
       "sparklineChange7d": 1352,
       "sparklineData": [
         69.01,
@@ -2424,10 +2699,10 @@
       "name": "Atalui's Bloodletting",
       "category": "lineagesupportgems",
       "iconUrl": "https://assets.poe.ninja/poe2/items/supportskillgem/lineagelifetap.webp",
-      "valueExalted": 11957.083677677572,
+      "valueExalted": 12110.56620704004,
       "valueDivine": 36.13,
-      "valueChaos": 797.2658938988072,
-      "volumeExalted": 5464582.498915362,
+      "valueChaos": 815.4057136575763,
+      "volumeExalted": 5534726.521191396,
       "sparklineChange7d": 1330,
       "sparklineData": [
         411.5,
@@ -2446,10 +2721,10 @@
       "name": "Azmeri Reliquary Key",
       "category": "fragments",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyazmeri.webp",
-      "valueExalted": 44942.48445692262,
+      "valueExalted": 45519.37146183331,
       "valueDivine": 135.8,
-      "valueChaos": 2996.6429114712987,
-      "volumeExalted": 82405.58637535885,
+      "valueChaos": 3064.8241327068604,
+      "volumeExalted": 83463.3541531406,
       "sparklineChange7d": 1258,
       "sparklineData": [
         119.4,
@@ -2468,10 +2743,10 @@
       "name": "Essence of Opulence",
       "category": "essences",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/rarityresistanceessence.webp",
-      "valueExalted": 34.583870587248995,
-      "valueDivine": 0.10450000000000001,
-      "valueChaos": 2.305958646898017,
-      "volumeExalted": 1681.206340509329,
+      "valueExalted": 35.02779320884816,
+      "valueDivine": 0.1045,
+      "valueChaos": 2.3584250505733935,
+      "volumeExalted": 1702.7865024014227,
       "sparklineChange7d": 1215,
       "sparklineData": [
         69.11,
@@ -2490,10 +2765,10 @@
       "name": "Estazunti's Soul Core of Convalescence",
       "category": "ultimatum",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/newsoulcoretimeslow.webp",
-      "valueExalted": 14.614581101750387,
+      "valueExalted": 14.802175579930475,
       "valueDivine": 0.04416,
-      "valueChaos": 0.9744606109762336,
-      "volumeExalted": 920.0302414598297,
+      "valueChaos": 0.9966320596490054,
+      "volumeExalted": 931.8398576133768,
       "sparklineChange7d": 1116,
       "sparklineData": [
         849.5,
@@ -2512,10 +2787,10 @@
       "name": "Ancient Crisis Fragment",
       "category": "fragments",
       "iconUrl": "https://assets.poe.ninja/poe2/items/pinnaclekeystackable/pinnaclekey1.webp",
-      "valueExalted": 724.772024747132,
+      "valueExalted": 734.0752835155739,
       "valueDivine": 2.19,
-      "valueChaos": 48.325831930207244,
-      "volumeExalted": 890576.0358879142,
+      "valueChaos": 49.425367088571605,
+      "volumeExalted": 902007.5744020134,
       "sparklineChange7d": 1033,
       "sparklineData": [
         634.8,
@@ -2534,10 +2809,10 @@
       "name": "Uncut Spirit Gem (Level 9)",
       "category": "uncutgems",
       "iconUrl": "https://assets.poe.ninja/poe2/items/uncutreservationgemstackable/uncutskillgembuff.webp",
-      "valueExalted": 51.62759628335735,
+      "valueExalted": 52.29029416823266,
       "valueDivine": 0.156,
-      "valueChaos": 3.442388027905173,
-      "volumeExalted": 2415.906749157107,
+      "valueChaos": 3.5207110802818127,
+      "volumeExalted": 2446.91761171858,
       "sparklineChange7d": 999.2,
       "sparklineData": [
         70.89,
@@ -2556,10 +2831,10 @@
       "name": "Olroth's Reliquary Key",
       "category": "vaultkeys",
       "iconUrl": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyexpedition.webp",
-      "valueExalted": 162.7924013575864,
+      "valueExalted": 164.88202372662593,
       "valueDivine": 0.4919,
-      "valueChaos": 10.854555582862531,
-      "volumeExalted": 704.9152569458407,
+      "valueChaos": 11.101524233273228,
+      "volumeExalted": 713.9636319124074,
       "sparklineChange7d": 980.8,
       "sparklineData": [
         0,
@@ -2578,10 +2853,10 @@
       "name": "Jiquani's Soul Core of Quaking",
       "category": "vaal",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/raresoulcoreslams.webp",
-      "valueExalted": 638.7260309415365,
-      "valueDivine": 1.9300000000000002,
-      "valueChaos": 42.588518550365286,
-      "volumeExalted": 39978.29250659979,
+      "valueExalted": 646.9247932351861,
+      "valueDivine": 1.93,
+      "valueChaos": 43.55751528810191,
+      "volumeExalted": 40491.4585610417,
       "sparklineChange7d": 955.3,
       "sparklineData": [
         0,
@@ -2600,10 +2875,10 @@
       "name": "Warding Rune of Bodyguards",
       "category": "runes",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/runicward23.webp",
-      "valueExalted": 10.96093582631279,
+      "valueExalted": 11.101631684947856,
       "valueDivine": 0.03312,
-      "valueChaos": 0.7308454582321752,
-      "volumeExalted": 340.8745139221671,
+      "valueChaos": 0.7474740447367539,
+      "volumeExalted": 345.25001918769004,
       "sparklineChange7d": 926.2,
       "sparklineData": [
         45.84,
@@ -2622,10 +2897,10 @@
       "name": "Ailith's Chimes",
       "category": "lineagesupportgems",
       "iconUrl": "https://assets.poe.ninja/poe2/items/supportskillgem/monastic.webp",
-      "valueExalted": 6.8439659688450645,
+      "valueExalted": 6.931815919224689,
       "valueDivine": 0.02068,
-      "valueChaos": 0.4563370795966602,
-      "volumeExalted": 572.5368049372321,
+      "valueChaos": 0.46671990474505054,
+      "volumeExalted": 579.8859545579647,
       "sparklineChange7d": -96.57,
       "sparklineData": [
         -64.13,
@@ -2644,10 +2919,10 @@
       "name": "Styrn's Ferocity",
       "category": "lineagesupportgems",
       "iconUrl": "https://assets.poe.ninja/poe2/items/supportskillgem/knightsferocity.webp",
-      "valueExalted": 61.15884482797716,
+      "valueExalted": 61.94388693775254,
       "valueDivine": 0.1848,
-      "valueChaos": 4.077905817672282,
-      "volumeExalted": 2028.6997770319265,
+      "valueChaos": 4.170688510487686,
+      "volumeExalted": 2054.7404054568347,
       "sparklineChange7d": -95.73,
       "sparklineData": [
         0,
@@ -2666,10 +2941,10 @@
       "name": "Call of the Shadows",
       "category": "ritual",
       "iconUrl": "https://assets.poe.ninja/poe2/items/pinnaclekeystackable/ritualeffigypieces.webp",
-      "valueExalted": 10.633299157591484,
+      "valueExalted": 10.76978943349561,
       "valueDivine": 0.03213,
-      "valueChaos": 0.7089995342089308,
-      "volumeExalted": 66950.4021033538,
+      "valueChaos": 0.7251310705734271,
+      "volumeExalted": 67809.78532200941,
       "sparklineChange7d": -92.94,
       "sparklineData": [
         19.87,
@@ -2688,10 +2963,10 @@
       "name": "Ahn's Citadel",
       "category": "lineagesupportgems",
       "iconUrl": "https://assets.poe.ninja/poe2/items/supportskillgem/lineageahnchisel.webp",
-      "valueExalted": 38.88617027752877,
+      "valueExalted": 39.38531772286755,
       "valueDivine": 0.1175,
-      "valueChaos": 2.5928243158901143,
-      "volumeExalted": 4173.230699571385,
+      "valueChaos": 2.651817640596878,
+      "volumeExalted": 4226.798778598806,
       "sparklineChange7d": -91.48,
       "sparklineData": [
         57.85,
@@ -2710,10 +2985,10 @@
       "name": "Trickster's Shard",
       "category": "lineagesupportgems",
       "iconUrl": "https://assets.poe.ninja/poe2/items/supportskillgem/trickstersshard.webp",
-      "valueExalted": 70.69009337259699,
+      "valueExalted": 71.59747970727241,
       "valueDivine": 0.2136,
-      "valueChaos": 4.713423607439392,
-      "volumeExalted": 3143.9882352044538,
+      "valueChaos": 4.820665940693559,
+      "volumeExalted": 3184.3448371680147,
       "sparklineChange7d": -91.23,
       "sparklineData": [
         0,
@@ -2732,10 +3007,10 @@
       "name": "Greater Jeweller's Orb",
       "category": "currency",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollsocketnumbers02.webp",
-      "valueExalted": 3.1625212184856593,
+      "valueExalted": 3.203115711997637,
       "valueDivine": 0.009556,
-      "valueChaos": 0.21086833329911434,
-      "volumeExalted": 32131.55976378952,
+      "valueChaos": 0.21566612232803206,
+      "volumeExalted": 32544.00423585711,
       "sparklineChange7d": -91.16,
       "sparklineData": [
         -13.15,
@@ -2754,10 +3029,10 @@
       "name": "Olroth's Conviction",
       "category": "lineagesupportgems",
       "iconUrl": "https://assets.poe.ninja/poe2/items/supportskillgem/olrothsconviction.webp",
-      "valueExalted": 46.13389052500009,
+      "valueExalted": 46.72607055802329,
       "valueDivine": 0.1394,
-      "valueChaos": 3.076082635192187,
-      "volumeExalted": 483.18134983142136,
+      "valueChaos": 3.146071311482594,
+      "volumeExalted": 489.3835223437159,
       "sparklineChange7d": -89.86,
       "sparklineData": [
         0,
@@ -2776,10 +3051,10 @@
       "name": "Kaom's Madness",
       "category": "lineagesupportgems",
       "iconUrl": "https://assets.poe.ninja/poe2/items/supportskillgem/lineagekaom.webp",
-      "valueExalted": 77.0442590690102,
-      "valueDivine": 0.23279999999999998,
-      "valueChaos": 5.137102133950797,
-      "volumeExalted": 19529.131132569983,
+      "valueExalted": 78.03320822028567,
+      "valueDivine": 0.23280000000000003,
+      "valueChaos": 5.253984227497475,
+      "volumeExalted": 19779.80935171416,
       "sparklineChange7d": -87.79,
       "sparklineData": [
         42.24,
@@ -2798,10 +3073,10 @@
       "name": "Garukhan's Resolve",
       "category": "lineagesupportgems",
       "iconUrl": "https://assets.poe.ninja/poe2/items/supportskillgem/garukhan.webp",
-      "valueExalted": 430.2299690279779,
+      "valueExalted": 435.75245140193886,
       "valueDivine": 1.3,
-      "valueChaos": 28.686566899209776,
-      "volumeExalted": 9210.230798498942,
+      "valueChaos": 29.339259002348438,
+      "volumeExalted": 9328.454401935353,
       "sparklineChange7d": -87.25,
       "sparklineData": [
         -62.56,
@@ -2820,10 +3095,10 @@
       "name": "Greater Iron Rune",
       "category": "runes",
       "iconUrl": "https://assets.poe.ninja/poe2/items/soulcore/enhancerunetier2.webp",
-      "valueExalted": 5.080023095830355,
-      "valueDivine": 0.01535,
-      "valueChaos": 0.3387221553099001,
-      "volumeExalted": 47060.53968906035,
+      "valueExalted": 5.14523086847674,
+      "valueDivine": 0.015350000000000003,
+      "valueChaos": 0.34642894283542197,
+      "volumeExalted": 47664.614299504385,
       "sparklineChange7d": -86.38,
       "sparklineData": [
         6.92,
@@ -2842,10 +3117,10 @@
       "name": "Tecrod's Revenge",
       "category": "lineagesupportgems",
       "iconUrl": "https://assets.poe.ninja/poe2/items/supportskillgem/lineagetecrod.webp",
-      "valueExalted": 73.73479776879498,
-      "valueDivine": 0.22279999999999997,
-      "valueChaos": 4.916436234726106,
-      "volumeExalted": 10590.276160688687,
+      "valueExalted": 74.6812662864246,
+      "valueDivine": 0.22280000000000003,
+      "valueChaos": 5.028297619787102,
+      "volumeExalted": 10726.214188355418,
       "sparklineChange7d": -86.02,
       "sparklineData": [
         -3.62,
@@ -2864,10 +3139,10 @@
       "name": "Ancient Potent Liquid Contempt",
       "category": "delirium",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/timelessuniquebeastemotion.webp",
-      "valueExalted": 26.412810637017632,
+      "valueExalted": 26.751848574145185,
       "valueDivine": 0.07981,
-      "valueChaos": 1.761134541712256,
-      "volumeExalted": 910.101857559184,
+      "valueChaos": 1.801204816136484,
+      "volumeExalted": 921.7840318117937,
       "sparklineChange7d": -85.19,
       "sparklineData": [
         0,
@@ -2886,10 +3161,10 @@
       "name": "Sione's Temper",
       "category": "lineagesupportgems",
       "iconUrl": "https://assets.poe.ninja/poe2/items/supportskillgem/wildshards.webp",
-      "valueExalted": 65.75899603527631,
-      "valueDivine": 0.1987,
-      "valueChaos": 4.384631417594602,
-      "volumeExalted": 12887.042303038046,
+      "valueExalted": 66.60308622581942,
+      "valueDivine": 0.19870000000000002,
+      "valueChaos": 4.4843928952051035,
+      "volumeExalted": 13052.461890454999,
       "sparklineChange7d": -84.43,
       "sparklineData": [
         -36.76,
@@ -2908,10 +3183,10 @@
       "name": "Uncut Skill Gem (Level 18)",
       "category": "uncutgems",
       "iconUrl": "https://assets.poe.ninja/poe2/items/uncutskillgemstackable/uncutskillgem.webp",
-      "valueExalted": 0.4335394303281931,
+      "valueExalted": 0.4391043933357999,
       "valueDivine": 0.00131,
-      "valueChaos": 0.028907232798434466,
-      "volumeExalted": 1446.234588194049,
+      "valueChaos": 0.02956494561005881,
+      "volumeExalted": 1464.7986250972867,
       "sparklineChange7d": -83.75,
       "sparklineData": [
         -49.35,
@@ -2930,10 +3205,10 @@
       "name": "Ancient Concentrated Liquid Fear",
       "category": "delirium",
       "iconUrl": "https://assets.poe.ninja/poe2/items/stackablecurrency/timelostconcentrateddistilledfear.webp",
-      "valueExalted": 26.733828383138505,
+      "valueExalted": 27.07698694172971,
       "valueDivine": 0.08078,
-      "valueChaos": 1.7825391339370507,
-      "volumeExalted": 2472.167591260765,
+      "valueChaos": 1.8230964170843902,
+      "volumeExalted": 2503.900624594218,
       "sparklineChange7d": -82.25,
       "sparklineData": [
         -43.5,
