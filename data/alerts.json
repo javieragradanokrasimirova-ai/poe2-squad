@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-20T15:25:00+01:00",
+  "generatedAt": "2026-12-20T18:28:00+01:00",
   "schema": "Cada aviso: id único, urgency (alta|media|baja), category (mercado|crafting|build|liga), title, why, action, opcional items[{es,en}], tradeUrl, createdAt, expiresAt (ISO). Los avisos caducados no se muestran.",
   "alerts": [
     {
       "id": "radar-monje-asedio-vorana-alza",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Ferocidad de Rigwald estrecha brecha a -6,1 % (48,39 div; intercambio 45,46 div), entra Xoph's Pyre (+32,9 %) y Tala de Medved sigue en -28,7 %",
-      "why": "En 24 h (25 lecturas horarias sin huecos hasta 20 dic 14:20 UTC en data/market_latest.json e intercambio poe2scout 13:00 UTC), Ferocidad de Rigwald (Rigwald's Ferocity) sostiene +51,6 % en 48,39 div (últimas tres +57,5 / +56,8 / +51,6 %, vol. 1,88 M ex) y su intercambio sube a 45,46 div / 169 u. (brecha -6,1 % frente al -14,5 % anterior). Dialla's Desire sigue al alza en 81,31 div (+31,2 %, vol. 2,41 M ex; intercambio 82,08 div / 101 u., brecha +0,9 %) y entra Xoph's Pyre en >= +20 % sostenido a 25,72 div (+32,9 %, vol. 526.936 ex; intercambio 25,81 div / 90 u., brecha +0,4 %). Asedio de Vorana (Vorana's Siege) sigue fuera de +20 % y converge en 28,55 div (+11,4 %, vol. 5,75 M ex; intercambio 28,63 div / 760 u., brecha +0,3 %), al igual que Infamia de Zerphi (Zerphi's Infamy, 8,30 div, -5,0 %; intercambio 8,27 div / 701 u.). Tala de Medved (Medved's Felling) mantiene descenso de -28,7 % en 4,27 div (vol. 344.274 ex) con intercambio en 3,71 div / 524 u. (brecha -13,2 %).",
-      "action": "Prioriza Área magnificada II (Magnified Area II) contra jefes; si buscas Ferocidad de Rigwald (Rigwald's Ferocity) ya más alineada (45,46 div en intercambio frente a 48,39 div índice) o Xoph's Pyre (25,72–25,81 div), usa el intercambio y sigue fuera de Tala de Medved (Medved's Felling, 3,71 div en intercambio).",
+      "title": "Ferocidad de Rigwald gira a prima en intercambio (+2,2 %; 46,14 frente a 45,16 div), Tala de Medved sale de -20 % sostenido y vuelve Devoción de Sevira (-23,2 %)",
+      "why": "En 24 h (25 lecturas horarias sin huecos hasta 20 dic 17:20 UTC en data/market_latest.json e intercambio poe2scout 16:00 UTC), Ferocidad de Rigwald (Rigwald's Ferocity) sostiene +42,1 % en 45,16 div (últimas tres +46,2 / +40,6 / +42,1 %, vol. 2,54 M ex) mientras su intercambio sube a 46,14 div / 176 u., girando de descuento (-6,1 %) a prima (+2,2 %). Dialla's Desire sigue en 81,95 div (+38,9 %, vol. 3,16 M ex; intercambio 81,07 div / 112 u., brecha -1,1 %) y Xoph's Pyre en 25,93 div (+35,7 %, vol. 827.764 ex; intercambio 25,33 div / 113 u., brecha -2,3 %). Asedio de Vorana (Vorana's Siege, 28,90 div, +12,3 %, vol. 7,42 M ex; intercambio 29,86 div / 575 u., brecha +3,3 %) e Infamia de Zerphi (Zerphi's Infamy, 7,57 div, -18,3 %; intercambio 7,38 div / 656 u.) siguen fuera de ±20 % sostenido. Tala de Medved (Medved's Felling, 3,75 div, -22,7 %; intercambio 3,53 div / 521 u.) deja de sostener <= -20 % en las tres últimas (-15,1 / -21,2 / -22,7 %), mientras vuelven a descenso sostenido sin intercambio Devoción de Sevira (Sevira's Devotion, 4,70 div, -23,2 %, vol. 419.470 ex) y Tensión de Hyrri (Hyrri's Draw, 1,19 div, -50,0 %, vol. 45.076 ex).",
+      "action": "Prioriza Área magnificada II (Magnified Area II) contra jefes; para Dialla's Desire (81,07 div) o Xoph's Pyre (25,33 div) usa el intercambio con leve descuento y evita pagar la prima actual de Ferocidad de Rigwald (Rigwald's Ferocity, 46,14 div en intercambio frente a 45,16 div índice); sigue fuera de Devoción de Sevira (Sevira's Devotion) y Tensión de Hyrri (Hyrri's Draw).",
       "items": [
         {
           "es": "Ferocidad de Rigwald",
@@ -31,21 +31,25 @@
           "en": "Magnified Area II"
         },
         {
-          "es": "Tala de Medved",
-          "en": "Medved's Felling"
+          "es": "Devoción de Sevira",
+          "en": "Sevira's Devotion"
+        },
+        {
+          "es": "Tensión de Hyrri",
+          "en": "Hyrri's Draw"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-20T15:25:00+01:00",
-      "expiresAt": "2026-12-21T03:25:00+01:00"
+      "createdAt": "2026-12-20T18:28:00+01:00",
+      "expiresAt": "2026-12-21T06:28:00+01:00"
     },
     {
       "id": "radar-abismo-mandibula-anulacion-alza",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Legado de Aldur converge a 80,41–82,39 div (-2,4 %); Infusor vaal de catalización abre brecha a -14,9 % y salen Runa maestra y Orbe regio perfecto",
-      "why": "En 24 h (25 lecturas sin huecos hasta 20 dic 14:20 UTC en data/market_latest.json e intercambio poe2scout 13:00 UTC), Legado de Aldur (Aldur's Legacy) cede en índice a 82,39 div (+75,3 %, últimas tres +85,3 / +79,4 / +75,3 %, vol. 5,74 M ex) mientras su intercambio sube a 80,41 div / 232 u., reduciendo la brecha de -14,7 % a -2,4 %. Orbe del arquitecto (Architect's Orb) también converge en 0,7667 div (+29,0 %, vol. 414.215 ex; intercambio 0,7609 div / 2.861 u., brecha -0,8 %). En cambio, Infusor vaal de catalización (Vaal Catalysing Infuser, 2,17 div, +73,6 %, vol. 349.367 ex) amplía brecha con su intercambio a 1,85 div / 1.147 u. (-14,9 %) y entra Xoph's Catalyst en 0,0977 div (+22,8 %, vol. 300.476 ex; intercambio 0,0902 div / 19.773 u., brecha -7,7 %). Salen de >= +20 % Runa maestra (Masterwork Rune, 0,4659 div, +14,4 %; intercambio 0,4660 div / 6.829 u.) y de <= -20 % sostenido Orbe regio perfecto (Perfect Regal Orb, -19,6 / -21,4 / -23,2 %) y Esencia de batalla perfecta (Perfect Essence of Battle, -16,1 %). Mantienen caída Orbe de cultivación vaal (Vaal Cultivation Orb, 0,7465 div, -28,9 %; intercambio 0,7385 div / 3.022 u.) y Orbe exaltado superior (Greater Exalted Orb, 0,0321 div, -26,5 %; intercambio 0,0331 div / 59.312 u.).",
-      "action": "Con Legado de Aldur (Aldur's Legacy, 80,41–82,39 div) y Orbe del arquitecto (Architect's Orb, 0,7609–0,7667 div) ya convergidos, vigila la brecha abierta en Infusor vaal de catalización (Vaal Catalysing Infuser, 1,85 div en intercambio frente a 2,17 div índice) y Xoph's Catalyst (0,0902 div en intercambio); sigue evitando acumular Orbe de cultivación vaal (Vaal Cultivation Orb).",
+      "title": "Legado de Aldur casi converge (-0,8 % en 77,92–78,53 div); entran Catalizador de saqueador (+36,9 %) y Runa de celeridad mayor (+27,0 % en intercambio)",
+      "why": "En 24 h (25 lecturas sin huecos hasta 20 dic 17:20 UTC en data/market_latest.json e intercambio poe2scout 16:00 UTC), Legado de Aldur (Aldur's Legacy) modera a 78,53 div (+50,5 %, últimas tres +55,7 / +50,2 / +50,5 %, vol. 7,04 M ex) con intercambio en 77,92 div / 252 u. (brecha -0,8 %). Infusor vaal de catalización (Vaal Catalysing Infuser, 1,88 div, +36,2 %, vol. 407.177 ex) amplía brecha con intercambio a 1,58 div / 972 u. (-16,2 %). Entran en >= +20 % sostenido con intercambio Catalizador de saqueador (Reaver Catalyst, 0,3310 div, +36,9 %, vol. 919.407 ex; intercambio 0,2916 div / 18.591 u., brecha -11,9 %), Desestabilizador de núcleos (Core Destabiliser, 0,3858 div, +37,3 %, vol. 202.731 ex; intercambio 0,3861 div / 1.385 u., brecha +0,1 %) y Runa de celeridad mayor (Greater Rune of Alacrity, 3,30 div, +36,4 %, vol. 129.976 ex; intercambio 4,19 div / 158 u., brecha +27,0 %). Salen de >= +20 % Orbe del arquitecto (Architect's Orb, 0,7004 div, +17,7 %) y Xoph's Catalyst (0,0822 div, +14,3 %). Mantienen caída con intercambio más barato Orbe de cultivación vaal (Vaal Cultivation Orb, 0,6647 div, -31,7 %, vol. 527.877 ex; intercambio 0,5697 div / 3.298 u., brecha -14,3 %) y Orbe exaltado superior (Greater Exalted Orb, 0,0282 div, -32,4 %; intercambio 0,0240 div / 69.920 u., brecha -14,8 %).",
+      "action": "Con Legado de Aldur (Aldur's Legacy, 77,92–78,53 div) ya alineado, aprovecha el descuento del intercambio si buscas Infusor vaal de catalización (Vaal Catalysing Infuser, 1,58 div frente a 1,88 div) o Catalizador de saqueador (Reaver Catalyst, 0,2916 div frente a 0,3310 div) y evita pagar la prima del +27,0 % en Runa de celeridad mayor (Greater Rune of Alacrity, 4,19 div en intercambio); sigue fuera de Orbe de cultivación vaal (Vaal Cultivation Orb).",
       "items": [
         {
           "es": "Legado de Aldur",
@@ -56,12 +60,16 @@
           "en": "Vaal Catalysing Infuser"
         },
         {
-          "es": "Orbe del arquitecto",
-          "en": "Architect's Orb"
+          "es": "Catalizador de saqueador",
+          "en": "Reaver Catalyst"
         },
         {
-          "es": "Xoph's Catalyst",
-          "en": "Xoph's Catalyst"
+          "es": "Desestabilizador de núcleos",
+          "en": "Core Destabiliser"
+        },
+        {
+          "es": "Runa de celeridad mayor",
+          "en": "Greater Rune of Alacrity"
         },
         {
           "es": "Orbe de cultivación vaal",
@@ -73,28 +81,28 @@
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-20T15:25:00+01:00",
-      "expiresAt": "2026-12-21T03:25:00+01:00"
+      "createdAt": "2026-12-20T18:28:00+01:00",
+      "expiresAt": "2026-12-21T06:28:00+01:00"
     },
     {
       "id": "radar-expedicion-jefes-flujo-alza",
       "urgency": "media",
       "category": "mercado",
-      "title": "Flujo perfecto sube a 16,86 div (+35,5 %), Uhtred's Augury sale de +20 % con rebote en intercambio (+18,8 %) y entra Sevira's Third Signet (-33,1 %)",
-      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json 14:20 UTC e intercambio poe2scout 13:00 UTC), Flujo perfecto (Perfect Flux) mantiene su alza en 16,86 div (+35,5 %, vol. 2,62 M ex; intercambio 16,57 div / 566 u., brecha -1,7 %). Siguen confirmados y alineados Fragmento de crisis desgastado (Weathered Crisis Fragment, 3,62 div, +40,9 %, vol. 2,07 M ex; intercambio 3,78 div / 2.965 u., brecha +4,5 %), Creatividad de Astrid (Astrid's Creativity, 2,42 div, +40,7 %, vol. 751.359 ex; intercambio 2,33 div / 1.622 u., brecha -3,7 %) y Uhtred's Omen (7,74 div, +76,3 %, vol. 367.361 ex; intercambio 7,71 div / 147 u., brecha -0,3 %). Uhtred's Augury sale de >= +20 % en índice (15,10 div, +12,4 %) mientras su intercambio rebota de 12,76 a 17,93 div / 90 u. (brecha +18,8 %). En descensos, Ídolo de Sirrius (Idol of Sirrius, 1,52 div, -32,7 %) marca intercambio más alto en 1,76 div / 427 u. (brecha +15,7 %), se suman Sevira's Third Signet (1,64 div, -33,1 %, vol. 707.900 ex) y Breachstone (0,4783 div, -21,5 %, vol. 151.732 ex), ambos sin intercambio, y siguen abajo Segundo sello de Sevira (Sevira's Second Signet, 2,18 div, -25,9 %), Ídolo de Ralakesh (Idol of Ralakesh, 0,7882 div, -31,5 %) y Llave críptica (Cryptic Key, 0,1553 div, -59,0 %); en sentido opuesto entra Sevira's First Signet (+25,9 %, 1,21 div, sin intercambio).",
-      "action": "Mantén atención en Flujo perfecto (Perfect Flux, 16,57–16,86 div) y evita pagar la prima del intercambio en Uhtred's Augury (17,93 div frente a 15,10 div índice) o en Ídolo de Sirrius (Idol of Sirrius, 1,76 div frente a 1,52 div); evita acumular Segundo sello de Sevira (Sevira's Second Signet), Sevira's Third Signet, Breachstone ni Llave críptica (Cryptic Key).",
+      "title": "Uhtred's Omen y Fragmento de crisis desgastado abren descuento en intercambio (-12,7 % y -7,5 %), y Uhtred's Augury converge en 17,31–17,57 div",
+      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json 17:20 UTC e intercambio poe2scout 16:00 UTC), Flujo perfecto (Perfect Flux) sigue al alza en 16,68 div (+28,8 %, vol. 3,27 M ex; intercambio 16,09 div / 569 u., brecha -3,6 %) y Creatividad de Astrid (Astrid's Creativity) en 2,13 div (+26,0 %, vol. 847.881 ex; intercambio 2,11 div / 1.662 u., brecha -1,1 %). Fragmento de crisis desgastado (Weathered Crisis Fragment, 3,48 div, +29,4 %, vol. 2,53 M ex) y Uhtred's Omen (7,17 div, +55,5 %, vol. 524.524 ex) giran a descuento en intercambio: 3,22 div / 3.072 u. (-7,5 %) y 6,26 div / 354 u. (-12,7 %). Uhtred's Augury sube a 17,31 div (+27,9 % actual, últimas tres +13,8 / +23,4 / +27,9 %) y cierra su brecha con el intercambio (17,57 div / 109 u., +1,5 %). En descensos, Ídolo de Sirrius (Idol of Sirrius, 1,59 div, -20,1 %) converge con el intercambio (1,54 div / 545 u., -3,4 %), salen de <= -20 % sostenido Segundo sello de Sevira (Sevira's Second Signet, 2,03 div, -19,4 %), Breachstone (0,4967 div, -14,5 %) e Ídolo de Ralakesh (Idol of Ralakesh, 0,6663 div, -24,4 % con -12,6 / -18,7 / -24,4 %), y siguen abajo sin intercambio Sevira's Third Signet (1,72 div, -33,1 %), Emergent Vigour (14,13 div, -24,7 %) y Llave críptica (Cryptic Key, 0,1466 div, -42,7 %); arriba sigue Sevira's First Signet (1,31 div, +50,7 %, sin intercambio).",
+      "action": "Si compras Flujo perfecto (Perfect Flux, 16,09 div), Fragmento de crisis desgastado (Weathered Crisis Fragment, 3,22 div) o Uhtred's Omen (6,26 div), prioriza el intercambio frente al índice; Uhtred's Augury (17,31–17,57 div) e Ídolo de Sirrius (Idol of Sirrius, 1,54–1,59 div) ya no tienen sobreprecio fuerte y sigue evitando acumular Sevira's Third Signet, Emergent Vigour ni Llave críptica (Cryptic Key).",
       "items": [
         {
           "es": "Flujo perfecto",
           "en": "Perfect Flux"
         },
         {
-          "es": "Uhtred's Augury",
-          "en": "Uhtred's Augury"
-        },
-        {
           "es": "Uhtred's Omen",
           "en": "Uhtred's Omen"
+        },
+        {
+          "es": "Uhtred's Augury",
+          "en": "Uhtred's Augury"
         },
         {
           "es": "Creatividad de Astrid",
@@ -109,17 +117,17 @@
           "en": "Idol of Sirrius"
         },
         {
-          "es": "Segundo sello de Sevira",
-          "en": "Sevira's Second Signet"
-        },
-        {
           "es": "Sevira's Third Signet",
           "en": "Sevira's Third Signet"
+        },
+        {
+          "es": "Llave críptica",
+          "en": "Cryptic Key"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-20T15:25:00+01:00",
-      "expiresAt": "2026-12-21T03:25:00+01:00"
+      "createdAt": "2026-12-20T18:28:00+01:00",
+      "expiresAt": "2026-12-21T06:28:00+01:00"
     },
     {
       "id": "original-sin-rework",
