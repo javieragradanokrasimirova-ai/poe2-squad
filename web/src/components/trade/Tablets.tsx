@@ -46,14 +46,32 @@ function Prices({result,rates,sale=false}:{result?:Result;rates:Rates;sale?:bool
   </div>;
 }
 
-function ManualSearch({row,league}:{row:Row;league:string}){
+function ManualSearch({row,league,catalog}:{row:Row;league:string;catalog:Catalog}){
   const [mods,setMods]=useState(()=>manualFilters(row));
-  const link=(selected:Spec["mods"])=>tradeUrl(league,"en",comparison({...row.spec,mods:selected}));
+  const [fixes,setFixes]=useState<Record<number,[string,number]>>({});
+  const selected=new Map(mods);
+  for(const [id,n] of Object.values(fixes))if(id)selected.set(id,n);
+  const link=(filters:Spec["mods"])=>tradeUrl(league,"en",comparison({...row.spec,mods:filters}));
   const main=row.spec.mods.slice(0,1);
   return <>
+    {row.spec.unique&&<small>Comparación por {row.spec.unique==="unknown"?"tipo y rareza única":row.spec.unique} y usos disponibles.</small>}
+    {!row.spec.uses&&<small>Usos desconocidos. Comprueba los usos en cada anuncio.</small>}
     {row.lines.map((m,i)=>{
       const option=row.options[i];
-      if(!option)return <div key={i}>Sin reconocer · {m.line}</div>;
+      if(!option){
+        const [id,n]=fixes[i]??["",m.value];
+        return <details key={i}><summary>Sin reconocer · {m.line}</summary>
+          <small>Ajuste solo para el enlace. Elige la propiedad y su mínimo, usa un número negativo para una reducción o cero para cualquier valor.</small>
+          <div className="tablet-repair">
+            <select aria-label="Propiedad de trade2" value={id} onChange={e=>setFixes({...fixes,[i]:[e.target.value,n]})}>
+              <option value="">Ignorar esta línea</option>
+              {Object.entries(catalog.mods).sort((a,b)=>a[1][0].localeCompare(b[1][0],"es")).map(([k,[es,en]])=>
+                <option key={k} value={k}>{es} · {en}</option>)}
+            </select>
+            <input type="number" aria-label="Valor del filtro" value={n} onChange={e=>setFixes({...fixes,[i]:[id,Number(e.target.value)]})}/>
+          </div>
+        </details>;
+      }
       const checked=mods.some(([id])=>id===option[0]);
       return <label key={i} className={"tablet-filter"+(checked?" selected-mod":"")}>
         <input type="checkbox" checked={checked} onChange={()=>setMods(checked
@@ -61,11 +79,11 @@ function ManualSearch({row,league}:{row:Row;league:string}){
       </label>;
     })}
     <div className="tablet-row">
-      <a className="tablet-search" href={link(mods)} target="_blank" rel="noreferrer">
-        {mods.length?"Ver similares en trade2":"Buscar por tipo y usos"} ↗
+      <a className="tablet-search" href={link([...selected])} target="_blank" rel="noreferrer">
+        {selected.size||row.spec.unique?"Ver similares en trade2":"Buscar por tipo y usos"} ↗
       </a>
       {main.length>0&&mods.length>1&&<a href={link(main)} target="_blank" rel="noreferrer">Ampliar · solo mod principal ↗</a>}
-      <button onClick={()=>setMods(manualFilters(row))}>Restablecer filtros</button>
+      <button onClick={()=>{setMods(manualFilters(row));setFixes({})}}>Restablecer filtros</button>
     </div>
   </>;
 }
@@ -165,7 +183,7 @@ export function Tablets({market}:{market:Dashboard["market"]}){
     </div>
     {rows.map(r=><article key={r.id} className="plate">
       <div className="tablet-row"><h3>#{r.id} · {r.label} ({r.spec.kind} Tablet) · {r.spec.uses||"?"} usos</h3><strong>{r.action}</strong></div>
-      <ManualSearch row={r} league={league}/>
+      {catalog&&<ManualSearch row={r} league={league} catalog={catalog}/>}
       <Prices result={results[JSON.stringify(r.spec)]} rates={market.rates} sale/>
       <div className="tablet-row">
         {local&&r.sale&&<button onClick={()=>add(r.spec)}>Tasar en cola</button>}

@@ -18,5 +18,7 @@
 .tablet-desk button:hover { border-color:var(--gold-bright); }
 .tablet-desk .tablet-filter { display:flex; align-items:baseline; gap:10px; cursor:pointer; padding:3px 0; }
 .tablet-desk .tablet-filter input { flex:none; accent-color:#94deca; }
+.tablet-desk .tablet-repair { display:grid; grid-template-columns:minmax(0,1fr) 6rem; gap:8px; margin:10px 0; }
+.tablet-desk .tablet-repair :is(input,select) { width:100%; min-width:0; border:1px solid var(--line); padding:7px; border-radius:6px; }
 .tablet-desk .tablet-search { border:1px solid currentColor; padding:8px 14px; border-radius:7px; font-weight:650; }
 @media(max-width:850px){.tablet-desk .tablet-grid { grid-template-columns:1fr; }}

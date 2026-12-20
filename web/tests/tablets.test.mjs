@@ -5,6 +5,51 @@ import { analyse, comparison, manualFilters } from "../src/tablets.ts";
 const c=JSON.parse(readFileSync(new URL("../public/tablets.json", import.meta.url),"utf8"));
 const read=(kind,mods)=>analyse("Rareza: Mágica\nTablilla de "+kind+"\n--------\n10 usos restantes\n--------\n"+mods.join("\n"),c);
 const mod=k=>c.mods[c.ids[k]][0].replace("#","12");
+function copy(kind,lines,rarity="Rare",uses="10 Uses Remaining"){
+  return ["Item Class: Tablet\nRarity: "+rarity+"\n"+kind+" Tablet","Item Level: 80",uses,lines.join("\n")].join("\n--------\n");
+}
+test("All eight families, normal, magic, rare and protected copies",()=>{
+  assert.equal(Object.keys(c.types).length,8);
+  for(const [label,kind] of Object.entries(c.types)){
+    const lines=["Monsters have 11(10-15)% increased Effectiveness","7% increased Pack Size in Map",
+      "Map has 15% increased Monster Rarity","Map contains 2 additional Rare Chests"];
+    const row=analyse(copy(kind,lines),c);
+    assert.equal(row.sale,true,kind);
+    assert.equal(comparison(row.spec).type,kind+" Tablet");
+    const spanish=copy(kind,[mod("loot"),mod("effect"),mod("rarity"),mod("rares")])
+      .replace(kind+" Tablet","Tablilla "+({capataz:"del capataz",irradiada:label}[label]??"de "+label));
+    assert.equal(analyse(spanish,c).sale,true,label);
+    for(const rarity of ["Normal","Magic","Rare"]){
+      const raw=copy(kind,lines.slice(0,rarity==="Normal"?0:rarity==="Magic"?2:4),rarity);
+      assert.equal(analyse(raw,c).spec.kind,kind);
+      assert.match(analyse(raw+"\n--------\nCorrupted",c).action,/Revisar/);
+    }
+  }
+});
+test("Each catalogue text is readable in Spanish and English with advanced rolls",()=>{
+  for(const [id,pair] of Object.entries(c.mods)) for(const template of pair){
+    const line=template.replace("#","14(10-15)");
+    const row=analyse(copy("Abyss",[line]),c);
+    const m=row.lines[0];
+    assert.ok(m?.id,line);
+    assert.deepEqual(c.mods[m.id],c.mods[id],line);
+    if(template.includes("#")) assert.equal(m.value,14,line);
+  }
+});
+test("Boss drops, negative filters, unknown lines and unique tablets",()=>{
+  const boss=analyse(copy("Overseer",["40% increased Rarity of Items dropped by Map Bosses",
+    "Map Bosses grant 55% increased Experience","Map contains an additional Strongbox","27% increased Gold found in Map"]),c);
+  assert.equal(boss.sale,true);
+  assert.deepEqual(boss.spec.mods,[["4255069232",40],["3860150265",55]]);
+  const tribute=read("ritual",["Reservar favores en los altares de ritual en el mapa cuesta tributo reducido un 15(10-20)%",mod("omen")]);
+  assert.deepEqual(comparison(tribute.spec).stats[0].filters[1].value,{max:-15});
+  const unknown=read("abismo",["Primera línea desconocida","Segunda desconocida"]);
+  assert.equal(unknown.lines.length,2);
+  assert.match(unknown.action,/Revisar/);
+  const u=analyse("Rareza: Única\nWraeclast asediado\nTablilla de fisura\n--------\n7 usos restantes",c);
+  assert.equal(comparison(u.spec).name,"Wraeclast Besieged");
+  assert.equal(u.sale,false);
+});
 test("Copia avanzada de Fisura: reconoce cuatro mods y tasa los valores reales",()=>{
   const text=`Clase de objeto: Tablilla
 Rareza: Raro
