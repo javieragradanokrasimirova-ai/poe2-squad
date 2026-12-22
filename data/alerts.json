@@ -1,22 +1,26 @@
 {
-  "generatedAt": "2026-12-22T21:28:00+01:00",
+  "generatedAt": "2026-12-23T00:25:00+01:00",
   "schema": "Cada aviso: id único, urgency (alta|media|baja), category (mercado|crafting|build|liga), title, why, action, opcional items[{es,en}], tradeUrl, createdAt, expiresAt (ISO). Los avisos caducados no se muestran.",
   "alerts": [
     {
       "id": "radar-monje-asedio-vorana-alza",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Her Declaration entra al alza (-9,8 %); Flujo de Rakiata en -27,2 % y Tala de Medved (+13,8 %) / Asedio de Vorana (+10,1 %) pasan a prima",
-      "why": "En 24 h (25 lecturas horarias sin huecos hasta 22 dic 20:21 UTC en data/market_latest.json e intercambio poe2scout 19:00 UTC), entra en >= +20 % sostenido con intercambio Her Declaration (81,51 div, +25,4 %, vol. 2,32 M ex; intercambio 73,54 div / 89 u., -9,8 %), mientras Uhtred's Omen (7,64 div, +15,1 %; intercambio 7,39 div / 161 u., -3,3 %) sale de >= +20 % sostenido. En intercambio pasan a prima Asedio de Vorana (Vorana's Siege, 33,35 div, -2,7 %; intercambio 36,72 div / 588 u., +10,1 %) y Tala de Medved (Medved's Felling, 3,35 div, -8,7 %; gira de -20,7 % a +13,8 % en 3,81 div / 268 u.), e Infamia de Zerphi (Zerphi's Infamy, 4,42 div, +12,8 %) gira de -11,8 % a +3,7 % (4,58 div / 610 u.). Flujo de Rakiata (Rakiata's Flow, 16,80 div, -13,1 %) amplía su brecha a -27,2 % (12,23 div / 644 u.), Seraph's Heart (84,41 div, -3,4 %) queda en -12,6 % (73,74 div / 23 u.), Ferocidad de Rigwald (Rigwald's Ferocity, 34,82 div, -19,9 %) en -3,3 % (33,66 div / 161 u.), Dialla's Desire (82,47 div, -14,1 %) en +3,2 % (85,10 div / 131 u.) y Resplandor de Esh (Esh's Radiance, 13,90 div, -18,2 %) en +2,0 % (14,18 div / 85 u.). Sin intercambio salen de <= -20 % Esh's Prowess (-4,7 %) y de >= +20 % Amanamu's Tithe (-5,0 %) y Mórrigan's Insight (+9,4 %), siguen cayendo Arbiter's Ignition (0,3003 div, -29,9 %) y Resolución de Garukhan (Garukhan's Resolve, 0,6380 div, -44,5 %), y siguen al alza Lundara's Gale (+30,0 %), Uhtred's Constellation (+32,9 %) y Greatwolf's Bane (+20,5 %). En comunidad (48 h, sin nuevo parche para Monje Artista marcial ni Liche), se mantienen el vídeo de Zizaran (22 dic 15:43 UTC) y la confirmación oficial en OpenCritic (22 dic 12:44 UTC) de futuras mejoras a habilidades débiles; Reddit sigue en TimeoutError (degradado).",
-      "action": "Mantén Área magnificada II (Magnified Area II) contra jefes y aprovecha el descuento en intercambio para Her Declaration (73,54 div, -9,8 %) o Flujo de Rakiata (Rakiata's Flow, 12,23 div, -27,2 %); evita pagar la prima en Asedio de Vorana (Vorana's Siege, +10,1 %) y Tala de Medved (Medved's Felling, +13,8 %).",
+      "title": "Flujo de Rakiata cae (-32,1 %) y revierte su descuento; Infamia de Zerphi (+35,6 %) entra al alza y Her Declaration sale",
+      "why": "En 24 h (25 lecturas horarias sin huecos hasta 22 dic 23:21 UTC en data/market_latest.json e intercambio poe2scout 22:00 UTC), entra en <= -20 % sostenido con intercambio Flujo de Rakiata (Rakiata's Flow, 13,42 div, -32,1 %, vol. 1,85 M ex; intercambio 14,14 div / 358 u., +5,4 %, revirtiendo el descuento previo de -27,2 %) y entra en >= +20 % sostenido Infamia de Zerphi (Zerphi's Infamy, 4,95 div, +35,6 %, vol. 649.336 ex; intercambio 5,48 div / 520 u., +10,7 %). Sale de >= +20 % sostenido Her Declaration (77,29 div, +18,9 %, vol. 2,25 M ex; intercambio 77,73 div / 89 u., +0,6 %, sin descuento). Asedio de Vorana (Vorana's Siege, 36,32 div, -0,5 %; intercambio 38,42 div / 575 u., +5,8 %) y Tala de Medved (Medved's Felling, 3,63 div, -4,2 %; intercambio 3,78 div / 252 u., +4,1 %) moderan su prima en intercambio. Ferocidad de Rigwald (Rigwald's Ferocity, 33,42 div, -20,8 %, previas -18,2 / -20,6 %; intercambio 33,52 div / 153 u., +0,3 %) roza tres lecturas bajo -20 %; Seraph's Heart (77,21 div, -11,0 %; intercambio 74,85 div / 33 u., -3,1 %), Dialla's Desire (85,78 div, -6,1 %; +1,8 %), Resplandor de Esh (Esh's Radiance, 13,96 div, -15,2 %; +0,1 %) y Uhtred's Omen (7,42 div, +9,9 %; -1,6 %) siguen fuera de ±20 %, y Amanamu's Tithe (1,35 div, +39,2 %; intercambio 4,94 div / 194 u., +266,2 %) queda descartada por contradicción. Sin intercambio entra en <= -20 % Tecrod's Revenge (0,1117 div, -33,0 %, vol. 5.034 ex), sigue al alza Lundara's Gale (0,7355 div, +66,7 %), Resolución de Garukhan (Garukhan's Resolve, 0,6220 div, -49,8 %) cae a 4.686 ex (< 5.000 ex) y salen de ±20 % Arbiter's Ignition (-14,2 %), Uhtred's Constellation (+4,9 %) y Greatwolf's Bane (+16,6 %). En comunidad (48 h, sin nuevo parche para Monje Artista marcial ni Liche), siguen vigentes el vídeo de Zizaran (22 dic 15:43 UTC) y la confirmación oficial en OpenCritic (22 dic 12:44 UTC) de futuras mejoras a habilidades débiles; Reddit sigue en TimeoutError (degradado).",
+      "action": "Mantén Área magnificada II (Magnified Area II) contra jefes; espera antes de comprar en caída Flujo de Rakiata (Rakiata's Flow, -32,1 %) ahora sin descuento en intercambio (+5,4 %), evita pagar la prima de Infamia de Zerphi (Zerphi's Infamy, +10,7 %) y revisa precios directos en Her Declaration (+0,6 %).",
       "items": [
-        {
-          "es": "Her Declaration",
-          "en": "Her Declaration"
-        },
         {
           "es": "Flujo de Rakiata",
           "en": "Rakiata's Flow"
+        },
+        {
+          "es": "Infamia de Zerphi",
+          "en": "Zerphi's Infamy"
+        },
+        {
+          "es": "Her Declaration",
+          "en": "Her Declaration"
         },
         {
           "es": "Asedio de Vorana",
@@ -27,16 +31,12 @@
           "en": "Medved's Felling"
         },
         {
-          "es": "Uhtred's Omen",
-          "en": "Uhtred's Omen"
-        },
-        {
           "es": "Ferocidad de Rigwald",
           "en": "Rigwald's Ferocity"
         },
         {
-          "es": "Infamia de Zerphi",
-          "en": "Zerphi's Infamy"
+          "es": "Tecrod's Revenge",
+          "en": "Tecrod's Revenge"
         },
         {
           "es": "Área magnificada II",
@@ -44,44 +44,44 @@
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-22T21:28:00+01:00",
-      "expiresAt": "2026-12-23T09:28:00+01:00"
+      "createdAt": "2026-12-23T00:25:00+01:00",
+      "expiresAt": "2026-12-23T12:25:00+01:00"
     },
     {
       "id": "radar-abismo-mandibula-anulacion-alza",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Entra Augurio de la luz (-24,6 %); Fractura y Dextral Necromancy pierden descuento y Core Destabiliser (-22,8 %) vuelve a contradicción",
-      "why": "En 24 h (25 lecturas sin huecos hasta 22 dic 20:21 UTC en data/market_latest.json e intercambio poe2scout 19:00 UTC), entra a la baja <= -20 % sostenido con intercambio Augurio de la luz (Omen of Light, 11,15 div, -24,6 %, vol. 17,51 M ex; intercambio 11,56 div / 5.565 u., +3,7 %) junto a Augurio de ecos abisales (Omen of Abyssal Echoes, 1,76 div, -23,8 %, vol. 4,74 M ex; intercambio 1,87 div / 14.351 u., +6,3 %). Al alza >= +20 % con intercambio siguen Orbe de fractura (Fracturing Orb, 2,38 div, +22,1 %, vol. 2,40 M ex; pierde descuento y queda en +0,6 % en 2,39 div / 6.185 u.), Omen of Dextral Necromancy (0,1341 div, +21,7 %; pierde descuento y queda en +0,3 % en 0,1345 div / 6.649 u.) y Potent Liquid Ferocity (2,13 div, +45,9 %; intercambio 2,36 div / 1.121 u., +10,8 %). Salen de >= +20 % sostenido Orbe exaltado perfecto (Perfect Exalted Orb, 2,66 div, +20,4 %, dos previas en +19,9 %; intercambio +1,5 % en 2,70 div / 12.337 u.) y Omen of Sinistral Necromancy (0,4105 div, +12,5 %; intercambio +5,9 %). Entran en contradicción con intercambio Core Destabiliser (0,9652 div, +137,2 %, vol. 456.784 ex; intercambio 0,7450 div / 2.511 u., -22,8 %) y Vaal Blacksmith's Infuser (0,5970 div, +76,5 %, vol. 528.284 ex; intercambio 1,15 div / 5.339 u., +92,1 %), y Guatelitzi's Thesis (129,80 div, +204,1 %) sigue descartada por salto 54,0 % > 35 % y sin intercambio. Sin intercambio sale de caída Esencia de horror (Essence of Horror, +12,0 %), siguen <= -20 % Omen of Dextral Crystallisation (-24,1 %), Perfect Essence of Battle (-24,3 %), Omen of Putrefaction (-24,2 %), Omen of the Blackblooded (-33,4 %), Preserved Jawbone (-23,5 %) y Farrul's Rune of the Hunt (-23,1 %), y entran Sovereign Alloy (-30,4 %) y Perfect Robust Rune (-25,3 %); al alza sin intercambio suben Jiquani's Thesis (91,05 div, +31,5 %), Esencia de la fisura (Essence of the Breach, +33,9 %), Altered Collarbone (+42,7 %), Preserved Cranium (+50,5 %), Flesh Catalyst (+47,0 %), Adaptive Catalyst (+138,8 %), Farrul's Rune of the Chase (+27,0 %), Refined Necrotic Catalyst (+103,9 %), Refined Reaver Catalyst (+67,4 %), Refined Chayula's Catalyst (+52,1 %) y Uncut Spirit Gem (Level 14) (+36,2 %).",
-      "action": "En fabricación, espera antes de comprar en caída Augurio de la luz (Omen of Light, -24,6 %) y Augurio de ecos abisales (Omen of Abyssal Echoes, -23,8 %), revisa precios directos porque Orbe de fractura (Fracturing Orb, +0,6 %) y Omen of Dextral Necromancy (+0,3 %) ya no tienen descuento en intercambio, y evita la contradicción en Core Destabiliser (-22,8 %) y Vaal Blacksmith's Infuser (+92,1 %).",
+      "title": "Vuelve Orbe exaltado perfecto (+25,1 %); Core Destabiliser sale de contradicción y entra Astrid's Creativity (-31,6 %)",
+      "why": "En 24 h (25 lecturas sin huecos hasta 22 dic 23:21 UTC en data/market_latest.json e intercambio poe2scout 22:00 UTC), vuelve a >= +20 % sostenido con intercambio Orbe exaltado perfecto (Perfect Exalted Orb, 2,74 div, +25,1 %, vol. 6,16 M ex; intercambio 2,77 div / 10.602 u., +1,0 %), sale de contradicción Core Destabiliser (0,7802 div, +84,3 %, vol. 359.813 ex; intercambio 0,8294 div / 2.290 u., +6,3 %), sigue al alza Potent Liquid Ferocity (2,19 div, +28,8 %; intercambio 2,25 div / 911 u., +2,7 %) y entra a la baja <= -20 % Astrid's Creativity (1,54 div, -31,6 %, vol. 486.333 ex; intercambio 1,67 div / 1.253 u., +8,6 %) junto a Augurio de la luz (Omen of Light, 11,39 div, -21,0 %, vol. 16,35 M ex; intercambio gira a descuento de -5,3 % en 10,79 div / 5.118 u.). Salen de ±20 % sostenido Orbe de fractura (Fracturing Orb, 2,44 div, +12,4 %; intercambio -0,1 %), Augurio de ecos abisales (Omen of Abyssal Echoes, 1,82 div, -16,9 %; intercambio -0,9 %) y Omen of Dextral Necromancy (0,1327 div, +8,7 %; intercambio +8,2 %). Vaal Blacksmith's Infuser (0,8986 div, +165,9 %, vol. 760.794 ex; intercambio 0,6390 div / 4.307 u., -28,9 %) sigue en contradicción y Guatelitzi's Thesis (85,86 div, +114,3 %) continúa descartada por salto 54,0 % > 35 %. Sin intercambio entran al alza Esencia de horror (Essence of Horror, 0,6783 div, +39,5 %), Orb of Alchemy (0,0042 div, +24,3 %), Transcendent Alloy (0,1908 div, +39,9 %) y Uncut Spirit Gem (Level 16) (+31,7 %) junto a Jiquani's Thesis (114,10 div, +68,3 %), Esencia de la fisura (Essence of the Breach, 0,1877 div, +36,3 %), Altered Collarbone (+33,5 %), Preserved Cranium (+34,8 %), Flesh Catalyst (+44,1 %), Adaptive Catalyst (+131,2 %), Refined Necrotic Catalyst (+55,4 %), Refined Reaver Catalyst (+50,7 %), Refined Chayula's Catalyst (+24,6 %), Idol of Egrin (+55,4 %) y Uncut Spirit Gem (Level 14) (+35,0 %); a la baja sigue Omen of Putrefaction (-21,7 %) y entran Skittering Catalyst (-22,2 %) y Gnawed Collarbone (-22,1 %), saliendo Omen of Dextral Crystallisation (-15,1 %), Perfect Essence of Battle (-19,4 %), Omen of the Blackblooded (-9,3 %), Preserved Jawbone (-13,0 %), Sovereign Alloy (-19,3 %) y Perfect Robust Rune (-7,9 %).",
+      "action": "En fabricación, compara intercambio frente a compra directa en Augurio de la luz (Omen of Light, 10,79 div, -5,3 % mientras el índice cae -21,0 %) y espera en Astrid's Creativity (-31,6 %); valora Core Destabiliser (+6,3 % en intercambio) sin sobrepagar tras el repunte y evita la contradicción de Vaal Blacksmith's Infuser (-28,9 %).",
       "items": [
+        {
+          "es": "Orbe exaltado perfecto",
+          "en": "Perfect Exalted Orb"
+        },
         {
           "es": "Augurio de la luz",
           "en": "Omen of Light"
         },
         {
-          "es": "Augurio de ecos abisales",
-          "en": "Omen of Abyssal Echoes"
+          "es": "Core Destabiliser",
+          "en": "Core Destabiliser"
         },
         {
-          "es": "Orbe de fractura",
-          "en": "Fracturing Orb"
-        },
-        {
-          "es": "Omen of Dextral Necromancy",
-          "en": "Omen of Dextral Necromancy"
-        },
-        {
-          "es": "Orbe exaltado perfecto",
-          "en": "Perfect Exalted Orb"
+          "es": "Astrid's Creativity",
+          "en": "Astrid's Creativity"
         },
         {
           "es": "Potent Liquid Ferocity",
           "en": "Potent Liquid Ferocity"
         },
         {
-          "es": "Core Destabiliser",
-          "en": "Core Destabiliser"
+          "es": "Vaal Blacksmith's Infuser",
+          "en": "Vaal Blacksmith's Infuser"
+        },
+        {
+          "es": "Esencia de horror",
+          "en": "Essence of Horror"
         },
         {
           "es": "Esencia de la fisura",
@@ -89,16 +89,16 @@
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-22T21:28:00+01:00",
-      "expiresAt": "2026-12-23T09:28:00+01:00"
+      "createdAt": "2026-12-23T00:25:00+01:00",
+      "expiresAt": "2026-12-23T12:25:00+01:00"
     },
     {
       "id": "radar-expedicion-jefes-flujo-alza",
       "urgency": "media",
       "category": "mercado",
-      "title": "Entra Piedra de fisura (+30,1 % al alza sostenida), sale Head of the King y Emergent Vigour cae un 42,3 %",
-      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json 20:21 UTC e intercambio poe2scout 19:00 UTC), entra al alza >= +20 % sostenido con intercambio Piedra de fisura (Breachstone, 0,9188 div, +30,1 %, vol. 352.501 ex; intercambio 0,8996 div / 1.195 u., -2,1 %) junto a Flujo perfecto (Perfect Flux, 24,07 div, +32,7 %, vol. 4,63 M ex; intercambio 23,67 div / 492 u., -1,7 %). Sale de >= +20 % sostenido Head of the King (1,73 div, +6,8 %; intercambio gira a +1,9 % en 1,76 div / 4.108 u.). Siguen fuera de <= -20 % Fragmento de crisis desgastado (Weathered Crisis Fragment, 2,25 div, -14,1 %; intercambio +3,4 %), An Audience with the King (0,8902 div, -14,4 %; intercambio 0,7911 div / 2.971 u., -11,1 %), Expedition Logbook (0,0959 div, -2,8 %; +0,2 %) y Origin Spark (1,32 div, -17,5 %; +7,1 %), mientras Origin Cradle (0,6211 div, -12,0 %) marca prima de +20,5 % en intercambio (0,7483 div / 1.347 u.). Sin intercambio entra <= -20 % Emergent Vigour (10,46 div, -42,3 %, vol. 121.986 ex) y siguen cayendo Opiloti's Soul Core of Assault (5,55 div, -25,6 %), Soul Core of Quipolatl (0,3180 div, -25,2 %), Medved's Saga (0,1242 div, -26,0 %) y Carved Cunning (0,7064 div, -26,8 %), saliendo Idol of Maxarius (-1,3 %) y Soul Core of Zalatl (+1,5 %); al alza sin intercambio siguen Llave del Relicario de Tangmazu (Tangmazu's Reliquary Key, 143,50 div, +226,0 %), Emergent Protection (4,82 div, +213,0 %), Carved Tenacity (3,29 div, +109,6 %) y Breach Splinter (0,0025 div, +37,0 %), entran Jiquani's Soul Core of Malediction (2,00 div, +83,5 %), Soul Core of Ticaba (0,1300 div, +92,8 %), Soul Core of Opiloti (0,0553 div, +25,8 %) y Olroth's Crest of the Sun (0,0710 div, +71,6 %) y sale Kurgal's Gaze (+11,7 %).",
-      "action": "En Expedición y jefes, aprovecha el ligero descuento en intercambio para Piedra de fisura (Breachstone, 0,8996 div, -2,1 %) y Flujo perfecto (Perfect Flux, 23,67 div, -1,7 %), usa el descuento de An Audience with the King (0,7911 div, -11,1 %) si vas a correrla, evita pagar la prima en Origin Cradle (+20,5 %) y espera antes de comprar Emergent Vigour (-42,3 %) o Medved's Saga (-26,0 %).",
+      "title": "Piedra de fisura (+29,5 %) y Flujo perfecto (+27,8 %) siguen con descuento en intercambio; entra Runic Alloy (-43,8 %)",
+      "why": "En 24 h (25 lecturas sin huecos, data/market_latest.json 23:21 UTC e intercambio poe2scout 22:00 UTC), siguen al alza >= +20 % sostenida con intercambio Piedra de fisura (Breachstone, 0,8772 div, +29,5 %, vol. 337.052 ex; intercambio 0,8577 div / 1.046 u., -2,2 %) y Flujo perfecto (Perfect Flux, 23,49 div, +27,8 %, vol. 3,78 M ex; intercambio 22,80 div / 488 u., -2,9 %). An Audience with the King (0,7512 div, -22,5 %, previas -12,1 / -20,5 %; intercambio 0,7027 div / 2.487 u., -6,5 %) aún no completa tres lecturas bajo -20 %, mientras Origin Cradle (0,7436 div, +7,0 %) modera su prima en intercambio a +9,2 % (0,8122 div / 1.125 u.). Head of the King (1,71 div, +1,8 %; +4,8 %), Fragmento de crisis desgastado (Weathered Crisis Fragment, 2,25 div, -12,5 %; +1,8 %), Expedition Logbook (0,0952 div, +1,3 %; +2,0 %) y Origin Spark (1,40 div, -13,0 %; +6,4 %) siguen fuera de ±20 %. Sin intercambio entra <= -20 % sostenido Runic Alloy (0,0711 div, -43,8 %, vol. 76.587 ex, salto 14,4 %) y siguen cayendo Emergent Vigour (10,99 div, -40,6 %, vol. 140.344 ex) y Opiloti's Soul Core of Assault (5,15 div, -30,3 %), saliendo Soul Core of Quipolatl (-8,5 %), Medved's Saga (-9,4 %) y Carved Cunning (-16,2 %); al alza siguen Llave del Relicario de Tangmazu (Tangmazu's Reliquary Key, 119,30 div, +164,6 %), Emergent Protection (4,42 div, +196,6 %), Carved Tenacity (2,72 div, +72,2 %), Breach Splinter (0,0025 div, +42,3 %), Jiquani's Soul Core of Malediction (1,69 div, +65,7 %), Soul Core of Ticaba (0,0865 div, +43,0 %) y Olroth's Crest of the Sun (0,0631 div, +28,4 %), entran Soul Core of Tacati (0,3133 div, +25,6 %), Jiquani's Soul Core of Quaking (5,77 div, +27,1 %) y Zarokh's Reliquary Key: Against the Darkness (46,00 div, +43,8 %) y sale Soul Core of Opiloti (+18,2 %).",
+      "action": "En Expedición y jefes, aprovecha el descuento en intercambio para Piedra de fisura (Breachstone, 0,8577 div, -2,2 %), Flujo perfecto (Perfect Flux, 22,80 div, -2,9 %) y An Audience with the King (0,7027 div, -6,5 %) si vas a correrla, evita pagar la prima en Origin Cradle (+9,2 %) y espera antes de comprar en caída Runic Alloy (-43,8 %) o Emergent Vigour (-40,6 %).",
       "items": [
         {
           "es": "Piedra de fisura",
@@ -109,10 +109,6 @@
           "en": "Perfect Flux"
         },
         {
-          "es": "Head of the King",
-          "en": "Head of the King"
-        },
-        {
           "es": "An Audience with the King",
           "en": "An Audience with the King"
         },
@@ -121,21 +117,25 @@
           "en": "Origin Cradle"
         },
         {
+          "es": "Runic Alloy",
+          "en": "Runic Alloy"
+        },
+        {
           "es": "Emergent Vigour",
           "en": "Emergent Vigour"
         },
         {
-          "es": "Medved's Saga",
-          "en": "Medved's Saga"
-        },
-        {
           "es": "Llave del Relicario de Tangmazu",
           "en": "Tangmazu's Reliquary Key"
+        },
+        {
+          "es": "Zarokh's Reliquary Key: Against the Darkness",
+          "en": "Zarokh's Reliquary Key: Against the Darkness"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-22T21:28:00+01:00",
-      "expiresAt": "2026-12-23T09:28:00+01:00"
+      "createdAt": "2026-12-23T00:25:00+01:00",
+      "expiresAt": "2026-12-23T12:25:00+01:00"
     },
     {
       "id": "original-sin-rework",
