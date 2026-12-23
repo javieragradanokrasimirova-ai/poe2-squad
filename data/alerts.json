@@ -1,15 +1,23 @@
 {
-  "generatedAt": "2026-12-23T18:25:00+01:00",
+  "generatedAt": "2026-12-23T21:25:00+01:00",
   "schema": "Cada aviso: id único, urgency (alta|media|baja), category (mercado|crafting|build|liga), title, why, action, opcional items[{es,en}], tradeUrl, createdAt, expiresAt (ISO). Los avisos caducados no se muestran.",
   "alerts": [
     {
       "id": "radar-monje-asedio-vorana-alza",
       "urgency": "media",
       "category": "mercado",
-      "title": "Tala de Medved (+26,9 %) entra con descuento (-3,4 %); Seraph's Heart (-41,2 %) y Xoph's Pyre (-24,6 %) pierden su descuento en intercambio",
-      "why": "En 24 h (25 lecturas horarias sin huecos hasta 23 dic 17:21:02 UTC en data/market_latest.json e intercambio poe2scout 16:00 UTC), entra al alza sostenida con confirmación en intercambio Tala de Medved (Medved's Felling, 4,53 div, +26,9 %, vol. 544.883 ex; intercambio 4,38 div / 507 u., brecha -3,4 %), mientras Seraph's Heart (53,91 div, -41,2 %, vol. 1,02 M ex; intercambio 54,16 div / 49 u., brecha +0,5 % desde -15,8 %) y Xoph's Pyre (17,21 div, -24,6 %, vol. 751.150 ex; intercambio 18,00 div / 218 u., brecha +4,6 % desde -4,5 %) pierden su descuento y pasan a paridad/prima. Siguen fuera de ±20 % sostenido Asedio de Vorana (Vorana's Siege, 30,60 div, -7,5 %; intercambio 31,72 div / 1.264 u., +3,7 % desde -4,2 %), Flujo de Rakiata (Rakiata's Flow, 16,19 div, -14,7 %; 15,55 div / 372 u., -3,9 %), Ferocidad de Rigwald (Rigwald's Ferocity, 34,90 div, -2,1 %; +8,1 %), Infamia de Zerphi (Zerphi's Infamy, 4,33 div, -3,8 %; -16,3 %), Uhtred's Omen (8,63 div, +6,5 %; +9,6 %), Uhtred's Exodus (39,60 div, +6,2 %; -4,7 %), Dialla's Desire (93,85 div, +12,9 %; +3,3 %), Her Declaration (62,58 div, -19,0 %; -8,0 %) y Resplandor de Esh (Esh's Radiance, 17,07 div, +22,7 %, no sostenido en las tres últimas; -0,8 %). Sin intercambio suben Silas' Hunger (163,60 div, +28,1 %, vol. 3,44 M ex), Devoción de Sevira (Sevira's Devotion, 4,84 div, +38,7 %, vol. 247.380 ex), Doedre's Undoing (0,3071 div, +51,0 %, vol. 38.613 ex), Arbiter's Ignition (0,5219 div, +50,3 %, vol. 26.269 ex), Sione's Temper (0,1906 div, +27,4 %, vol. 13.238 ex) y Uhtred's Rite (0,1978 div, +115,3 %, vol. 12.172 ex), mientras bajan Esh's Prowess (0,8953 div, -25,4 %, vol. 35.305 ex), Mórrigan's Insight (1,01 div, -45,4 %, vol. 34.868 ex) y Uhtred's Constellation (0,1440 div, -23,8 %, vol. 9.000 ex); por salto > 35 % sin intercambio se descartan Amanamu's Tithe (+49,5 %, salto 107,8 %), Lundara's Gale (+151,8 %, salto 336,6 %), Trickster's Shard (+145,5 %, salto 41,1 %) y Xibaqua's Rending (+929,3 %, salto 374,8 %), salen de ±20 % Dominus' Grasp (-7,1 %) y Resolución de Garukhan (Garukhan's Resolve, -1,6 %) y Tecrod's Revenge queda bajo 5.000 ex (3.214 ex). En comunidad (48 h, data/community_latest.json 17:21:20 UTC), sin parche oficial nuevo para Monje Artista marcial ni Liche en https://poe2-notas.pages.dev/llms.txt; siguen activos Google News (11 de 89, incluido Maxroll 23 dic 16:11 UTC guía 1.0 de Earthshatter Titan, MMOs.com 23 dic 08:10 UTC limpieza Sombra, Can Buy or Not 23 dic 03:00 UTC y GameFragger 23 dic 02:00 UTC) y Zizaran (3 de 9, 23 dic 06:35 UTC), mientras GhazzyTV (0 de 15 en 48 h) y Raxxanterax (0 de 1 en 48 h) responden ok y Reddit (r/PathOfExile2 y r/PathOfExile2Builds) sigue en TimeoutError (degradado, 2 de 6 caídas).",
-      "action": "Mantén Área magnificada II (Magnified Area II) contra jefes y aprovecha el descuento en intercambio de Tala de Medved (Medved's Felling, 4,38 div, -3,4 %) o Flujo de Rakiata (Rakiata's Flow, 15,55 div, -3,9 %) solo si tu build los usa; evita pagar prima en Xoph's Pyre (18,00 div, +4,6 %) y Asedio de Vorana (Vorana's Siege, 31,72 div, +3,7 %).",
+      "title": "Resplandor de Esh (+25,7 %) entra con descuento (-3,7 %) y Her Declaration baja (-26,5 %); Tala de Medved (+36,4 %) pasa a paridad y Seraph's Heart (-39,3 %) recupera descuento (-13,0 %)",
+      "why": "En 24 h (25 lecturas horarias sin huecos hasta 23 dic 20:21:01 UTC en data/market_latest.json e intercambio poe2scout 19:00 UTC), entra al alza sostenida con confirmación en intercambio Resplandor de Esh (Esh's Radiance, 17,47 div, +25,7 %, vol. 669.472 ex; intercambio 16,82 div / 93 u., brecha -3,7 %), entra a la baja sostenida Her Declaration (59,90 div, -26,5 %, vol. 2,47 M ex; intercambio 59,76 div / 82 u., brecha -0,2 %), Tala de Medved (Medved's Felling, 4,57 div, +36,4 %, vol. 558.510 ex) pasa de descuento (-3,4 %) a paridad (4,57 div / 477 u., brecha -0,1 %) y Seraph's Heart (51,26 div, -39,3 %, vol. 933.428 ex) recupera descuento amplio en intercambio (44,58 div / 36 u., brecha -13,0 % desde +0,5 %). Salen de ±20 % sostenido Xoph's Pyre (17,60 div, -15,6 %; intercambio 18,37 div / 147 u., +4,4 %), Asedio de Vorana (Vorana's Siege, 31,67 div, -5,0 %; intercambio 34,63 div / 759 u., +9,3 %), Flujo de Rakiata (Rakiata's Flow, 15,51 div, -7,7 %; 15,02 div / 241 u., -3,2 %), Ferocidad de Rigwald (Rigwald's Ferocity, 36,56 div, +5,0 %; 37,28 div / 175 u., +2,0 %), Infamia de Zerphi (Zerphi's Infamy, 4,36 div, -1,4 %; 4,30 div / 665 u., -1,4 %), Uhtred's Omen (9,17 div, +20,0 % no sostenido en las tres últimas; 10,11 div / 150 u., +10,3 %), Uhtred's Exodus (38,57 div, -1,9 %; 37,59 div / 34 u., -2,5 %) y Dialla's Desire (95,54 div, +15,8 %; 93,39 div / 127 u., -2,2 %). Sin intercambio suben Devoción de Sevira (Sevira's Devotion, 4,36 div, +40,2 %, vol. 226.699 ex), Doedre's Undoing (0,3032 div, +32,7 %, vol. 39.980 ex), Arbiter's Ignition (0,5302 div, +76,6 %, vol. 26.268 ex), Sione's Temper (0,1877 div, +23,8 %, vol. 13.669 ex), Uhtred's Rite (0,1627 div, +85,1 %, vol. 9.549 ex) y Greatwolf's Bane (0,3857 div, +23,0 %, vol. 6.981 ex), baja Mórrigan's Insight (0,8016 div, -47,3 %, vol. 29.516 ex), salen de ±20 % sostenido Silas' Hunger (+8,2 %), Esh's Prowess (-19,5 %) y Uhtred's Constellation (-3,3 %), se descartan por salto > 35 % sin intercambio Amanamu's Tithe (+51,9 %, salto 107,8 %), Lundara's Gale (+89,8 %, salto 336,6 %), Trickster's Shard (+47,0 %, salto 41,1 %), Dominus' Grasp (-27,9 %, salto 38,7 %) y Xibaqua's Rending (+631,6 %, salto 374,8 %), y Tecrod's Revenge sigue bajo 5.000 ex (3.480 ex). En comunidad (48 h, data/community_latest.json 20:21:19 UTC), sin parche oficial nuevo para Monje Artista marcial ni Liche en https://poe2-notas.pages.dev/llms.txt tras 1.0.0c; responden ok Zizaran (3 de 9 en 48 h, último 23 dic 06:35 UTC), GhazzyTV (0 de 15 en 48 h) y Raxxanterax (0 de 1 en 48 h), mientras Google News pasa a HTTP 429 y se suma a Reddit (r/PathOfExile2 y r/PathOfExile2Builds en TimeoutError): 3 de 6 fuentes degradadas, sin fallo total.",
+      "action": "Mantén Área magnificada II (Magnified Area II) contra jefes; aprovecha el descuento en intercambio de Seraph's Heart (44,58 div, -13,0 %), Resplandor de Esh (Esh's Radiance, 16,82 div, -3,7 %) o Flujo de Rakiata (Rakiata's Flow, 15,02 div, -3,2 %) solo si tu build los usa, y evita pagar prima en Uhtred's Omen (10,11 div, +10,3 %) o Asedio de Vorana (Vorana's Siege, 34,63 div, +9,3 %).",
       "items": [
+        {
+          "es": "Resplandor de Esh",
+          "en": "Esh's Radiance"
+        },
+        {
+          "es": "Her Declaration",
+          "en": "Her Declaration"
+        },
         {
           "es": "Tala de Medved",
           "en": "Medved's Felling"
@@ -17,10 +25,6 @@
         {
           "es": "Seraph's Heart",
           "en": "Seraph's Heart"
-        },
-        {
-          "es": "Xoph's Pyre",
-          "en": "Xoph's Pyre"
         },
         {
           "es": "Flujo de Rakiata",
@@ -35,10 +39,6 @@
           "en": "Sevira's Devotion"
         },
         {
-          "es": "Silas' Hunger",
-          "en": "Silas' Hunger"
-        },
-        {
           "es": "Mórrigan's Insight",
           "en": "Mórrigan's Insight"
         },
@@ -48,16 +48,16 @@
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-23T18:25:00+01:00",
-      "expiresAt": "2026-12-24T06:25:00+01:00"
+      "createdAt": "2026-12-23T21:25:00+01:00",
+      "expiresAt": "2026-12-24T09:25:00+01:00"
     },
     {
       "id": "radar-abismo-mandibula-anulacion-alza",
       "urgency": "alta",
       "category": "mercado",
-      "title": "Mandíbula antigua (+39,6 %), Omen of Sinistral Erasure (+29,6 %) y Masterwork Rune (+20,3 %) entran al alza con descuento; Core Destabiliser baja (-33,7 %)",
-      "why": "En 24 h (25 lecturas sin huecos hasta 23 dic 17:21:02 UTC en data/market_latest.json e intercambio poe2scout 16:00 UTC), reentra fuerte con confirmación en intercambio Mandíbula antigua (Ancient Jawbone, 6,73 div, +39,6 %, vol. 6,79 M ex; intercambio 6,47 div / 4.951 u., -3,8 %) y entran Omen of Sinistral Erasure (5,56 div, +29,6 %, vol. 4,26 M ex; intercambio 5,31 div / 4.076 u., -4,5 %), Masterwork Rune (0,5944 div, +20,3 %, vol. 1,13 M ex; intercambio 0,5390 div / 8.196 u., -9,3 %) y, a la baja, Core Destabiliser (0,5802 div, -33,7 %, vol. 306.092 ex; intercambio 0,5257 div / 2.111 u., -9,4 %). Augurio de ecos abisales (Omen of Abyssal Echoes, 2,45 div, +42,4 %, vol. 6,41 M ex) pasa de prima a descuento (2,29 div / 17.640 u., -6,5 %), Vaal Blacksmith's Infuser (0,7552 div, +92,5 %, vol. 687.087 ex) amplía descuento a -7,1 % (0,7018 div / 5.649 u.), Omen of Dextral Crystallisation (0,2511 div, +28,0 %, vol. 281.030 ex) amplía descuento a -15,4 % (0,2125 div / 3.533 u.) y Amanamu's Gaze (8,03 div, +54,4 %, vol. 308.872 ex) gira a prima de +1,5 % (8,15 div / 122 u.). Salen de ±20 % sostenido Astrid's Creativity (1,55 div, -16,2 %; intercambio 1,41 div / 1.185 u., -8,9 %), Runa de sabiduría de Assandra, la bruja herbolaria (Hedgewitch Assandra's Rune of Wisdom, 0,1073 div, +18,9 %), Orbe de joyero superior (Greater Jeweller's Orb, 0,0049 div, +4,9 %), Perfect Mind Rune (1,39 div, +18,8 %), Fenumus' Rune of Agony (0,0407 div, -11,2 %), Greater Robust Rune (0,0222 div, -16,6 %), Runa de hierro perfecta (Perfect Iron Rune, 1,29 div, +11,2 %; +1,6 %), Augurio de la luz (Omen of Light, 13,48 div, +15,8 %; -0,8 %), Orbe exaltado perfecto (Perfect Exalted Orb, 2,68 div, +1,1 %; -11,4 %), Orbe de fractura (Fracturing Orb, 2,52 div, +0,8 %; -8,8 %) y Costilla antigua (Ancient Rib, 2,19 div, +6,3 %; -5,5 %). Sin intercambio suben Esencia de horror (Essence of Horror, 0,8067 div, +27,6 %), Ulaman's Gaze (10,17 div, +43,6 %, vol. 123.479 ex), Omen of Sinistral Exaltation (0,0513 div, +23,0 %), Omen of the Ancients (0,0553 div, +101,4 %), Altered Collarbone (0,5321 div, +47,4 %), Cadigan's Epiphany (0,4459 div, +72,4 %), Serle's Triumph (0,9651 div, +122,9 %), Preserved Jawbone (0,0116 div, +27,2 %), Essence of the Abyss (0,0426 div, +24,7 %), Orb of Augmentation (0,0009 div, +26,3 %), Kamasa's Orb of Sacrifice (0,3004 div, +43,4 %), Orbe de artificiero (Artificer's Orb, 0,0033 div, +26,1 %) y Vorana's Carnage (0,1655 div, +111,6 %), con Omen of Chaotic Effectiveness (+61,5 %, retirado en 1.0) excluido y Omen of Chaotic Rarity fuera de ±20 % (+31,1 %, no sostenido); bajan Preserved Cranium (0,1467 div, -28,8 %, vol. 99.719 ex), Kurgal's Gaze (1,45 div, -28,9 %, vol. 12.460 ex) y Greater Rune of Nobility (0,2398 div, -39,1 %, vol. 6.149 ex). Se descartan por salto > 35 % sin intercambio Traición de Aldur (Betrayal of Aldur, 378,2 %), Omen of Secret Compartments (1.927,0 %), Omen of the Blackblooded (65,3 %), Uncut Spirit Gem (Level 16) (40,9 %) y Uncut Spirit Gem (Level 15) (50,2 %).",
-      "action": "En fabricación y equipo de Liche, prioriza el intercambio frente al índice en Mandíbula antigua (Ancient Jawbone, 6,47 div, -3,8 %), Augurio de ecos abisales (Omen of Abyssal Echoes, 2,29 div, -6,5 %), Omen of Sinistral Erasure (5,31 div, -4,5 %) y Vaal Blacksmith's Infuser (0,7018 div, -7,1 %); evita pagar prima en Amanamu's Gaze (8,15 div, +1,5 %) y espera en Core Destabiliser (-33,7 %).",
+      "title": "Mandíbula antigua (+34,3 %), Omen of Sinistral Erasure (+31,0 %), Omen of Sinistral Annulment (+21,2 %) y Ancient Collarbone (+22,3 %) suben; Core Destabiliser baja (-44,7 %) con descuento (-14,6 %)",
+      "why": "En 24 h (25 lecturas sin huecos hasta 23 dic 20:21:01 UTC en data/market_latest.json e intercambio poe2scout 19:00 UTC), entran al alza sostenida con confirmación en intercambio Omen of Sinistral Annulment (5,25 div, +21,2 %, vol. 3,78 M ex; intercambio 5,29 div / 2.908 u., +0,7 %) y Ancient Collarbone (3,13 div, +22,3 %, vol. 2,12 M ex; intercambio 2,80 div / 2.446 u., -10,7 %), continúan Augurio de ecos abisales (Omen of Abyssal Echoes, 2,32 div, +31,8 %, vol. 6,69 M ex; intercambio 2,22 div / 14.685 u., -4,4 %), Mandíbula antigua (Ancient Jawbone, 6,81 div, +34,3 %, vol. 6,27 M ex; intercambio 6,36 div / 4.084 u., -6,7 %), Omen of Sinistral Erasure (5,50 div, +31,0 %, vol. 4,32 M ex; intercambio 5,40 div / 2.834 u., -1,8 %) y Amanamu's Gaze (8,02 div, +67,1 %, vol. 331.441 ex; intercambio 8,08 div / 99 u., +0,8 %), y profundiza su caída Core Destabiliser (0,5336 div, -44,7 %, vol. 307.971 ex) con descuento ampliado a -14,6 % (0,4560 div / 1.587 u.). Salen de ±20 % sostenido Masterwork Rune (0,5456 div, +12,7 %; intercambio 0,5533 div / 7.252 u., +1,4 %), Vaal Blacksmith's Infuser (0,6935 div, +16,2 %; intercambio 0,6503 div / 4.607 u., -6,2 %), Astrid's Creativity (1,47 div, -9,3 %; -3,6 %), Runa de sabiduría de Assandra, la bruja herbolaria (Hedgewitch Assandra's Rune of Wisdom, 0,1006 div, +14,6 %), Orbe de joyero superior (Greater Jeweller's Orb, 0,0047 div, +2,1 %), Perfect Mind Rune (1,40 div, +19,7 %), Greater Robust Rune (0,0227 div, -6,3 %), Runa de hierro perfecta (Perfect Iron Rune, 1,23 div, +7,0 %; +5,7 %), Augurio de la luz (Omen of Light, 13,36 div, +19,8 %; -4,1 %), Orbe exaltado perfecto (Perfect Exalted Orb, 2,49 div, -6,4 %; -11,4 %), Orbe de fractura (Fracturing Orb, 2,36 div, -0,8 %; +2,5 %) y Costilla antigua (Ancient Rib, 2,13 div, -0,5 %; -13,8 %). Sin intercambio en este corte quedan Omen of Dextral Crystallisation (0,2279 div, +25,5 %, vol. 267.385 ex) y suben Ulaman's Gaze (10,49 div, +46,9 %, vol. 127.539 ex), Omen of the Ancients (0,0430 div, +57,0 %), Altered Collarbone (0,5268 div, +23,9 %), Cadigan's Epiphany (0,4081 div, +35,5 %), Serle's Triumph (0,7516 div, +93,0 %), Greater Rune of Leadership (0,8054 div, +30,1 %), Potent Liquid Contempt (0,1679 div, +29,3 %), Preserved Jawbone (0,0114 div, +32,1 %), Orb of Augmentation (0,0008 div, +21,5 %), Kamasa's Orb of Sacrifice (0,3323 div, +58,5 %) y Greater Essence of Haste (0,0302 div, +26,6 %); bajan Essence of the Breach (0,1386 div, -26,4 %, vol. 62.139 ex), Kurgal's Gaze (1,22 div, -41,9 %, vol. 10.377 ex), Greater Rune of Nobility (0,2423 div, -21,7 %, vol. 6.789 ex) y Fenumus' Rune of Agony (0,0375 div, -21,7 %, vol. 5.696 ex), mientras salen Esencia de horror (+15,7 %), Omen of Sinistral Exaltation (+15,2 %), Essence of the Abyss (+12,3 %), Orbe de artificiero (+14,5 %) y Preserved Cranium (-13,6 %). Se excluyen Omen of Chaotic Effectiveness (+33,5 %), Omen of Chaotic Rarity (+24,3 %) y Omen of Chaotic Monsters (-28,1 %, salto 41,1 %) por retirados en 1.0, y se descartan por salto > 35 % sin intercambio Vorana's Carnage (+395,8 %, salto 65,3 %), Betrayal of Aldur (+197,3 %, salto 378,2 %), Uncut Spirit Gem (Level 16) (+58,5 %, salto 40,9 %) y Uncut Spirit Gem (Level 15) (+24,4 %, salto 50,2 %).",
+      "action": "En fabricación y equipo de Liche, prioriza el intercambio frente al índice en Ancient Collarbone (2,80 div, -10,7 %), Mandíbula antigua (Ancient Jawbone, 6,36 div, -6,7 %), Augurio de ecos abisales (Omen of Abyssal Echoes, 2,22 div, -4,4 %) y Omen of Sinistral Erasure (5,40 div, -1,8 %); espera en Core Destabiliser (-44,7 %) y Essence of the Breach (-26,4 %).",
       "items": [
         {
           "es": "Mandíbula antigua",
@@ -72,12 +72,12 @@
           "en": "Omen of Sinistral Erasure"
         },
         {
-          "es": "Masterwork Rune",
-          "en": "Masterwork Rune"
+          "es": "Omen of Sinistral Annulment",
+          "en": "Omen of Sinistral Annulment"
         },
         {
-          "es": "Vaal Blacksmith's Infuser",
-          "en": "Vaal Blacksmith's Infuser"
+          "es": "Ancient Collarbone",
+          "en": "Ancient Collarbone"
         },
         {
           "es": "Core Destabiliser",
@@ -88,66 +88,66 @@
           "en": "Amanamu's Gaze"
         },
         {
-          "es": "Omen of Dextral Crystallisation",
-          "en": "Omen of Dextral Crystallisation"
+          "es": "Essence of the Breach",
+          "en": "Essence of the Breach"
         },
         {
-          "es": "Esencia de horror",
-          "en": "Essence of Horror"
+          "es": "Omen of Dextral Crystallisation",
+          "en": "Omen of Dextral Crystallisation"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-23T18:25:00+01:00",
-      "expiresAt": "2026-12-24T06:25:00+01:00"
+      "createdAt": "2026-12-23T21:25:00+01:00",
+      "expiresAt": "2026-12-24T09:25:00+01:00"
     },
     {
       "id": "radar-expedicion-jefes-flujo-alza",
       "urgency": "media",
       "category": "mercado",
-      "title": "Saga de Uhtred (+25,4 %) e Ídolo de Sirrius (+22,4 %) entran al alza con descuento; salen Radiance y Assault",
-      "why": "En 24 h (25 lecturas sin huecos hasta 23 dic 17:21:02 UTC en data/market_latest.json, intercambio poe2scout 16:00 UTC y data/opportunities.json sin comisiones reales en Oro), entran al alza sostenida con confirmación en intercambio Saga de Uhtred (Uhtred's Saga, 0,5712 div, +25,4 %, vol. 443.509 ex; intercambio 0,5430 div / 2.792 u., -4,9 %) e Ídolo de Sirrius (Idol of Sirrius, 2,24 div, +22,4 %, vol. 342.699 ex; intercambio 2,19 div / 503 u., -2,2 %), mientras An Audience with the King (0,6562 div, -33,7 %, vol. 873.995 ex) mantiene descuento en intercambio (0,6271 div / 4.247 u., -4,4 %). Salen de ±20 % sostenido Jiquani's Thesis (92,31 div, +8,8 %), Jiquani's Soul Core of Malediction (1,80 div, +21,6 %, no sostenido), Quipolatl's Soul Core of Flow (0,3103 div, +15,2 %), Opiloti's Soul Core of Assault (5,03 div, -11,6 %), Jiquani's Soul Core of Radiance (5,50 div, -19,5 %), Cryptic Key (0,1757 div, -11,5 %), Piedra de fisura (Breachstone, 0,9456 div, -1,7 %; -2,2 %), Flujo perfecto (Perfect Flux, 21,58 div, -14,8 %; -6,8 %), Fragmento de crisis desgastado (Weathered Crisis Fragment, 2,24 div, -6,3 %; -8,1 %), Chispa del origen (Origin Spark, 1,39 div, +6,1 %; -14,8 %), Origin Cradle (0,6286 div, +12,0 %; -13,6 %), Expedition Logbook (0,1065 div, +4,1 %; -7,4 %), Head of the King (1,76 div, -8,3 %; -0,8 %), Soul Core of Azcapa (2,28 div, +2,2 %) y Runic Alloy (0,0576 div, -19,4 %). Sin intercambio suben Sevira's Third Signet (2,38 div, +29,3 %, vol. 1,12 M ex), Jiquani's Soul Core of Quaking (7,21 div, +48,7 %, vol. 271.104 ex), Emergent Protection (6,71 div, +50,8 %, vol. 149.174 ex), Carved Majesty (11,98 div, +24,8 %, vol. 146.886 ex), Olroth's Saga (0,3204 div, +61,8 %, vol. 131.926 ex), Medved's Saga (0,2266 div, +72,5 %, vol. 116.368 ex), Zarokh's Reliquary Key: Against the Darkness (65,78 div, +99,3 %, vol. 34.731 ex), Atziri's Soul Core of Vitality (0,8349 div, +111,5 %, vol. 24.932 ex), Soul Core of Topotante (0,0732 div, +34,3 %, vol. 19.599 ex), Soul Core of Opiloti (0,0683 div, +31,3 %, vol. 17.635 ex), Xesht's Reliquary Key (7,62 div, +62,8 %, vol. 16.544 ex), Soul Core of Puhuarte (0,1134 div, +21,2 %, vol. 13.759 ex), Quipolatl's Thesis (4,59 div, +221,0 %, vol. 11.852 ex), Atziri's Soul Core of Devotion (0,3147 div, +131,2 %, vol. 7.863 ex), Soul Core of Zalatl (0,0937 div, +47,1 %, vol. 7.677 ex), Carved Cunning (0,8779 div, +21,0 %, vol. 6.850 ex), The Runefather's Alloy (0,1164 div, +73,5 %, vol. 5.899 ex), Atziri's Soul Core of Alacrity (0,2625 div, +103,0 %, vol. 5.808 ex), Núcleo de alma de Citaqualotl (Soul Core of Citaqualotl, +57,5 %), Soul Core of Quipolatl (+35,2 %), Blazing Flux (+31,2 %) y catalizadores (Refined Necrotic +40,4 %, Necrotic +22,7 %, Neural +20,4 %, Uul-Netol +42,8 %, Refined Reaver +23,1 %, Refined Tul +20,5 %); bajan Guatelitzi's Thesis (28,50 div, -77,2 %, vol. 178.917 ex), Carved Tenacity (1,34 div, -43,0 %, vol. 41.183 ex), Shattered Triskelion (0,0949 div, -33,1 %, vol. 18.117 ex), Refined Chayula's Catalyst (0,1536 div, -27,2 %, vol. 14.125 ex), Ox Idol (0,0389 div, -29,3 %, vol. 9.711 ex) e Idol of Egrin (0,1184 div, -25,8 %, vol. 6.800 ex). Se descartan Olroth's Reliquary Key (3.756 ex < 5.000 ex) y por salto > 35 % sin intercambio Exceptional Verisium (56,3 %) y Ancient Potent Liquid Contempt (58,8 %).",
-      "action": "En Expedición y jefes, aprovecha el descuento en intercambio de An Audience with the King (0,6271 div, -4,4 %), Saga de Uhtred (Uhtred's Saga, 0,5430 div, -4,9 %) e Ídolo de Sirrius (Idol of Sirrius, 2,19 div, -2,2 %); espera sin intercambio en Guatelitzi's Thesis (-77,2 %) y Carved Tenacity (-43,0 %), y revisa Sevira's Third Signet (+29,3 %) y Olroth's Saga (+61,8 %) antes de liquidar botín.",
+      "title": "Saga de Uhtred (+31,7 %) sigue al alza con descuento (-3,3 %); Tangmazu's Reliquary Key (-39,3 %) y Jiquani's Soul Core of Radiance (-25,0 %) bajan y sale Ídolo de Sirrius",
+      "why": "En 24 h (25 lecturas sin huecos hasta 23 dic 20:21:01 UTC en data/market_latest.json, intercambio poe2scout 19:00 UTC y data/opportunities.json sin comisiones reales en Oro), mantiene alza sostenida con descuento en intercambio Saga de Uhtred (Uhtred's Saga, 0,5586 div, +31,7 %, vol. 454.609 ex; intercambio 0,5402 div / 2.181 u., -3,3 %), entra a la baja Tangmazu's Reliquary Key (87,04 div, -39,3 %, vol. 273.135 ex; intercambio 102,05 div / 20 u., prima +17,2 %) y An Audience with the King (0,6400 div, -28,1 %, vol. 843.985 ex) pasa de descuento (-4,4 %) a prima en intercambio (0,6520 div / 3.217 u., +1,9 %). Salen de ±20 % sostenido Ídolo de Sirrius (Idol of Sirrius, 2,15 div, +16,8 %; intercambio 2,03 div / 448 u., -5,8 %), Jiquani's Thesis (87,89 div, -3,5 %), Jiquani's Soul Core of Malediction (2,14 div, +7,0 %), Quipolatl's Soul Core of Flow (0,2930 div, -14,2 %), Opiloti's Soul Core of Assault (5,31 div, -4,3 %), Cryptic Key (0,1837 div, +8,4 %), Piedra de fisura (Breachstone, 0,9336 div, +1,6 %; +0,5 %), Flujo perfecto (Perfect Flux, 20,51 div, -14,8 %; -0,1 %), Fragmento de crisis desgastado (Weathered Crisis Fragment, 2,12 div, -5,8 %; +0,8 %), Chispa del origen (Origin Spark, 1,30 div, -1,5 %; -11,0 %), Origin Cradle (0,5815 div, -6,4 %; +1,6 %), Expedition Logbook (0,1024 div, +6,8 %; -4,2 %), Head of the King (1,74 div, +0,6 %; -0,6 %) y Soul Core of Azcapa (1,92 div, -11,5 %). Sin intercambio suben Sevira's Third Signet (2,43 div, +35,8 %, vol. 1,20 M ex), Jiquani's Soul Core of Quaking (7,84 div, +30,0 %, vol. 300.035 ex), Soul Core of Jiquani (0,8804 div, +25,3 %, vol. 199.866 ex), Emergent Vigour (13,72 div, +31,2 %, vol. 171.420 ex), Carved Majesty (11,91 div, +23,9 %, vol. 162.845 ex), Emergent Protection (6,88 div, +42,7 %, vol. 131.877 ex), Olroth's Saga (0,2669 div, +38,4 %, vol. 112.643 ex), Medved's Saga (0,1917 div, +54,3 %, vol. 96.134 ex), Núcleo de alma de Citaqualotl (Soul Core of Citaqualotl, 0,1888 div, +39,2 %), Zarokh's Reliquary Key: Against the Darkness (60,58 div, +55,7 %), Blazing Flux (0,0785 div, +32,2 %), Twilight Reliquary Key (0,0416 div, +22,0 %), Atziri's Soul Core of Vitality (0,7918 div, +82,7 %), Quipolatl's Thesis (4,90 div, +231,1 %), Xesht's Reliquary Key (6,81 div, +32,2 %), Atziri's Soul Core of Devotion (0,2849 div, +127,9 %), The Runefather's Alloy (0,1365 div, +56,0 %), Atziri's Soul Core of Alacrity (0,2156 div, +32,8 %) y catalizadores (Refined Necrotic +47,4 %, Carapace +26,2 %, Uul-Netol +76,6 %, Skittering +24,8 %, Refined Sibilant +42,4 %); bajan Guatelitzi's Thesis (27,57 div, -78,8 %, vol. 196.269 ex), Jiquani's Soul Core of Radiance (5,22 div, -25,0 %, vol. 160.290 ex), Adaptive Catalyst (0,0198 div, -35,7 %, vol. 85.037 ex), Runic Alloy (0,0569 div, -20,1 %, vol. 63.880 ex), Carved Tenacity (1,22 div, -62,9 %, vol. 35.710 ex), Shattered Triskelion (0,0898 div, -38,4 %, vol. 17.357 ex), Refined Chayula's Catalyst (0,1365 div, -34,2 %, vol. 16.211 ex), Soul Core of Puhuarte (0,0937 div, -34,3 %, vol. 13.793 ex), Ox Idol (0,0378 div, -25,3 %, vol. 9.449 ex), Soul Core of Ticaba (0,0764 div, -41,2 %, vol. 9.250 ex) e Idol of Egrin (0,1079 div, -30,5 %, vol. 7.582 ex), mientras salen de ±20 % Soul Core of Quipolatl (+16,7 %), Carved Cunning (+20,2 %, no sostenido), Necrotic (+10,8 %), Neural (+16,1 %), Refined Reaver (+1,0 %), Refined Tul's (-2,6 %), Soul Core of Topotante (+6,0 %), Opiloti (-6,7 %) y Zalatl (+6,4 %). Se descartan Olroth's Reliquary Key (4.371 ex < 5.000 ex) y por salto > 35 % sin intercambio Expansive Alloy (+58,9 %, salto 77,3 %), Prismatic Alloy (-46,3 %, salto 60,9 %), Ancient Potent Liquid Contempt (+70,2 %, salto 58,8 %) y Warding Starlit Ore (+57,2 %, salto 93,3 %).",
+      "action": "En Expedición y jefes, aprovecha el descuento en intercambio de Saga de Uhtred (Uhtred's Saga, 0,5402 div, -3,3 %) y el de Ídolo de Sirrius (Idol of Sirrius, 2,03 div, -5,8 %) si vas a comprar; evita pagar prima en Tangmazu's Reliquary Key (+17,2 %) y An Audience with the King (+1,9 %), y espera en Guatelitzi's Thesis (-78,8 %) y Carved Tenacity (-62,9 %).",
       "items": [
         {
           "es": "Saga de Uhtred",
           "en": "Uhtred's Saga"
         },
         {
-          "es": "Ídolo de Sirrius",
-          "en": "Idol of Sirrius"
+          "es": "Tangmazu's Reliquary Key",
+          "en": "Tangmazu's Reliquary Key"
+        },
+        {
+          "es": "Jiquani's Soul Core of Radiance",
+          "en": "Jiquani's Soul Core of Radiance"
         },
         {
           "es": "An Audience with the King",
           "en": "An Audience with the King"
         },
         {
+          "es": "Ídolo de Sirrius",
+          "en": "Idol of Sirrius"
+        },
+        {
           "es": "Sevira's Third Signet",
           "en": "Sevira's Third Signet"
         },
         {
-          "es": "Jiquani's Soul Core of Quaking",
-          "en": "Jiquani's Soul Core of Quaking"
-        },
-        {
-          "es": "Emergent Protection",
-          "en": "Emergent Protection"
-        },
-        {
-          "es": "Olroth's Saga",
-          "en": "Olroth's Saga"
-        },
-        {
-          "es": "Medved's Saga",
-          "en": "Medved's Saga"
-        },
-        {
           "es": "Guatelitzi's Thesis",
           "en": "Guatelitzi's Thesis"
+        },
+        {
+          "es": "Runic Alloy",
+          "en": "Runic Alloy"
+        },
+        {
+          "es": "Adaptive Catalyst",
+          "en": "Adaptive Catalyst"
         }
       ],
       "tradeUrl": null,
-      "createdAt": "2026-12-23T18:25:00+01:00",
-      "expiresAt": "2026-12-24T06:25:00+01:00"
+      "createdAt": "2026-12-23T21:25:00+01:00",
+      "expiresAt": "2026-12-24T09:25:00+01:00"
     },
     {
       "id": "original-sin-rework",
