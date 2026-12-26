@@ -233,3 +233,11 @@ dialog.profile-sheet::backdrop { background: #020409ce; backdrop-filter: blur(4p
 @media (max-width: 480px) { .squad .squad-personal dialog { padding: 16px; } }
 .quick-rate .old-rate { font-size: .82rem; font-weight: 480; color: var(--warn); white-space: nowrap; }
 @media (max-width: 1330px) { .quick-rate .old-rate { display: none; } }
+
+@media (max-width: 1220px) {
+  .primary-nav a { padding-inline: 10px; gap: 5px; }
+}
+@media (max-width: 480px) {
+  .primary-nav a { padding-inline: 2px; font-size: .86rem; }
+  .primary-nav a svg { display: none; }
+}
