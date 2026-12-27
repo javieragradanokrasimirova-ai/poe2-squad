@@ -1,8 +1,6 @@
 name: Update data and deploy Pages
 
 on:
-  schedule:
-    - cron: '*/30 * * * *'
   push:
     branches: [main]
   workflow_dispatch:

@@ -7,7 +7,8 @@ compatibility_date = "2026-12-01"
 workers_dev = false
 
 [triggers]
-crons = ["*/20 * * * *"]
+# Apagado el 27-12-2026 a petición del usuario. Para reactivarlo: ["*/20 * * * *"]
+crons = []
 
 [observability]
 enabled = true

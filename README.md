@@ -62,5 +62,5 @@ Doble clic en `activar-panel.cmd` una vez: instala el panel en `%LOCALAPPDATA%\p
 
 ## Automatización
 - **Datos:** `.github/workflows/update-and-deploy.yml` recoge, valida, guarda los snapshots en `main` y publica en GitHub Pages. Lo dispara el Worker (el horario propio de GitHub se salta casi todas las ejecuciones) y cada push a `main`.
-- **Radar:** tarea programada de T3 Code cada 3 horas, que necesita el PC encendido.
+- **Radar y refresco de precios:** apagados desde el 27-12-2026. El radar era una tarea programada de T3 Code cada 3 horas.
 - **Token del Worker:** token fino de GitHub limitado a este repositorio (Actions: lectura y escritura). Cuando caduque, crea otro y ejecuta `npx wrangler secret put GH_TOKEN` en `infra/price-cron/`.
