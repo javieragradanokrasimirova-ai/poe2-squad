@@ -153,6 +153,7 @@ export function Workspace({ feed }: { feed: Feed & { data: Ready } }) {
         <nav className="primary-nav" aria-label="Vistas">
           <a href="?vista=monje" aria-current={!place.trade ? "page" : undefined}><Swords size={19}/>Mi build</a>
           <a href="./ritualista.html">Ritualista</a>
+          <a href="./granja.html">Granja</a>
           <a href="?vista=comercio" aria-current={place.trade ? "page" : undefined}><Scale size={19}/>Mercado
             {unread.some(a => a.urgency === "alta") && <i className="urgent-dot" title="Avisos prioritarios"/>}
           </a>
