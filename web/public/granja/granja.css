@@ -35,3 +35,5 @@ section div,section article,section li{min-width:0}
 .med2 td b{color:var(--gb);font-size:1.15rem}.med2 .bx{width:24%}.med2 .barra{margin:0}.med2 .win td{background:#291d3d}
 @media(max-width:900px){.ruta.cuatro{grid-template-columns:1fr 1fr}.dos{grid-template-columns:1fr}}
 @media(max-width:620px){.ruta.cuatro{grid-template-columns:1fr}.med2 .bx{display:none}.gw{padding:8px}.gen text{font-size:27px}.gen .lb{font-size:31px}}
+.ver{display:inline-flex;margin:20px 0 4px;border:1px solid var(--trim);border-radius:5px;overflow:hidden}.ver a{padding:9px 30px;color:var(--mut);text-decoration:none;font-weight:640}.ver a+a{border-left:1px solid var(--trim)}.ver a:hover{color:var(--gb)}.ver a[aria-current]{background:#3b2a5a;color:#fff2c2}.stone .pw{color:var(--mut)!important}.stone .btn{margin-left:10px}
+@media(max-width:620px){.stone{flex-wrap:wrap}.stone .btn{margin-left:0}}
